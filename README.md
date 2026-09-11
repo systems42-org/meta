@@ -24,5 +24,3 @@ and evolves with you over time.
    discovers the bundled skills in `.claude/skills/`.
 
 For a full walkthrough, see [`docs/GETTING-STARTED.md`](docs/GETTING-STARTED.md).
-If you're running this as a workshop, see [`docs/WORKSHOP.md`](docs/WORKSHOP.md).
-
