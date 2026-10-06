@@ -3,13 +3,24 @@
 Content catalog, one line per page, grouped by type. The agent updates this on
 every ingest (`_system/workflows/ingest.md`, step 6).
 
-Empty vault: nothing captured yet. Start with `_system/workflows/bootstrap.md`.
-
 ## Glossary
+
+- [GLO-001](../wiki/glossary/GLO-001-living-spec.md) — Living Spec: the spec as single source of truth, kept in sync with the implementation. `agreed: false`.
+- [GLO-002](../wiki/glossary/GLO-002-starter-kit.md) — Starter Kit: the shipped open-source artifact (Karpathy wiki + dashboard) that packages the Systems42 method. `agreed: false`.
 
 ## Goals
 
+- [GOAL-001](../wiki/goals/GOAL-001-systems42-vision.md) — Systems42 Vision (stereotype: vision). No objectives captured yet.
+
 ## Stakeholders
+
+- [STK-001](../wiki/stakeholders/STK-001-business-analysts.md) — Business Analysts. influence: medium, interest: high.
+- [STK-002](../wiki/stakeholders/STK-002-requirements-engineers.md) — Requirements Engineers. influence: high, interest: high.
+- [STK-003](../wiki/stakeholders/STK-003-product-owners.md) — Product Owners. influence: high, interest: high.
+- [STK-004](../wiki/stakeholders/STK-004-software-system-architects.md) — Software/System Architects (merged from two source entries). influence: high, interest: medium.
+- [STK-005](../wiki/stakeholders/STK-005-development-teams.md) — Development Teams. influence: medium, interest: high.
+- [STK-006](../wiki/stakeholders/STK-006-it-management.md) — IT Management. influence: high, interest: medium.
+- [STK-007](../wiki/stakeholders/STK-007-subject-matter-experts.md) — Subject Matter Experts ("power users"). influence: medium, interest: high.
 
 ## Context
 
@@ -30,6 +41,9 @@ Empty vault: nothing captured yet. Start with `_system/workflows/bootstrap.md`.
 ## Issues
 
 ## Sources
+
+- [SRC-001](../raw/sources/SRC-001-stakeholder-initial-version.md) — Stakeholder Roles — Initial Version. Origin: `raw/ingested/stakeholder - initial version.md`.
+
 ## Architecture Decisions (ADR)
 
 - [0000-template](adr/0000-template.md) — ADR-0000, the Nygard template
