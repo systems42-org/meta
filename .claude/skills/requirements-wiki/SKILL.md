@@ -2,12 +2,12 @@
 name: requirements-wiki
 description: >
   Build and maintain a software-systems requirements wiki using the Karpathy
-  LLM-wiki pattern on an Obsidian vault. Use whenever the user wants to ingest a
-  source (interview, transcript, spec, ticket) into requirements knowledge, audit
-  the wiki for contradictions/gaps/stale claims, report on requirements (open
+  LLM-wiki pattern on an Obsidian vault. Use whenever the user wants to capture (ingest) a
+  source (interview, transcript, spec, ticket) into requirements knowledge, inspect
+  (audit) the wiki for contradictions/gaps/stale claims, report on requirements (open
   issues, coverage, stakeholder matrix, quality scenarios, traceability), or
-  bootstrap a new requirements vault. Triggers: "ingest this into the wiki",
-  "audit the requirements", "what open issues do we have", "requirements
+  bootstrap a new requirements vault. Triggers: "capture this into the wiki", "ingest this",
+  "inspect the wiki", "audit the requirements", "what open issues do we have", "requirements
   coverage", mentions of glossary/ubiquitous language, stakeholders/personas, use
   cases, user stories, features, quality requirements, constraints. Content types:
   glossary term, stakeholder, data model, activity model, use case, user story,
@@ -51,12 +51,12 @@ recreate them from `CLAUDE.md`'s schema), then write `CLAUDE.md` and `_system/`.
 
 ## Operations (full steps in `_system/workflows/`)
 
-- **Ingest** — source → typed pages. **Mandatory first:** activate the
+- **Capture** (formerly ingest) — source → typed pages. **Mandatory first:** activate the
   `grill-requirements` skill and stress-test the source before writing anything —
-  ingest is gated on this pass (see `_system/workflows/ingest.md`). Then capture
+  capture is gated on this pass (see `_system/workflows/capture.md`). Then record
   provenance (`SRC-NNN` + sha256), read, discuss takeaways, extend-don't-duplicate,
   write pages, flag issues, update index, append log. Expect 8–15 pages touched.
-- **Audit** — health-check: contradictions, stale claims, orphans, broken links,
+- **Inspect** (formerly audit) — health-check: contradictions, stale claims, orphans, broken links,
   untestable quality requirements, unsourced claims, source drift, coverage gaps.
   Auto-fix only mechanical issues; queue judgment calls as Issues.
 - **Report** — derive a view (open issues, coverage, stakeholder matrix, quality

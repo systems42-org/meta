@@ -1,0 +1,18 @@
+---
+id: SRC-002
+type: source
+title: Inspect — the new name for the former audit loop
+status: ingested
+created: 2026-10-06
+updated: 2026-10-06
+tags: [source]
+source-type: document
+origin: raw/ingested/inspect - the new name for the former audit loop.md
+captured: 2026-10-06
+sha256: 04790ae0ed4831555d01ee1757fad1a2b3d2f883172564b9f001ec48018b35ab
+ingested-pages: ["[[GLO-002-inspect]]", "[[ACT-002-inspect]]", "[[ISS-002-inspect-vocabulary-collides-with-constraint-type]]", "[[ISS-001-clarify-loop-is-referenced-but-undefined]]"]
+---
+
+# Inspect — the new name for the former audit loop
+
+Dictated definition (2026-10-06) of Systems42's second loop, Inspect: the spec is checked against predefined rules, findings become issues for humans to clarify.

@@ -1,11 +1,13 @@
 # Index
 
 Content catalog, one line per page, grouped by type. The agent updates this on
-every ingest (`_system/workflows/ingest.md`, step 6).
+every capture (`_system/workflows/capture.md`, step 7).
 
-Empty vault: nothing captured yet. Start with `_system/workflows/bootstrap.md`.
 
 ## Glossary
+
+- [GLO-001-capture](../wiki/glossary/GLO-001-capture.md) — GLO-001, Capture: the loop in which humans supply raw input and the AI fills the spec (draft)
+- [GLO-002-inspect](../wiki/glossary/GLO-002-inspect.md) — GLO-002, Inspect: the loop in which the AI checks the spec against its guardrails and files findings as Issues (draft)
 
 ## Goals
 
@@ -19,6 +21,9 @@ Empty vault: nothing captured yet. Start with `_system/workflows/bootstrap.md`.
 
 ## Activity models
 
+- [ACT-001-capture](../wiki/activity-models/ACT-001-capture.md) — ACT-001, Capture raw input into the spec: normalise → file & cross-link, or → questions/Issues (draft)
+- [ACT-002-inspect](../wiki/activity-models/ACT-002-inspect.md) — ACT-002, Inspect the spec against its guardrails: automatic or on request → check → findings become Issues (draft)
+
 ## Use cases
 
 ## Functional requirements
@@ -29,7 +34,14 @@ Empty vault: nothing captured yet. Start with `_system/workflows/bootstrap.md`.
 
 ## Issues
 
+- [ISS-001-clarify-loop-is-referenced-but-undefined](../wiki/issues/ISS-001-clarify-loop-is-referenced-but-undefined.md) — ISS-001, gap: the Clarify loop is referenced by Capture and Inspect but nowhere defined (open, major)
+- [ISS-002-inspect-vocabulary-collides-with-constraint-type](../wiki/issues/ISS-002-inspect-vocabulary-collides-with-constraint-type.md) — ISS-002, ambiguity: Inspect's "rules/guardrails/constraints" collides with the Constraint content type (open, minor)
+
 ## Sources
+
+- [SRC-001-capture-loop-definition](../raw/sources/SRC-001-capture-loop-definition.md) — SRC-001, the Capture loop definition dictated 2026-10-06
+- [SRC-002-inspect-loop-definition](../raw/sources/SRC-002-inspect-loop-definition.md) — SRC-002, the Inspect loop definition dictated 2026-10-06
+
 ## Architecture Decisions (ADR)
 
 - [0000-template](adr/0000-template.md) — ADR-0000, the Nygard template
@@ -60,3 +72,5 @@ Empty vault: nothing captured yet. Start with `_system/workflows/bootstrap.md`.
 - [0025-dashboard-req42-home-and-visual-identity](adr/0025-dashboard-req42-home-and-visual-identity.md) — ADR-0025, the dashboard's home page follows req42's reading order with a persistent nav, a flat vendored-font identity, maturity bars, issue flags, a QR join code and provenance chips
 - [0026-context-diagram-captured-as-drawn](adr/0026-context-diagram-captured-as-drawn.md) — ADR-0026, the workshop context diagram is captured as drawn (one `EIF` per box, `tier:` field), superseding ADR-0013's "systems only" admission rule; the projection draws one labelled line per neighbour with `short_title:`/`label:` short labels and a flow table beneath
 - [0027-data-model-projected-from-two-carriers](adr/0027-data-model-projected-from-two-carriers.md) — ADR-0027, the data-model class diagram is projected from `relationships:` frontmatter on `DM-` pages, plus glossary terms marked `stereotype: entity|value-object` as `<<term>>` stubs that a `DM-` page supersedes; filtered by bounded context and focusable on one entity
+- [0028-rename-ingest-loop-to-capture](adr/0028-rename-ingest-loop-to-capture.md) — ADR-0028, renames the ingest workflow to capture to match Systems42's own loop vocabulary; storage names (`raw/ingested/`, `ingested-pages:`) kept unchanged for now
+- [0029-rename-audit-loop-to-inspect](adr/0029-rename-audit-loop-to-inspect.md) — ADR-0029, renames the audit workflow to inspect to match Systems42's second loop; `concept-cluster-audit.py` kept unchanged for now

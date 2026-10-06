@@ -5,20 +5,20 @@ description: >
   the existing requirements wiki — sharpening the ubiquitous language, exposing
   contradictions and gaps, and updating wiki pages, Issues, and ADRs inline as
   decisions crystallise. Claude MUST invoke this skill on its own before writing any
-  wiki page from a new or changed source — every ingest is grill-gated (CLAUDE.md,
-  `_system/workflows/ingest.md`) — and SHOULD invoke it whenever requirements are being
+  wiki page from a new or changed source — every capture is grill-gated (CLAUDE.md,
+  `_system/workflows/capture.md`) — and SHOULD invoke it whenever requirements are being
   captured, refined, or pressure-tested. Also use when the user asks to pressure-test
   thinking ("grill me on this feature", "stress-test these requirements", "challenge my
-  plan against what we know") or when ingesting a source (interview, transcript, spec,
+  plan against what we know") or when capturing a source (interview, transcript, spec,
   ticket) into the wiki. Adapted from mattpocock/skills grill-with-docs for
   requirements engineering.
 ---
 
-**When to invoke.** This skill is the ingest gate, not just a user command. Before any
+**When to invoke.** This skill is the capture gate, not just a user command. Before any
 new or changed source becomes wiki pages, run it first to stress-test the material —
 invoke it **on your own initiative, without waiting to be asked** — and also whenever a
 requirement is being captured, refined, or challenged (CLAUDE.md,
-`_system/workflows/ingest.md`). The user can still trigger it explicitly; you no longer
+`_system/workflows/capture.md`). The user can still trigger it explicitly; you no longer
 need them to.
 
 Interview the user relentlessly about every aspect of this plan until you reach a
