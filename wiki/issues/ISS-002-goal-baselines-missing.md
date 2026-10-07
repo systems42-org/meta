@@ -6,7 +6,7 @@ status: open
 created: 2026-10-07
 updated: 2026-10-07
 sources: ["[[SRC-002-visions-and-goals]]"]
-related: ["[[GOAL-002-reliable-specifications-faster]]", "[[GOAL-003-current-spec-at-near-zero-maintenance]]", "[[GOAL-004-spec-and-code-in-sync]]", "[[GOAL-006-predictable-change-effort]]"]
+related: ["[[GOAL-002-reliable-specifications-faster]]", "[[GOAL-003-current-spec-at-near-zero-maintenance]]", "[[GOAL-004-spec-and-code-in-sync]]", "[[GOAL-006-predictable-change-effort]]", "[[GOAL-007-faster-product-delivery-with-ai]]"]
 tags: [issue]
 severity: minor
 kind: gap
@@ -16,13 +16,14 @@ resolved: null
 
 # Objectives lack baselines, targets and horizons
 
-**What's unresolved.** Four objectives have a [[PAM]] metric but no `baseline:`,
+**What's unresolved.** Five objectives have a [[PAM]] metric but no `baseline:`,
 `target:` or `horizon:`, so none can be promoted to [[SMART]] yet.
 
 **Affects.** [[GOAL-002-reliable-specifications-faster|GOAL-002]],
 [[GOAL-003-current-spec-at-near-zero-maintenance|GOAL-003]],
 [[GOAL-004-spec-and-code-in-sync|GOAL-004]],
-[[GOAL-006-predictable-change-effort|GOAL-006]].
+[[GOAL-006-predictable-change-effort|GOAL-006]],
+[[GOAL-007-faster-product-delivery-with-ai|GOAL-007]].
 ([[GOAL-005-fast-adoption|GOAL-005]] has a target but no baseline or horizon.)
 
 **Context / evidence.** [[SRC-002-visions-and-goals|SRC-002]] leaves "Metric 1"

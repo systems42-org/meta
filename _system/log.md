@@ -44,3 +44,15 @@ greppable: `grep '^## \[' _system/log.md | tail -5`.
 - Raised ISS-004 "asset" is ambiguous (human request); ISS-005 req42 blocks 09 Assets / 10 Teams excluded without any ADR rationale — human disagrees with the exclusion, decision deferred.
 - GOAL-001 left unchanged: it already names req42/arc42 in the category clause; human confirmed the wording is fine.
 - Archived source: moved `raw/Assets & Team.md` → `raw/ingested/`.
+
+## [2026-10-07] ingest | Additional Requirements
+- Grilled via `grill-requirements` (5 questions) plus the human's own corrections: BMAD/OpenSpec are competitors, not compatibility targets; input formats are capture requirements, not scope; this repo builds Systems42 (dogfooding).
+- Created SRC-004 (provenance, sha256-recorded).
+- Created GOAL-007 Faster product delivery with AI (most prominent objective; metric: lead time from agreed requirement to shipped feature); IDs kept stable, GOAL-001 vision now leads with it.
+- Created FR-001 Order objectives by importance (story; requirement on Systems42 itself; priority Should = agent default) and FR-002 Multi-format source capture (feature; text Must, graphics/slides Should, audio Could).
+- Created QR-001 Model independence (portability) and QR-002 Harness independence (compatibility; "AGY" assumed = Google Antigravity); both testable: false.
+- Created CTX-001 Systems42 scope (Starter Kit ZIP + npm/npx, Users Guide, examples in scope; training/consulting out; BMAD/OpenSpec as related approaches).
+- Created CON-003 Systems42 is built with Systems42 + ADR-0028; raised ISS-006 product vs. project content separation (submodule / subtree / export / template repo).
+- Updated GOAL-001, GLO-002 (mpn/mpx → npm/npx, confirmed), CON-002 (consulting/training trigger rationale), ISS-002 (+GOAL-007).
+- Archived source: moved `raw/Additional Requirements.md` → `raw/ingested/`. Inbox is now empty.
+- Closing grill: QR-001/QR-002 result criterion = passes the audit without contradictions (not identical output); human's evidence recorded: a Claude Sonnet run ignored the req42 PAM structure. Pass thresholds (N harnesses / models) left open → ISS-007. FR-001 priority Should confirmed.
