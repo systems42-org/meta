@@ -22,3 +22,16 @@ greppable: `grep '^## \[' _system/log.md | tail -5`.
 - No Issues raised — all open questions were resolved via grilling in this session (architect merge; inferred-persona approach) rather than deferred.
 - Archived source: moved `raw/stakeholder - initial version.md` → `raw/ingested/`, updated SRC-001 `origin:`.
 - Open follow-up (not an Issue, just noted): `raw/Visions and Goals.md` and `raw/Additional Requirements.md` remain in the inbox, only partially drawn on (for GOAL-001/GLO-001/GLO-002) — a full ingest pass on each is still pending.
+
+## [2026-10-07] ingest | Visions and Goals
+- Pre-discussed with the human, then grilled via `grill-requirements` (5 questions): source "Purposes" were outputs (framework, single source of truth, method guide) → reframed as PAM outcome objectives; creators of Systems42 deliberately not a beneficiary.
+- Created SRC-002 (provenance, sha256-recorded).
+- Updated GOAL-001 vision: target group now IT management + analysts/REs/architects of medium-to-large, long-lived products; key benefit spec-driven development; human judgment as measure of all things.
+- Created GOAL-002 Reliable specifications, faster (metric: time to review-ready spec); GOAL-003 Current spec at near-zero maintenance (effort per captured source); GOAL-004 Spec and code in sync (spec-first ratio; `[!assumption]` that sync reduces re-engineering and needs implementation in tandem); GOAL-005 Fast adoption (time to first captured source, ≤ 5 min); GOAL-006 Predictable change effort (estimate-vs-actual deviation; human-added for IT management).
+- Beneficiaries per human decision: Product Owners on GOAL-002/003, Subject Matter Experts on GOAL-005.
+- Created CON-001 Human decides, agent proposes (organizational); CON-002 Systems42 is open source (economic; free website + consulting/training as business-model context).
+- Updated GLO-001 Living Spec: definition broadened (code sync optional), per human decision. Updated STK-006 (link to GOAL-006).
+- Raised ISS-001 Open-source license not chosen (human deferred).
+- `_system/wiki.yaml` tagline left empty (bootstrap decision stands), although the source offers "Where AI meets engineering discipline" — used as GOAL-001 `tile_claim` instead.
+- Archived source: moved `raw/Visions and Goals.md` → `raw/ingested/`.
+- Closing grill (asked directly; the `grilling` skill was not loaded in this session): "review-ready" = no open contradictions + fully traceable, definitions to come from BABOK / IREB / req42-arc42 → ISS-003 (which standard); GOAL-005 ≤ 5 min kept as stretch target, validate with first pilot user; missing baselines → single ISS-002.

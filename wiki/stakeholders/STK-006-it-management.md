@@ -4,9 +4,9 @@ type: stakeholder
 title: IT Management
 status: draft
 created: 2026-10-06
-updated: 2026-10-06
-sources: ["[[SRC-001-stakeholder-initial-version]]"]
-related: ["[[GOAL-001-systems42-vision]]"]
+updated: 2026-10-07
+sources: ["[[SRC-001-stakeholder-initial-version]]", "[[SRC-002-visions-and-goals]]"]
+related: ["[[GOAL-001-systems42-vision]]", "[[GOAL-006-predictable-change-effort]]"]
 tags: [stakeholder]
 aliases: []
 role: IT Management
@@ -28,6 +28,8 @@ where the source gives an explicit interest, not just a title.
 - Move teams onto a systematic, auditable AI-assisted engineering practice,
   rather than ungoverned, ad hoc AI use.
 - Be able to demonstrate adoption and ROI of the approach across teams.
+- Plan the evolution of long-lived products at predictable cost —
+  [[GOAL-006-predictable-change-effort|GOAL-006]] (human-confirmed, 2026-10-07).
 
 **Concerns / pains.**
 - Governance/compliance exposure from AI-generated artifacts with no

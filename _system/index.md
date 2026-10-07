@@ -5,12 +5,17 @@ every ingest (`_system/workflows/ingest.md`, step 6).
 
 ## Glossary
 
-- [GLO-001](../wiki/glossary/GLO-001-living-spec.md) — Living Spec: the spec as single source of truth, kept in sync with the implementation. `agreed: false`.
+- [GLO-001](../wiki/glossary/GLO-001-living-spec.md) — Living Spec: the spec as single source of truth that stays current as sources arrive; code sync optional. `agreed: false`.
 - [GLO-002](../wiki/glossary/GLO-002-starter-kit.md) — Starter Kit: the shipped open-source artifact (Karpathy wiki + dashboard) that packages the Systems42 method. `agreed: false`.
 
 ## Goals
 
-- [GOAL-001](../wiki/goals/GOAL-001-systems42-vision.md) — Systems42 Vision (stereotype: vision). No objectives captured yet.
+- [GOAL-001](../wiki/goals/GOAL-001-systems42-vision.md) — Systems42 Vision (stereotype: vision). Spec-driven development for IT management + analysts/REs/architects.
+- [GOAL-002](../wiki/goals/GOAL-002-reliable-specifications-faster.md) — Reliable specifications, produced faster (objective). Metric: time to a review-ready spec.
+- [GOAL-003](../wiki/goals/GOAL-003-current-spec-at-near-zero-maintenance.md) — Current specification at near-zero maintenance cost (objective). Metric: human effort per captured source.
+- [GOAL-004](../wiki/goals/GOAL-004-spec-and-code-in-sync.md) — Specification and code in sync (objective). Metric: spec-first ratio. Carries an unverified assumption.
+- [GOAL-005](../wiki/goals/GOAL-005-fast-adoption.md) — Fast adoption by new users (objective). Metric: time to first captured source, target ≤ 5 min.
+- [GOAL-006](../wiki/goals/GOAL-006-predictable-change-effort.md) — Predictable change effort for long-lived products (objective). Metric: estimate-vs-actual deviation for changes.
 
 ## Stakeholders
 
@@ -38,11 +43,19 @@ every ingest (`_system/workflows/ingest.md`, step 6).
 
 ## Constraints
 
+- [CON-001](../wiki/constraints/CON-001-human-decides-agent-proposes.md) — Human decides, agent proposes (organizational).
+- [CON-002](../wiki/constraints/CON-002-open-source.md) — Systems42 is open source; consulting/training as business-model context (economic).
+
 ## Issues
+
+- [ISS-001](../wiki/issues/ISS-001-open-source-license-not-chosen.md) — Which open-source license does Systems42 use? open, minor, gap.
+- [ISS-002](../wiki/issues/ISS-002-goal-baselines-missing.md) — Objectives lack baselines, targets and horizons. open, minor, gap.
+- [ISS-003](../wiki/issues/ISS-003-standard-definition-for-review-ready-spec.md) — Which standard defines "review-ready", "contradiction-free" and "traceable"? open, minor, question.
 
 ## Sources
 
 - [SRC-001](../raw/sources/SRC-001-stakeholder-initial-version.md) — Stakeholder Roles — Initial Version. Origin: `raw/ingested/stakeholder - initial version.md`.
+- [SRC-002](../raw/sources/SRC-002-visions-and-goals.md) — Visions and Goals. Origin: `raw/ingested/Visions and Goals.md`.
 
 ## Architecture Decisions (ADR)
 
