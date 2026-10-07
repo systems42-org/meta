@@ -35,3 +35,12 @@ greppable: `grep '^## \[' _system/log.md | tail -5`.
 - `_system/wiki.yaml` tagline left empty (bootstrap decision stands), although the source offers "Where AI meets engineering discipline" — used as GOAL-001 `tile_claim` instead.
 - Archived source: moved `raw/Visions and Goals.md` → `raw/ingested/`.
 - Closing grill (asked directly; the `grilling` skill was not loaded in this session): "review-ready" = no open contradictions + fully traceable, definitions to come from BABOK / IREB / req42-arc42 → ISS-003 (which standard); GOAL-005 ≤ 5 min kept as stretch target, validate with first pilot user; missing baselines → single ISS-002.
+
+## [2026-10-07] ingest | Assets & Team
+- Grilled via `grill-requirements` (4 questions); no contradictions with existing pages.
+- Created SRC-003 (provenance, sha256-recorded).
+- Created STK-008 Founders and maintainers (Starke, Hruschka, Gerstbach; influence/interest high; not a goal beneficiary, consistent with the Visions and Goals decision); records req42 and arc42 as the assets they bring.
+- Updated CON-002: maintainers finance the project; maintenance depends on consulting/training — accepted knowingly, kept as context, no risk Issue (human decision).
+- Raised ISS-004 "asset" is ambiguous (human request); ISS-005 req42 blocks 09 Assets / 10 Teams excluded without any ADR rationale — human disagrees with the exclusion, decision deferred.
+- GOAL-001 left unchanged: it already names req42/arc42 in the category clause; human confirmed the wording is fine.
+- Archived source: moved `raw/Assets & Team.md` → `raw/ingested/`.

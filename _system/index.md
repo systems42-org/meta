@@ -26,6 +26,7 @@ every ingest (`_system/workflows/ingest.md`, step 6).
 - [STK-005](../wiki/stakeholders/STK-005-development-teams.md) — Development Teams. influence: medium, interest: high.
 - [STK-006](../wiki/stakeholders/STK-006-it-management.md) — IT Management. influence: high, interest: medium.
 - [STK-007](../wiki/stakeholders/STK-007-subject-matter-experts.md) — Subject Matter Experts ("power users"). influence: medium, interest: high.
+- [STK-008](../wiki/stakeholders/STK-008-founders-and-maintainers.md) — Founders and maintainers (Starke, Hruschka, Gerstbach). influence: high, interest: high. Not a goal beneficiary.
 
 ## Context
 
@@ -51,11 +52,14 @@ every ingest (`_system/workflows/ingest.md`, step 6).
 - [ISS-001](../wiki/issues/ISS-001-open-source-license-not-chosen.md) — Which open-source license does Systems42 use? open, minor, gap.
 - [ISS-002](../wiki/issues/ISS-002-goal-baselines-missing.md) — Objectives lack baselines, targets and horizons. open, minor, gap.
 - [ISS-003](../wiki/issues/ISS-003-standard-definition-for-review-ready-spec.md) — Which standard defines "review-ready", "contradiction-free" and "traceable"? open, minor, question.
+- [ISS-004](../wiki/issues/ISS-004-term-asset-is-ambiguous.md) — The term "asset" is ambiguous. open, minor, ambiguity.
+- [ISS-005](../wiki/issues/ISS-005-req42-assets-and-teams-excluded-without-rationale.md) — Why are req42 blocks 09 Assets and 10 Teams out of scope? open, major, gap.
 
 ## Sources
 
 - [SRC-001](../raw/sources/SRC-001-stakeholder-initial-version.md) — Stakeholder Roles — Initial Version. Origin: `raw/ingested/stakeholder - initial version.md`.
 - [SRC-002](../raw/sources/SRC-002-visions-and-goals.md) — Visions and Goals. Origin: `raw/ingested/Visions and Goals.md`.
+- [SRC-003](../raw/sources/SRC-003-assets-and-team.md) — Assets & Team. Origin: `raw/ingested/Assets & Team.md`.
 
 ## Architecture Decisions (ADR)
 
