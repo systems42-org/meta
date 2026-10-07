@@ -14,7 +14,7 @@ This script finds those multi-lens clusters by grouping pages on normalized
   2. DEFINITION LEADS per cluster (for the human drift review): the lead sentence of
      each lens side by side, so a reviewer can spot definitional drift — conflicting
      canonical meanings across lenses. Drift is a *content* contradiction → raise an
-     ISS-NNN (audit.md), never auto-resolve.
+     ISS-NNN (inspect.md), never auto-resolve.
 
 Run from the repo root:  python3 _system/scripts/concept-cluster-audit.py
 """
