@@ -3,17 +3,37 @@
 Content catalog, one line per page, grouped by type. The agent updates this on
 every capture (`_system/workflows/capture.md`, step 7).
 
-
 ## Glossary
 
-- [GLO-001-capture](../wiki/glossary/GLO-001-capture.md) — GLO-001, Capture: the loop in which humans supply raw input and the AI fills the spec (draft)
-- [GLO-002-inspect](../wiki/glossary/GLO-002-inspect.md) — GLO-002, Inspect: the loop in which the AI checks the spec against its guardrails and files findings as Issues (draft)
+- [GLO-001](../wiki/glossary/GLO-001-living-spec.md) — Living Spec: the spec as single source of truth that stays current as sources arrive; code sync optional. `agreed: false`.
+- [GLO-002](../wiki/glossary/GLO-002-starter-kit.md) — Starter Kit: the shipped open-source artifact (Karpathy wiki + dashboard) that packages the Systems42 method. `agreed: false`.
+- [GLO-003](../wiki/glossary/GLO-003-capture.md) — Capture: the loop in which humans supply raw input and the AI fills the spec. draft.
+- [GLO-004](../wiki/glossary/GLO-004-inspect.md) — Inspect: the loop in which the AI checks the spec against its guardrails and files findings as Issues. draft.
 
 ## Goals
 
+- [GOAL-001](../wiki/goals/GOAL-001-systems42-vision.md) — Systems42 Vision (stereotype: vision). Faster product delivery with AI via spec-driven development, for IT management + analysts/REs/architects.
+- [GOAL-007](../wiki/goals/GOAL-007-faster-product-delivery-with-ai.md) — Faster product delivery with AI (objective, **most prominent**). Metric: lead time from agreed requirement to shipped feature.
+- [GOAL-002](../wiki/goals/GOAL-002-reliable-specifications-faster.md) — Reliable specifications, produced faster (objective). Metric: time to a review-ready spec.
+- [GOAL-003](../wiki/goals/GOAL-003-current-spec-at-near-zero-maintenance.md) — Current specification at near-zero maintenance cost (objective). Metric: human effort per captured source.
+- [GOAL-004](../wiki/goals/GOAL-004-spec-and-code-in-sync.md) — Specification and code in sync (objective). Metric: spec-first ratio. Carries an unverified assumption.
+- [GOAL-005](../wiki/goals/GOAL-005-fast-adoption.md) — Fast adoption by new users (objective). Metric: time to first captured source, target ≤ 5 min.
+- [GOAL-006](../wiki/goals/GOAL-006-predictable-change-effort.md) — Predictable change effort for long-lived products (objective). Metric: estimate-vs-actual deviation for changes.
+
 ## Stakeholders
 
+- [STK-001](../wiki/stakeholders/STK-001-business-analysts.md) — Business Analysts. influence: medium, interest: high.
+- [STK-002](../wiki/stakeholders/STK-002-requirements-engineers.md) — Requirements Engineers. influence: high, interest: high.
+- [STK-003](../wiki/stakeholders/STK-003-product-owners.md) — Product Owners. influence: high, interest: high.
+- [STK-004](../wiki/stakeholders/STK-004-software-system-architects.md) — Software/System Architects (merged from two source entries). influence: high, interest: medium.
+- [STK-005](../wiki/stakeholders/STK-005-development-teams.md) — Development Teams. influence: medium, interest: high.
+- [STK-006](../wiki/stakeholders/STK-006-it-management.md) — IT Management. influence: high, interest: medium.
+- [STK-007](../wiki/stakeholders/STK-007-subject-matter-experts.md) — Subject Matter Experts ("power users"). influence: medium, interest: high.
+- [STK-008](../wiki/stakeholders/STK-008-founders-and-maintainers.md) — Founders and maintainers (Starke, Hruschka, Gerstbach). influence: high, interest: high. Not a goal beneficiary.
+
 ## Context
+
+- [CTX-001](../wiki/context/CTX-001-systems42-scope.md) — Systems42 scope: Starter Kit (ZIP, npm/npx), Users Guide, examples in scope; training/consulting out; BMAD/OpenSpec as related approaches.
 
 ## External interfaces
 
@@ -21,26 +41,47 @@ every capture (`_system/workflows/capture.md`, step 7).
 
 ## Activity models
 
-- [ACT-001-capture](../wiki/activity-models/ACT-001-capture.md) — ACT-001, Capture raw input into the spec: normalise → file & cross-link, or → questions/Issues (draft)
-- [ACT-002-inspect](../wiki/activity-models/ACT-002-inspect.md) — ACT-002, Inspect the spec against its guardrails: automatic or on request → check → findings become Issues (draft)
+- [ACT-001](../wiki/activity-models/ACT-001-capture.md) — Capture raw input into the spec: normalise → file & cross-link, or → questions/Issues. draft.
+- [ACT-002](../wiki/activity-models/ACT-002-inspect.md) — Inspect the spec against its guardrails: automatic or on request → check → findings become Issues. draft.
 
 ## Use cases
 
 ## Functional requirements
 
+- [FR-001](../wiki/functional-requirements/FR-001-order-objectives-by-importance.md) — Order objectives by importance (story, Should).
+- [FR-002](../wiki/functional-requirements/FR-002-multi-format-source-capture.md) — Multi-format source capture (feature, Must; text Must, graphics/slides Should, audio Could).
+
 ## Quality requirements
+
+- [QR-001](../wiki/quality-requirements/QR-001-model-independence.md) — Model independence (portability; frontier + local LLMs). testable: false.
+- [QR-002](../wiki/quality-requirements/QR-002-harness-independence.md) — Harness independence (compatibility; Claude Code, Copilot, Codex, AGY, OpenCode). testable: false.
 
 ## Constraints
 
+- [CON-001](../wiki/constraints/CON-001-human-decides-agent-proposes.md) — Human decides, agent proposes (organizational).
+- [CON-002](../wiki/constraints/CON-002-open-source.md) — Systems42 is open source; consulting/training as business-model context (economic).
+- [CON-003](../wiki/constraints/CON-003-systems42-is-built-with-systems42.md) — Systems42 is built with Systems42; product is a by-product (organizational).
+
 ## Issues
 
-- [ISS-001-clarify-loop-is-referenced-but-undefined](../wiki/issues/ISS-001-clarify-loop-is-referenced-but-undefined.md) — ISS-001, gap: the Clarify loop is referenced by Capture and Inspect but nowhere defined (open, major)
-- [ISS-002-inspect-vocabulary-collides-with-constraint-type](../wiki/issues/ISS-002-inspect-vocabulary-collides-with-constraint-type.md) — ISS-002, ambiguity: Inspect's "rules/guardrails/constraints" collides with the Constraint content type (open, minor)
+- [ISS-001](../wiki/issues/ISS-001-open-source-license-not-chosen.md) — Which open-source license does Systems42 use? open, minor, gap.
+- [ISS-002](../wiki/issues/ISS-002-goal-baselines-missing.md) — Objectives lack baselines, targets and horizons. open, minor, gap.
+- [ISS-003](../wiki/issues/ISS-003-standard-definition-for-review-ready-spec.md) — Which standard defines "review-ready", "contradiction-free" and "traceable"? open, minor, question.
+- [ISS-004](../wiki/issues/ISS-004-term-asset-is-ambiguous.md) — The term "asset" is ambiguous. open, minor, ambiguity.
+- [ISS-005](../wiki/issues/ISS-005-req42-assets-and-teams-excluded-without-rationale.md) — Why are req42 blocks 09 Assets and 10 Teams out of scope? open, major, gap.
+- [ISS-006](../wiki/issues/ISS-006-separate-product-from-project-content.md) — How are product files separated from project content? open, major, risk.
+- [ISS-007](../wiki/issues/ISS-007-pass-thresholds-for-model-and-harness-independence.md) — How many models and harnesses must pass QR-001/QR-002? open, minor, question.
+- [ISS-008](../wiki/issues/ISS-008-clarify-loop-is-referenced-but-undefined.md) — The Clarify loop is referenced by Capture and Inspect but nowhere defined. open, major, gap.
+- [ISS-009](../wiki/issues/ISS-009-inspect-vocabulary-collides-with-constraint-type.md) — Inspect's "rules/guardrails/constraints" collides with the Constraint content type. open, minor, ambiguity.
 
 ## Sources
 
-- [SRC-001-capture-loop-definition](../raw/sources/SRC-001-capture-loop-definition.md) — SRC-001, the Capture loop definition dictated 2026-10-06
-- [SRC-002-inspect-loop-definition](../raw/sources/SRC-002-inspect-loop-definition.md) — SRC-002, the Inspect loop definition dictated 2026-10-06
+- [SRC-001](../raw/sources/SRC-001-stakeholder-initial-version.md) — Stakeholder Roles — Initial Version. Origin: `raw/ingested/stakeholder - initial version.md`.
+- [SRC-002](../raw/sources/SRC-002-visions-and-goals.md) — Visions and Goals. Origin: `raw/ingested/Visions and Goals.md`.
+- [SRC-003](../raw/sources/SRC-003-assets-and-team.md) — Assets & Team. Origin: `raw/ingested/Assets & Team.md`.
+- [SRC-004](../raw/sources/SRC-004-additional-requirements.md) — Additional Requirements. Origin: `raw/ingested/Additional Requirements.md`.
+- [SRC-005](../raw/sources/SRC-005-capture-loop-definition.md) — Capture loop definition, dictated 2026-10-06. Origin: `raw/ingested/capture - the new name for the former ingest loop.md`.
+- [SRC-006](../raw/sources/SRC-006-inspect-loop-definition.md) — Inspect loop definition, dictated 2026-10-06. Origin: `raw/ingested/inspect - the new name for the former audit loop.md`.
 
 ## Architecture Decisions (ADR)
 
@@ -72,5 +113,6 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [0025-dashboard-req42-home-and-visual-identity](adr/0025-dashboard-req42-home-and-visual-identity.md) — ADR-0025, the dashboard's home page follows req42's reading order with a persistent nav, a flat vendored-font identity, maturity bars, issue flags, a QR join code and provenance chips
 - [0026-context-diagram-captured-as-drawn](adr/0026-context-diagram-captured-as-drawn.md) — ADR-0026, the workshop context diagram is captured as drawn (one `EIF` per box, `tier:` field), superseding ADR-0013's "systems only" admission rule; the projection draws one labelled line per neighbour with `short_title:`/`label:` short labels and a flow table beneath
 - [0027-data-model-projected-from-two-carriers](adr/0027-data-model-projected-from-two-carriers.md) — ADR-0027, the data-model class diagram is projected from `relationships:` frontmatter on `DM-` pages, plus glossary terms marked `stereotype: entity|value-object` as `<<term>>` stubs that a `DM-` page supersedes; filtered by bounded context and focusable on one entity
-- [0028-rename-ingest-loop-to-capture](adr/0028-rename-ingest-loop-to-capture.md) — ADR-0028, renames the ingest workflow to capture to match Systems42's own loop vocabulary; storage names (`raw/ingested/`, `ingested-pages:`) kept unchanged for now
-- [0029-rename-audit-loop-to-inspect](adr/0029-rename-audit-loop-to-inspect.md) — ADR-0029, renames the audit workflow to inspect to match Systems42's second loop; `concept-cluster-audit.py` kept unchanged for now
+- [0028-systems42-built-with-itself](adr/0028-systems42-built-with-itself.md) — ADR-0028, Systems42 is built with itself in this repository (dogfooding); product and project content share the repo for now, to be separated later (ISS-006)
+- [0029-rename-ingest-loop-to-capture](adr/0029-rename-ingest-loop-to-capture.md) — ADR-0029, renames the ingest workflow to capture to match Systems42's own loop vocabulary; storage names (`raw/ingested/`, `ingested-pages:`) kept unchanged for now
+- [0030-rename-audit-loop-to-inspect](adr/0030-rename-audit-loop-to-inspect.md) — ADR-0030, renames the audit workflow to inspect to match Systems42's second loop; `concept-cluster-audit.py` kept unchanged for now

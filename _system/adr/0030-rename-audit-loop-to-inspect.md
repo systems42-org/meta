@@ -1,15 +1,15 @@
-# ADR-0029: Rename the audit loop to inspect
+# ADR-0030: Rename the audit loop to inspect
 
 - **Status:** accepted
 - **Date:** 2026-10-06
 - **Related:** [[0005-ubiquitous-language-english|ADR-0005]],
-  [[0028-rename-ingest-loop-to-capture|ADR-0028]]
+  [[0029-rename-ingest-loop-to-capture|ADR-0029]]
 
 ## Context
 Systems42 names its second loop **Inspect** (source
-[[raw/sources/SRC-002-inspect-loop-definition]], captured as [[GLO-002-inspect]] and
+[[raw/sources/SRC-006-inspect-loop-definition]], captured as [[GLO-004-inspect]] and
 [[ACT-002-inspect]]). This vault is itself a Systems42 instance, and its
-health-check procedure was called **audit**. ADR-0028 renamed the first loop
+health-check procedure was called **audit**. ADR-0029 renamed the first loop
 (ingest → capture) for exactly this reason and explicitly left the audit rename to
 "its own capture and its own ADR". That capture has now happened.
 
@@ -28,7 +28,7 @@ step 1 and its output to step 2.
 
 We **keep the script name unchanged**: `concept-cluster-audit.py` is code with its
 own tests and callers; renaming it is a separate, mechanical change, deferred for
-the same reason ADR-0028 deferred the storage vocabulary.
+the same reason ADR-0029 deferred the storage vocabulary.
 
 The source says *all* findings go to humans. The wiki's instance keeps auto-fixing
 high-confidence mechanical findings (exact-match broken links). This deviation is
@@ -43,6 +43,6 @@ decision.
 ## Consequences
 All three loop names the product defines — Capture, Inspect, Clarify — are now
 either the vault's own operation names or (Clarify) an open Issue
-([[ISS-001-clarify-loop-is-referenced-but-undefined]]). Readers of older material
+([[ISS-008-clarify-loop-is-referenced-but-undefined]]). Readers of older material
 meet "audit" and must know it means inspect (this ADR is the pointer). The script
 name is mildly inconsistent with the operation name until the follow-up change.

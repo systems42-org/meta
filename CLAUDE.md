@@ -69,7 +69,7 @@ never block or silently rewrite. The human decides.
   converse and ask clarifying questions in **any language** the human prefers,
   but all captured requirement content stays EN. `_system/` machinery and
   `_system/anchors/` (method, not domain) are English too.
-- **Grill before capture** (formerly "ingest", ADR-0028): Every capture is gated by a grilling pass. Before writing
+- **Grill before capture** (formerly "ingest", ADR-0029): Every capture is gated by a grilling pass. Before writing
   any page from a new source you **must** activate the `grill-requirements` skill
   to stress-test the material first. A second, different grill closes the capture:
   the `grilling` skill, aimed at the **human**, to answer the questions the

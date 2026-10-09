@@ -1,8 +1,8 @@
 # Workflow: Capture
 
 Turn one raw source into typed, interlinked wiki knowledge. This workflow was
-called **ingest** until ADR-0028; "capture" is the Systems42 name for the same
-loop (see [[GLO-001-capture]] and [[ACT-001-capture]]).
+called **ingest** until ADR-0029; "capture" is the Systems42 name for the same
+loop (see [[GLO-003-capture]] and [[ACT-001-capture]]).
 
 ## The loop in one breath
 
@@ -92,7 +92,7 @@ language, but every page you write below is captured **in English.**
    the inbox to *un-captured* sources only; the file's content (and thus its sha256) is
    unchanged, so drift detection still resolves it via `origin:`. Sources with no file
    (e.g. a verbal interview) skip this. The folder keeps its historical name
-   `ingested/` on purpose (ADR-0028).
+   `ingested/` on purpose (ADR-0029).
 
 ## Quality bar
 A single capture commonly touches 8–15 pages. If it touched only the source record,

@@ -1,0 +1,44 @@
+---
+id: ISS-004
+type: issue
+title: The term "asset" is ambiguous
+status: open
+created: 2026-10-07
+updated: 2026-10-07
+sources: ["[[SRC-003-assets-and-team]]"]
+related: ["[[STK-008-founders-and-maintainers]]", "[[GOAL-001-systems42-vision]]", "[[req42]]"]
+tags: [issue]
+severity: minor
+kind: ambiguity
+raised-by: "[[STK-008-founders-and-maintainers]]"
+resolved: null
+---
+
+# The term "asset" is ambiguous
+
+**What's unresolved.** "Asset" is a first-class building block in [[req42]]
+(block 09), but the word is used for several different things in and around
+this wiki. There is no glossary entry fixing its meaning.
+
+**Affects.** [[SRC-003-assets-and-team|SRC-003]] (titled "Assets & Team"),
+[[GOAL-001-systems42-vision|GOAL-001]] (req42/arc42 named as foundation),
+[[STK-008-founders-and-maintainers|STK-008]]; the `raw/assets/` folder;
+ADR-0024.
+
+**Context / evidence.** Meanings currently in play:
+1. **req42 block 09 "Assets" (Betriebsmittel & Personal)** — budget, time, staff,
+   infrastructure given to the Product Owner (`docs/req42/req42-framework-DE.md`).
+   Marked *out of scope* for this vault (`_system/anchors/req42.md`).
+2. **Intellectual foundations** — req42 and arc42 as existing resources Systems42
+   builds on; the human calls these assets in the req42 sense (2026-10-07).
+3. **Brand / binary assets** — logos, fonts, images in `raw/assets/` (ADR-0024).
+4. Common usage in software (digital assets, IT asset management, …).
+
+Raised at the request of the human during the capture of SRC-003.
+
+**Options.**
+1. Glossary term "Asset" = req42 block 09 meaning only; rename the other uses (e.g. "brand files", "foundations").
+2. Glossary term with explicit senses (req42 asset vs. brand asset), each qualified wherever used.
+3. Avoid the bare word entirely in wiki content; always use a qualified term.
+
+**Resolution.**

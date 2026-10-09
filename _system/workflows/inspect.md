@@ -1,8 +1,8 @@
 # Workflow: Inspect  (the "lint" / health-check pass)
 
 Keep the wiki consistent, current, and complete. This workflow was called **audit**
-until ADR-0029; "inspect" is the Systems42 name for the same loop (see
-[[GLO-002-inspect]] and [[ACT-002-inspect]]).
+until ADR-0030; "inspect" is the Systems42 name for the same loop (see
+[[GLO-004-inspect]] and [[ACT-002-inspect]]).
 
 ## The loop in one breath
 

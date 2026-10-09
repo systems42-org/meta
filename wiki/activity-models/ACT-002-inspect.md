@@ -5,8 +5,8 @@ title: Inspect the spec against its guardrails
 status: draft
 created: 2026-10-06
 updated: 2026-10-06
-sources: ["[[raw/sources/SRC-002-inspect-loop-definition]]"]
-related: ["[[GLO-002-inspect]]", "[[ACT-001-capture]]", "[[ISS-002-inspect-vocabulary-collides-with-constraint-type]]", "[[ISS-001-clarify-loop-is-referenced-but-undefined]]"]
+sources: ["[[raw/sources/SRC-006-inspect-loop-definition]]"]
+related: ["[[GLO-004-inspect]]", "[[ACT-001-capture]]", "[[ISS-009-inspect-vocabulary-collides-with-constraint-type]]", "[[ISS-008-clarify-loop-is-referenced-but-undefined]]"]
 tags: [activity-model]
 actors: []           # "Human" and "AI" — no [[STK-...]] pages exist yet; same open question as ACT-001
 trigger: Automatic (after a capture, or at fixed intervals) or an explicit human request
@@ -20,7 +20,7 @@ trigger: Automatic (after a capture, or at fixed intervals) or an explicit human
 - a human explicitly asks for an inspection.
 
 **Flow.**
-1. AI — checks the content of the spec against the predefined rules / guardrails (see [[ISS-002-inspect-vocabulary-collides-with-constraint-type]] for what "constraints" means here).
+1. AI — checks the content of the spec against the predefined rules / guardrails (see [[ISS-009-inspect-vocabulary-collides-with-constraint-type]] for what "constraints" means here).
 2. AI — adds every finding to the list of Issues, to be clarified by a human (→ Clarify).
 
 **Outcome.** The spec is unchanged; the list of Issues holds one entry per finding, each waiting for a human decision.
@@ -29,7 +29,7 @@ trigger: Automatic (after a capture, or at fixed intervals) or an explicit human
 - No finding → no Issue, the loop ends silently.
 - A finding duplicates an existing open Issue → extend that Issue rather than file a second one.
 
-**Related.** [[GLO-002-inspect]]. The wiki's own instance of this loop is `_system/workflows/inspect.md`, with `_system/workflows/relations.md` as its edge-graph sub-check.
+**Related.** [[GLO-004-inspect]]. The wiki's own instance of this loop is `_system/workflows/inspect.md`, with `_system/workflows/relations.md` as its edge-graph sub-check.
 
 > [!assumption]
 > The actors are a generic "Human" and "the AI"; the source does not say which stakeholder roles may trigger an inspection. The wiki's own instance also auto-fixes high-confidence mechanical findings (exact-match broken links) instead of filing them, which the source does not provide for — put to the human as an open question, see the log.

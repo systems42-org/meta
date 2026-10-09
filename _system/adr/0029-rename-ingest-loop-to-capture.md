@@ -1,4 +1,4 @@
-# ADR-0028: Rename the ingest loop to capture
+# ADR-0029: Rename the ingest loop to capture
 
 - **Status:** accepted
 - **Date:** 2026-10-06
@@ -8,11 +8,11 @@
 
 ## Context
 Systems42 names its own loops **Capture**, **Inspect** and **Clarify**
-(source [[raw/sources/SRC-001-capture-loop-definition]]; the Inspect definition is
+(source [[raw/sources/SRC-005-capture-loop-definition]]; the Inspect definition is
 still in the inbox). This vault is itself a Systems42 instance, and its agent
 workflow for "source → typed pages" was called **ingest**. Two names for one loop
 violate the vault's own ubiquitous-language rule (ADR-0005), and the first
-glossary term of the product ([[GLO-001-capture]]) would have contradicted the
+glossary term of the product ([[GLO-003-capture]]) would have contradicted the
 name of the procedure that created it.
 
 The word "ingest" is, however, also baked into **storage vocabulary**: the archive

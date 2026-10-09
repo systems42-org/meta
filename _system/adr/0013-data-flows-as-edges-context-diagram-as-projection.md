@@ -3,7 +3,7 @@
 - **Status:** accepted
 - **Date:** 2026-05-26
 
-Amended 2026-10-07: `_system/workflows/audit.md` has been renamed to `_system/workflows/inspect.md` ([[0029-rename-audit-loop-to-inspect|ADR-0029]]); references below keep the original name.
+Amended 2026-10-07: `_system/workflows/audit.md` has been renamed to `_system/workflows/inspect.md` ([[0030-rename-audit-loop-to-inspect|ADR-0030]]); references below keep the original name.
 
 ## Context
 ADR-0009 introduced the **Context** and **External Interface** types, but left
