@@ -82,3 +82,7 @@ greppable: `grep '^## \[' _system/log.md | tail -5`.
 - Both branches had numbered from 001 independently; IDs already on `main` kept, PR #2's pages renumbered to the next free IDs (human decision).
 - Renumbered: GLO-001-capture → GLO-003, GLO-002-inspect → GLO-004, ISS-001-clarify-loop-… → ISS-008, ISS-002-inspect-vocabulary-… → ISS-009, SRC-001-capture-loop-definition → SRC-005, SRC-002-inspect-loop-definition → SRC-006, ADR 0028-rename-ingest-loop-to-capture → 0029, ADR 0029-rename-audit-loop-to-inspect → 0030.
 - The two capture entries above were written before the merge; their IDs have been rewritten to the new numbers.
+
+## [2026-10-09] issue | ID allocation across parallel branches
+- Raised ISS-017 at the human's request, after the PR #2 merge showed that two branches numbering from 001 collide without Git noticing.
+- Number chosen above every referenced ISS ID: ADRs inherited from an earlier project still cite ISS-009 to ISS-016 (pages absent), so the new ISS-009 from the PR #2 renumbering now shares its number with `ISS-009-worklist-stub-strategy`. Recorded in ISS-017, not fixed.
