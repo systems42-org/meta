@@ -1,12 +1,14 @@
 # Index
 
 Content catalog, one line per page, grouped by type. The agent updates this on
-every ingest (`_system/workflows/ingest.md`, step 6).
+every capture (`_system/workflows/capture.md`, step 7).
 
 ## Glossary
 
 - [GLO-001](../wiki/glossary/GLO-001-living-spec.md) — Living Spec: the spec as single source of truth that stays current as sources arrive; code sync optional. `agreed: false`.
 - [GLO-002](../wiki/glossary/GLO-002-starter-kit.md) — Starter Kit: the shipped open-source artifact (Karpathy wiki + dashboard) that packages the Systems42 method. `agreed: false`.
+- [GLO-003](../wiki/glossary/GLO-003-capture.md) — Capture: the loop in which humans supply raw input and the AI fills the spec. draft.
+- [GLO-004](../wiki/glossary/GLO-004-inspect.md) — Inspect: the loop in which the AI checks the spec against its guardrails and files findings as Issues. draft.
 
 ## Goals
 
@@ -39,6 +41,9 @@ every ingest (`_system/workflows/ingest.md`, step 6).
 
 ## Activity models
 
+- [ACT-001](../wiki/activity-models/ACT-001-capture.md) — Capture raw input into the spec: normalise → file & cross-link, or → questions/Issues. draft.
+- [ACT-002](../wiki/activity-models/ACT-002-inspect.md) — Inspect the spec against its guardrails: automatic or on request → check → findings become Issues. draft.
+
 ## Use cases
 
 ## Functional requirements
@@ -66,6 +71,8 @@ every ingest (`_system/workflows/ingest.md`, step 6).
 - [ISS-005](../wiki/issues/ISS-005-req42-assets-and-teams-excluded-without-rationale.md) — Why are req42 blocks 09 Assets and 10 Teams out of scope? open, major, gap.
 - [ISS-006](../wiki/issues/ISS-006-separate-product-from-project-content.md) — How are product files separated from project content? open, major, risk.
 - [ISS-007](../wiki/issues/ISS-007-pass-thresholds-for-model-and-harness-independence.md) — How many models and harnesses must pass QR-001/QR-002? open, minor, question.
+- [ISS-008](../wiki/issues/ISS-008-clarify-loop-is-referenced-but-undefined.md) — The Clarify loop is referenced by Capture and Inspect but nowhere defined. open, major, gap.
+- [ISS-009](../wiki/issues/ISS-009-inspect-vocabulary-collides-with-constraint-type.md) — Inspect's "rules/guardrails/constraints" collides with the Constraint content type. open, minor, ambiguity.
 
 ## Sources
 
@@ -73,6 +80,8 @@ every ingest (`_system/workflows/ingest.md`, step 6).
 - [SRC-002](../raw/sources/SRC-002-visions-and-goals.md) — Visions and Goals. Origin: `raw/ingested/Visions and Goals.md`.
 - [SRC-003](../raw/sources/SRC-003-assets-and-team.md) — Assets & Team. Origin: `raw/ingested/Assets & Team.md`.
 - [SRC-004](../raw/sources/SRC-004-additional-requirements.md) — Additional Requirements. Origin: `raw/ingested/Additional Requirements.md`.
+- [SRC-005](../raw/sources/SRC-005-capture-loop-definition.md) — Capture loop definition, dictated 2026-10-06. Origin: `raw/ingested/capture - the new name for the former ingest loop.md`.
+- [SRC-006](../raw/sources/SRC-006-inspect-loop-definition.md) — Inspect loop definition, dictated 2026-10-06. Origin: `raw/ingested/inspect - the new name for the former audit loop.md`.
 
 ## Architecture Decisions (ADR)
 
@@ -105,3 +114,5 @@ every ingest (`_system/workflows/ingest.md`, step 6).
 - [0026-context-diagram-captured-as-drawn](adr/0026-context-diagram-captured-as-drawn.md) — ADR-0026, the workshop context diagram is captured as drawn (one `EIF` per box, `tier:` field), superseding ADR-0013's "systems only" admission rule; the projection draws one labelled line per neighbour with `short_title:`/`label:` short labels and a flow table beneath
 - [0027-data-model-projected-from-two-carriers](adr/0027-data-model-projected-from-two-carriers.md) — ADR-0027, the data-model class diagram is projected from `relationships:` frontmatter on `DM-` pages, plus glossary terms marked `stereotype: entity|value-object` as `<<term>>` stubs that a `DM-` page supersedes; filtered by bounded context and focusable on one entity
 - [0028-systems42-built-with-itself](adr/0028-systems42-built-with-itself.md) — ADR-0028, Systems42 is built with itself in this repository (dogfooding); product and project content share the repo for now, to be separated later (ISS-006)
+- [0029-rename-ingest-loop-to-capture](adr/0029-rename-ingest-loop-to-capture.md) — ADR-0029, renames the ingest workflow to capture to match Systems42's own loop vocabulary; storage names (`raw/ingested/`, `ingested-pages:`) kept unchanged for now
+- [0030-rename-audit-loop-to-inspect](adr/0030-rename-audit-loop-to-inspect.md) — ADR-0030, renames the audit workflow to inspect to match Systems42's second loop; `concept-cluster-audit.py` kept unchanged for now

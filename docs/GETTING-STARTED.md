@@ -6,7 +6,7 @@ requirements wiki. You curate and ask; the AI does the filing.
 
 ## The idea in one paragraph
 
-You drop sources into a folder. You tell the AI to "ingest" them. It reads each
+You drop sources into a folder. You tell the AI to "capture" them. It reads each
 one and builds interlinked pages — glossary terms, stakeholders, use cases, user
 stories, features, quality requirements, constraints — and flags every open
 question as an **Issue**. Nothing is re-derived from scratch later: the knowledge
@@ -39,8 +39,8 @@ stakeholder email, a draft spec, a screenshot. (The Obsidian **Web Clipper**
 extension saves web pages straight there.) These files are never edited — they're
 your source of truth.
 
-### 2. Ingest it
-Tell the agent: **"Ingest the new file in raw/."**
+### 2. Capture it
+Tell the agent: **"Capture the new file in raw/."**
 It will read the source, talk through the key takeaways with you, then write or
 update pages across the wiki — typically 8–15 of them — and raise Issues for
 anything unclear. Watch it happen live in Obsidian's file list and graph view.
@@ -70,7 +70,7 @@ straight into the wiki and flags leftover questions as Issues. It's the fastest 
 to turn a half-formed idea into clean, captured requirements.
 
 ### 6. Periodically, tidy up
-Say **"Audit the wiki."** It checks for contradictions, stale claims, orphaned
+Say **"Inspect the wiki."** It checks for contradictions, stale claims, orphaned
 pages, broken links, untestable quality requirements, and goals or stories that
 don't meet the quality bar — and queues anything needing your judgment as an Issue.
 
@@ -97,7 +97,7 @@ Ask for what you need, e.g.:
 
 ## A few good habits
 
-- **Ingest one source at a time** when starting out, and stay in the loop — you'll
+- **Capture one source at a time** when starting out, and stay in the loop — you'll
   learn what the AI emphasizes and can steer it.
 - **Don't pre-organize your sources.** Drop them in raw; let the AI do the filing.
 - **Treat Issues as your to-do list.** When the open-issues board is empty, your

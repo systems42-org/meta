@@ -1,15 +1,15 @@
 # Workflow: Bootstrap
 
 Turn a naked vault into a working one in the first 30 minutes of a workshop.
-Run this once, at the very start, before there is any real source to ingest.
+Run this once, at the very start, before there is any real source to capture.
 
 ## Not grill-gated
 
-`ingest.md`'s grill gate applies to **ingesting sources** — it stress-tests new
+`capture.md`'s grill gate applies to **capturing sources** — it stress-tests new
 material against a wiki that already has some shared vocabulary to push against.
 A cold-start vault has none yet. Gating the very first page behind a grilling
 pass would stall the workshop before it began, so bootstrap **skips the gate**.
-Grilling resumes as normal from the first real `ingest.md` run onward.
+Grilling resumes as normal from the first real `capture.md` run onward.
 
 ## Steps
 
@@ -42,11 +42,11 @@ Grilling resumes as normal from the first real `ingest.md` run onward.
    `_system/index.md` under its type heading, and append one entry to
    `_system/log.md`: `## [YYYY-MM-DD] bootstrap | <system name>` listing the
    pages created.
-7. **Hand off to `ingest.md`.** Once the vault has a name, a vision, a handful
+7. **Hand off to `capture.md`.** Once the vault has a name, a vision, a handful
    of terms, and a stakeholder, bootstrap is done. Point the group at their
    first real source — a live interview, a dropped-in document, or, if nothing
    is ready yet, `raw/examples/interview-notes-example.md` — and proceed with
-   the normal, grill-gated ingest workflow.
+   the normal, grill-gated capture workflow.
 
 ## Quality bar
 Bootstrap is complete when `_system/wiki.yaml` names the group's own system
@@ -54,4 +54,4 @@ Bootstrap is complete when `_system/wiki.yaml` names the group's own system
 and reads as a vision (not yet as a SMART objective — that comes later),
 at least one glossary term and one stakeholder exist, and `_system/index.md` /
 `_system/log.md` reflect all of it. If any of those five are still empty, the
-group is not ready to ingest.
+group is not ready to capture.

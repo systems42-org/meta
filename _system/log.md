@@ -3,9 +3,9 @@
 Append-only. One entry per operation. Keep the prefix exact so the log is
 greppable: `grep '^## \[' _system/log.md | tail -5`.
 
-<!-- Format:
-## [YYYY-MM-DD] <op> | <subject>
-- terse list of pages touched / issues raised
+<!-- Format (indented so the grep above does not match it):
+    ## [YYYY-MM-DD] <op> | <subject>
+    - Source / scope, grill gate, created, updated, issues, open questions
 -->
 
 ## [2026-10-06] bootstrap | Systems42
@@ -56,3 +56,29 @@ greppable: `grep '^## \[' _system/log.md | tail -5`.
 - Updated GOAL-001, GLO-002 (mpn/mpx → npm/npx, confirmed), CON-002 (consulting/training trigger rationale), ISS-002 (+GOAL-007).
 - Archived source: moved `raw/Additional Requirements.md` → `raw/ingested/`. Inbox is now empty.
 - Closing grill: QR-001/QR-002 result criterion = passes the audit without contradictions (not identical output); human's evidence recorded: a Claude Sonnet run ignored the req42 PAM structure. Pass thresholds (N harnesses / models) left open → ISS-007. FR-001 priority Should confirmed.
+
+## [2026-10-06] capture | Capture — the new name for the former ingest loop
+- Source: SRC-005 (raw/ingested/capture - the new name for the former ingest loop.md)
+- Grill gate: run against an empty wiki; no glossary conflicts possible. "Spec chapters" read as req42 blocks (unconfirmed). Clarify referenced but undefined.
+- Created: GLO-003-capture, ACT-001-capture, ISS-008-clarify-loop-is-referenced-but-undefined
+- ADR: 0029-rename-ingest-loop-to-capture — workflow ingest.md → capture.md, log prefix now `capture |`; storage vocabulary (raw/ingested/, ingested-pages:, status: ingested) unchanged pending decision
+- Schema touched: CLAUDE.md, _system/index.md, _system/README.md, workflows/{capture,bootstrap,audit,relations}.md, .claude/skills/{grill-requirements,requirements-wiki}/SKILL.md, docs/GETTING-STARTED.md
+- Open questions put to the human (not yet Issues): spec chapters = req42 blocks?; where do normalised markdown copies live?; rename storage vocabulary too?; which stakeholders may trigger Capture?
+- Not touched: "inspect" source still in the inbox (audit loop rename is a separate capture)
+
+## [2026-10-06] capture | Inspect — the new name for the former audit loop
+- Source: SRC-006 (raw/ingested/inspect - the new name for the former audit loop.md)
+- Grill gate: run against GLO-003/ACT-001/ISS-008. Findings: "after capture" is an event trigger, not time-triggered; "certified intervals" read as *certain intervals*; "rules/guardrails/constraints" collides with the Constraint content type (→ ISS-009); author's own "(backlog?)" left open; source says *all* findings go to humans while inspect.md auto-fixes mechanical ones (deviation noted, not decided).
+- Created: GLO-004-inspect, ACT-002-inspect, ISS-009-inspect-vocabulary-collides-with-constraint-type
+- Updated: GLO-003-capture (links Inspect), ACT-001-capture (related), ISS-008 (second source, Inspect pages, Clarify source now in inbox)
+- ADR: 0030-rename-audit-loop-to-inspect — workflow audit.md → inspect.md, log prefix now `inspect |`, relations.md retitled; `concept-cluster-audit.py` unchanged pending decision
+- Schema touched: CLAUDE.md, _system/README.md, _system/index.md, workflows/{inspect,relations,capture}.md, .claude/skills/{requirements-wiki,capture}/SKILL.md, docs/GETTING-STARTED.md
+- New: `/capture` slash command at .claude/skills/capture/SKILL.md (entry point to capture.md; no procedure of its own)
+- `grilling` skill not among available skills — questions put to the human in chat instead
+- Open questions put to the human (not yet Issues): is the list of Issues a "backlog" (collides with req42 Product Backlog; recommend no)?; may the wiki's Inspect auto-fix mechanical findings (recommend yes)?; canonical word for check rules — "guardrail"? (ISS-009); still open from SRC-005: spec chapters = req42 blocks?, normalised-markdown location, storage-vocabulary rename, which stakeholders trigger the loops?; add an `/inspect` skill mirroring `/capture`?
+- Not touched: "Clarify - the third loop.md" still in the inbox (next capture; should resolve ISS-008)
+
+## [2026-10-09] merge | main into create-skill-for-capture-and-ingest-inspect (PR #2)
+- Both branches had numbered from 001 independently; IDs already on `main` kept, PR #2's pages renumbered to the next free IDs (human decision).
+- Renumbered: GLO-001-capture → GLO-003, GLO-002-inspect → GLO-004, ISS-001-clarify-loop-… → ISS-008, ISS-002-inspect-vocabulary-… → ISS-009, SRC-001-capture-loop-definition → SRC-005, SRC-002-inspect-loop-definition → SRC-006, ADR 0028-rename-ingest-loop-to-capture → 0029, ADR 0029-rename-audit-loop-to-inspect → 0030.
+- The two capture entries above were written before the merge; their IDs have been rewritten to the new numbers.

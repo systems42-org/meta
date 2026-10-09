@@ -1,6 +1,18 @@
-# Workflow: Audit  (the "lint" / health-check pass)
+# Workflow: Inspect  (the "lint" / health-check pass)
 
-Keep the wiki consistent, current, and complete. Run periodically or on request.
+Keep the wiki consistent, current, and complete. This workflow was called **audit**
+until ADR-0030; "inspect" is the Systems42 name for the same loop (see
+[[GLO-004-inspect]] and [[ACT-002-inspect]]).
+
+## The loop in one breath
+
+> Inspection is triggered automatically (after a capture, at fixed intervals) or
+> explicitly by a human.
+> 1. The content of the spec is checked against predefined rules / guardrails.
+> 2. Every finding is added to the list of Issues for humans to clarify (→ clarify).
+
+The **Checks** below are this wiki's guardrails (loop step 1); the **Output** section
+realises loop step 2. Run after a capture, periodically, or on request.
 
 ## Checks
 
@@ -20,7 +32,7 @@ Keep the wiki consistent, current, and complete. Run periodically or on request.
 - **Unsourced claims** — assertions with empty `sources:` and no `> [!assumption]`.
 - **Source drift** — recompute sha256 for each `SRC-NNN` against the file at its
   `origin:` path (archived sources live in `raw/ingested/`, ADR-0008); mismatch means
-  the raw file changed after ingest → re-ingest. A missing file at `origin:` is itself
+  the raw file changed after capture → re-capture. A missing file at `origin:` is itself
   an Issue.
 - **Coverage gaps** — features with no stories/use-cases; stakeholders with no
   linked use-cases; use-cases with no acceptance path.
@@ -36,8 +48,8 @@ Keep the wiki consistent, current, and complete. Run periodically or on request.
   graph linter) for it rather than inlining it here.
 
 ## Output
-1. An **audit report** presented in chat (or filed as a wiki page if lasting).
+1. An **inspection report** presented in chat (or filed as a wiki page if lasting).
 2. New/updated `ISS-NNN` for every finding worth tracking.
 3. Auto-fix only high-confidence, mechanical issues (exact-match broken link to an
    existing page). Everything judgmental → queue as an Issue for the human.
-4. Append to `_system/log.md`: `## [YYYY-MM-DD] audit | <scope>` + finding counts.
+4. Append to `_system/log.md`: `## [YYYY-MM-DD] inspect | <scope>` + finding counts.

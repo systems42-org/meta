@@ -1,10 +1,22 @@
-# Workflow: Ingest
+# Workflow: Capture
 
-Turn one raw source into typed, interlinked wiki knowledge.
+Turn one raw source into typed, interlinked wiki knowledge. This workflow was
+called **ingest** until ADR-0029; "capture" is the Systems42 name for the same
+loop (see [[GLO-003-capture]] and [[ACT-001-capture]]).
 
-## Before you ingest — mandatory: grill first
+## The loop in one breath
 
-Every ingest is **gated by a grilling pass.** Before writing any page from a new
+> Humans provide raw input and trigger the AI to fill the spec.
+> 1. The input is transformed into clean, uniform markdown so the AI can process it.
+> 2a. Input that fits one or more spec chapters is put into those sections and cross-linked.
+> 2b. Input that does not fit becomes questions or Issues for a human to answer (→ clarify).
+
+Steps 1–2 below realise loop step 1, steps 3–5 realise 2a, step 6 realises 2b.
+Steps 7–9 are the bookkeeping that keeps the wiki navigable.
+
+## Before you capture — mandatory: grill first
+
+Every capture is **gated by a grilling pass.** Before writing any page from a new
 source, activate the **grill-requirements** skill (load and follow
 `.claude/skills/grill-requirements/SKILL.md`) and stress-test the material against
 the existing wiki — sharpen the ubiquitous language, expose contradictions and
@@ -14,8 +26,8 @@ sources that look obvious.
 
 **Two grills, and they are not the same one.** `grill-requirements` (this gate)
 stress-tests the *material* against the wiki before you write anything.
-**`grilling`** (step 5) interviews the *human* to settle the questions that
-survive the writing. The first gates starting an ingest; the second gates filing
+**`grilling`** (step 6) interviews the *human* to settle the questions that
+survive the writing. The first gates starting a capture; the second gates filing
 an Issue.
 
 **Language:** The ubiquitous language is English
@@ -28,22 +40,28 @@ language, but every page you write below is captured **in English.**
    (top level). Create a **slim** `SRC-NNN` provenance record from `_templates/source.md`
    — only frontmatter plus a one-line summary — in **`raw/sources/`** (ADR-0006). Compute
    a body sha256 for drift detection (`shasum -a 256 <file>`); record it in frontmatter.
-   Keep narrative out of the record; that belongs in `_system/log.md` (step 7).
-2. **Read & discuss.** Read the source fully. Surface the key takeaways to the
+   Keep narrative out of the record; that belongs in `_system/log.md` (step 8).
+2. **Normalise to clean markdown.** If the input is not already clean, uniform
+   markdown — slides, audio, PDF, images, chat exports, mixed-language notes —
+   transcribe it into plain markdown first so the extraction below works on text.
+   The *original* stays untouched and is what the sha256 in step 1 hashes; the
+   derived markdown is working material. Where a derived copy is kept is not yet
+   decided — ask before inventing a location. Already-clean markdown: no-op.
+3. **Read & discuss.** Read the source fully. Surface the key takeaways to the
    human *before* writing pages. Agree on emphasis.
-3. **Extract by type.** For each piece of requirements knowledge, decide its type
+4. **Extract by type.** For each piece of requirements knowledge, decide its type
    (glossary / stakeholder / data-model / activity-model / use-case / user-story /
    feature / quality-requirement / constraint). Prefer extending an existing page
    over creating a near-duplicate — check `_system/index.md` first.
-4. **Write / update pages.** Use the matching template. Assign the next free
+5. **Write / update pages.** Use the matching template. Assign the next free
    `TYPE-NNN`. Wikilink every cross-reference. If the page is the *same domain concept*
    as an existing page of another type (same slug/title — e.g. a `DM-` entity for an
    existing `GLO-` term), add the reciprocal `related:` link on **both** pages now
-   (Tier 1 of `relations.md`, so the relationship audit stays cleanup). Link the source
+   (Tier 1 of `relations.md`, so the relationship inspection stays cleanup). Link the source
    in `sources:` and add the page to the source's `ingested-pages:`. Apply the relevant
    `_system/anchors/` standard (goal frame, story format/quality, priority) and
-   cite it; flag conformance gaps as Issues per step 5.
-5. **Ask first, then flag.** Every contradiction with existing content, gap,
+   cite it; flag conformance gaps as Issues per step 6.
+6. **Ask first, then flag.** Every contradiction with existing content, gap,
    ambiguity, untestable quality goal or missing stakeholder is a **question
    before it is an Issue.** Collect them all, then activate the **grilling**
    skill (Skill tool, `grilling`; the human starts the same interview with
@@ -54,7 +72,7 @@ language, but every page you write below is captured **in English.**
    Write whatever the human settles straight into the pages. Whatever they
    decline, defer, or cannot answer becomes an `ISS-NNN` linking both sides,
    exactly as before. **The gate is *try*, not *succeed*:** one round the human
-   leaves unanswered is enough to fall back to Issues, so an ingest never
+   leaves unanswered is enough to fall back to Issues, so a capture never
    blocks on an open question.
 
    The skill ships with this repo, in `.agents/skills/grilling/`. If it is not
@@ -64,18 +82,19 @@ language, but every page you write below is captured **in English.**
    Never silently overwrite a conflicting claim, and never pick a side on your
    own. A grilled answer is the human deciding; an ungrilled one is you
    guessing.
-6. **Update index.** Add/adjust entries in `_system/index.md` under the right type heading.
+7. **Update index.** Add/adjust entries in `_system/index.md` under the right type heading.
    If the session produced an ADR, also add its one-line entry to the
    **Architecture Decisions (ADR)** section (link via filename, displayed as `ADR-NNNN`).
-7. **Append to `_system/log.md`.** `## [YYYY-MM-DD] ingest | <source title>` followed by a
+8. **Append to `_system/log.md`.** `## [YYYY-MM-DD] capture | <source title>` followed by a
    terse list of pages created/updated and issues raised.
-8. **Archive the source (ADR-0008).** Move the ingested original from the `raw/` inbox
+9. **Archive the source (ADR-0008).** Move the captured original from the `raw/` inbox
    to **`raw/ingested/`** and update the `SRC-NNN` `origin:` to its new path. This keeps
-   the inbox to *un-ingested* sources only; the file's content (and thus its sha256) is
+   the inbox to *un-captured* sources only; the file's content (and thus its sha256) is
    unchanged, so drift detection still resolves it via `origin:`. Sources with no file
-   (e.g. a verbal interview) skip this.
+   (e.g. a verbal interview) skip this. The folder keeps its historical name
+   `ingested/` on purpose (ADR-0029).
 
 ## Quality bar
-A single ingest commonly touches 8–15 pages. If it touched only the source record,
-you under-extracted. If you created duplicates, you skipped step 3. If every open
-question became an Issue without the human ever being asked, you skipped step 5.
+A single capture commonly touches 8–15 pages. If it touched only the source record,
+you under-extracted. If you created duplicates, you skipped step 4. If every open
+question became an Issue without the human ever being asked, you skipped step 6.
