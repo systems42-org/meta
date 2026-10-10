@@ -86,3 +86,7 @@ greppable: `grep '^## \[' _system/log.md | tail -5`.
 ## [2026-10-09] issue | ID allocation across parallel branches
 - Raised ISS-017 at the human's request, after the PR #2 merge showed that two branches numbering from 001 collide without Git noticing.
 - Number chosen above every referenced ISS ID: ADRs inherited from an earlier project still cite ISS-009 to ISS-016 (pages absent), so the new ISS-009 from the PR #2 renumbering now shares its number with `ISS-009-worklist-stub-strategy`. Recorded in ISS-017, not fixed.
+
+## [2026-10-10] schema | Commit policy by status
+- Added a "Commit policy" section to CLAUDE.md: drafts and Issues go straight to `main`; promotions to `accepted`/`deprecated` and schema changes (`CLAUDE.md`, `_templates/`, `_system/`) go via PR; edits to `accepted` pages drop back to `review` or take a PR.
+- No ADR: fails ISS-018's reversibility test (one-line policy, trivially reversed), so it lives in the schema layer. Rationale for the PR description.
