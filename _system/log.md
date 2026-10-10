@@ -92,3 +92,10 @@ greppable: `grep '^## \[' _system/log.md | tail -5`.
 - The six: ADR-0005 (policy rule: English), ADR-0010 (`aliases:` field), ADR-0015 (naming convention), ADR-0017 (`lane:` field), ADR-0029/0030 (loop renames).
 - Root cause recorded: ADR-0001's "every structural decision" and CLAUDE.md's "never invent fields without an ADR" route non-architectural change through the ADR gate; no lighter changelog channel exists.
 - Recommendation to the human (decision pending): harden ADR-0001 with the three-part test (cross-cutting, expensive to reverse, alternatives weighed) and introduce a schema changelog for field/naming/rename records.
+
+## [2026-10-10] adr | ADR-0031 product export via allow-list script (resolves ISS-006)
+- Trigger: the first real-world validation project needed a fresh wiki carrying the method but none of Systems42's own requirements, and a way to pull method fixes forward.
+- Created ADR-0031; ISS-006 resolved with its option 3 (export step), status `resolved`, resolution recorded on the page.
+- Added `_system/scripts/new-project.sh` (`new <dir> --name … [--tagline …]`, `sync <dir>`), its smoke test `_system/scripts/test-new-project.sh` (71 checks, green), and the `new-project` skill in `.claude/skills/new-project/`.
+- ADRs are inherited on `new` and never synced; `sync` reports the gap. Method files are read-only in spawned projects; findings about the method come back here as `raw/` sources.
+- Dashboard: replaced the placeholder eye artwork (`etsu-logo.png`, `etsu-favicon.png`) with the Systems42 mark (`systems42-logo.svg`, `systems42-favicon.png`) in hero, topbar and favicon; `.hero-mark` no longer needs the `--plate` backing. Dashboard tests 24/24 green. Bootstrap step 1 and the dashboard README updated to name the new files.

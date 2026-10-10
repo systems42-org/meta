@@ -69,7 +69,7 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [ISS-003](../wiki/issues/ISS-003-standard-definition-for-review-ready-spec.md) — Which standard defines "review-ready", "contradiction-free" and "traceable"? open, minor, question.
 - [ISS-004](../wiki/issues/ISS-004-term-asset-is-ambiguous.md) — The term "asset" is ambiguous. open, minor, ambiguity.
 - [ISS-005](../wiki/issues/ISS-005-req42-assets-and-teams-excluded-without-rationale.md) — Why are req42 blocks 09 Assets and 10 Teams out of scope? open, major, gap.
-- [ISS-006](../wiki/issues/ISS-006-separate-product-from-project-content.md) — How are product files separated from project content? open, major, risk.
+- [ISS-006](../wiki/issues/ISS-006-separate-product-from-project-content.md) — How are product files separated from project content? resolved 2026-10-10 by ADR-0031 (export script over an allow-list), major, risk.
 - [ISS-007](../wiki/issues/ISS-007-pass-thresholds-for-model-and-harness-independence.md) — How many models and harnesses must pass QR-001/QR-002? open, minor, question.
 - [ISS-008](../wiki/issues/ISS-008-clarify-loop-is-referenced-but-undefined.md) — The Clarify loop is referenced by Capture and Inspect but nowhere defined. open, major, gap.
 - [ISS-009](../wiki/issues/ISS-009-inspect-vocabulary-collides-with-constraint-type.md) — Inspect's "rules/guardrails/constraints" collides with the Constraint content type. open, minor, ambiguity.
@@ -118,3 +118,4 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [0028-systems42-built-with-itself](adr/0028-systems42-built-with-itself.md) — ADR-0028, Systems42 is built with itself in this repository (dogfooding); product and project content share the repo for now, to be separated later (ISS-006)
 - [0029-rename-ingest-loop-to-capture](adr/0029-rename-ingest-loop-to-capture.md) — ADR-0029, renames the ingest workflow to capture to match Systems42's own loop vocabulary; storage names (`raw/ingested/`, `ingested-pages:`) kept unchanged for now
 - [0030-rename-audit-loop-to-inspect](adr/0030-rename-audit-loop-to-inspect.md) — ADR-0030, renames the audit workflow to inspect to match Systems42's second loop; `concept-cluster-audit.py` kept unchanged for now
+- [0031-product-export-via-allow-list-script](adr/0031-product-export-via-allow-list-script.md) — ADR-0031, product and project content separated by `_system/scripts/new-project.sh` over an explicit allow-list (`new` / `sync`), driven by the `new-project` skill; resolves ISS-006 with its option 3

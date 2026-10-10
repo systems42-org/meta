@@ -2,16 +2,16 @@
 id: ISS-006
 type: issue
 title: How are product files separated from project content?
-status: open
+status: resolved
 created: 2026-10-07
-updated: 2026-10-07
+updated: 2026-10-10
 sources: ["[[SRC-004-additional-requirements]]"]
-related: ["[[CON-003-systems42-is-built-with-systems42]]", "[[GLO-002-starter-kit]]"]
+related: ["[[CON-003-systems42-is-built-with-systems42]]", "[[GLO-002-starter-kit]]", "[[0031-product-export-via-allow-list-script]]"]
 tags: [issue]
 severity: major
 kind: risk
 raised-by: agent
-resolved: null
+resolved: 2026-10-10
 ---
 
 # How are product files separated from project content?
@@ -36,4 +36,10 @@ should stay free of project-specific content.
 3. **Export / build step** — keep one repo, generate the Starter Kit ZIP from an explicit allow-list of product paths; cheap now, boundary only enforced at release.
 4. **Template repository** — product repo marked as a GitHub template; this repo becomes one instance of it, pulling updates manually.
 
-**Resolution.**
+**Resolution.** Option 3, decided 2026-10-10 in
+[[0031-product-export-via-allow-list-script|ADR-0031]]: one repository stays;
+`_system/scripts/new-project.sh` exports the product from an explicit allow-list
+(`new` creates a fresh wiki, `sync` refreshes method files in an existing one),
+driven by the `new-project` skill and tested by
+`_system/scripts/test-new-project.sh`. The boundary is enforced at export time
+only; project-flavoured prose inside product files remains ISS-018's concern.
