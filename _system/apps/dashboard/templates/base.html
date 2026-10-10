@@ -22,20 +22,25 @@
   <link rel="stylesheet" href="{{ static_url('style.css') }}">
 </head>
 <body>
-  {# One persistent topbar on every page: brand, the req42 reading order as a
-     nav, search, and this tab's own nickname. Breadcrumbs moved into <main>
+  {# One persistent topbar on every page: brand (omitted on the home page,
+     where the hero already carries mark and name — showing both stacked was
+     a duplicate), a short nav, search, and this tab's own nickname. The nav
+     holds the five sections a workshop keeps returning to (ADR-0032); the
+     rest of req42's reading order is one click away on the home tiles. Breadcrumbs moved into <main>
      (same capture-the-block pattern, one level down) so the nav keeps the top
      row to itself; index.html defines no crumbs block, so the row is absent
      on the home page. #}
   <header class="topbar">
+    {% if request.path != '/' %}
     <a class="brand" href="/"><img class="brand-mark" src="{{ url_for('static', filename='systems42-logo.svg') }}" alt=""> {{ system_name }}</a>
+    {% endif %}
     <nav class="mainnav" aria-label="Main">
-      {% for href, label in [('/goals','Goals'), ('/stakeholders','Stakeholders'), ('/req42/scope','Scope'), ('/req42/backlog','Backlog'), ('/req42/quality','Quality'), ('/glossary','Glossary'), ('/issues','Issues'), ('/adrs','ADRs'), ('/req42','req42')] %}
-      <a href="{{ href }}"{% if request.path == href or (href != '/req42' and request.path.startswith(href)) %} aria-current="page"{% endif %}>{{ label }}</a>
+      {% for href, label in [('/goals','Goals'), ('/stakeholders','Stakeholders'), ('/req42/backlog','Backlog'), ('/req42/quality','Quality'), ('/issues','Issues')] %}
+      <a href="{{ href }}"{% if request.path.startswith(href) %} aria-current="page"{% endif %}>{{ label }}</a>
       {% endfor %}
     </nav>
     <form class="nav-search" action="/search" method="get" role="search">
-      <input type="search" name="q" id="nav-search" class="search-input" placeholder="Search  /" autocomplete="off" aria-label="Search the wiki">
+      <input type="search" name="q" id="nav-search" class="search-input" placeholder="Search" autocomplete="off" aria-label="Search the wiki">
     </form>
     <span class="my-nickname" id="my-nickname" hidden>
       <span id="my-nickname-label">You are</span> <strong id="my-nickname-text"></strong>
@@ -66,6 +71,7 @@
     </div>
     <div class="foot-sub">
       Data last refreshed: {{ refreshed_at }} · read-only · Karpathy LLM-wiki ·
+      <a href="/req42">req42 reading order</a> · <a href="/glossary">Glossary</a> · <a href="/adrs">ADRs</a> ·
       <span class="stack-badge" title="Built with Python + Flask">
         <svg class="stack-icon" viewBox="0 0 24 24" width="13" height="13" fill="none"
              stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
@@ -237,14 +243,15 @@
       });
     }
 
-    // "/" jumps to the nav search box — the shortcut every wiki-ish tool has,
-    // and the reason the placeholder advertises it. Ignored while typing in a
-    // field, and while a modifier is held (Cmd-/ etc. belong to the browser).
+    // Cmd-K (Ctrl-K elsewhere) jumps to the nav search box — the command-
+    // palette convention. The placeholder advertises whichever key the
+    // platform uses, so a projected page reads right for the room.
+    var isMac = /Mac|iPhone|iPad/.test(navigator.platform || "");
+    var box = document.getElementById("nav-search");
+    if (box) box.placeholder = "Search  " + (isMac ? "\u2318K" : "Ctrl K");
     document.addEventListener("keydown", function (e) {
-      var tag = (e.target.tagName || "").toLowerCase();
-      if (e.key === "/" && tag !== "input" && tag !== "textarea" && !e.metaKey && !e.ctrlKey) {
-        var box = document.getElementById("nav-search");
-        if (box) { e.preventDefault(); box.focus(); }
+      if ((e.key === "k" || e.key === "K") && (isMac ? e.metaKey : e.ctrlKey) && !e.altKey && !e.shiftKey) {
+        if (box) { e.preventDefault(); box.focus(); box.select(); }
       }
     });
   })();

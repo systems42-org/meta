@@ -47,12 +47,14 @@ network at runtime) and rendered inline as SVG so it follows the theme.
 
 ## Navigation
 
-Every page carries the same topbar: the vault name (back to the home page), a
-nav bar in req42 reading order (Goals · Stakeholders · Scope · Backlog ·
-Quality · Glossary · Issues · ADRs · req42) with the current section marked,
-and a search box. Pressing <kbd>/</kbd> anywhere focuses that box; submitting
-it lands on `/search`, the full-text view. Breadcrumbs sit at the top of the
-page body, under the bar.
+Every page carries the same topbar: the vault name (back to the home page;
+omitted on the home page itself, where the hero already shows mark and name),
+a five-entry nav (Goals · Stakeholders · Backlog · Quality · Issues) with the
+current section marked, and a search box. Pressing <kbd>⌘K</kbd>
+(<kbd>Ctrl K</kbd> elsewhere) anywhere focuses that box; submitting it lands
+on `/search`, the full-text view. Scope, Glossary, ADRs and the req42 reading
+order are reached from the home tiles and the footer (ADR-0032). Breadcrumbs
+sit at the top of the page body, under the bar.
 
 ## Visual identity
 

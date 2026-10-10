@@ -91,6 +91,26 @@ def test_every_page_has_the_main_nav():
         assert 'id="nav-search"' in body, route
 
 
+NAV = ["Goals", "Stakeholders", "Backlog", "Quality", "Issues"]   # ADR-0032
+
+
+def test_nav_is_short_and_brand_is_not_duplicated_on_home():
+    import re
+    c = app.app.test_client()
+    home = c.get("/").get_data(as_text=True)
+    sub = c.get("/issues").get_data(as_text=True)
+    nav = re.search(r'<nav class="mainnav"[^>]*>(.*?)</nav>', home, re.S).group(1)
+    assert re.findall(r">([^<]+)</a>", nav) == NAV, nav
+    # the hero carries mark and name on the home page; the topbar must not repeat them
+    assert 'class="brand"' not in home and 'class="hero-mark"' in home
+    assert 'class="brand"' in sub
+    # what left the nav stays reachable from the footer
+    for href in ('href="/req42"', 'href="/glossary"', 'href="/adrs"'):
+        assert href in home, href
+    # Cmd-K / Ctrl-K focuses search; "/" no longer does
+    assert "e.key === \"k\"" in home and "e.key === \"/\"" not in home
+
+
 def test_quality_tile_counts_and_changes_tile_lists_the_page():
     f = _wiki / "quality-requirements" / "QR-001-fast-checkout.md"
     f.write_text(QR, encoding="utf-8")
@@ -170,6 +190,7 @@ def test_vault_status_strip():
 if __name__ == "__main__":
     test_tiles_follow_req42_reading_order()
     test_every_page_has_the_main_nav()
+    test_nav_is_short_and_brand_is_not_duplicated_on_home()
     test_quality_tile_counts_and_changes_tile_lists_the_page()
     test_recent_changes_shape()
     test_scope_tile_counts_interfaces_not_the_context_page()

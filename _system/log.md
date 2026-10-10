@@ -99,3 +99,8 @@ greppable: `grep '^## \[' _system/log.md | tail -5`.
 - Added `_system/scripts/new-project.sh` (`new <dir> --name … [--tagline …]`, `sync <dir>`), its smoke test `_system/scripts/test-new-project.sh` (71 checks, green), and the `new-project` skill in `.claude/skills/new-project/`.
 - ADRs are inherited on `new` and never synced; `sync` reports the gap. Method files are read-only in spawned projects; findings about the method come back here as `raw/` sources.
 - Dashboard: replaced the placeholder eye artwork (`etsu-logo.png`, `etsu-favicon.png`) with the Systems42 mark (`systems42-logo.svg`, `systems42-favicon.png`) in hero, topbar and favicon; `.hero-mark` no longer needs the `--plate` backing. Dashboard tests 24/24 green. Bootstrap step 1 and the dashboard README updated to name the new files.
+
+## [2026-10-10] adr | ADR-0032 dashboard short nav, single brand on home, ⌘K search
+- Human review of the home page after the logo swap: mark + name appeared twice (topbar brand over the hero); nine nav entries too many; search shortcut should be ⌘K, not `/`.
+- Nav cut to Goals · Stakeholders · Backlog · Quality · Issues; Scope, Glossary, ADRs and the req42 page moved to a footer link row and remain on the home tiles. Topbar brand omitted on `/` only. ⌘K (Ctrl K elsewhere) focuses search; placeholder shows the platform key.
+- `tests/test_home_layout.py` gained a test pinning all four; dashboard tests 24/24 green. Dashboard README navigation section updated.
