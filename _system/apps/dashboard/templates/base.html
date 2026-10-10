@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}Dashboard{% endblock %} · {{ system_name }}</title>
-  <link rel="icon" type="image/png" href="{{ url_for('static', filename='etsu-favicon.png') }}">
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='systems42-favicon.png') }}">
   <script>
   // Theme, stamped before the stylesheet paints. Inline and in <head> on
   // purpose: an external file is a second round-trip, and the flash of dark
@@ -28,7 +28,7 @@
      row to itself; index.html defines no crumbs block, so the row is absent
      on the home page. #}
   <header class="topbar">
-    <a class="brand" href="/"><img class="brand-mark" src="{{ url_for('static', filename='etsu-favicon.png') }}" alt=""> {{ system_name }}</a>
+    <a class="brand" href="/"><img class="brand-mark" src="{{ url_for('static', filename='systems42-logo.svg') }}" alt=""> {{ system_name }}</a>
     <nav class="mainnav" aria-label="Main">
       {% for href, label in [('/goals','Goals'), ('/stakeholders','Stakeholders'), ('/req42/scope','Scope'), ('/req42/backlog','Backlog'), ('/req42/quality','Quality'), ('/glossary','Glossary'), ('/issues','Issues'), ('/adrs','ADRs'), ('/req42','req42')] %}
       <a href="{{ href }}"{% if request.path == href or (href != '/req42' and request.path.startswith(href)) %} aria-current="page"{% endif %}>{{ label }}</a>

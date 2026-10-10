@@ -46,7 +46,7 @@
   --scroll-track: rgba(0,0,0,.28);
   --graph-bg: #0c1424;         /* cytoscape / mermaid canvas ground */
   --graph-glow: #16223d;
-  --plate: #e8eef9;            /* backing behind the eTSU mark (see .hero-mark) */
+  --plate: #e8eef9;            /* backing behind the QR codes (.hero-qr, .join-qr) */
   --on-plate: #0e1726;         /* the plate is white in both themes, so the QR
                                   code stays navy-on-white and scannable */
   --logo-filter: none;         /* req42-logo-white.png is white-on-transparent */
@@ -88,8 +88,8 @@
   --scroll-track: rgba(20,33,60,.08);
   --graph-bg: #f0f5fc;
   --graph-glow: #dfeaf8;
-  --plate: #ffffff;            /* the mark is navy-on-white artwork: on a light
-                                  page it needs no plate, just a flush ground */
+  --plate: #ffffff;            /* QR backing: on a light page it needs no plate,
+                                  just a flush ground */
   --on-plate: #0e1726;         /* the plate is white in both themes, so the QR
                                   code stays navy-on-white and scannable */
   --logo-filter: invert(1);    /* the req42 mark is white artwork and vanishes on a
@@ -961,16 +961,13 @@ html.etsu-disconnected {
 .hero-text { min-width: 0; }
 .hero-title { font-size: var(--step-3); line-height: 1.15; margin: 0; letter-spacing: -0.01em; }
 .hero-text .lead { margin: var(--space-1) 0 0; }
-/* eTSU mark. The artwork is drawn for light grounds and its linework is a navy
-   close to the dark theme's --bg, so it sits on a --plate backing rather than
-   on the raw background. In the light theme --plate is white, which makes the
-   backing effectively disappear against the page — which is the point: there
-   the artwork already has the ground it was drawn for.
-   Sized in rem so it scales with a projector's zoom. */
+/* Systems42 mark (static/systems42-logo.svg). The artwork carries its own
+   navy ground, one shade off the dark theme's --bg, so it sits flush
+   on a dark page and reads as a navy tile on a light one — no plate needed.
+   Square, sized in rem so it scales with a projector's zoom. */
 .hero-mark {
-  display: block; flex: none; width: auto; height: 5.2rem; margin: 0;
-  padding: var(--space-2) var(--space-3); border-radius: var(--radius);
-  background: var(--plate);
+  display: block; flex: none; width: 5.2rem; height: 5.2rem; margin: 0;
+  border-radius: var(--radius);
 }
 @media (max-width: 640px) { .hero-row { flex-direction: column; align-items: flex-start; gap: var(--space-3); } }
 

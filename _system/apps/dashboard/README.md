@@ -150,7 +150,7 @@ _system/apps/dashboard/
                      req42, req42_block, join, who
   static/style.css   dashboard styling
   static/glossary-graph.js   the cytoscape term network
-  static/*.png       placeholder logo / mark / favicon, req42 logo
+  static/systems42-logo.svg, systems42-favicon.png   the Systems42 mark; req42-logo-white.png
   static/vendor/     vendored mermaid + cytoscape + fonts (offline, no CDN)
   tests/             plain-assert test scripts (no pytest) + a fixture vault
   Dockerfile         python:3.12-slim + gunicorn
