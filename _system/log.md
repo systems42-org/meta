@@ -86,3 +86,9 @@ greppable: `grep '^## \[' _system/log.md | tail -5`.
 ## [2026-10-09] issue | ID allocation across parallel branches
 - Raised ISS-017 at the human's request, after the PR #2 merge showed that two branches numbering from 001 collide without Git noticing.
 - Number chosen above every referenced ISS ID: ADRs inherited from an earlier project still cite ISS-009 to ISS-016 (pages absent), so the new ISS-009 from the PR #2 renumbering now shares its number with `ISS-009-worklist-stub-strategy`. Recorded in ISS-017, not fixed.
+
+## [2026-10-09] issue | Several ADRs are requirements or conventions in disguise
+- Raised ISS-018 at the human's request, based on two independent ADR audits (whole-repo code review + dedicated strict ADR audit) that converged on the same six verdicts.
+- The six: ADR-0005 (policy rule: English), ADR-0010 (`aliases:` field), ADR-0015 (naming convention), ADR-0017 (`lane:` field), ADR-0029/0030 (loop renames).
+- Root cause recorded: ADR-0001's "every structural decision" and CLAUDE.md's "never invent fields without an ADR" route non-architectural change through the ADR gate; no lighter changelog channel exists.
+- Recommendation to the human (decision pending): harden ADR-0001 with the three-part test (cross-cutting, expensive to reverse, alternatives weighed) and introduce a schema changelog for field/naming/rename records.
