@@ -3,8 +3,9 @@
 ## Prerequisites
 
 - systems42 requires an arc42 building block view (and, more broadly,
-  a complete arc42 documentation set) to be defined first. The full arc42
-  template is already a settled decision and provides context; this
+  a complete arc42 documentation set) to be defined first. Using the
+  full arc42 template is a settled decision, made before this document
+  but never recorded in the wiki; it provides context, and this
   requirement set specifically depends on the building block view.
 
 ## Requirement 1: Hierarchical, configurable backlog structuring
@@ -37,6 +38,9 @@ hierarchies:
      levels.
    - Must be configurable which vocabulary/hierarchy (use cases vs.
      epic/feature/story) and how many levels are used.
+   - This replaces the fixed `epic | feature | story` stereotype of
+     [[0012-functional-requirement-stereotypes|ADR-0012]] with a
+     configurable one.
 arc42 building blocks are not a standalone backlog decomposition
 axis. They represent the static, technical structure view of the
 system, whereas use cases and epic/feature/story represent the
@@ -49,6 +53,9 @@ link/attribute), not a third, competing hierarchy.
 
 - IDs must be unique only within their respective component (or
   structuring unit), not globally.
+
+This is one option for settling the open question
+[[ISS-017-id-allocation-across-parallel-branches]].
 
 **Rationale:** Global ID numbering caused ID collisions when multiple
 Git branches independently incremented the same global ID counter,
