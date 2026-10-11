@@ -51,7 +51,8 @@ connects. Follow the links. If something's off, just tell the agent. Prefer a br
 to Obsidian? Run `./dashboard.sh` for a live, read-only view of the same wiki —
 handy for a quick check or for showing someone else without installing anything.
 (That path needs Docker; `./dashboard.sh local` runs the same dashboard directly
-with Python on `http://localhost:8000` instead.)
+with Python on `http://localhost:8000` instead.) In the dashboard, <kbd>⌘K</kbd>
+(<kbd>Ctrl K</kbd> on Windows/Linux) jumps to search from any page.
 
 ### 4. Check what's still unknown
 Ask **"Report open issues."** The AI reads the `wiki/issues/` folder and gives you
@@ -114,15 +115,17 @@ Ask for what you need, e.g.:
 │   └── examples/       ← optional worked examples to seed a workshop
 ├── _templates/         ← page structures the AI follows when filing
 ├── _system/            ← workflows, ADRs, anchors, index.md & log.md (bookkeeping)
-│   └── wiki.yaml       ← project identity (system name, tagline) read by the dashboard
+│   ├── wiki.yaml       ← project identity (system name, tagline) read by the dashboard
+│   ├── scripts/        ← new-project.sh (spawn / refresh another wiki) and friends
+│   └── apps/dashboard/ ← the live dashboard (Flask)
 ├── docs/               ← this guide and other human documentation
-├── .claude/skills/     ← the two AI skills (hidden in Obsidian)
+├── .claude/skills/     ← the AI skills: capture, grill-requirements, requirements-wiki,
+│                         new-project (hidden in Obsidian)
 ├── CLAUDE.md           ← the AI's schema/rules (read first if curious)
 ├── README.md           ← repo overview
-├── dashboard.sh        ← starts the live, browsable dashboard (Docker)
-└── reset.sh            ← DESTRUCTIVE: deletes every page in wiki/ and every source in
-                        raw/, then restores index.md, log.md and wiki.yaml to their
-                        shipped state. See "Starting over" below.
+├── CHANGELOG.md        ← what changed in the method, templates, skills and dashboard
+├── Makefile            ← make dev / down / local (dashboard), make new / sync (projects)
+└── dashboard.sh        ← starts the live, browsable dashboard (Docker)
 ```
 
 Most of these are de-emphasized in Obsidian (see "Keeping the vault clean" below), so
@@ -145,21 +148,26 @@ keeps the machinery sorted together and out of your way.
 
 To adjust what's excluded: Settings → Files and links → Excluded files.
 
-## Starting over
+## Starting another project (or starting over)
 
-`./reset.sh` returns the vault to the naked state it shipped in. It is
-**irreversible and it deletes content**:
+Don't wipe a vault to reuse it — spawn a fresh one next to it:
 
-- every page in `wiki/`,
-- every source in `raw/` — the inbox, `raw/sources/`, `raw/ingested/` and any
-  participant files under `raw/assets/` (`raw/examples/` and the repo's own
-  committed assets survive),
-- and it restores `_system/index.md`, `_system/log.md` and `_system/wiki.yaml`
-  to their shipped state — index and log empty, `system_name` back to `Systems42`.
+```
+make new TARGET=../foo-shop NAME="Foo Shop" TAGLINE="Buy foo, fast."
+```
 
-None of that is in git yet unless you committed it, so there is nothing to
-recover afterwards. It asks for confirmation first; `./reset.sh --force` skips
-the prompt. Use it between separate engagements, not as an undo.
+(or tell the agent: *"start a new project"*). The new folder gets every method
+file — `CLAUDE.md`, templates, anchors, workflows, skills, dashboard, this guide,
+the ADRs as inherited history — and an empty `wiki/` and `raw/`, with its own
+name in `wiki.yaml` and an initial git commit. Open it in Obsidian and Claude
+Code and run the bootstrap workflow there. The vault you spawned it from is
+untouched.
+
+When you later fix a template or workflow in the original, push the fix into
+the spawned project with `make sync TARGET=../foo-shop`. Sync refreshes method
+files only; it never touches the project's pages, sources, identity, or its
+own ADRs. Treat method files in a spawned project as read-only: fix at the
+source, then sync (ADR-0031).
 
 For a *partial* undo — one bad page rather than the whole vault — use
-`git checkout -- <path>` instead.
+`git checkout -- <path>`.

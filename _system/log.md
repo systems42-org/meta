@@ -104,3 +104,9 @@ greppable: `grep '^## \[' _system/log.md | tail -5`.
 - Human review of the home page after the logo swap: mark + name appeared twice (topbar brand over the hero); nine nav entries too many; search shortcut should be ⌘K, not `/`.
 - Nav cut to Goals · Stakeholders · Backlog · Quality · Issues; Scope, Glossary, ADRs and the req42 page moved to a footer link row and remain on the home tiles. Topbar brand omitted on `/` only. ⌘K (Ctrl K elsewhere) focuses search; placeholder shows the platform key.
 - `tests/test_home_layout.py` gained a test pinning all four; dashboard tests 24/24 green. Dashboard README navigation section updated.
+
+## [2026-10-11] docs | CHANGELOG, make new/sync, guide refresh; .obsidian added to the product
+- Added root `CHANGELOG.md` (Keep a Changelog, product changes only; decisions stay in ADRs, operations here) and shipped it via the allow-list.
+- `Makefile`: `make new TARGET= NAME= [TAGLINE=]` and `make sync TARGET=` wrap `new-project.sh`, with usage errors when arguments are missing.
+- Found `.obsidian/` (vault settings the guide relies on) missing from the allow-list — added as a merged directory, workspace state excluded; ADR-0031 carries the amendment note; smoke test extended (73 checks, green).
+- `docs/GETTING-STARTED.md`: tree updated (scripts, dashboard app, four skills, CHANGELOG, Makefile); stale `reset.sh` section replaced by "Starting another project (or starting over)"; ⌘K noted. Root README and `_system/README.md` point at the new script and changelog.

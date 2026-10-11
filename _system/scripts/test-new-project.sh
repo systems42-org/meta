@@ -31,11 +31,12 @@ echo "== new"
   || { cat "$TMP/new.out"; echo "new-project.sh new failed"; exit 1; }
 
 # product shipped
-for p in CLAUDE.md README.md Makefile dashboard.sh .gitignore _system/README.md \
+for p in CLAUDE.md README.md CHANGELOG.md Makefile dashboard.sh .gitignore _system/README.md \
          _templates/goal.md _system/anchors/req42.md _system/workflows/bootstrap.md \
          _system/workflows/capture.md _system/apps/dashboard/app.py \
          _system/scripts/new-project.sh .claude/skills/capture/SKILL.md \
-         .claude/skills/new-project/SKILL.md docs/GETTING-STARTED.md docs/req42/README.md; do
+         .claude/skills/new-project/SKILL.md docs/GETTING-STARTED.md docs/req42/README.md \
+         .obsidian/app.json; do
   [ -e "$TARGET/$p" ]; check $? "ships $p"
 done
 cmp -s "$SRC_ROOT/CLAUDE.md" "$TARGET/CLAUDE.md"; check $? "CLAUDE.md is byte-identical to the source"
@@ -45,6 +46,7 @@ n_src=$(ls "$SRC_ROOT/_system/adr" | wc -l); n_dst=$(ls "$TARGET/_system/adr" | 
 
 # project content NOT shipped
 [ ! -e "$TARGET/docs/superpowers" ]; check $? "docs/superpowers (meta's own dev specs) not shipped"
+[ ! -e "$TARGET/.obsidian/workspace.json" ]; check $? "Obsidian workspace state not shipped"
 [ ! -e "$TARGET/_system/apps/dashboard/.venv" ]; check $? "dashboard .venv not shipped"
 [ -z "$(find "$TARGET" -name __pycache__ -print -quit)" ]; check $? "no __pycache__ shipped"
 for d in $(cd "$SRC_ROOT/wiki" && ls -d */); do

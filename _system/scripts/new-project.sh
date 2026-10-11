@@ -27,18 +27,21 @@ SRC_ROOT="$(cd "$HERE/../.." && pwd)"
 
 # --- the product allow-list ---------------------------------------------------
 # Single files, copied as-is.
-PRODUCT_FILES=(CLAUDE.md README.md Makefile dashboard.sh .gitignore _system/README.md)
+PRODUCT_FILES=(CLAUDE.md README.md CHANGELOG.md Makefile dashboard.sh .gitignore _system/README.md)
 # Directories owned entirely by the product: mirrored, stale files removed on sync.
 PRODUCT_DIRS_MIRROR=(_templates _system/anchors _system/workflows _system/scripts _system/apps raw/examples)
 # Directories the product ships but a project may add to: merged, nothing removed.
-PRODUCT_DIRS_MERGE=(docs .claude/skills)
+# .obsidian carries the vault settings the guide relies on (excluded files, themes);
+# workspace.json is gitignored and never travels.
+PRODUCT_DIRS_MERGE=(docs .claude/skills .obsidian)
 # Copied on `new` only — see header.
 ADR_DIR=_system/adr
 # Never shipped. Patterns are relative to each rsync'd directory, so the
 # anchored '/superpowers/' hits docs/superpowers (this repo's own dev specs and
 # plans) and nothing else.
 RSYNC_EXCLUDES=(--exclude '/superpowers/' --exclude '.venv/' --exclude '__pycache__/'
-                --exclude '*.pyc' --exclude '.pytest_cache/' --exclude '.DS_Store')
+                --exclude '*.pyc' --exclude '.pytest_cache/' --exclude '.DS_Store'
+                --exclude 'workspace.json' --exclude 'workspace-mobile.json')
 
 usage() { sed -n '2,24p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit "${1:-0}"; }
 die()   { echo "new-project.sh: $*" >&2; exit 1; }

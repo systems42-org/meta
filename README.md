@@ -22,5 +22,11 @@ and evolves with you over time.
    graph-view the wiki directly.
 3. Point Claude Code at this same folder — it reads `CLAUDE.md` automatically and
    discovers the bundled skills in `.claude/skills/`.
+4. Need a second wiki for another system? `make new TARGET=../foo NAME="Foo"`
+   creates one beside this folder with the method files and none of the content
+   (or ask the agent: "start a new project"). `make sync TARGET=../foo` later
+   pushes method fixes made here into it.
+
+What changed recently: [`CHANGELOG.md`](CHANGELOG.md).
 
 For a full walkthrough, see [`docs/GETTING-STARTED.md`](docs/GETTING-STARTED.md).

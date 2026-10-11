@@ -1,6 +1,6 @@
 # ADR-0031: Product and project content are separated by an export script over an explicit allow-list
 
-- **Status:** accepted
+- **Status:** accepted; amended 2026-10-11 (`CHANGELOG.md` added to the product files, `.obsidian/` to the merged directories)
 - **Date:** 2026-10-10
 - **Related:** [[0028-systems42-built-with-itself|ADR-0028]],
   [[ISS-006-separate-product-from-project-content|ISS-006]],
@@ -33,11 +33,12 @@ We will separate product from project content with a script,
 `_system/scripts/new-project.sh`, driven by the `new-project` skill:
 
 1. **The product is an explicit allow-list** at the top of the script:
-   `CLAUDE.md`, `README.md`, `Makefile`, `dashboard.sh`, `.gitignore`,
+   `CLAUDE.md`, `README.md`, `CHANGELOG.md`, `Makefile`, `dashboard.sh`, `.gitignore`,
    `_system/README.md`; the mirrored directories `_templates/`,
    `_system/anchors/`, `_system/workflows/`, `_system/scripts/`,
    `_system/apps/`, `raw/examples/`; the merged directories `docs/` (minus
-   `docs/superpowers/`) and `.claude/skills/`; and `_system/adr/` on creation
+   `docs/superpowers/`), `.claude/skills/` and `.obsidian/` (minus workspace
+   state); and `_system/adr/` on creation
    only. Everything else is project content and is never copied.
 2. **`new`** creates a fresh wiki from the allow-list, resets `wiki/`, `raw/`,
    `_system/wiki.yaml`, `_system/index.md` and `_system/log.md`, and makes an

@@ -11,7 +11,9 @@ Internal machinery for the wiki. Not requirements content — this is *about* th
   own README.
 - `wiki.yaml` — project identity (system name, tagline). Filled in during
   bootstrap; the dashboard reads it live.
-- `scripts/` — standalone maintenance scripts, e.g. `concept-cluster-audit.py`
+- `scripts/` — standalone maintenance scripts: `new-project.sh` (create a fresh
+  wiki from this one or refresh its method files, ADR-0031; `make new` / `make sync`
+  wrap it, `test-new-project.sh` tests it) and `concept-cluster-audit.py`
   (deterministic support for `workflows/relations.md`).
 - `apps/` — auxiliary applications shipped with the wiki, e.g. `dashboard/`, the
   read-only Flask app started by `dashboard.sh`.

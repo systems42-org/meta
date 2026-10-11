@@ -5,7 +5,7 @@
 
 .DEFAULT_GOAL := help
 
-.PHONY: help dev down rebuild logs local
+.PHONY: help dev down rebuild logs local new sync
 
 help:
 	@echo "make dev      build + start the dashboard (Docker), opens your browser"
@@ -13,6 +13,22 @@ help:
 	@echo "make rebuild  clean rebuild, then start"
 	@echo "make logs     follow the dashboard's container logs"
 	@echo "make local    run Flask directly, no Docker (workshop-laptop fallback)"
+	@echo "make new TARGET=../foo NAME=\"Foo Shop\" [TAGLINE=\"...\"]"
+	@echo "              create a fresh wiki beside this one: method files, no content (ADR-0031)"
+	@echo "make sync TARGET=../foo"
+	@echo "              refresh the method files in a wiki created with 'make new'"
+
+# `new` / `sync` wrap _system/scripts/new-project.sh; see that file's header and
+# the new-project skill. TARGET is a directory, NAME the system whose
+# requirements the new wiki will hold.
+new:
+	@test -n "$(TARGET)" || { echo "usage: make new TARGET=<dir> NAME=\"<System>\" [TAGLINE=\"<line>\"]"; exit 2; }
+	@test -n "$(NAME)"   || { echo "usage: make new TARGET=<dir> NAME=\"<System>\" [TAGLINE=\"<line>\"]"; exit 2; }
+	./_system/scripts/new-project.sh new "$(TARGET)" --name "$(NAME)" --tagline "$(TAGLINE)"
+
+sync:
+	@test -n "$(TARGET)" || { echo "usage: make sync TARGET=<dir>"; exit 2; }
+	./_system/scripts/new-project.sh sync "$(TARGET)"
 
 dev:
 	./dashboard.sh up
