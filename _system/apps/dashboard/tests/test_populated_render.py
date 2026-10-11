@@ -45,12 +45,7 @@ GET_ROUTES = [
 
 # The 12 req42 block titles app.py now emits (REQ42_BLOCKS[*]["title"]).
 # HTML-escaped once, the way Jinja's autoescape would render them.
-REQ42_TITLES = [
-    "Business Goals", "Stakeholders", "Scope", "Product Backlog",
-    "Supporting Models", "Quality Requirements", "Constraints",
-    "Domain Terminology", "Assets", "Teams", "Roadmaps",
-    "Risks &amp; Assumptions",
-]
+REQ42_TITLES = [s["title"].replace("&", "&amp;") for s in app.catalog.SECTIONS]
 
 # An empty label span/element that should never carry a display class but no
 # text — the exact shape of the Task 6 bug (req42-en) plus a few sibling
@@ -113,10 +108,10 @@ def test_req42_block_leads_are_populated():
     # blank and a dangling em-dash). Each must show "<Title> — req42 block
     # <NN>." with no gap before the dash.
     for slug, num, title in (
-        ("scope", "03", "Scope"),
-        ("models", "05", "Supporting Models"),
-        ("quality", "06", "Quality Requirements"),
-        ("constraints", "07", "Constraints"),
+        ("scope", "C3", "Scope &amp; Context"),
+        ("models", "R4", "Supporting Models"),
+        ("quality", "C1", "Quality Requirements"),
+        ("constraints", "C2", "Constraints"),
     ):
         body = app.app.test_client().get(f"/req42/{slug}").get_data(as_text=True)
         assert f"{title} — req42 block {num}." in body, (slug, body[:400])

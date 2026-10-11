@@ -17,6 +17,8 @@
     <span class="req42-title">{{ b.title }}</span>
     {% if b.scope == 'out' %}
       <span class="badge badge-demo">Out of scope</span>
+    {% elif b.scope == 'planned' %}
+      <span class="badge badge-demo">Planned</span>
     {% else %}
       <span class="count-pill">{{ b.count }}</span>
     {% endif %}

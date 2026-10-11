@@ -28,6 +28,8 @@ from flask import (Flask, abort, g, has_request_context, redirect,
                    render_template, request, url_for)
 from markupsafe import escape
 
+import catalog  # the section catalog (ADR-0033)
+
 # some slim base images lack a webp entry in their mime.types
 mimetypes.add_type("image/webp", ".webp")
 
@@ -642,44 +644,6 @@ def load_adrs() -> list[dict]:
 # where the block's "View all" link points: an existing rich view where one
 # exists (glossary/stakeholders/issues), otherwise a generic /req42/<slug> list.
 
-REQ42_BLOCKS = [
-    {"num": "01", "title": "Business Goals",
-     "folders": ["goals"], "scope": "in", "href": "/goals", "slug": None,
-     "note": ""},
-    {"num": "02", "title": "Stakeholders",
-     "folders": ["stakeholders"], "scope": "in", "href": "/stakeholders", "slug": None, "note": ""},
-    {"num": "03", "title": "Scope",
-     "folders": ["context", "external-interfaces"], "scope": "in",
-     "href": "/req42/scope", "slug": "scope", "note": ""},
-    {"num": "04", "title": "Product Backlog",
-     "folders": ["functional-requirements"], "scope": "in",
-     "href": "/req42/backlog", "slug": "backlog",
-     "note": "One type, stereotype epic|feature|story; hierarchy via parent: (ADR-0012)."},
-    {"num": "05", "title": "Supporting Models",
-     "folders": ["use-cases", "activity-models", "data-models"], "scope": "in",
-     "href": "/req42/models", "slug": "models", "note": ""},
-    {"num": "06", "title": "Quality Requirements",
-     "folders": ["quality-requirements"], "scope": "in",
-     "href": "/req42/quality", "slug": "quality", "note": ""},
-    {"num": "07", "title": "Constraints",
-     "folders": ["constraints"], "scope": "in",
-     "href": "/req42/constraints", "slug": "constraints", "note": ""},
-    {"num": "08", "title": "Domain Terminology",
-     "folders": ["glossary"], "scope": "in", "href": "/glossary", "slug": None, "note": ""},
-    {"num": "09", "title": "Assets",
-     "folders": [], "scope": "out", "href": None, "slug": None,
-     "note": "Project resources — deliberately not captured."},
-    {"num": "10", "title": "Teams",
-     "folders": [], "scope": "out", "href": None, "slug": None,
-     "note": "Organisation / team setup — deliberately not captured."},
-    {"num": "11", "title": "Roadmaps",
-     "folders": [], "scope": "out", "href": None, "slug": None,
-     "note": "Release planning — deliberately not captured."},
-    {"num": "12", "title": "Risks & Assumptions",
-     "folders": ["issues"], "scope": "in", "href": "/issues", "slug": None,
-     "note": "Issues (especially kind: risk) plus [!assumption] markers."},
-]
-
 # Human-readable type label per wiki folder, for the "Type" column.
 FOLDER_LABELS = {
     "goals": "Goal",
@@ -696,7 +660,11 @@ FOLDER_LABELS = {
     "issues": "Issue",
 }
 
-REQ42_BY_SLUG = {b["slug"]: b for b in REQ42_BLOCKS if b["slug"]}
+# Compatibility: the /req42/<slug> views and their templates use `block.num`;
+# the catalog calls that `id`. Alias once here (Task 6 rewrites the templates).
+for _s in catalog.SECTIONS:
+    _s.setdefault("num", _s["id"])
+REQ42_BY_SLUG = catalog.SECTION_BY_SLUG
 
 
 def _block_pages(block: dict) -> list[Page]:
@@ -715,7 +683,7 @@ def build_req42_blocks(sample: int = 5) -> list[dict]:
     →Objectives tree replaces the sample list on the /req42 overview, and
     `claim` carries the Vision tagline as a sub-headline."""
     out = []
-    for b in REQ42_BLOCKS:
+    for b in catalog.SECTIONS:
         entries = [
             {"id": p.id, "title": p.title,
              "type": FOLDER_LABELS.get(p.folder, p.folder),
@@ -724,12 +692,12 @@ def build_req42_blocks(sample: int = 5) -> list[dict]:
         ]
         block = {**b, "count": len(entries),
                  "entries": entries, "sample": entries[:sample]}
-        if b["num"] == "01":
+        if b["id"] == "R1":
             goals = load_goals()
             block["diagram"] = _mermaid_goal_tree(goals["vision"], goals["objectives"])
             block["claim"] = (str(goals["vision"].meta.get("tile_claim") or "").strip()
                               if goals["vision"] else "")
-        if b["num"] == "05":
+        if b["id"] == "R4":
             # collapse 13+ entity pages into one row per model TYPE
             type_rows = _supporting_model_entries()
             block["sample"] = type_rows
