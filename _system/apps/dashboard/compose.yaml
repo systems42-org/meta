@@ -12,6 +12,7 @@ services:
       # timezone for the "last refreshed" footer
       TZ: "${TZ:-UTC}"
       WIKI_CONFIG: "/config/wiki.yaml"
+      DASHBOARD_CONFIG: "/config/dashboard.yaml"
       # LAN address the QR code / /join page point at; dashboard.sh exports it
       DASH_PUBLIC_URL: "${DASH_PUBLIC_URL:-}"
     ports:
@@ -26,6 +27,9 @@ services:
       - "${SOURCES_DIR:-../../../raw/sources}:/sources:ro"
       # Project identity (_system/wiki.yaml), read-only like the rest.
       - "${CONFIG_FILE:-../../wiki.yaml}:/config/wiki.yaml:ro"
+      # Dashboard settings — the ONE read-write mount: the Configure dialog
+      # rewrites this file in place (ADR-0033).
+      - "${DASHBOARD_CONFIG:-../../dashboard.yaml}:/config/dashboard.yaml"
     # No auto-restart: the dashboard is an on-demand viewer that stops itself
     # (stop button or last-tab-closed) and must then stay down. A restart
     # policy would fight the self-shutdown and bring the container back up.

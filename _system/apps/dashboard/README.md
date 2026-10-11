@@ -156,7 +156,7 @@ _system/apps/dashboard/
   static/vendor/     vendored mermaid + cytoscape + fonts (offline, no CDN)
   tests/             plain-assert test scripts (no pytest) + a fixture vault
   Dockerfile         python:3.12-slim + gunicorn
-  compose.yaml       service def, mounts ${WIKI_DIR}:/wiki:ro, ${ADR_DIR}:/adr:ro
+  compose.yaml       service def, mounts ${WIKI_DIR}:/wiki:ro, ${ADR_DIR}:/adr:ro, and the one read-write settings mount ${DASHBOARD_CONFIG}:/config/dashboard.yaml
                      and ${SOURCES_DIR}:/sources:ro
 ```
 

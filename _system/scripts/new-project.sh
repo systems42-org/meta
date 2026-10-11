@@ -149,6 +149,16 @@ tagline: "$tagline"  # one line, shown under the name in the dashboard hero
 EOF
 }
 
+write_dashboard_yaml() {  # write_dashboard_yaml <target>
+  cat > "$1/_system/dashboard.yaml" <<'EOF'
+# Dashboard settings — written by the dashboard's Configure dialog (facilitator
+# only); hand-editable too. Everything is visible unless listed here.
+# `hidden` takes area keys (requirements | architecture | commons) and/or
+# section IDs (R1-R6, A1-A6, C1-C6) from the Systems42 sections diagram.
+hidden: []
+EOF
+}
+
 cmd_new() {
   local target="" name="" tagline="" do_git=1
   while [ $# -gt 0 ]; do
@@ -186,6 +196,7 @@ cmd_new() {
     ref="$(basename "$SRC_ROOT") @ $(git -C "$SRC_ROOT" rev-parse --short HEAD)"
   fi
   write_wiki_yaml "$target" "$name" "$tagline"
+  write_dashboard_yaml "$target"
   write_index "$target"
   write_log "$target" "$name" "$ref"
 

@@ -64,6 +64,8 @@ check $? "index/log carry no page links from the source project"
 grep -q '^system_name: "Foo Shop"' "$TARGET/_system/wiki.yaml"; check $? "wiki.yaml names the new system"
 grep -q '^tagline: "Buy foo, fast."' "$TARGET/_system/wiki.yaml"; check $? "wiki.yaml carries the tagline"
 ! grep -q 'Systems42' "$TARGET/_system/wiki.yaml"; check $? "wiki.yaml no longer says Systems42"
+[ -f "$TARGET/_system/dashboard.yaml" ]; check $? "dashboard.yaml created on new"
+grep -q '^hidden: \[\]' "$TARGET/_system/dashboard.yaml"; check $? "dashboard.yaml starts with nothing hidden"
 for h in Glossary Goals Stakeholders Context "External interfaces" "Data models" "Activity models" \
          "Use cases" "Functional requirements" "Quality requirements" Constraints Issues Sources \
          "Architecture Decisions (ADR)"; do
@@ -90,12 +92,14 @@ echo "# ADR-9999: project's own decision" > "$TARGET/_system/adr/9999-own-decisi
 mkdir -p "$TARGET/.claude/skills/own-skill" && echo "mine" > "$TARGET/.claude/skills/own-skill/SKILL.md"
 cp "$TARGET/_system/wiki.yaml" "$TMP/wiki.yaml.before"
 cp "$TARGET/_system/log.md" "$TMP/log.md.before"
+printf 'hidden: [C6]\n' > "$TARGET/_system/dashboard.yaml"
 "$SCRIPT" sync "$TARGET" >"$TMP/sync.out" 2>&1 || { cat "$TMP/sync.out"; echo "sync failed"; exit 1; }
 
 [ "$(cat "$TARGET/wiki/goals/GOAL-001-foo.md")" = "planted" ]; check $? "sync keeps wiki pages"
 cmp -s "$SRC_ROOT/CLAUDE.md" "$TARGET/CLAUDE.md"; check $? "sync refreshes CLAUDE.md from the source"
 cmp -s "$TMP/wiki.yaml.before" "$TARGET/_system/wiki.yaml"; check $? "sync leaves wiki.yaml alone"
 cmp -s "$TMP/log.md.before" "$TARGET/_system/log.md"; check $? "sync leaves log.md alone"
+grep -q '^hidden: \[C6\]' "$TARGET/_system/dashboard.yaml"; check $? "sync leaves dashboard.yaml alone"
 [ -e "$TARGET/_system/adr/9999-own-decision.md" ]; check $? "sync keeps the project's own ADRs"
 [ -e "$TARGET/.claude/skills/own-skill/SKILL.md" ]; check $? "sync keeps the project's own skills"
 [ ! -e "$TARGET/docs/superpowers" ]; check $? "sync still excludes docs/superpowers"
