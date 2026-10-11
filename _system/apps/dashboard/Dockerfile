@@ -13,6 +13,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY app.py .
 COPY catalog.py .
+COPY help.md .
 COPY templates ./templates
 COPY static ./static
 

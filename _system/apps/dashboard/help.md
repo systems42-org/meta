@@ -1,0 +1,53 @@
+# Help
+
+## Reading this dashboard
+
+**Three areas, two levels.** The home page shows **Requirements** and
+**Architecture** as two peaks and **Commons** as the ground both stand on.
+Between the peaks sits the *valley*: what the agent did — the vault's state,
+the latest changes, the open issues, and the wiki's own method decisions
+(ADRs). Click an area to open its page; each page shows that cabinet's
+sections as tiles; a tile opens the section's list; a list opens the page.
+
+**Tiles.** Each tile carries its section ID (R1…R6, A1…A6, C1…C6), a count, a
+**Maturity** bar (draft → review → accepted → deprecated) and, where open
+issues point at pages of that section, a flag with their number.
+
+**Colours mean place, not action.** Blue is requirements (problem space),
+green is architecture (solution space), red is organisation and project. A
+section shared by two areas shows two colours. The thin bar under the top
+row tells you which area you are in.
+
+**Nav and search.** The five sections a workshop keeps returning to stay in
+the top row. ⌘K (Ctrl K) jumps to search.
+
+**Menu (≡).** *Configure* opens the visibility dialog; *Theme* switches
+light/dark for this browser; *Who's here* lists connected clients; *Reload*
+re-reads the wiki from disk; *Disconnect all* (facilitator only) ends the
+session for everyone.
+
+**Configure.** Untick an area or a section to hide it from the home page,
+the area pages and the nav. Hidden pages stay reachable by URL and in search.
+Only the **facilitator** — the first connected client, "Yoda" — can save; the
+dialog writes `_system/dashboard.yaml`, which you can also edit by hand. It is
+the only file the dashboard ever writes; the wiki itself is read-only here.
+
+## The Systems42 model in brief
+
+{{DIAGRAM}}
+
+**req42** (R1–R6) holds the requirements side: Vision & Goals, Functional
+Requirements and Supporting Models are captured here; Resources, Team and
+Roadmap are deliberately left to the organisation.
+
+**arc42** (A1–A6) holds the architecture side: Solution Strategy, Building
+Block, Deployment and Runtime views, Crosscutting Concepts and Architecture
+Decisions. The content types are a planned extension; the cabinet is shown so
+the shape is already visible.
+
+**Commons** (C1–C6) are the sections both sides depend on: Quality
+Requirements, Constraints, Scope & Context, Stakeholders, Domain Terms and
+Risks & Assumptions.
+
+For the full method see `docs/GETTING-STARTED.md` and `docs/req42/` in the
+repository.

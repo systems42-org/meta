@@ -3010,6 +3010,22 @@ def disconnect_all():
 # startup grace period also applies if no /ping ever arrives.
 _ensure_watchdog()
 
+HELP_PATH = Path(__file__).resolve().parent / "help.md"
+
+
+@app.route("/help")
+def help_view():
+    """Dashboard help, rendered from help.md: how to read the page, and the
+    Systems42 model in brief with the sections diagram (ADR-0033)."""
+    try:
+        text = HELP_PATH.read_text(encoding="utf-8")
+    except OSError:
+        text = "# Help\n\nhelp.md is missing from the image."
+    img = (f'<figure class="help-diagram"><img src="{static_url("systems42-sections.svg")}" '
+           f'alt="Systems42 sections: req42, arc42 and Common" width="660" height="608"></figure>')
+    html = md.markdown(text.replace("{{DIAGRAM}}", img), extensions=["extra", "sane_lists"])
+    return render_template("help.html", html=html)
+
 
 if __name__ == "__main__":
     app.config["DEV_SERVER"] = True

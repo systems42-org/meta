@@ -40,8 +40,7 @@ def _get(path):
 
 
 def test_menu_on_every_page_in_order():
-    # Task 9 adds "/help" back to this loop once the route exists.
-    for path in ("/", "/issues", "/req42", "/who"):
+    for path in ("/", "/issues", "/req42", "/help", "/who"):
         body = _get(path)
         menu = re.search(r'<details class="menu"[^>]*>(.*?)</details>', body, re.S)
         assert menu, path

@@ -41,7 +41,7 @@ GET_ROUTES = [
     "/", "/glossary", "/graph/glossary", "/issues", "/stakeholders", "/adrs",
     "/search", "/goals", "/data-model", "/req42", "/req42/backlog",
     "/req42/scope", "/req42/models", "/req42/quality", "/req42/constraints",
-    "/arc42", "/commons",
+    "/arc42", "/commons", "/help",
 ]
 
 # Section titles per area page, HTML-escaped once the way Jinja's autoescape
