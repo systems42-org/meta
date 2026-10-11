@@ -41,11 +41,15 @@ GET_ROUTES = [
     "/", "/glossary", "/graph/glossary", "/issues", "/stakeholders", "/adrs",
     "/search", "/goals", "/data-model", "/req42", "/req42/backlog",
     "/req42/scope", "/req42/models", "/req42/quality", "/req42/constraints",
+    "/arc42", "/commons",
 ]
 
-# The 12 req42 block titles app.py now emits (REQ42_BLOCKS[*]["title"]).
-# HTML-escaped once, the way Jinja's autoescape would render them.
-REQ42_TITLES = [s["title"].replace("&", "&amp;") for s in app.catalog.SECTIONS]
+# Section titles per area page, HTML-escaped once the way Jinja's autoescape
+# would render them.
+AREA_TITLES = {
+    path: [s["title"].replace("&", "&amp;") for s in app.catalog.SECTIONS if s["id"][0] == letter]
+    for path, letter in (("/req42", "R"), ("/arc42", "A"), ("/commons", "C"))
+}
 
 # An empty label span/element that should never carry a display class but no
 # text — the exact shape of the Task 6 bug (req42-en) plus a few sibling
@@ -91,13 +95,12 @@ def test_no_dangling_lead_paragraphs():
         assert m is None, f"{route}: lead paragraph starts with a dangling separator: {m.group(0) if m else ''}"
 
 
-def test_req42_lists_all_twelve_block_titles_nonempty():
-    body = _bodies()["/req42"]
-    for title in REQ42_TITLES:
-        needle = f'<span class="req42-title">{title}</span>'
-        assert needle in body, f"/req42 missing non-empty block title: {title!r}"
-    # and none of the corresponding num/title pairs collapsed into an empty span
-    assert '<span class="req42-title"></span>' not in body
+def test_area_pages_list_every_section_title_nonempty():
+    for path, titles in AREA_TITLES.items():
+        body = _bodies()[path]
+        for title in titles:
+            assert title in body, f"{path} missing section title: {title!r}"
+        assert '<span class="req42-title"></span>' not in body
 
 
 def test_req42_block_leads_are_populated():
@@ -105,8 +108,8 @@ def test_req42_block_leads_are_populated():
     # models, quality and constraints all go through req42_block.html —
     # exactly the template whose lead paragraph broke in Task 6
     # ("{{ block.en }} — req42-Baustein {{ num }}." rendered with a leading
-    # blank and a dangling em-dash). Each must show "<Title> — req42 block
-    # <NN>." with no gap before the dash.
+    # blank and a dangling em-dash). Each must show "<Title> — section
+    # <id>." with no gap before the dash.
     for slug, num, title in (
         ("scope", "C3", "Scope &amp; Context"),
         ("models", "R4", "Supporting Models"),
@@ -114,7 +117,7 @@ def test_req42_block_leads_are_populated():
         ("constraints", "C2", "Constraints"),
     ):
         body = app.app.test_client().get(f"/req42/{slug}").get_data(as_text=True)
-        assert f"{title} — req42 block {num}." in body, (slug, body[:400])
+        assert f"{title} — section {num}." in body, (slug, body[:400])
 
 
 def test_tile_unit_lines_agree_with_their_numbers():
@@ -139,8 +142,8 @@ if __name__ == "__main__":
     test_all_get_routes_render_populated()
     test_no_empty_label_spans()
     test_no_dangling_lead_paragraphs()
-    test_req42_lists_all_twelve_block_titles_nonempty()
+    test_area_pages_list_every_section_title_nonempty()
     test_req42_block_leads_are_populated()
     test_tile_unit_lines_agree_with_their_numbers()
     print(f"OK: {len(GET_ROUTES)} routes render on the populated fixture vault; "
-          f"no empty labels, no dangling leads, all 12 req42 block titles present")
+          f"no empty labels, no dangling leads, all 18 section titles present on the area pages")

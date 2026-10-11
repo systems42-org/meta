@@ -732,13 +732,14 @@ def load_adrs() -> list[dict]:
     return adrs
 
 
-# --- req42 schema (the 12 building blocks) ---------------------------------
+# --- Systems42 sections (ADR-0033) ------------------------------------------
 #
-# The umbrella methodical reference (_system/anchors/req42.md). Each block maps
-# to zero or more wiki folders; an "entry" is one page in those folders. Blocks
-# 09–11 are deliberately out of scope (project-management concerns). "href" is
-# where the block's "View all" link points: an existing rich view where one
-# exists (glossary/stakeholders/issues), otherwise a generic /req42/<slug> list.
+# The section catalog (catalog.py) is the single source: three areas
+# (Requirements, Architecture, Commons), eighteen sections R1-R6, A1-A6, C1-C6.
+# Each section maps to zero or more wiki folders; an "entry" is one page in
+# those folders. "href" is where the section's "View all" link points: an
+# existing rich view where one exists (glossary/stakeholders/issues), otherwise
+# a generic /req42/<slug> list.
 
 # Human-readable type label per wiki folder, for the "Type" column.
 FOLDER_LABELS = {
@@ -756,10 +757,6 @@ FOLDER_LABELS = {
     "issues": "Issue",
 }
 
-# Compatibility: the /req42/<slug> views and their templates use `block.num`;
-# the catalog calls that `id`. Alias once here (Task 6 rewrites the templates).
-for _s in catalog.SECTIONS:
-    _s.setdefault("num", _s["id"])
 REQ42_BY_SLUG = catalog.SECTION_BY_SLUG
 
 
@@ -769,37 +766,6 @@ def _block_pages(block: dict) -> list[Page]:
     for folder in block["folders"]:
         pages.extend(load_folder(folder))
     return sorted(pages, key=lambda p: p.id)
-
-
-def build_req42_blocks(sample: int = 5) -> list[dict]:
-    """Enrich each block with its entry count and a few sample entries —
-    shared by the index tile (counts) and the /req42 overview (samples).
-
-    Block 01 (Business Goals) gets a special `diagram` payload: the Vision
-    →Objectives tree replaces the sample list on the /req42 overview, and
-    `claim` carries the Vision tagline as a sub-headline."""
-    out = []
-    for b in catalog.SECTIONS:
-        entries = [
-            {"id": p.id, "title": p.title,
-             "type": FOLDER_LABELS.get(p.folder, p.folder),
-             "status": p.status, "relations": len(p.link_targets())}
-            for p in _block_pages(b)
-        ]
-        block = {**b, "count": len(entries),
-                 "entries": entries, "sample": entries[:sample]}
-        if b["id"] == "R1":
-            goals = load_goals()
-            block["diagram"] = _mermaid_goal_tree(goals["vision"], goals["objectives"])
-            block["claim"] = (str(goals["vision"].meta.get("tile_claim") or "").strip()
-                              if goals["vision"] else "")
-        if b["id"] == "R4":
-            # collapse 13+ entity pages into one row per model TYPE
-            type_rows = _supporting_model_entries()
-            block["sample"] = type_rows
-            block["entries"] = type_rows
-        out.append(block)
-    return out
 
 
 # --- context diagram (req42 block 03) --------------------------------------
@@ -2436,14 +2402,21 @@ def data_model_view():
                            needs_mermaid=True)
 
 
-@app.route("/req42")
-def req42_view():
-    """The req42 schema overview: every building block as a section, each with
-    its first few entries and a link to the full list. Block 01 carries the
-    Vision→Objectives diagram instead of a sample list (see build_req42_blocks)."""
-    blocks = build_req42_blocks(sample=5)
-    needs_mermaid = any(b.get("diagram") for b in blocks)
-    return render_template("req42.html", blocks=blocks, needs_mermaid=needs_mermaid)
+@app.route("/req42", defaults={"area_key": "requirements"})
+@app.route("/arc42", defaults={"area_key": "architecture"})
+@app.route("/commons", defaults={"area_key": "commons"})
+def area_view(area_key):
+    """One cabinet of the Systems42 sections diagram: its visible sections as
+    tiles (ADR-0033). Reachable by URL even when the area is hidden — hiding
+    removes tiles and links, never pages."""
+    area = catalog.AREA_BY_KEY.get(area_key) or abort(404)
+    # Hiding the area hides its sections from the home page; here only a
+    # section hidden on its own is dropped.
+    tiles = [build_section_tile(s) for s in catalog.sections_of(area_key)
+             if s["id"] not in dashboard_config()["hidden"]]
+    pages = [p for t in tiles for f in t["folders"] for p in load_folder(f)]
+    return render_template("area.html", area=area, tiles=tiles, count=len(pages),
+                           maturity=maturity(p.status for p in pages), needs_mermaid=False)
 
 
 @app.route("/req42/backlog")

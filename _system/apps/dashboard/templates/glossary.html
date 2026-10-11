@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% block title %}Glossary{% endblock %}
-{% block crumbs %}<nav class="crumbs"><a href="/">Overview</a> <span>/</span> Glossary</nav>{% endblock %}
+{% block crumbs %}<nav class="crumbs"><a href="/">Home</a> <span>/</span> {% if current_area %}<a href="{{ current_area.href }}">{{ current_area.label }}</a> <span>/</span> {% endif %}Glossary</nav>{% endblock %}
 {% from "_empty.html" import empty_state %}
 {% from "_maturity.html" import maturity_bar %}
 {% block content %}
