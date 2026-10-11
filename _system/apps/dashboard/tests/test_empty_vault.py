@@ -101,7 +101,7 @@ def test_vision_tile_is_an_empty_state_not_a_demo_placeholder():
     dashboard is a mock-up" and was the only empty tile with no next step.
     The whole-page CTA check above cannot see it: the other tiles satisfy it.
     """
-    body = app.app.test_client().get("/").get_data(as_text=True)
+    body = app.app.test_client().get("/req42").get_data(as_text=True)
     assert "badge-demo" not in body, "the Demo chip is back on the empty home page"
     assert "coming soon" not in body, "the 'coming soon' placeholder line is back"
     start = body.index("tile-r1")

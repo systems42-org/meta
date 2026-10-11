@@ -92,7 +92,7 @@ def test_adr_empty_state_does_not_suggest_ingest():
 def test_vision_without_objectives_has_a_hint():
     (_wiki / "goals" / "GOAL-001-vision.md").write_text(VISION, encoding="utf-8")
     try:
-        body = _client().get("/").get_data(as_text=True)
+        body = _client().get("/req42").get_data(as_text=True)
         assert "Every piece accounted for." in body
         assert "No objectives yet" in body
     finally:

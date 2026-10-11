@@ -10,6 +10,7 @@ Run from the dashboard dir:
     .venv/bin/python tests/test_home_layout.py
 """
 import os
+import re
 import sys
 import tempfile
 import time
@@ -27,6 +28,8 @@ for _f in WIKI_FOLDERS:
     (_wiki / _f).mkdir(parents=True)
 (_tmp / "adr").mkdir()
 (_tmp / "sources").mkdir()
+_cfg = _tmp / "dashboard.yaml"
+os.environ["DASHBOARD_CONFIG"] = str(_cfg)
 os.environ["WIKI_DIR"] = str(_wiki)
 os.environ["ADR_DIR"] = str(_tmp / "adr")
 os.environ["RAW_SOURCES_DIR"] = str(_tmp / "sources")
@@ -67,8 +70,8 @@ tags: [{type}]
 # {title}
 """
 
-ORDER = ["tile-r1", "tile-r3", "tile-r4", "tile-a1", "tile-c1", "tile-c2", "tile-c3",
-         "tile-c4", "tile-c5", "tile-c6"]
+ORDER = ["area-tile-requirements", "valley", "area-tile-architecture", "area-tile-commons"]
+NAV = ["Goals", "Stakeholders", "Backlog", "Quality", "Issues"]   # ADR-0032
 
 
 def _home():
@@ -76,55 +79,91 @@ def _home():
     return app.app.test_client().get("/").get_data(as_text=True)
 
 
-def test_tiles_follow_req42_reading_order():
+def test_home_shows_two_peaks_the_valley_and_commons_in_order():
+    if _cfg.exists():
+        _cfg.unlink()
     body = _home()
-    positions = [body.index(k) for k in ORDER]          # raises if a tile is missing
+    positions = [body.index(k) for k in ORDER]
     assert positions == sorted(positions), positions
-    assert "tile-req42" not in body and "tile-search" not in body
+    for old in ("tile-r1", "tile-c6", "tile-adrs", "tile-changes", "tile-issues", 'class="tiles"'):
+        assert old not in body, old
+    for sub in ("goals, needs, constraints", "structure, interfaces, decisions", "shared by both peaks"):
+        assert sub in body, sub
+
+
+def test_area_tiles_link_to_area_pages_and_list_sections():
+    body = _home()
+    assert 'href="/req42"' in body and 'href="/arc42"' in body and 'href="/commons"' in body
+    req = body[body.index("area-tile-requirements"):body.index("valley")]
+    assert "R1" in req and "R3" in req and "R4" in req and "R2" in req
+    com = body[body.index("area-tile-commons"):]
+    for sid in ("C1", "C2", "C3", "C4", "C5", "C6"):
+        assert sid in com, sid
+    arc = body[body.index("area-tile-architecture"):body.index("area-tile-commons")]
+    assert "Not captured yet" in arc
+
+
+def test_valley_carries_status_changes_issues_and_adr_link():
+    body = _home()
+    valley = body[body.index('class="valley"'):body.index("area-tile-architecture")]
+    assert 'class="vault-status"' in valley
+    assert "Latest changes" in valley and "Open issues" in valley
+    assert 'href="/adrs"' in valley
+
+
+def test_hidden_area_and_section_leave_home():
+    _cfg.write_text("hidden: [architecture, C6]\n", encoding="utf-8")
+    body = _home()
+    assert "area-tile-architecture" not in body
+    com = body[body.index("area-tile-commons"):]
+    assert "C6" not in com and "C5" in com
+    _cfg.unlink()
+
+
+def test_unknown_hide_entry_is_a_warning_not_an_error():
+    _cfg.write_text("hidden: [bogus]\n", encoding="utf-8")
+    body = _home()
+    assert 'class="config-warning"' in body and "bogus" in body
+    _cfg.unlink()
+    assert 'class="config-warning"' not in _home()
 
 
 def test_every_page_has_the_main_nav():
     c = app.app.test_client()
-    for route in ("/", "/glossary", "/issues", "/req42/backlog"):
+    for route in ("/", "/glossary", "/issues", "/req42/backlog", "/arc42"):
         body = c.get(route).get_data(as_text=True)
         assert 'class="mainnav"' in body, route
         assert 'id="nav-search"' in body, route
 
 
-NAV = ["Goals", "Stakeholders", "Backlog", "Quality", "Issues"]   # ADR-0032
-
-
 def test_nav_is_short_and_brand_is_not_duplicated_on_home():
-    import re
     c = app.app.test_client()
     home = c.get("/").get_data(as_text=True)
     sub = c.get("/issues").get_data(as_text=True)
     nav = re.search(r'<nav class="mainnav"[^>]*>(.*?)</nav>', home, re.S).group(1)
     assert re.findall(r">([^<]+)</a>", nav) == NAV, nav
-    # the hero carries mark and name on the home page; the topbar must not repeat them
     assert 'class="brand"' not in home and 'class="hero-mark"' in home
     assert 'class="brand"' in sub
-    # what left the nav stays reachable from the footer
-    for href in ('href="/req42"', 'href="/glossary"', 'href="/adrs"'):
+    for href in ('href="/req42"', 'href="/arc42"', 'href="/commons"', 'href="/glossary"', 'href="/adrs"'):
         assert href in home, href
-    # Cmd-K / Ctrl-K focuses search; "/" no longer does
     assert "e.key === \"k\"" in home and "e.key === \"/\"" not in home
 
 
-def test_quality_tile_counts_the_page():
+def test_changes_lists_a_backdated_page_with_relative_time():
     f = _wiki / "quality-requirements" / "QR-001-fast-checkout.md"
     f.write_text(QR, encoding="utf-8")
-    # backdate it: a file written this second renders as "just now", which
-    # would not exercise the relative-time branch the tile is there for
     os.utime(f, (time.time() - 600, time.time() - 600))
     try:
         body = _home()
-        q = body[body.index("tile-c1"):body.index("tile-c2")]
-        assert '<span class="num">1</span>' in q, q
-        # the "Latest changes" home tile is gone (Task 7 brings it back in
-        # the valley block); recent_changes() itself is covered below.
+        valley = body[body.index('class="valley"'):body.index("area-tile-architecture")]
+        assert "QR-001" in valley and "min ago" in valley
     finally:
         f.unlink()
+
+
+def _area(route):
+    app._PARSE_CACHE.clear()
+    return app.app.test_client().get(route).get_data(as_text=True)
 
 
 def test_recent_changes_shape():
@@ -157,7 +196,7 @@ def test_scope_tile_counts_interfaces_not_the_context_page():
                type="external-interface", title="Catalog service"),
     ]
     try:
-        body = _home()
+        body = _area("/commons")
         scope = body[body.index("tile-c3"):body.index("tile-c4")]
         assert '<span class="num">2</span>' in scope, scope
         assert "context described" in scope, scope
@@ -171,7 +210,7 @@ def test_supporting_model_rows_say_pages_not_links():
     `len(page.link_targets())` may ever be labelled a link."""
     f = _write("use-cases", "UC-001-borrow", id="UC-001", type="use-case", title="Borrow a book")
     try:
-        body = _home()
+        body = _area("/req42")
         tile = body[body.index("tile-r4"):body.index("tile-r5")]
         rows = tile[tile.index("<ul"):tile.index("</ul>")]   # the wrapper is a .tile-link
         assert "1 page<" in rows, rows
@@ -180,19 +219,16 @@ def test_supporting_model_rows_say_pages_not_links():
         f.unlink()
 
 
-def test_vault_status_strip():
-    body = _home()
-    assert 'class="vault-status"' in body
-    assert "open issue" in body           # "0 open issues" on the empty vault
-
-
 if __name__ == "__main__":
-    test_tiles_follow_req42_reading_order()
+    test_home_shows_two_peaks_the_valley_and_commons_in_order()
+    test_area_tiles_link_to_area_pages_and_list_sections()
+    test_valley_carries_status_changes_issues_and_adr_link()
+    test_hidden_area_and_section_leave_home()
+    test_unknown_hide_entry_is_a_warning_not_an_error()
     test_every_page_has_the_main_nav()
     test_nav_is_short_and_brand_is_not_duplicated_on_home()
-    test_quality_tile_counts_the_page()
+    test_changes_lists_a_backdated_page_with_relative_time()
     test_recent_changes_shape()
     test_scope_tile_counts_interfaces_not_the_context_page()
     test_supporting_model_rows_say_pages_not_links()
-    test_vault_status_strip()
     print("OK: home layout, navigation and latest changes")

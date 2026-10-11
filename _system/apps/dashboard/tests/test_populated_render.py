@@ -125,7 +125,7 @@ def test_tile_unit_lines_agree_with_their_numbers():
     shape that used to render as "2 Epics · 1 Features · 3 Stories". Units are
     lowercase nouns pluralised against their own count, so a count of 1 must
     never be followed by a plural."""
-    body = _bodies()["/"]
+    body = _bodies()["/req42"]
     units = re.findall(r'<span class="unit">(.*?)</span>', body, re.S)
     assert units, body[:400]
     joined = " | ".join(u.strip() for u in units)

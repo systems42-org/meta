@@ -1029,3 +1029,27 @@ html.etsu-disconnected {
 .eyebrow-req { color: var(--area-req); }
 .eyebrow-arc { color: var(--area-arc); }
 .eyebrow-org { color: var(--area-org); }
+
+/* Home: two peaks, the valley between them, Commons as the ground (ADR-0033) */
+.home-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1.2fr); gap: var(--space-4); }
+.area-tile { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line);
+  border-top-width: 3px; border-radius: var(--radius); padding: var(--space-4); color: inherit; text-decoration: none; }
+.area-tile:hover, .area-tile:focus-within { border-color: var(--accent); }
+.area-req { border-top-color: var(--area-req); }
+.area-arc { border-top-color: var(--area-arc); }
+.area-org { border-top-color: var(--area-org); }
+.area-tile-wide { grid-column: 1 / -1; border-top-width: 1px; position: relative; overflow: hidden; }
+.area-tile-wide::before, .area-tile-wide::after { content: ""; position: absolute; top: 0; height: 3px; width: 50%; }
+.area-tile-wide::before { left: 0; background: var(--area-req); }
+.area-tile-wide::after { right: 0; background: var(--area-arc); }
+.area-subtitle { margin: 0; color: var(--ink-soft); font-size: var(--step--1); }
+.area-sections { list-style: none; margin: var(--space-2) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); font-size: var(--step--1); }
+.area-section.is-out { color: var(--ink-dim); }
+.valley { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-4); background: var(--bg-soft); border: 1px solid var(--line); border-radius: var(--radius); }
+.valley .vault-status { margin: 0; }
+.valley-block { margin: 0; }
+.valley-h { font-size: var(--step-0); margin: 0 0 var(--space-1); }
+.valley-h a { color: inherit; text-decoration: none; }
+.valley-foot { margin: auto 0 0; font-size: var(--step--1); color: var(--ink-dim); }
+.config-warning { color: var(--warn); font-size: var(--step--1); margin: 0 0 var(--space-3); }
+@media (max-width: 900px) { .home-grid { grid-template-columns: 1fr; } .valley { order: 4; } .area-tile-wide { grid-column: auto; } }

@@ -476,6 +476,7 @@ def provenance(page: Page) -> list[dict]:
     return rows
 
 
+@_request_cached
 def open_issue_counts() -> dict[str, set[str]]:
     """folder -> ids of OPEN issues whose links (frontmatter `related:` or body
     wikilinks) resolve to a page in that folder. One issue's id can appear in
@@ -1689,14 +1690,51 @@ def build_section_tiles(area_key: str) -> list[dict]:
     return [build_section_tile(s) for s in visible_sections(area_key)]
 
 
+def build_area_tile(area: dict) -> dict:
+    """Home-page tile for one cabinet: count, maturity and open-issue flag
+    over its visible, captured sections, plus the section list as links."""
+    sections = visible_sections(area["key"])
+    folders = [f for s in sections for f in s["folders"]]
+    pages = [p for f in folders for p in load_folder(f)]
+    flags = open_issue_counts()
+    return {
+        "key": area["key"], "label": area["label"], "subtitle": area["subtitle"],
+        "href": area["href"], "colors": area["colors"],
+        "count": len(pages), "maturity": maturity(p.status for p in pages),
+        "open_issues": len(set().union(*(flags.get(f, set()) for f in folders if f != "issues"))),
+        "sections": [{"id": s["id"], "title": s["title"], "href": s["href"], "scope": s["scope"]}
+                     for s in sections],
+        "planned": bool(sections) and all(s["scope"] == "planned" for s in sections),
+    }
+
+
+def build_valley() -> dict:
+    """What the agent did: the vault's state, what moved last, what is open.
+    Sits between the two peaks on the home page (ADR-0033)."""
+    issues = load_folder("issues")
+    open_issues = sorted((i for i in issues if i.status not in CLOSED_STATUSES),
+                         key=lambda i: ({"blocker": 0, "major": 1, "minor": 2}
+                                        .get(str(i.meta.get("severity") or ""), 3), i.id))
+    cfg = dashboard_config()
+    return {
+        "status": vault_status(),
+        "changes": recent_changes(5),
+        "open_issues": [{"id": i.id, "title": i.title,
+                         "severity": str(i.meta.get("severity") or "")} for i in open_issues[:5]],
+        "open_total": len(open_issues),
+        "adr_count": len(load_adrs()),
+        "warnings": [f"Unknown entry in dashboard.yaml: {u}" for u in cfg["unknown"]],
+    }
+
+
 @app.route("/")
 def index():
-    """Interim home page (Task 5): every visible section's tile, area by area.
-    The three-area home replaces this."""
-    tiles = [t for a in visible_areas() for t in build_section_tiles(a["key"])]
+    """Home: Requirements and Architecture as two peaks, the valley between
+    them showing the agent's work, Commons as the ground both stand on."""
+    areas = {a["key"]: build_area_tile(a) for a in visible_areas()}
     join_url = public_url()
-    return render_template("index.html", tiles=tiles, status=vault_status(),
-                            join_url=join_url, join_qr=qr_svg(join_url))
+    return render_template("index.html", areas=areas, valley=build_valley(),
+                           join_url=join_url, join_qr=qr_svg(join_url))
 
 
 @app.route("/glossary")

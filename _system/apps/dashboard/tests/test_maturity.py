@@ -66,7 +66,7 @@ def test_bar_renders_on_home_tile_and_list_page():
     try:
         app._PARSE_CACHE.clear()
         c = app.app.test_client()
-        home = c.get("/").get_data(as_text=True)
+        home = c.get("/commons").get_data(as_text=True)
         tile = home[home.index("tile-c5"):home.index("tile-c6")]
         assert 'maturity-seg maturity-accepted" style="flex-basis: 50%"' in tile, tile
         assert "maturity-draft" in tile

@@ -166,7 +166,7 @@ def test_goals_page_renders_all_objectives_and_the_late_epic():
 
 def test_home_and_backlog_agree_with_the_vault():
     client = app.app.test_client()
-    home = client.get("/").get_data(as_text=True)
+    home = client.get("/req42").get_data(as_text=True)
     for gid in ALL_OBJECTIVES:
         assert gid in home, f"{gid} missing from the home Vision tile"
     backlog = client.get("/req42/backlog").get_data(as_text=True)
