@@ -67,8 +67,8 @@ tags: [{type}]
 # {title}
 """
 
-ORDER = ["tile-vision", "tile-stakeholders", "tile-scope", "tile-backlog", "tile-models",
-         "tile-quality", "tile-constraints", "tile-glossary", "tile-issues", "tile-adrs", "tile-changes"]
+ORDER = ["tile-r1", "tile-r3", "tile-r4", "tile-a1", "tile-c1", "tile-c2", "tile-c3",
+         "tile-c4", "tile-c5", "tile-c6"]
 
 
 def _home():
@@ -111,7 +111,7 @@ def test_nav_is_short_and_brand_is_not_duplicated_on_home():
     assert "e.key === \"k\"" in home and "e.key === \"/\"" not in home
 
 
-def test_quality_tile_counts_and_changes_tile_lists_the_page():
+def test_quality_tile_counts_the_page():
     f = _wiki / "quality-requirements" / "QR-001-fast-checkout.md"
     f.write_text(QR, encoding="utf-8")
     # backdate it: a file written this second renders as "just now", which
@@ -119,11 +119,10 @@ def test_quality_tile_counts_and_changes_tile_lists_the_page():
     os.utime(f, (time.time() - 600, time.time() - 600))
     try:
         body = _home()
-        q = body[body.index("tile-quality"):body.index("tile-constraints")]
+        q = body[body.index("tile-c1"):body.index("tile-c2")]
         assert '<span class="num">1</span>' in q, q
-        ch = body[body.index("tile-changes"):]
-        assert "QR-001" in ch and "Fast checkout" in ch, ch[:600]
-        assert "ago" in ch
+        # the "Latest changes" home tile is gone (Task 7 brings it back in
+        # the valley block); recent_changes() itself is covered below.
     finally:
         f.unlink()
 
@@ -159,7 +158,7 @@ def test_scope_tile_counts_interfaces_not_the_context_page():
     ]
     try:
         body = _home()
-        scope = body[body.index("tile-scope"):body.index("tile-backlog")]
+        scope = body[body.index("tile-c3"):body.index("tile-c4")]
         assert '<span class="num">2</span>' in scope, scope
         assert "context described" in scope, scope
     finally:
@@ -173,7 +172,7 @@ def test_supporting_model_rows_say_pages_not_links():
     f = _write("use-cases", "UC-001-borrow", id="UC-001", type="use-case", title="Borrow a book")
     try:
         body = _home()
-        tile = body[body.index("tile-models"):body.index("tile-quality")]
+        tile = body[body.index("tile-r4"):body.index("tile-r5")]
         rows = tile[tile.index("<ul"):tile.index("</ul>")]   # the wrapper is a .tile-link
         assert "1 page<" in rows, rows
         assert "link" not in rows, rows
@@ -191,7 +190,7 @@ if __name__ == "__main__":
     test_tiles_follow_req42_reading_order()
     test_every_page_has_the_main_nav()
     test_nav_is_short_and_brand_is_not_duplicated_on_home()
-    test_quality_tile_counts_and_changes_tile_lists_the_page()
+    test_quality_tile_counts_the_page()
     test_recent_changes_shape()
     test_scope_tile_counts_interfaces_not_the_context_page()
     test_supporting_model_rows_say_pages_not_links()

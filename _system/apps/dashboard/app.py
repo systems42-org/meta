@@ -1639,111 +1639,95 @@ def build_search_records() -> list[dict]:
 
 # --- views -----------------------------------------------------------------
 
+def _tile_rows_by_relations(pages):
+    return sorted(
+        ({"title": p.title, "id": p.id, "relations": len(p.link_targets())} for p in pages),
+        key=lambda r: (-r["relations"], r["id"]),
+    )
+
+
+def build_section_tile(section: dict) -> dict:
+    """The tile payload for one catalog section, keyed by section ID. Vision
+    (R1), Backlog (R3), Supporting Models (R4), Scope (C3), Domain Terms (C5)
+    and Issues (C6) keep their special bodies; everything else is a count plus
+    a relation-ranked preview."""
+    sid = section["id"]
+    base = {"key": sid.lower(), "id": sid, "label": section["title"],
+            "eyebrow": f"{sid} · {section['title']}", "href": section["href"],
+            "folders": section["folders"], "scope": section["scope"],
+            "colors": section["colors"], "note": section["note"],
+            "links": [], "rows": [], "active": section["scope"] == "in",
+            "sub": "", "sub_units": [], "unit": "page", "unit_many": None, "count": 0}
+    if section["scope"] != "in":
+        base["maturity"] = maturity([])
+        base["open_issues"] = 0
+        return base
+    pages = [p for f in section["folders"] for p in load_folder(f)]
+    t = {**base, "count": len(pages), "rows": _tile_rows_by_relations(pages)}
+    if sid == "R1":
+        t.update(build_vision_tile(load_goals(), title_index()))
+        t.update({"key": "r1", "id": "R1", "eyebrow": "R1 · Vision & Goals",
+                  "label": "Vision & Goals", "scope": "in", "colors": section["colors"]})
+    elif sid == "R3":
+        backlog = build_backlog()
+        t.update({"count": backlog["total_epics"], "unit": "epic",
+                  # counted nouns, not a pre-built string: the template runs
+                  # each through `plural`, so one feature reads "1 feature".
+                  "sub_units": [{"n": backlog["total_features"], "one": "feature", "many": None},
+                                {"n": backlog["total_stories"], "one": "story", "many": "stories"}],
+                  "epic_rows": [{"id": e["id"], "title": e["title"], "n_features": e["n_features"],
+                                 "n_stories": e["n_stories"]} for e in backlog["epics"]]})
+    elif sid == "R4":
+        # `relations` there is a page count per model type, not a link count
+        t.update({"unit": "model page",
+                  "rows": [{"title": m["title"], "pages": m["relations"]}
+                           for m in _supporting_model_entries()]})
+    elif sid == "C1":
+        t["unit"] = "scenario"
+    elif sid == "C2":
+        t["unit"] = "constraint"
+    elif sid == "C3":
+        # folders carries both (maturity and issue flags span the context page
+        # too), but the headline number is what the unit says: interfaces.
+        eifs = load_folder("external-interfaces")
+        t.update({"unit": "external interface", "count": len(eifs),
+                  "rows": _tile_rows_by_relations(eifs),
+                  "sub": "context described" if load_folder("context") else "no context page yet"})
+    elif sid == "C4":
+        t["unit"] = "persona"
+    elif sid == "C5":
+        t.update({"unit": "term", "href": None,
+                  "links": [{"label": "Table", "href": "/glossary"},
+                            {"label": "Term network", "href": "/graph/glossary"}]})
+    elif sid == "C6":
+        issues = pages
+        open_issues = [i for i in issues if i.status not in CLOSED_STATUSES]
+        t.update({"count": len(open_issues), "total": len(issues),
+                  # "open" is the adjective, not a noun: it never takes an -s
+                  "unit": "open", "unit_many": "open",
+                  "href": "/issues?filter=open" if open_issues else "/issues",
+                  "sub": f"{len(issues)} in total",
+                  "rows": [{"id": i.id, "title": i.title, "severity": str(i.meta.get("severity") or "")}
+                           for i in sorted(open_issues,
+                                           key=lambda i: ({"blocker": 0, "major": 1, "minor": 2}
+                                                          .get(str(i.meta.get("severity") or ""), 3), i.id))][:5]})
+    t["maturity"] = maturity(p.status for p in pages)
+    flags = open_issue_counts()
+    # union, not sum: an issue linking pages in two of this section's folders
+    # must count once, not twice.
+    t["open_issues"] = 0 if sid == "C6" else len(set().union(*(flags.get(f, set()) for f in section["folders"])))
+    return t
+
+
+def build_section_tiles(area_key: str) -> list[dict]:
+    return [build_section_tile(s) for s in visible_sections(area_key)]
+
+
 @app.route("/")
 def index():
-    """The home page: one tile per req42 building block, in the order the
-    framework reads them (01 Business Goals → 12 Risks), then the method
-    decisions and what changed last. The projector audience should be able to
-    walk the page top to bottom and get the whole requirements story."""
-    titles = title_index()
-    issues = load_folder("issues")
-    adrs = load_adrs()
-
-    def by_relations(pages):
-        return sorted(
-            ({"title": p.title, "id": p.id, "relations": len(p.link_targets())} for p in pages),
-            key=lambda r: (-r["relations"], r["id"]),
-        )
-
-    open_issues = [i for i in issues if i.status not in CLOSED_STATUSES]
-
-    vision_tile = build_vision_tile(load_goals(), titles)
-    backlog = build_backlog()
-    backlog_tile = {
-        "key": "backlog", "label": "Product Backlog", "href": "/req42/backlog",
-        "count": backlog["total_epics"], "unit": "epic",
-        # counted nouns, not a pre-built string: index.html runs each through
-        # the `plural` macro, so one feature reads "1 feature".
-        "sub_units": [{"n": backlog["total_features"], "one": "feature", "many": None},
-                      {"n": backlog["total_stories"], "one": "story", "many": "stories"}],
-        "active": True,
-        "epic_rows": [
-            {"id": e["id"], "title": e["title"],
-             "n_features": e["n_features"], "n_stories": e["n_stories"]}
-            for e in backlog["epics"]
-        ],
-    }
-
-    def plain(key, label, eyebrow, href, folders, unit, rows=None, links=None, sub="",
-              count=None, unit_many=None):
-        """The default tile: a count over one or more wiki folders plus a
-        relation-ranked preview list. Tiles that need a different body (vision,
-        backlog, issues, ADRs, latest changes) are spelled out below.
-        `count` overrides the page total where the headline number is narrower
-        than `folders` (Scope counts interfaces, not its context page).
-        `unit` is the *singular* noun — the template pluralises it against
-        `count`; pass `unit_many` where adding an -s is wrong."""
-        pages = [p for f in folders for p in load_folder(f)]
-        return {"key": key, "label": label, "eyebrow": eyebrow, "href": href, "folders": folders,
-                "count": len(pages) if count is None else count,
-                "unit": unit, "unit_many": unit_many, "sub": sub, "active": True,
-                "rows": rows if rows is not None else by_relations(pages), "links": links or []}
-
-    context = load_folder("context")
-    eifs = load_folder("external-interfaces")
-    tiles = [
-        vision_tile,
-        plain("stakeholders", "Stakeholders", "02 · Stakeholders", "/stakeholders",
-              ["stakeholders"], "persona"),
-        # folders carries both (Scope's maturity and issue flags span the context
-        # page too), but the headline number is what the unit says: interfaces.
-        plain("scope", "Scope", "03 · Scope", "/req42/scope", ["context", "external-interfaces"],
-              "external interface", rows=by_relations(eifs), count=len(eifs),
-              sub=("context described" if context else "no context page yet")),
-        {**backlog_tile, "eyebrow": "04 · Product Backlog", "folders": ["functional-requirements"]},
-        plain("models", "Supporting models", "05 · Supporting Models", "/req42/models",
-              ["use-cases", "activity-models", "data-models"], "model page",
-              # `relations` there is a page count per model type, not a link
-              # count — carried under its own key so the row says "pages".
-              rows=[{"title": m["title"], "pages": m["relations"]}
-                    for m in _supporting_model_entries()]),
-        plain("quality", "Quality requirements", "06 · Quality Requirements", "/req42/quality",
-              ["quality-requirements"], "scenario"),
-        plain("constraints", "Constraints", "07 · Constraints", "/req42/constraints",
-              ["constraints"], "constraint"),
-        plain("glossary", "Glossary", "08 · Domain Terminology", None, ["glossary"], "term",
-              links=[{"label": "Table", "href": "/glossary"},
-                     {"label": "Term network", "href": "/graph/glossary"}]),
-        {"key": "issues", "label": "Issues", "eyebrow": "12 · Risks & Assumptions",
-         "href": "/issues?filter=open" if open_issues else "/issues",
-         "folders": ["issues"], "count": len(open_issues), "total": len(issues),
-         # "open" is the adjective, not a noun: it never takes an -s
-         "unit": "open", "unit_many": "open", "active": True,
-         "sub": f"{len(issues)} in total",
-         "rows": [{"id": i.id, "title": i.title, "severity": str(i.meta.get("severity") or "")}
-                  for i in sorted(open_issues,
-                                  key=lambda i: ({"blocker": 0, "major": 1, "minor": 2}
-                                                 .get(str(i.meta.get("severity") or ""), 3), i.id))][:5]},
-        {"key": "adrs", "label": "Architecture decisions", "eyebrow": "ADR · method decisions",
-         "href": "/adrs", "folders": [], "count": len(adrs), "unit": "decision", "active": True,
-         "rows": [{"id": a["id"], "title": a["title"], "status": a["status"]} for a in adrs]},
-        {"key": "changes", "label": "Latest changes", "eyebrow": "Recently modified", "href": None,
-         "folders": [], "active": True, "rows": recent_changes(5)},
-    ]
-    flags = open_issue_counts()
-    for t in tiles:
-        if t["key"] == "changes":
-            continue
-        if t["key"] == "adrs":
-            t["maturity"] = maturity([a["status"] for a in adrs])
-        else:
-            t["maturity"] = maturity(
-                p.status for f in t["folders"] for p in load_folder(f))
-        if t["key"] not in ("issues", "changes"):
-            # union, not sum: an issue linking pages in two of this tile's
-            # folders (e.g. Scope's context + external-interfaces) must count
-            # once, not twice.
-            t["open_issues"] = len(set().union(*(flags.get(f, set()) for f in t.get("folders", []))))
+    """Interim home page (Task 5): every visible section's tile, area by area.
+    The three-area home replaces this."""
+    tiles = [t for a in visible_areas() for t in build_section_tiles(a["key"])]
     join_url = public_url()
     return render_template("index.html", tiles=tiles, status=vault_status(),
                             join_url=join_url, join_qr=qr_svg(join_url))

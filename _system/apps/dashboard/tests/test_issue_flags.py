@@ -144,9 +144,9 @@ def test_open_issue_counts_by_folder():
 
 def test_tile_flag_and_plural():
     body = app.app.test_client().get("/").get_data(as_text=True)
-    g = body[body.index("tile-glossary"):body.index("tile-issues")]
+    g = body[body.index("tile-c5"):body.index("tile-c6")]
     assert 'class="tile-flag"' in g and "1 open issue<" in g, g
-    s = body[body.index("tile-stakeholders"):body.index("tile-scope")]
+    s = body[body.index("tile-c4"):body.index("tile-c5")]
     assert "tile-flag" not in s
 
 
@@ -185,7 +185,7 @@ def test_scope_tile_counts_one_issue_once():
     try:
         app._PARSE_CACHE.clear()
         body = app.app.test_client().get("/").get_data(as_text=True)
-        scope = body[body.index("tile-scope"):body.index("tile-backlog")]
+        scope = body[body.index("tile-c3"):body.index("tile-c4")]
         assert "1 open issue" in scope, scope
         assert "2 open issue" not in scope, scope
     finally:

@@ -103,7 +103,7 @@ def test_vision_tile_is_an_empty_state_not_a_demo_placeholder():
     body = app.app.test_client().get("/").get_data(as_text=True)
     assert "badge-demo" not in body, "the Demo chip is back on the empty home page"
     assert "coming soon" not in body, "the 'coming soon' placeholder line is back"
-    start = body.index("tile-vision")
+    start = body.index("tile-r1")
     tile = body[start:start + 900]
     assert "empty-state" in tile, "the empty Vision tile has no empty state"
     assert "bootstrap" in tile, "the empty Vision tile offers no next step"

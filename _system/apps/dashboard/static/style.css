@@ -1043,3 +1043,10 @@ html.etsu-disconnected {
 }
 .empty-state code { font-size: .95em; }
 .empty-state-tight { margin: .2rem 0 .4rem; }
+
+/* section tiles (catalog-driven) */
+.tile-note { color: var(--ink-dim); font-size: var(--step--1); margin: 0; }
+.tile.is-out { opacity: .72; }
+.eyebrow-req { color: var(--area-req); }
+.eyebrow-arc { color: var(--area-arc); }
+.eyebrow-org { color: var(--area-org); }
