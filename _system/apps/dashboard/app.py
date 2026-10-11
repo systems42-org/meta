@@ -41,6 +41,89 @@ app = Flask(__name__)
 DISPLAY_TZ = os.environ.get("TZ") or ""
 
 
+# Dashboard settings — the ONE file the dashboard writes (ADR-0033). A hide
+# list of area keys / section IDs; everything is visible by default. Read per
+# call like wiki.yaml (the Configure dialog and hand edits both land on the
+# next request); written in place because under Docker it is a bind-mounted
+# single file, and a temp-and-rename would swap the inode out from under the
+# mount.
+_env_dash = os.environ.get("DASHBOARD_CONFIG")
+DASHBOARD_CONFIG_PATH = (Path(_env_dash) if _env_dash
+                         else Path(__file__).resolve().parents[2] / "dashboard.yaml")
+
+_DASHBOARD_CONFIG_HEADER = """\
+# Dashboard settings — written by the dashboard's Configure dialog (facilitator
+# only); hand-editable too. Everything is visible unless listed here.
+# `hidden` takes area keys (requirements | architecture | commons) and/or
+# section IDs (R1-R6, A1-A6, C1-C6) from the Systems42 sections diagram.
+"""
+
+_VALID_HIDE_KEYS = [a["key"] for a in catalog.AREAS] + [s["id"] for s in catalog.SECTIONS]
+
+
+def _normalise_hide_entry(raw) -> str | None:
+    """'c6' → 'C6', ' Architecture ' → 'architecture'; None if not in the catalog."""
+    s = str(raw or "").strip()
+    if not s:
+        return None
+    if s.lower() in catalog.AREA_BY_KEY:
+        return s.lower()
+    if s.upper() in catalog.SECTION_BY_ID:
+        return s.upper()
+    return None
+
+
+def _validate_hidden(entries) -> tuple[list[str], list[str]]:
+    """Split raw entries into (valid in catalog order, unknown as given)."""
+    valid, unknown = set(), []
+    for raw in entries if isinstance(entries, list) else []:
+        key = _normalise_hide_entry(raw)
+        if key:
+            valid.add(key)
+        else:
+            unknown.append(str(raw))
+    return [k for k in _VALID_HIDE_KEYS if k in valid], unknown
+
+
+def dashboard_config() -> dict:
+    """`hidden`: valid area keys / section IDs, deduped, in catalog order.
+    `unknown`: entries that match nothing — reported on the home page, never
+    an error. A missing, empty or malformed file hides nothing."""
+    try:
+        data = yaml.safe_load(DASHBOARD_CONFIG_PATH.read_text(encoding="utf-8")) or {}
+    except (OSError, yaml.YAMLError):
+        data = {}
+    if not isinstance(data, dict):
+        data = {}
+    hidden, unknown = _validate_hidden(data.get("hidden"))
+    return {"hidden": hidden, "unknown": unknown}
+
+
+def is_hidden(key_or_id: str) -> bool:
+    hidden = set(dashboard_config()["hidden"])
+    if key_or_id in hidden:
+        return True
+    s = catalog.SECTION_BY_ID.get(key_or_id)
+    return bool(s and s["area"] in hidden)
+
+
+def visible_areas() -> list[dict]:
+    return [a for a in catalog.AREAS if not is_hidden(a["key"])]
+
+
+def visible_sections(area_key: str) -> list[dict]:
+    return [s for s in catalog.sections_of(area_key) if not is_hidden(s["id"])]
+
+
+def write_dashboard_config(hidden: list[str]) -> None:
+    """Rewrite the settings file in place (see the note above)."""
+    valid, _ = _validate_hidden(list(hidden))
+    body = _DASHBOARD_CONFIG_HEADER + yaml.safe_dump(
+        {"hidden": valid}, default_flow_style=None, sort_keys=False)
+    with open(DASHBOARD_CONFIG_PATH, "w", encoding="utf-8") as fh:
+        fh.write(body)
+
+
 @app.context_processor
 def inject_refresh_time():
     """Every render carries the moment its data was (re)parsed — pages parse the
@@ -2850,6 +2933,46 @@ def reload_caches():
     if app.jinja_env.cache is not None:
         app.jinja_env.cache.clear()
     return {"ok": True}
+
+
+@app.route("/settings", methods=["GET"])
+def settings_get():
+    """The Configure dialog's data: the catalog grouped by area plus the
+    current hide list. Open to every viewer (it is the same information the
+    home page shows); saving is facilitator-only (POST below)."""
+    cfg = dashboard_config()
+    return {
+        "areas": [{"key": a["key"], "label": a["label"],
+                   "sections": [{"id": s["id"], "title": s["title"]}
+                                for s in catalog.sections_of(a["key"])]}
+                  for a in catalog.AREAS],
+        "hidden": cfg["hidden"],
+    }
+
+
+@app.route("/settings", methods=["POST"])
+def settings_post():
+    """Facilitator-only: replace the hide list and rewrite dashboard.yaml.
+    Same self-asserted client_id check as /disconnect-all — the facilitator is
+    whoever connected first and is still here. Unknown IDs are a 400 and
+    nothing is written; the dialog only ever sends catalog IDs, so a 400 here
+    means a stale page or a hand-crafted request."""
+    cid = _client_id(request)
+    with _lifecycle_lock:
+        if cid != _facilitator_client_id():
+            abort(403)
+    try:
+        data = request.get_json(silent=True, force=True) or {}
+    except Exception:
+        data = {}
+    valid, unknown = _validate_hidden(data.get("hidden"))
+    if unknown or not isinstance(data.get("hidden"), list):
+        return {"error": "unknown", "unknown": unknown}, 400
+    write_dashboard_config(valid)
+    _PARSE_CACHE.clear()
+    if app.jinja_env.cache is not None:
+        app.jinja_env.cache.clear()
+    return {"ok": True, "hidden": valid}
 
 
 # --- Facilitator-only controls -------------------------------------------
