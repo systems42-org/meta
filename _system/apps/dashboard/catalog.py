@@ -4,8 +4,8 @@ for every label, folder, route and colour the dashboard needs to lay out the
 home page, the area pages, breadcrumbs and the area colour bar — replacing the
 former REQ42_BLOCKS list and the tile list that used to restate it (ADR-0033).
 
-Colours mean *place*, never action: "req" blue = requirements (problem
-space), "arc" green = architecture (solution space), "org" red = organisation
+Colours mean *place*, never action: "req" green = requirements (req42's colour,
+problem space), "arc" blue = architecture (arc42's colour, solution space), "org" red = organisation
 and project. A section drawn with a blend in the diagram lists two colours.
 
 `scope`: "in" = captured in wiki folders · "out" = deliberately not captured

@@ -22,15 +22,16 @@
     groups.innerHTML = "";
     data.areas.forEach(function (a) {
       var fs = document.createElement("fieldset");
-      fs.className = "settings-group";
+      fs.className = "settings-group settings-group-" + (a.key === "commons" ? "commons" : a.colors[0]);
       var lg = document.createElement("label");
-      lg.className = "settings-area";
+      lg.className = "settings-area settings-area-" + (a.key === "commons" ? "commons" : a.colors[0]);
       lg.innerHTML = '<input type="checkbox" name="area" value="' + a.key + '"' + (hidden[a.key] ? "" : " checked") + "> <strong>" + a.label + "</strong>";
       fs.appendChild(lg);
       a.sections.forEach(function (s) {
         var l = document.createElement("label");
-        l.className = "settings-section";
-        l.innerHTML = '<input type="checkbox" name="section" value="' + s.id + '"' + (hidden[s.id] ? "" : " checked") + "> <code>" + s.id + "</code> " + s.title;
+        l.className = "settings-section settings-section-" + s.colors[0] + (s.scope === "in" ? "" : " is-out");
+        var chip = s.colors.map(function (c) { return "settings-id-" + c; }).join(" ");
+        l.innerHTML = '<input type="checkbox" name="section" value="' + s.id + '"' + (hidden[s.id] ? "" : " checked") + '> <code class="settings-id ' + chip + '">' + s.id + "</code> <span>" + s.title + "</span>";
         fs.appendChild(l);
       });
       groups.appendChild(fs);

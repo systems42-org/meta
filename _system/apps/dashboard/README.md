@@ -59,7 +59,7 @@ ownership (ADR-0032, ADR-0033): Stakeholders, Quality and Issues sit on top
 although they belong to Commons. Breadcrumbs under the bar read
 `Home › Area › …`, with the area level for pages that belong to an area.
 
-A 3 px bar under the topbar carries the area colour (blue Requirements, green
+A 3 px bar under the topbar carries the area colour (green Requirements, blue
 Architecture, red organisation) on pages of an area; home, ADRs, help and
 search have none. The ≡ menu holds Configure · Theme · Who's here · Help ·
 Reload · Disconnect all. The footer is text and links only: "Live view ·

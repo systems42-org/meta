@@ -32,7 +32,7 @@ footer had accumulated four controls.
 5. **Hamburger menu** (Configure · Theme · Who's here · Help · Reload ·
    Disconnect all) replaces the footer buttons; footer reads "wiki dashboard"
    and "wiki read-only". A `/help` page explains the dashboard and the model.
-6. **Area colours** (blue req, green arc, red org) mean place, not action:
+6. **Area colours** (green req — req42's colour, blue arc — arc42's colour, red org) mean place, not action:
    tile eyebrows and top hairlines, area heading band, a 3 px bar under the
    topbar. Shared sections use two solid halves, never a gradient.
 

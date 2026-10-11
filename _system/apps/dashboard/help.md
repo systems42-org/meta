@@ -13,8 +13,10 @@ sections as tiles; a tile opens the section's list; a list opens the page.
 **Maturity** bar (draft → review → accepted → deprecated) and, where open
 issues point at pages of that section, a flag with their number.
 
-**Colours mean place, not action.** Blue is requirements (problem space),
-green is architecture (solution space), red is organisation and project. A
+**Colours mean place, not action.** Green is requirements (req42's colour,
+problem space), blue is architecture (arc42's colour, solution space), red is
+organisation and project. The sections diagram below predates this choice and
+still draws requirements in blue and architecture in green. A
 section shared by two areas shows two colours. The thin bar under the top
 row tells you which area you are in.
 

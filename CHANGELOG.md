@@ -44,7 +44,7 @@ Unreleased changes sit at the top until the next Starter Kit release.
 - Dashboard: the hamburger menu (Configure, Theme, Who's here, Help, Reload,
   Disconnect all) replaces the footer buttons; new `/help` page explains the
   dashboard and the sections model. (ADR-0033)
-- Dashboard: area colours (blue Requirements, green Architecture, red
+- Dashboard: area colours (green Requirements, blue Architecture, red
   organisation) on tile eyebrows, area headings and a thin bar under the topbar.
   (ADR-0033)
 - Dashboard: the Systems42 mark replaces the placeholder eye artwork in the

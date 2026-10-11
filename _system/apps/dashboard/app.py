@@ -2968,8 +2968,9 @@ def settings_get():
     home page shows); saving is facilitator-only (POST below)."""
     cfg = dashboard_config()
     return {
-        "areas": [{"key": a["key"], "label": a["label"],
-                   "sections": [{"id": s["id"], "title": s["title"]}
+        "areas": [{"key": a["key"], "label": a["label"], "colors": a["colors"],
+                   "sections": [{"id": s["id"], "title": s["title"], "colors": s["colors"],
+                                 "scope": s["scope"]}
                                 for s in catalog.sections_of(a["key"])]}
                   for a in catalog.AREAS],
         "hidden": cfg["hidden"],

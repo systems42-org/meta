@@ -60,9 +60,9 @@
   --layer-eif-ink: #b39ad6;
   --layer-goal-ink: #e0c068;
   --layer-rest-ink: #aab4c9;
-  /* area colours (ADR-0033): place, not action — req blue, arc green, org red */
-  --area-req: #7fb3f0;
-  --area-arc: #7fd4a0;
+  /* area colours (ADR-0033): place, not action — req green (req42), arc blue (arc42), org red */
+  --area-req: #7fd4a0;
+  --area-arc: #7fb3f0;
   --area-org: #f09a9a;
 }
 :root[data-theme="light"] {
@@ -106,8 +106,8 @@
   --layer-eif-ink: #59418c;
   --layer-goal-ink: #7a6014;
   --layer-rest-ink: #4d5a72;
-  --area-req: #1d5fb0;
-  --area-arc: #1f7a46;
+  --area-req: #1f7a46;
+  --area-arc: #1d5fb0;
   --area-org: #b03a3a;
 }
 * { box-sizing: border-box; }
@@ -180,6 +180,33 @@ h2 { letter-spacing: -.01em; }
 .settings-section { display: block; padding-left: var(--space-4); font-size: var(--step--1); }
 .settings-note { color: var(--warn); font-size: var(--step--1); }
 .settings-actions { display: flex; justify-content: flex-end; gap: var(--space-2); margin-top: var(--space-3); }
+/* Configure dialog colour: each cabinet carries its area colour (left rule,
+   heading, checkbox accent); each section row carries its own section colour
+   on the ID chip, so the dialog reads like the sections diagram. */
+.settings-group { border-left-width: 4px; }
+.settings-group-req { border-left-color: var(--area-req); }
+.settings-group-arc { border-left-color: var(--area-arc); }
+.settings-group-commons { border-left-color: var(--area-req); border-image: none; position: relative; }
+.settings-group-commons::before { content: ""; position: absolute; left: -4px; top: 50%; bottom: -1px; width: 4px;
+  background: var(--area-arc); border-radius: 0 0 0 var(--radius); }
+.settings-area strong { font-size: var(--step-0); }
+.settings-area-req strong, .settings-area-req input { color: var(--area-req); accent-color: var(--area-req); }
+.settings-area-arc strong, .settings-area-arc input { color: var(--area-arc); accent-color: var(--area-arc); }
+.settings-area-commons strong { color: var(--ink); }
+.settings-area-commons input { accent-color: var(--accent); }
+.settings-section { display: flex; align-items: center; gap: var(--space-2); padding: 2px 0 2px var(--space-4); }
+.settings-id { font: 600 .72rem/1.5 var(--font-mono); letter-spacing: .04em; padding: 0 .4em; border-radius: 4px;
+  color: var(--on-plate); background: var(--ink-soft); }
+.settings-id-req { background: var(--area-req); }
+.settings-id-arc { background: var(--area-arc); }
+.settings-id-org { background: var(--area-org); }
+.settings-id-req.settings-id-arc { background: var(--area-req); box-shadow: inset -0.9em 0 0 var(--area-arc); }
+.settings-id-org.settings-id-arc { background: var(--area-org); box-shadow: inset -0.9em 0 0 var(--area-arc); }
+.settings-section input { accent-color: var(--accent); }
+.settings-section-req input { accent-color: var(--area-req); }
+.settings-section-arc input { accent-color: var(--area-arc); }
+.settings-section-org input { accent-color: var(--area-org); }
+.settings-section.is-out { color: var(--ink-dim); }
 .btn { padding: var(--space-1) var(--space-3); border: 1px solid var(--line); border-radius: 6px; background: var(--card-2);
   color: var(--ink); font: inherit; cursor: pointer; }
 .btn-primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
