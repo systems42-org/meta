@@ -54,7 +54,8 @@ Unreleased changes sit at the top until the next Starter Kit release.
   already shows mark and name. (ADR-0032)
 - Dashboard: the nav drops from nine entries to five — Goals · Stakeholders ·
   Backlog · Quality · Issues. Scope, Glossary, ADRs and the req42 reading-order
-  page stay on the home tiles and gain a footer link row. (ADR-0032)
+  page stay on the home tiles and gain a footer link row. (ADR-0032;
+  superseded by ADR-0033)
 - Dashboard: ⌘K (Ctrl K on Windows/Linux) focuses search; `/` no longer does.
   (ADR-0032)
 - `docs/GETTING-STARTED.md`: "Starting over" now describes spawning a fresh

@@ -48,7 +48,7 @@ anything unclear. Watch it happen live in Obsidian's file list and graph view.
 ### 3. Review what it built
 Open `_system/index.md` for the catalog, or use the **graph view** to see how everything
 connects. Follow the links. If something's off, just tell the agent. Prefer a browser
-to Obsidian? Run `./dashboard.sh` for a live, read-only view of the same wiki —
+to Obsidian? Run `./dashboard.sh` for a live, read-only view of the wiki —
 handy for a quick check or for showing someone else without installing anything.
 (That path needs Docker; `./dashboard.sh local` runs the same dashboard directly
 with Python on `http://localhost:8000` instead.) In the dashboard, <kbd>⌘K</kbd>

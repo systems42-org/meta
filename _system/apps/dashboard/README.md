@@ -1,8 +1,9 @@
 # Requirements-Wiki Dashboard
 
-A read-only dashboard over the `wiki/` layer (plus the ADRs in `_system/adr/`).
-It parses the markdown pages live on each request — nothing is ever written
-back — and renders them as tiles.
+A dashboard over the `wiki/` layer (plus the ADRs in `_system/adr/`), read-only
+as far as the wiki goes. It parses the markdown pages live on each request —
+nothing in the wiki is ever written back; the one file it writes is its own
+settings file (see Configure) — and renders them as tiles.
 
 ## Run
 
@@ -22,6 +23,7 @@ start: it builds a `.venv/` here on first run (~20 s) and serves the same app.
 
 The `wiki/` folder is bind-mounted read-only at `/wiki`, so the dashboard always
 reflects the current state of the vault; just refresh the browser after editing.
+(The only read-write mount is the dashboard's own settings file; see Configure.)
 Every page footer shows the data-refresh timestamp (page load time, `%Y-%m-%d`,
 in `TZ` if set, else the host's local zone).
 
@@ -147,7 +149,8 @@ hand-editable, an unknown entry is a warning rather than an error, and a
 missing file hides nothing. It is the only file the dashboard writes, rewritten
 in place through a read-write bind mount of that one file; `dashboard.sh` and
 `make new` create it, `make sync` leaves it alone. Hidden sections keep their
-routes and search hits. `wiki.yaml` stays project identity only.
+routes and search hits. `POST /settings` rejects unknown IDs with 400 and
+writes nothing. `wiki.yaml` stays project identity only.
 
 ## Help
 
@@ -211,8 +214,9 @@ _system/apps/dashboard/
   static/vendor/     vendored mermaid + cytoscape + fonts (offline, no CDN)
   tests/             plain-assert test scripts (no pytest) + a fixture vault
   Dockerfile         python:3.12-slim + gunicorn
-  compose.yaml       service def, mounts ${WIKI_DIR}:/wiki:ro, ${ADR_DIR}:/adr:ro, and the one read-write settings mount ${DASHBOARD_CONFIG}:/config/dashboard.yaml
-                     and ${SOURCES_DIR}:/sources:ro
+  compose.yaml       service def, mounts ${WIKI_DIR}:/wiki:ro, ${ADR_DIR}:/adr:ro,
+                     ${SOURCES_DIR}:/sources:ro, and the one read-write settings
+                     mount ${DASHBOARD_CONFIG}:/config/dashboard.yaml
 ```
 
 ## Tests
