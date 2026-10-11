@@ -87,6 +87,12 @@ greppable: `grep '^## \[' _system/log.md | tail -5`.
 - Raised ISS-017 at the human's request, after the PR #2 merge showed that two branches numbering from 001 collide without Git noticing.
 - Number chosen above every referenced ISS ID: ADRs inherited from an earlier project still cite ISS-009 to ISS-016 (pages absent), so the new ISS-009 from the PR #2 renumbering now shares its number with `ISS-009-worklist-stub-strategy`. Recorded in ISS-017, not fixed.
 
+## [2026-10-09] issue | Several ADRs are requirements or conventions in disguise
+- Raised ISS-018 at the human's request, based on two independent ADR audits (whole-repo code review + dedicated strict ADR audit) that converged on the same six verdicts.
+- The six: ADR-0005 (policy rule: English), ADR-0010 (`aliases:` field), ADR-0015 (naming convention), ADR-0017 (`lane:` field), ADR-0029/0030 (loop renames).
+- Root cause recorded: ADR-0001's "every structural decision" and CLAUDE.md's "never invent fields without an ADR" route non-architectural change through the ADR gate; no lighter changelog channel exists.
+- Recommendation to the human (decision pending): harden ADR-0001 with the three-part test (cross-cutting, expensive to reverse, alternatives weighed) and introduce a schema changelog for field/naming/rename records.
+
 ## [2026-10-10] schema | Commit policy by status
 - Added a "Commit policy" section to CLAUDE.md: drafts and Issues go straight to `main`; promotions to `accepted`/`deprecated` and schema changes (`CLAUDE.md`, `_templates/`, `_system/`) go via PR; edits to `accepted` pages drop back to `review` or take a PR.
 - No ADR: fails ISS-018's reversibility test (one-line policy, trivially reversed), so it lives in the schema layer. Rationale for the PR description.
