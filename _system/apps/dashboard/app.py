@@ -196,6 +196,19 @@ def inject_identity():
     return wiki_config()
 
 
+@app.context_processor
+def inject_area():
+    """The area the current page belongs to (None on home, ADRs, help…), for
+    the breadcrumb's area level and the colour bar. A hidden area yields None
+    so its bar disappears while its pages stay reachable by URL."""
+    if not has_request_context():
+        return {"current_area": None}
+    area = catalog.area_for_path(request.path)
+    if area and is_hidden(area["key"]):
+        area = None
+    return {"current_area": area}
+
+
 def static_url(filename: str) -> str:
     """`url_for('static', ...)` with the file's own mtime as a cache buster.
 

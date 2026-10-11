@@ -61,6 +61,10 @@
   --layer-eif-ink: #b39ad6;
   --layer-goal-ink: #e0c068;
   --layer-rest-ink: #aab4c9;
+  /* area colours (ADR-0033): place, not action — req blue, arc green, org red */
+  --area-req: #7fb3f0;
+  --area-arc: #7fd4a0;
+  --area-org: #f09a9a;
 }
 :root[data-theme="light"] {
   --font-text: "Bricolage Grotesque", "Segoe UI", Helvetica, Arial, sans-serif;
@@ -107,6 +111,9 @@
   --layer-eif-ink: #59418c;
   --layer-goal-ink: #7a6014;
   --layer-rest-ink: #4d5a72;
+  --area-req: #1d5fb0;
+  --area-arc: #1f7a46;
+  --area-org: #b03a3a;
 }
 * { box-sizing: border-box; }
 body {
@@ -161,6 +168,19 @@ h2 { letter-spacing: -.01em; }
 .crumbs { color: var(--ink-soft); font-size: .92rem; }
 .crumbs a { color: var(--accent); text-decoration: none; }
 .crumbs span { color: var(--ink-dim); margin: 0 var(--space-1); }
+
+/* Area colour bar (ADR-0033): a 3px line under the topbar on area and section
+   pages saying which cabinet you are in. Two-colour for shared cabinets —
+   two solid halves, not a gradient (ADR-0025). */
+.area-bar { height: 3px; background: var(--line); }
+.area-bar-req { background: var(--area-req); }
+.area-bar-arc { background: var(--area-arc); }
+.area-bar-org { background: var(--area-org); }
+.area-bar-2 { display: flex; background: none; }
+.area-bar-2::before, .area-bar-2::after { content: ""; flex: 1; }
+.area-bar-2.area-bar-req::before { background: var(--area-req); }
+.area-bar-2.area-bar-arc::after { background: var(--area-arc); }
+.area-bar-2.area-bar-org::before { background: var(--area-org); }
 
 /* This tab's own name — "Welcome, Yoda" for the facilitator, "You are
    <nickname>" for everyone else (see /who). Last item in the topbar on

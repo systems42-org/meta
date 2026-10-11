@@ -90,10 +90,36 @@ def test_every_token_exists_in_both_themes():
     assert light <= dark, f"only in light theme: {sorted(light - dark)}"
 
 
+def _hex(token, block):
+    m = re.search(re.escape(token) + r":\s*(#[0-9a-fA-F]{6})", block)
+    assert m, f"{token} missing or not a 6-digit hex"
+    return m.group(1)
+
+
+def _lum(h):
+    r, g, b = [int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+    f = lambda c: c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4  # noqa: E731
+    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b)
+
+
+def _contrast(a, b):
+    la, lb = _lum(a), _lum(b)
+    return (max(la, lb) + 0.05) / (min(la, lb) + 0.05)
+
+
+def test_area_tokens_exist_and_pass_aa_on_cards():
+    for theme_block in (_block(":root"), _block(':root[data-theme="light"]')):
+        card = _hex("--card", theme_block)
+        for tok in ("--area-req", "--area-arc", "--area-org"):
+            ratio = _contrast(_hex(tok, theme_block), card)
+            assert ratio >= 4.5, f"{tok} on --card is {ratio:.2f}:1"
+
+
 if __name__ == "__main__":
     test_fonts_are_vendored()
     test_no_gradients_or_glow()
     test_no_emoji_in_ui()
+    test_area_tokens_exist_and_pass_aa_on_cards()
     test_every_token_exists_in_both_themes()
     test_every_template_class_has_a_rule_or_a_reason()
     print("OK: design tokens")

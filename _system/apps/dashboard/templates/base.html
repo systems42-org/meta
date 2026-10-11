@@ -46,6 +46,9 @@
       <span id="my-nickname-label">You are</span> <strong id="my-nickname-text"></strong>
     </span>
   </header>
+  {% if current_area %}
+  <div class="area-bar{% if current_area.colors|length == 2 %} area-bar-2{% endif %}{% for c in current_area.colors %} area-bar-{{ c }}{% endfor %}" aria-hidden="true"></div>
+  {% endif %}
   <main class="wrap">
     {% set crumbs_html %}{% block crumbs %}{% endblock %}{% endset %}
     {% if crumbs_html|trim %}<div class="crumbs-row">{{ crumbs_html }}</div>{% endif %}
