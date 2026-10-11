@@ -73,9 +73,27 @@ def _normalise_hide_entry(raw) -> str | None:
     return None
 
 
+def _request_cached(func):
+    """Memoize a builder for the current request (keyed by name + args). The
+    cached objects are treated as read-only by every caller, so sharing the same
+    reference across calls within a request is safe."""
+    @functools.wraps(func)
+    def wrapper(*args):
+        if not has_request_context():
+            return func(*args)
+        cache = g.setdefault("_build_cache", {})
+        key = (func.__name__, args)
+        if key not in cache:
+            cache[key] = func(*args)
+        return cache[key]
+    return wrapper
+
+
 def _validate_hidden(entries) -> tuple[list[str], list[str]]:
     """Split raw entries into (valid in catalog order, unknown as given)."""
     valid, unknown = set(), []
+    if isinstance(entries, str):          # `hidden: C6` is a one-item list
+        entries = [entries]
     for raw in entries if isinstance(entries, list) else []:
         key = _normalise_hide_entry(raw)
         if key:
@@ -85,6 +103,7 @@ def _validate_hidden(entries) -> tuple[list[str], list[str]]:
     return [k for k in _VALID_HIDE_KEYS if k in valid], unknown
 
 
+@_request_cached
 def dashboard_config() -> dict:
     """`hidden`: valid area keys / section IDs, deduped, in catalog order.
     `unknown`: entries that match nothing — reported on the home page, never
@@ -209,6 +228,24 @@ def inject_area():
     return {"current_area": area}
 
 
+# Nav entries tagged with the section each one opens, so a hidden section
+# leaves the nav (spec section 4). Order is the nav order.
+_NAV_ENTRIES = [("R1", "/goals", "Goals"), ("C4", "/stakeholders", "Stakeholders"),
+                ("R3", "/req42/backlog", "Backlog"), ("C1", "/req42/quality", "Quality"),
+                ("C6", "/issues", "Issues")]
+
+
+@app.context_processor
+def inject_nav():
+    """`nav_items` (hidden sections dropped) and `footer_areas` (hidden areas
+    dropped) for base.html."""
+    if not has_request_context():
+        return {"nav_items": [(h, l) for _, h, l in _NAV_ENTRIES],
+                "footer_areas": [(a["href"], a["label"]) for a in catalog.AREAS]}
+    return {"nav_items": [(h, l) for sid, h, l in _NAV_ENTRIES if not is_hidden(sid)],
+            "footer_areas": [(a["href"], a["label"]) for a in visible_areas()]}
+
+
 def static_url(filename: str) -> str:
     """`url_for('static', ...)` with the file's own mtime as a cache buster.
 
@@ -300,22 +337,6 @@ class Page:
 # (path -> (mtime, parsed Page or None)); folder is deterministic from the path
 # (always path.parent.name at every call site), so the path alone is the key.
 _PARSE_CACHE: dict[Path, tuple[float, "Page | None"]] = {}
-
-
-def _request_cached(func):
-    """Memoize a builder for the current request (keyed by name + args). The
-    cached objects are treated as read-only by every caller, so sharing the same
-    reference across calls within a request is safe."""
-    @functools.wraps(func)
-    def wrapper(*args):
-        if not has_request_context():
-            return func(*args)
-        cache = g.setdefault("_build_cache", {})
-        key = (func.__name__, args)
-        if key not in cache:
-            cache[key] = func(*args)
-        return cache[key]
-    return wrapper
 
 
 def _parse(path: Path, folder: str) -> Page | None:
@@ -1715,7 +1736,8 @@ def build_valley() -> dict:
     return {
         "status": vault_status(),
         "changes": recent_changes(5),
-        "open_issues": [{"id": i.id, "title": i.title,
+        "open_issues": [{"id": i.id, "title": i.title, "stem": i.stem,
+                         "url": _page_url("issues", i.stem),
                          "severity": str(i.meta.get("severity") or "")} for i in open_issues[:5]],
         "open_total": len(open_issues),
         "adr_count": len(load_adrs()),
@@ -2973,6 +2995,8 @@ def settings_post():
     if unknown or not isinstance(data.get("hidden"), list):
         return {"error": "unknown", "unknown": unknown}, 400
     write_dashboard_config(valid)
+    if has_request_context():             # drop this request's memoised config
+        g.get("_build_cache", {}).pop(("dashboard_config", ()), None)
     _PARSE_CACHE.clear()
     if app.jinja_env.cache is not None:
         app.jinja_env.cache.clear()

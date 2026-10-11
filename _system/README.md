@@ -16,4 +16,4 @@ Internal machinery for the wiki. Not requirements content — this is *about* th
   wrap it, `test-new-project.sh` tests it) and `concept-cluster-audit.py`
   (deterministic support for `workflows/relations.md`).
 - `apps/` — auxiliary applications shipped with the wiki, e.g. `dashboard/`, the
-  read-only Flask app started by `dashboard.sh`.
+  the Flask app started by `dashboard.sh` (read-only over the wiki; writes only its own settings file, ADR-0033).

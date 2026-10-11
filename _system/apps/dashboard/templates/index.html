@@ -70,7 +70,7 @@
       {% if valley.open_issues %}
       <ul class="mini-list">
         {% for i in valley.open_issues %}
-        <li><span class="ml-title"><code class="ml-id">{{ i.id }}</code> {{ i.title }}</span>{% if i.severity %}<span class="ml-count">{{ i.severity }}</span>{% endif %}</li>
+        <li><a class="ml-hit" href="{{ i.url }}"><code class="ml-id">{{ i.id }}</code> <span class="ml-title">{{ i.title }}</span>{% if i.severity %} <span class="ml-count">{{ i.severity }}</span>{% endif %}</a></li>
         {% endfor %}
       </ul>
       {% else %}<p class="empty-state empty-state-tight">No open issues.</p>{% endif %}

@@ -7,6 +7,7 @@ Run from the dashboard dir:
 """
 import json
 import os
+import re
 import sys
 import tempfile
 from pathlib import Path
@@ -68,6 +69,10 @@ def test_malformed_file_hides_nothing():
     _cfg.write_text("hidden: {not: [a list", encoding="utf-8")
     assert app.dashboard_config()["hidden"] == []
     _cfg.write_text("hidden: notalist\n", encoding="utf-8")
+    assert app.dashboard_config()["hidden"] == []
+    _cfg.write_text("hidden: c6\n", encoding="utf-8")
+    assert app.dashboard_config()["hidden"] == ["C6"]     # scalar = one-item list
+    _cfg.write_text("hidden: 5\n", encoding="utf-8")
     assert app.dashboard_config()["hidden"] == []
 
 
@@ -136,6 +141,17 @@ def test_post_settings_without_body_does_not_500():
     assert r.status_code in (400, 403), r.status_code
 
 
+def test_hidden_section_and_area_leave_nav_and_footer():
+    _cfg.write_text("hidden: [C4, commons]\n", encoding="utf-8")
+    try:
+        html = app.app.test_client().get("/issues").get_data(as_text=True)
+    finally:
+        _cfg.unlink()
+    nav = re.search(r'<nav class="mainnav"[^>]*>(.*?)</nav>', html, re.S).group(1)
+    assert re.findall(r">([^<]+)</a>", nav) == ["Goals", "Backlog"], nav
+    assert 'href="/commons"' not in html and 'href="/req42"' in html
+
+
 if __name__ == "__main__":
     test_missing_file_hides_nothing()
     test_malformed_file_hides_nothing()
@@ -145,4 +161,5 @@ if __name__ == "__main__":
     test_post_settings_is_facilitator_only()
     test_post_settings_rejects_unknown_ids_without_writing()
     test_post_settings_without_body_does_not_500()
+    test_hidden_section_and_area_leave_nav_and_footer()
     print("OK: dashboard config")

@@ -35,7 +35,7 @@
     <a class="brand" href="/"><img class="brand-mark" src="{{ url_for('static', filename='systems42-logo.svg') }}" alt=""> {{ system_name }}</a>
     {% endif %}
     <nav class="mainnav" aria-label="Main">
-      {% for href, label in [('/goals','Goals'), ('/stakeholders','Stakeholders'), ('/req42/backlog','Backlog'), ('/req42/quality','Quality'), ('/issues','Issues')] %}
+      {% for href, label in nav_items %}
       <a href="{{ href }}"{% if request.path.startswith(href) %} aria-current="page"{% endif %}>{{ label }}</a>
       {% endfor %}
     </nav>
@@ -89,7 +89,7 @@
     </div>
     <div class="foot-sub">
       Data last refreshed: {{ refreshed_at }} · wiki read-only · Karpathy LLM-wiki ·
-      <a href="/req42">Requirements</a> · <a href="/arc42">Architecture</a> · <a href="/commons">Commons</a> · <a href="/glossary">Glossary</a> · <a href="/adrs">ADRs</a> · <a href="/help">Help</a> ·
+      {% for href, label in footer_areas %}<a href="{{ href }}">{{ label }}</a> · {% endfor %}<a href="/glossary">Glossary</a> · <a href="/adrs">ADRs</a> · <a href="/help">Help</a> ·
       <span class="stack-badge" title="Built with Python + Flask">
         <svg class="stack-icon" viewBox="0 0 24 24" width="13" height="13" fill="none"
              stroke="currentColor" stroke-width="1.6" stroke-linecap="round"

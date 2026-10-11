@@ -49,7 +49,6 @@
   --plate: #e8eef9;            /* backing behind the QR codes (.hero-qr, .join-qr) */
   --on-plate: #0e1726;         /* the plate is white in both themes, so the QR
                                   code stays navy-on-white and scannable */
-  --logo-filter: none;         /* req42-logo-white.png is white-on-transparent */
   --hairline: rgba(255,255,255,.02);
   --chip-bg: rgba(255,255,255,.08);
   --on-accent: #06101f;        /* text on an --accent fill */
@@ -96,10 +95,6 @@
                                   just a flush ground */
   --on-plate: #0e1726;         /* the plate is white in both themes, so the QR
                                   code stays navy-on-white and scannable */
-  --logo-filter: invert(1);    /* the req42 mark is white artwork and vanishes on a
-                                  white card. It is bilevel white-on-transparent, so
-                                  a straight invert lands on black and keeps the
-                                  alpha — no second asset to ship and keep in sync. */
   --hairline: rgba(20,33,60,.03);
   --chip-bg: rgba(20,33,60,.06);
   --on-accent: #ffffff;        /* --accent is dark here, so this flips */

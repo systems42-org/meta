@@ -29,10 +29,10 @@ in `TZ` if set, else the host's local zone).
 
 The dashboard shuts itself down a few seconds after the last browser tab is
 closed (ADR-0022), so it never lingers as an orphan process or container. The
-footer shows a live client count and a "Who's here?" page (a fun
+footer shows a live client count; the ≡ menu opens the "Who's here?" page (a fun
 nickname per tab, no real names). Whoever connects first is "Yoda" — listed
 and counted like everyone else, but marked as facilitator and the only
-one who sees the "Disconnect all" button, which ends the session for
+one who sees the "Disconnect all" menu entry, which ends the session for
 everyone; if their tab disappears, the role passes to whoever's left with the
 next-earliest connection.
 
@@ -83,8 +83,7 @@ macro in `templates/_macros.html`.
 The section structure follows the Systems42 sections diagram and lives in one
 place, `catalog.py`: three areas, eighteen sections (ADR-0033).
 
-The home page (`/`) opens with the vault name, its tagline and a status strip
-(pages · open issues · sources ingested · last change). Below it come two
+The home page (`/`) opens with the vault name and its tagline. Below it come two
 peaks, **Requirements** and **Architecture**, and between them the *valley*:
 vault status, latest changes, open issues and links to the method ADRs and to
 Help. **Commons** runs full-width underneath. Each peak links to its area page.
@@ -152,6 +151,11 @@ in place through a read-write bind mount of that one file; `dashboard.sh` and
 routes and search hits. `POST /settings` rejects unknown IDs with 400 and
 writes nothing. `wiki.yaml` stays project identity only.
 
+Hand edits made with an editor that saves via temp-file-and-rename may not
+reach the running container (the single-file bind mount keeps the old inode);
+restart with `./dashboard.sh down && ./dashboard.sh`. Hand-written comments in
+the file are replaced by the standard header on the next Configure save.
+
 ## Help
 
 `/help` renders `help.md` together with the Systems42 sections diagram
@@ -210,7 +214,7 @@ _system/apps/dashboard/
   static/glossary-graph.js   the cytoscape term network
   static/settings.js   the Configure dialog
   static/systems42-sections.svg   the sections diagram shown on /help
-  static/systems42-logo.svg, systems42-favicon.png   the Systems42 mark; req42-logo-white.png
+  static/systems42-logo.svg, systems42-favicon.png   the Systems42 mark
   static/vendor/     vendored mermaid + cytoscape + fonts (offline, no CDN)
   tests/             plain-assert test scripts (no pytest) + a fixture vault
   Dockerfile         python:3.12-slim + gunicorn

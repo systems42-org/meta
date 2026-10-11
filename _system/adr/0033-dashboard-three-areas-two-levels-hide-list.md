@@ -44,6 +44,9 @@ footer had accumulated four controls.
   now belong to Commons — the nav is about frequency, not ownership.
 - Out-of-scope req42 sections (R2, R5, R6) still render as inactive tiles; a
   project hides them with `hidden: [R2, R5, R6]`.
+- The spec named the settings endpoint `/config`; it is implemented as
+  `/settings` to avoid confusion with the `/config/` mount path inside the
+  container.
 - Follow-on: arc42 content types and solution-decision records, prototyped in a
   fresh `/new-project` vault and synced back; then A1–A6 get folders.
 - `tests/test_catalog.py`, `test_dashboard_config.py`, `test_areas.py`,
