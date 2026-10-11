@@ -155,6 +155,40 @@ h2 { letter-spacing: -.01em; }
   text-decoration: none; font-size: var(--step--1); white-space: nowrap; }
 .mainnav a:hover { color: var(--ink); background: var(--chip-bg); }
 .mainnav a[aria-current="page"] { color: var(--ink); background: var(--chip-bg); font-weight: 600; }
+
+/* Hamburger menu (ADR-0033): collects the chrome controls the footer used to hold */
+.menu { position: relative; }
+.menu-btn { list-style: none; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+  width: 2rem; height: 2rem; border-radius: 6px; color: var(--ink-soft); }
+.menu-btn::-webkit-details-marker { display: none; }
+.menu-btn:hover, .menu[open] .menu-btn { color: var(--ink); background: var(--chip-bg); }
+.menu-bars { position: relative; width: 1rem; height: 2px; background: currentColor; }
+.menu-bars::before, .menu-bars::after { content: ""; position: absolute; left: 0; width: 1rem; height: 2px; background: currentColor; }
+.menu-bars::before { top: -5px; } .menu-bars::after { top: 5px; }
+.menu-list { position: absolute; right: 0; top: calc(100% + 4px); min-width: 12rem; margin: 0; padding: var(--space-1);
+  list-style: none; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); z-index: 20; }
+.menu-item { display: block; width: 100%; text-align: left; padding: var(--space-1) var(--space-2); border: 0; border-radius: 6px;
+  background: none; color: var(--ink); font: inherit; font-size: var(--step--1); text-decoration: none; cursor: pointer; }
+.menu-item:hover { background: var(--chip-bg); }
+.menu-item:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.menu-item:disabled { color: var(--ink-dim); cursor: not-allowed; opacity: .7; }
+.menu-item[hidden] { display: none; }
+
+/* Configure dialog */
+.settings-dialog { background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: var(--space-4); width: min(36rem, 92vw); }
+.settings-dialog::backdrop { background: rgba(0,0,0,.5); }
+.settings-lead { color: var(--ink-soft); font-size: var(--step--1); }
+.settings-groups { display: grid; gap: var(--space-3); }
+.settings-group { border: 1px solid var(--line); border-radius: var(--radius); padding: var(--space-2) var(--space-3); margin: 0; }
+.settings-area { display: block; margin-bottom: var(--space-1); }
+.settings-section { display: block; padding-left: var(--space-4); font-size: var(--step--1); }
+.settings-note { color: var(--warn); font-size: var(--step--1); }
+.settings-actions { display: flex; justify-content: flex-end; gap: var(--space-2); margin-top: var(--space-3); }
+.btn { padding: var(--space-1) var(--space-3); border: 1px solid var(--line); border-radius: 6px; background: var(--card-2);
+  color: var(--ink); font: inherit; cursor: pointer; }
+.btn-primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.btn:disabled { opacity: .5; cursor: default; }
 .nav-search { margin-left: auto; }
 .nav-search .search-input { width: 13rem; min-width: 0; padding: var(--space-1) var(--space-3); font-size: var(--step--1); }
 @media (max-width: 780px) {
@@ -651,25 +685,9 @@ pre.mermaid:not([data-processed]) { color: transparent; min-height: 2rem; }
 .who-meta { color: var(--ink-soft); font-size: .85rem; }
 .who-duration { color: var(--ink-dim); font-size: .8rem; margin-top: .5rem; }
 
-/* Facilitator-only control — hidden by default in the markup; base.html's
-   JS unhides it only once the server confirms this tab is currently "Yoda"
-   (see `_facilitator_client_id` in app.py), and re-hides it if that ever
-   stops being true. Danger-toned so it reads as the one destructive action
-   in an otherwise read-only footer. */
-.disconnect-all {
-  display: inline-flex; align-items: center; margin: 0; padding: .3rem .8rem;
-  font: inherit; font-size: .8rem; font-weight: 600; color: var(--danger);
-  background: var(--card); border: 1px solid var(--danger);
-  border-radius: 999px; cursor: pointer;
-  transition: color .15s ease, background .15s ease;
-}
-.disconnect-all[hidden] { display: none; }  /* see .presence[hidden] above */
-.disconnect-all:hover { color: var(--on-accent); background: var(--danger); }
-.disconnect-all:focus-visible { outline: 2px solid var(--danger); outline-offset: 2px; }
-.disconnect-all:disabled {
-  color: var(--ink-dim); background: var(--card); border-color: var(--line);
-  cursor: not-allowed; opacity: .7;
-}
+/* Facilitator-only menu item (shown by base.html's ping); danger-toned as the one destructive action. */
+.menu-item.disconnect-all { color: var(--danger); }
+.menu-item.disconnect-all:hover { color: var(--on-accent); background: var(--danger); }
 
 /* Full-width notice replacing a dead page once the facilitator disconnects
    everyone. Fixed to the top so it's visible regardless of scroll position. */
@@ -982,37 +1000,6 @@ html.etsu-disconnected {
 .join-url code { font-size: var(--step-2); }
 @media (max-width: 780px) { .join { grid-template-columns: 1fr; } .hero-join { margin-left: 0; } }
 
-/* Theme switch. It lives in the footer, not the topbar: the topbar is the
-   req42 reading order and the search box, and a colour preference is not
-   navigation. base.html stamps the choice on <html> before first paint. */
-.theme-toggle {
-  display: inline-flex; align-items: center; gap: .45rem;
-  margin: 0; padding: .3rem .8rem;
-  font: inherit; font-size: .8rem; color: var(--ink-soft);
-  background: var(--card); border: 1px solid var(--line);
-  border-radius: 999px; cursor: pointer;
-  transition: color .15s ease, border-color .15s ease;
-}
-.theme-toggle:hover { color: var(--ink); border-color: var(--accent); }
-.theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-
-/* Re-read the vault from disk. Deliberately quiet and shaped like the theme
-   switch beside it: it is a neutral, repeatable action on a read-only view,
-   not a sibling of the danger-toned "Disconnect all". */
-.reload-data {
-  display: inline-flex; align-items: center;
-  margin: 0; padding: .3rem .8rem;
-  font: inherit; font-size: .8rem; color: var(--ink-soft);
-  background: var(--card); border: 1px solid var(--line);
-  border-radius: 999px; cursor: pointer;
-  transition: color .15s ease, border-color .15s ease;
-}
-.reload-data:hover { color: var(--ink); border-color: var(--accent); }
-.reload-data:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.reload-data:disabled {
-  color: var(--ink-dim); border-color: var(--line);
-  cursor: not-allowed; opacity: .7;
-}
 @media (max-width: 640px) { .hero-mark { height: 3.8rem; } }
 
 /* empty states — the first thing a workshop audience sees */

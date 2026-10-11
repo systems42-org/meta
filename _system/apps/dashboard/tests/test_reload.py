@@ -141,7 +141,7 @@ def test_the_stylesheet_link_is_versioned():
         "base.html should load the stylesheet through static_url"
 
 
-def test_the_footer_carries_the_reload_button():
+def test_the_menu_carries_the_reload_button():
     button = re.search(r'<button[^>]*id="reload-data"[^>]*>', BASE)
     assert button, "no reload button in base.html"
     # visible to every viewer, unlike the facilitator-only disconnect control
@@ -154,8 +154,8 @@ def test_the_reload_button_posts_to_the_reload_route():
 
 
 def test_the_reload_button_is_styled():
-    assert ".reload-data {" in CSS
-    assert ".reload-data:disabled" in CSS
+    assert ".menu-item {" in CSS
+    assert ".menu-item:disabled" in CSS
 
 
 if __name__ == "__main__":
@@ -167,7 +167,7 @@ if __name__ == "__main__":
     test_static_url_stamps_the_files_mtime()
     test_static_url_leaves_a_missing_file_unversioned()
     test_the_stylesheet_link_is_versioned()
-    test_the_footer_carries_the_reload_button()
+    test_the_menu_carries_the_reload_button()
     test_the_reload_button_posts_to_the_reload_route()
     test_the_reload_button_is_styled()
     print("all reload tests passed")
