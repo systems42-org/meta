@@ -1,10 +1,11 @@
-"""Home page layout contract: req42 reading order, persistent nav, latest
-changes and the vault status strip. No pytest.
+"""Home page layout contract: two peaks (Requirements, Architecture), the
+valley between them (status, latest changes, open issues), Commons below,
+persistent nav. No pytest.
 
-The home page is what a workshop sees on the projector first. Its tiles must
-follow the req42 block order (01 Business Goals → 12 Risks), every page must
-carry the same navigation bar, and the reader must be able to tell at a glance
-what moved in the vault since they last looked.
+The home page is what a workshop sees on the projector first. Area tiles must
+come in that order and link to their area pages, every page must carry the
+same navigation bar, and the reader must be able to tell at a glance what
+moved in the vault since they last looked.
 
 Run from the dashboard dir:
     .venv/bin/python tests/test_home_layout.py
@@ -107,24 +108,39 @@ def test_valley_carries_status_changes_issues_and_adr_link():
     body = _home()
     valley = body[body.index('class="valley"'):body.index("area-tile-architecture")]
     assert 'class="vault-status"' in valley
+    assert "open issue" in valley
     assert "Latest changes" in valley and "Open issues" in valley
     assert 'href="/adrs"' in valley
 
 
 def test_hidden_area_and_section_leave_home():
     _cfg.write_text("hidden: [architecture, C6]\n", encoding="utf-8")
-    body = _home()
-    assert "area-tile-architecture" not in body
-    com = body[body.index("area-tile-commons"):]
-    assert "C6" not in com and "C5" in com
-    _cfg.unlink()
+    try:
+        body = _home()
+        assert "area-tile-architecture" not in body
+        com = body[body.index("area-tile-commons"):]
+        assert "C6" not in com and "C5" in com
+    finally:
+        _cfg.unlink()
+
+
+def test_area_with_every_section_hidden_reads_not_captured_yet():
+    _cfg.write_text("hidden: [A1, A2, A3, A4, A5, A6]\n", encoding="utf-8")
+    try:
+        body = _home()
+        arc = body[body.index("area-tile-architecture"):body.index("area-tile-commons")]
+        assert "Not captured yet" in arc and "0 pages" not in arc, arc
+    finally:
+        _cfg.unlink()
 
 
 def test_unknown_hide_entry_is_a_warning_not_an_error():
     _cfg.write_text("hidden: [bogus]\n", encoding="utf-8")
-    body = _home()
-    assert 'class="config-warning"' in body and "bogus" in body
-    _cfg.unlink()
+    try:
+        body = _home()
+        assert 'class="config-warning"' in body and "bogus" in body
+    finally:
+        _cfg.unlink()
     assert 'class="config-warning"' not in _home()
 
 
@@ -157,6 +173,9 @@ def test_changes_lists_a_backdated_page_with_relative_time():
         body = _home()
         valley = body[body.index('class="valley"'):body.index("area-tile-architecture")]
         assert "QR-001" in valley and "min ago" in valley
+        q = _area("/commons")
+        q = q[q.index("tile-c1"):q.index("tile-c2")]
+        assert '<span class="num">1</span>' in q, q
     finally:
         f.unlink()
 
@@ -224,6 +243,7 @@ if __name__ == "__main__":
     test_area_tiles_link_to_area_pages_and_list_sections()
     test_valley_carries_status_changes_issues_and_adr_link()
     test_hidden_area_and_section_leave_home()
+    test_area_with_every_section_hidden_reads_not_captured_yet()
     test_unknown_hide_entry_is_a_warning_not_an_error()
     test_every_page_has_the_main_nav()
     test_nav_is_short_and_brand_is_not_duplicated_on_home()

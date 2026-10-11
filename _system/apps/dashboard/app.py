@@ -1686,10 +1686,6 @@ def build_section_tile(section: dict) -> dict:
     return t
 
 
-def build_section_tiles(area_key: str) -> list[dict]:
-    return [build_section_tile(s) for s in visible_sections(area_key)]
-
-
 def build_area_tile(area: dict) -> dict:
     """Home-page tile for one cabinet: count, maturity and open-issue flag
     over its visible, captured sections, plus the section list as links."""
@@ -1704,7 +1700,7 @@ def build_area_tile(area: dict) -> dict:
         "open_issues": len(set().union(*(flags.get(f, set()) for f in folders if f != "issues"))),
         "sections": [{"id": s["id"], "title": s["title"], "href": s["href"], "scope": s["scope"]}
                      for s in sections],
-        "planned": bool(sections) and all(s["scope"] == "planned" for s in sections),
+        "planned": not sections or all(s["scope"] == "planned" for s in sections),
     }
 
 
