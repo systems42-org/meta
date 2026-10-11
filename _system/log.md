@@ -110,3 +110,8 @@ greppable: `grep '^## \[' _system/log.md | tail -5`.
 - `Makefile`: `make new TARGET= NAME= [TAGLINE=]` and `make sync TARGET=` wrap `new-project.sh`, with usage errors when arguments are missing.
 - Found `.obsidian/` (vault settings the guide relies on) missing from the allow-list — added as a merged directory, workspace state excluded; ADR-0031 carries the amendment note; smoke test extended (73 checks, green).
 - `docs/GETTING-STARTED.md`: tree updated (scripts, dashboard app, four skills, CHANGELOG, Makefile); stale `reset.sh` section replaced by "Starting another project (or starting over)"; ⌘K noted. Root README and `_system/README.md` point at the new script and changelog.
+
+## [2026-10-11] dashboard | three-area restructure (ADR-0033)
+- Home: Requirements / valley / Architecture, Commons below; area pages /req42 /arc42 /commons; section routes unchanged.
+- Settings: `_system/dashboard.yaml` hide list, Configure dialog (facilitator only); menu replaces footer buttons; /help.
+- Spec `docs/superpowers/specs/2026-10-11-three-area-dashboard-design.md`, plan `docs/superpowers/plans/2026-10-11-three-area-dashboard.md`.

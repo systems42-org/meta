@@ -50,11 +50,18 @@ network at runtime) and rendered inline as SVG so it follows the theme.
 Every page carries the same topbar: the vault name (back to the home page;
 omitted on the home page itself, where the hero already shows mark and name),
 a five-entry nav (Goals · Stakeholders · Backlog · Quality · Issues) with the
-current section marked, and a search box. Pressing <kbd>⌘K</kbd>
-(<kbd>Ctrl K</kbd> elsewhere) anywhere focuses that box; submitting it lands
-on `/search`, the full-text view. Scope, Glossary, ADRs and the req42 reading
-order are reached from the home tiles and the footer (ADR-0032). Breadcrumbs
-sit at the top of the page body, under the bar.
+current section marked, a search box and the ≡ menu. Pressing <kbd>⌘K</kbd>
+(<kbd>Ctrl K</kbd> elsewhere) anywhere focuses the search box; submitting it
+lands on `/search`, the full-text view. The nav is about frequency, not
+ownership (ADR-0032, ADR-0033): Stakeholders, Quality and Issues sit on top
+although they belong to Commons. Breadcrumbs under the bar read
+`Home › Area › …`, with the area level for pages that belong to an area.
+
+A 3 px bar under the topbar carries the area colour (blue Requirements, green
+Architecture, red organisation) on pages of an area; home, ADRs, help and
+search have none. The ≡ menu holds Configure · Theme · Who's here · Help ·
+Reload · Disconnect all. The footer is text and links only: "Live view ·
+{system} wiki dashboard" and "wiki read-only".
 
 ## Visual identity
 
@@ -69,25 +76,50 @@ the same four steps. Counts are always spelled out in words ("3 stories · 1
 feature", "4 links"), never bare letters or glyphs, via the single `plural()`
 macro in `templates/_macros.html`.
 
-## Tiles
+## Home, areas and tiles
+
+The section structure follows the Systems42 sections diagram and lives in one
+place, `catalog.py`: three areas, eighteen sections (ADR-0033).
 
 The home page (`/`) opens with the vault name, its tagline and a status strip
-(pages · open issues · sources ingested · last change), then eleven tiles in
-req42 reading order:
+(pages · open issues · sources ingested · last change). Below it come two
+peaks, **Requirements** and **Architecture**, and between them the *valley*:
+vault status, latest changes, open issues and links to the method ADRs and to
+Help. **Commons** runs full-width underneath. Each peak links to its area page.
 
-| Tile | req42 block | Content |
-|------|-------------|---------|
-| **Vision** | 01 Business Goals | the claim line from the vision goal page plus every objective with its covering-epic count; links to `/goals`. Before a vision exists it shows an empty state pointing at the bootstrap workflow. Spans two columns. |
-| **Stakeholders** | 02 Stakeholders | persona count + scrollable list; profile, influence and interest at `/stakeholders` |
-| **Scope** | 03 Scope | external-interface count (the context page is not counted, only reported: “context described” / “no context page yet”) and the interfaces by relation count; system boundary and context diagram at `/req42/scope` |
-| **Product Backlog** | 04 Product Backlog | epic/feature/story counts + per-epic breakdown; story map at `/req42/backlog` |
-| **Supporting models** | 05 Supporting Models | use-case, activity-model and data-model page counts, one row per populated type with its page count; `/req42/models` |
-| **Quality requirements** | 06 Quality Requirements | scenario count + list; `/req42/quality` |
-| **Constraints** | 07 Constraints | constraint count + list; `/req42/constraints` |
-| **Glossary** | 08 Domain Terminology | term count + a scrollable per-term relation list; rendered glossary table at `/glossary`, term network at `/graph/glossary` |
-| **Issues** | 12 Risks & Assumptions | open-issue count (and the total), the five most severe first; filterable list (All / Open / Closed) at `/issues` |
-| **Architecture decisions** | — | decision count + scrollable list; `/adrs` is filterable by status and expands the full text of a row |
-| **Latest changes** | — | the five most recently modified wiki pages with a relative timestamp, each row linking to the page |
+The area pages `/req42`, `/arc42` and `/commons` show one tile per section,
+rendered by `templates/_tile.html`. A tile carries the section ID, its title,
+a count or short list of its pages and links to the section route. Sections
+hidden in `_system/dashboard.yaml` drop off the tiles; a hidden area loses its
+colour bar but its page still renders. A section's scope is `in` (captured in
+wiki folders), `out` (deliberately not captured, an inactive tile) or `planned`
+(arc42, no wiki folders yet; "not captured yet").
+
+| ID | Area | Tile shows | Route |
+|----|------|------------|-------|
+| **R1** Vision & Goals | Requirements | the vision claim line and the objectives with covering-epic counts | `/goals` |
+| **R2** Resources & Staff | Requirements | out of scope, inactive tile | — |
+| **R3** Functional Requirements | Requirements | epic/feature/story counts and a per-epic breakdown | `/req42/backlog` |
+| **R4** Supporting Models | Requirements | use-case, activity-model and data-model page counts | `/req42/models` |
+| **R5** Team Structure | Requirements | out of scope, inactive tile | — |
+| **R6** Roadmap | Requirements | out of scope, inactive tile | — |
+| **A1** Solution Strategy | Architecture | planned, "not captured yet" | — |
+| **A2** Building Block View | Architecture | planned | — |
+| **A3** Deployment View | Architecture | planned | — |
+| **A4** Runtime View | Architecture | planned | — |
+| **A5** Crosscutting Concepts | Architecture | planned | — |
+| **A6** Architecture Decisions | Architecture | planned; the wiki's own method ADRs at `/adrs` are not A6 (ISS-018) | — |
+| **C1** Quality Requirements | Commons | scenario count and list | `/req42/quality` |
+| **C2** Constraints | Commons | constraint count and list | `/req42/constraints` |
+| **C3** Scope & Context | Commons | external interfaces; system boundary and context diagram | `/req42/scope` |
+| **C4** Stakeholders | Commons | persona count and list; profile, influence, interest | `/stakeholders` |
+| **C5** Domain Terms | Commons | term count and a per-term relation list; term network at `/graph/glossary` | `/glossary` |
+| **C6** Risks & Assumptions | Commons | open issues, most severe first; filterable All / Open / Closed | `/issues` |
+
+Method ADRs are reached from the valley and `/adrs` (filterable by status,
+expands the full text of a row). Section routes are unchanged from before the
+restructure; `/req42` changed meaning from reading-order overview to the
+Requirements area page.
 
 Every tile that has no content yet renders a shared empty state naming the next
 step, rather than a placeholder — a fresh vault is the normal day-one state.
@@ -104,6 +136,25 @@ the dashboard reads.
 ADRs use the Nygard format (`# ADR-NNNN:` heading, `- **Status:**`,
 `- **Date:**` — no frontmatter); `0000-template.md` is skipped, and the status
 filter buttons are derived from the statuses actually present.
+
+## Configure
+
+The ≡ menu's Configure dialog (`static/settings.js`, `GET`/`POST /settings`)
+lists every area and section with a checkbox; unchecked ones form the hide list
+in `_system/dashboard.yaml`, for example `hidden: [R2, R5, R6]`. Everyone can
+open the dialog; only the facilitator ("Yoda") can save. The file is
+hand-editable, an unknown entry is a warning rather than an error, and a
+missing file hides nothing. It is the only file the dashboard writes, rewritten
+in place through a read-write bind mount of that one file; `dashboard.sh` and
+`make new` create it, `make sync` leaves it alone. Hidden sections keep their
+routes and search hits. `wiki.yaml` stays project identity only.
+
+## Help
+
+`/help` renders `help.md` together with the Systems42 sections diagram
+(`static/systems42-sections.svg`, shown as an image so it works offline). It
+explains how to read the dashboard and the area model; it is linked from the
+≡ menu and the valley on the home page.
 
 ## Diagrams (mermaid)
 
@@ -145,13 +196,17 @@ status-strip source count already reads.
 ```
 _system/apps/dashboard/
   app.py             Flask app + wiki/ADR parser + all diagram projections
+  catalog.py         the three areas and eighteen sections (labels, folders, routes, colours)
+  help.md            source of the /help page
   templates/         base, index, _empty (shared empty state), _macros (plural()),
                      _maturity (maturity bar/legend), _mermaid (loader),
                      _provenance (sources chips), glossary, graph, stakeholders,
                      issues, adrs, search, detail, goals, backlog, fr, data_model,
-                     req42, req42_block, join, who
+                     req42_block, _tile (section tile), area (area pages), help, join, who
   static/style.css   dashboard styling
   static/glossary-graph.js   the cytoscape term network
+  static/settings.js   the Configure dialog
+  static/systems42-sections.svg   the sections diagram shown on /help
   static/systems42-logo.svg, systems42-favicon.png   the Systems42 mark; req42-logo-white.png
   static/vendor/     vendored mermaid + cytoscape + fonts (offline, no CDN)
   tests/             plain-assert test scripts (no pytest) + a fixture vault
@@ -190,7 +245,11 @@ contract, the `/reload` control (server-side caches cleared, `static_url`
 versioning), the copy contract (client wording with correct plurals, no glyph
 abbreviations, ADR-0025 is indexed), and two contracts that would otherwise
 drift in silence — `_templates/` against `app.py`'s parser, and the skills the
-workflows name against the ones vendored under `.agents/skills/`.
+workflows name against the ones vendored under `.agents/skills/`. The
+three-area restructure is pinned by `test_catalog.py` (every wiki folder
+belongs to exactly one section), `test_dashboard_config.py` (the hide list and
+its in-place write), `test_areas.py`, `test_area_chrome.py` (breadcrumbs,
+colour bar), `test_menu.py`, `test_help.py` and `test_home_layout.py`.
 
 ## Obsidian
 

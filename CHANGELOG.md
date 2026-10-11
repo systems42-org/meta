@@ -20,6 +20,11 @@ Unreleased changes sit at the top until the next Starter Kit release.
 - `make new TARGET=<dir> NAME="<System>" [TAGLINE="..."]` and
   `make sync TARGET=<dir>`, wrapping the script.
 - `CHANGELOG.md` (this file), shipped with every project.
+- Dashboard: Configure dialog (facilitator only) writes a hide list to
+  `_system/dashboard.yaml`, which is hand-editable; hidden sections keep their
+  routes and search hits. `make new` creates the file, `make sync` leaves it
+  alone. The dashboard is no longer strictly read-only: this is the one file it
+  writes. (ADR-0033)
 
 ### Fixed
 - The Obsidian vault settings (`.obsidian/`, excluded files and themes) now
@@ -27,6 +32,21 @@ Unreleased changes sit at the top until the next Starter Kit release.
   allow-list carrying them.
 
 ### Changed
+- Dashboard follows the Systems42 sections diagram: one section catalog with
+  three areas (Requirements, Architecture, Commons) and eighteen sections
+  replaces the eleven req42-ordered home tiles. (ADR-0033)
+- Dashboard: two-level navigation. Home shows Requirements and Architecture as
+  two peaks, a valley with vault status, latest changes, open issues and ADRs,
+  and Commons underneath; `/req42`, `/arc42` and `/commons` are area pages and
+  breadcrumbs gain the area level. Section routes are unchanged; `/req42` is now
+  the Requirements area page, not the reading-order overview. (ADR-0033)
+- Dashboard: Architecture ships visible and empty ("not captured yet"). (ADR-0033)
+- Dashboard: the hamburger menu (Configure, Theme, Who's here, Help, Reload,
+  Disconnect all) replaces the footer buttons; new `/help` page explains the
+  dashboard and the sections model. (ADR-0033)
+- Dashboard: area colours (blue Requirements, green Architecture, red
+  organisation) on tile eyebrows, area headings and a thin bar under the topbar.
+  (ADR-0033)
 - Dashboard: the Systems42 mark replaces the placeholder eye artwork in the
   hero, the topbar and the favicon (`static/systems42-logo.svg`,
   `static/systems42-favicon.png`).
