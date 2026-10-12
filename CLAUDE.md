@@ -97,6 +97,26 @@ never block or silently rewrite. The human decides.
   other type; there is no standing dashboard — ask for an open-issues report when
   you want the current view.
 
+## Commit policy
+
+The `status` field carries a page's maturity, so a commit to `main` does not mean
+"agreed". Delivery follows the status the content is entering. Keep one commit per
+capture or inspect run, with a message naming it, so `git revert` stays clean; the
+`_system/log.md` entry is the review trail.
+
+| Change | Delivery |
+|--------|----------|
+| New or edited `wiki/` pages at `draft` or `review` | Commit to `main` |
+| Raising an Issue | Commit to `main` |
+| Resolving an Issue (`resolved`, `wontfix`) | Commit to `main`; PR only if it also promotes content to `accepted` or changes the schema |
+| Promoting a page to `accepted`, or demoting to `deprecated` | **PR** — only the human promotes; you never merge your own promotion |
+| Substantive edit to an `accepted` page | Set it back to `review` and commit to `main`, or open a PR |
+| `CLAUDE.md`, `_templates/`, `_system/` (workflows, anchors, ADRs) | **PR** |
+| `raw/` | Outside this policy — human-owned |
+
+Review of `draft` content happens in the grilling passes and by status promotion,
+not in a PR. Anything that reads `main` (reports, exports) must filter on `status`.
+
 ## Cold start
 
 If `_system/wiki.yaml` is still blank and the wiki is otherwise empty, run
