@@ -55,7 +55,8 @@
   --tint-ink: #cfe2ff;         /* text on blue-tinted surfaces */
   --bz-glo: #8fb6e8;
   --bz-dm: #8fd8c4;
-  --layer-dm-ink: #8fd8c4;     /* graph legend labels, off-state */
+  --layer-glo-ink: #5fa3e8;    /* term-network frames + legend (ADR-0023): one per type */
+  --layer-dm-ink: #8fd8c4;
   --layer-stk-ink: #e6b667;
   --layer-eif-ink: #b39ad6;
   --layer-goal-ink: #e0c068;
@@ -103,6 +104,7 @@
   --tint-ink: #17457f;
   --bz-glo: #2f6fb3;
   --bz-dm: #1c7a66;
+  --layer-glo-ink: #2f6fb3;
   --layer-dm-ink: #14705c;
   --layer-stk-ink: #8a5c10;
   --layer-eif-ink: #59418c;
@@ -933,17 +935,17 @@ html.etsu-disconnected {
   border-radius: 999px; padding: 0 .4rem;
 }
 /* each layer button carries its type colour (button = legend, ADR-0023) */
-.layer-DM   { border-color: #3a8f7d; color: var(--layer-dm-ink); }
-.layer-STK  { border-color: #c98a2b; color: var(--layer-stk-ink); }
-.layer-EIF  { border-color: #7a5ea8; color: var(--layer-eif-ink); }
-.layer-GOAL { border-color: #b8932f; color: var(--layer-goal-ink); }
-.layer-REST { border-color: #7e8aa3; color: var(--layer-rest-ink); }
-.layer-btn.on { color: #08152b; }
-.layer-DM.on   { background: #3a8f7d; border-color: #6fc2ad; }
-.layer-STK.on  { background: #c98a2b; border-color: #e6b667; }
-.layer-EIF.on  { background: #7a5ea8; border-color: #b39ad6; color: #fff; }
-.layer-GOAL.on { background: #b8932f; border-color: #e0c068; }
-.layer-REST.on { background: #7e8aa3; border-color: #aab4c9; color: #fff; }
+.layer-DM   { border-color: var(--layer-dm-ink); color: var(--layer-dm-ink); }
+.layer-STK  { border-color: var(--layer-stk-ink); color: var(--layer-stk-ink); }
+.layer-EIF  { border-color: var(--layer-eif-ink); color: var(--layer-eif-ink); }
+.layer-GOAL { border-color: var(--layer-goal-ink); color: var(--layer-goal-ink); }
+.layer-REST { border-color: var(--layer-rest-ink); color: var(--layer-rest-ink); }
+.layer-btn.on { color: var(--card); background: var(--ink-soft); border-color: var(--ink-soft); }
+.layer-DM.on   { background: var(--layer-dm-ink); }
+.layer-STK.on  { background: var(--layer-stk-ink); }
+.layer-EIF.on  { background: var(--layer-eif-ink); }
+.layer-GOAL.on { background: var(--layer-goal-ink); }
+.layer-REST.on { background: var(--layer-rest-ink); }
 .layer-btn.on .layer-n { background: rgba(0,0,0,.22); color: inherit; }
 .layer-reset { margin-left: auto; }
 
@@ -988,13 +990,19 @@ html.etsu-disconnected {
 .lg-label { color: var(--ink-dim); min-width: 9.5rem; }
 @media (max-width: 560px) { .lg-label { min-width: 0; width: 100%; } }
 .lg-item { display: inline-flex; align-items: center; gap: .4rem; }
-.lg-dot { width: 15px; height: 15px; border-radius: 4px; border: 2px solid transparent; flex: none; }
-.lg-GLO { background: #2f6fb3; } .lg-DM { background: #3a8f7d; } .lg-STK { background: #c98a2b; }
-.lg-EIF { background: #7a5ea8; } .lg-GOAL { background: #b8932f; } .lg-REST { background: #7e8aa3; }
-.lg-state-agreed { background: #2f6fb3; border-color: #46d3b0; }
-.lg-state-draft { background: #2f6fb3; border-color: #ffb454; }
-.lg-state-deprecated { background: #3a4a63; border-color: #6f81a3; border-style: dashed; opacity: .7; }
-.lg-state-assume { background: #2f6fb3; border-color: #9fb0cc; border-style: dashed; }
+.lg-dot { width: 16px; height: 16px; border-radius: 4px; border: 3px solid transparent; background: var(--card); flex: none; }
+.lg-GLO { border-color: var(--layer-glo-ink); } .lg-DM { border-color: var(--layer-dm-ink); }
+.lg-STK { border-color: var(--layer-stk-ink); } .lg-EIF { border-color: var(--layer-eif-ink); }
+.lg-GOAL { border-color: var(--layer-goal-ink); } .lg-REST { border-color: var(--layer-rest-ink); }
+.lg-state-agreed { border-color: var(--layer-glo-ink); }
+.lg-state-draft { border-color: var(--layer-glo-ink); border-style: dashed; }
+.lg-state-deprecated { border-color: var(--layer-glo-ink); border-style: dotted; opacity: .6; }
+.lg-state-assume { border-color: var(--layer-glo-ink); }
+/* full title of a clipped node, shown next to it on hover (glossary-graph.js) */
+.graph-tip { position: absolute; z-index: 5; max-width: 22rem; padding: .35rem .6rem;
+  font-size: var(--step--1); line-height: 1.35; white-space: pre-line;
+  color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.25); pointer-events: none; }
 
 /* text hero — replaces the artwork banner in the neutral starter */
 .hero { margin: var(--space-1) 0 var(--space-4); }

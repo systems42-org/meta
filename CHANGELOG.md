@@ -26,6 +26,12 @@ Unreleased changes sit at the top until the next Starter Kit release.
   alone. The dashboard is no longer strictly read-only: this is the one file it
   writes. (ADR-0033)
 
+### Changed
+- Dashboard term network (ADR-0023 amendment): nodes are card-coloured boxes
+  with a thick type-coloured frame, styled from the theme tokens in both
+  themes; neighbour labels show ID plus a clipped title with the full title on
+  hover; no overlapping boxes after expanding a layer.
+
 ### Fixed
 - The Obsidian vault settings (`.obsidian/`, excluded files and themes) now
   ship with a spawned project; the guide had relied on them without the

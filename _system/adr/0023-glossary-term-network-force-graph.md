@@ -183,3 +183,33 @@ Styling, layout-engine registration, and `layoutOpts` now live **once** in
 views — the full view and the ego snippet — so a colour/layout change lands
 in *one* place (maintenance cost ≈ zero). cola/WebCola were added under
 `static/vendor/` (see `static/vendor/README.md`).
+
+## Amendment (2026-10-12, readability: framed boxes, theme-aware style)
+
+Visual review on the light theme showed the term network hard to read: the
+node style was wired for the dark theme (white labels with a thick dark halo),
+diamonds and hexagons were sized to a label's bounding box and so could not
+hold a wrapped title, and neighbour nodes carried full titles of up to eighty
+characters. Three refinements, all inside the projection family (no new
+decision):
+
+1. **One shape, type = frame colour, no fill colour.** Every node is a
+   rounded rectangle filled with the page's card colour; the type is carried
+   by a thick frame in the type colour (`--layer-*-ink` tokens, one per type
+   and theme). The §4 table's per-type *shapes* are withdrawn; its *colours*
+   stay as the frame hues. On a term, the frame style carries the state —
+   agreed solid, draft dashed, deprecated dotted and faded, assumption italic
+   — because the frame colour is taken by the type.
+2. **Theme-aware styling.** `static/glossary-graph.js` builds the cytoscape
+   style from the CSS custom properties (`--card`, `--ink`, `--ink-dim`,
+   `--accent`, `--font-text`, the type tokens) and rebuilds it when
+   `data-theme` flips, so both themes read the same and no colour lives twice.
+   Labels have no halo (they sit inside opaque boxes).
+3. **Readable labels.** Neighbour nodes show their ID on the first line and
+   the title clipped to 48 characters below; the full title (and a term's
+   aliases) appears in a tooltip on hover. Label boxes are measured only once
+   the web font has loaded and once a just-revealed node is really visible;
+   a cola pass that ends with overlapping boxes runs once more. The legend
+   mirrors the frames.
+
+Contract: `tests/test_graph_style.py`.
