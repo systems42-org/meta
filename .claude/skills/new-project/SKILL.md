@@ -3,8 +3,9 @@ name: new-project
 description: >
   Use when the user runs `/new-project`, says "start a new project", "create a
   fresh wiki", "set up a validation project", "spawn a new vault from this one",
-  or wants to "sync the method" / "pull the latest templates" into a project
-  that was created from this one. Creates a fresh Systems42 requirements wiki
+  wants to "sync the method" / "pull the latest templates" into a project that
+  was created from this one, or wants to "bring method changes back" /
+  "harvest the project" from one. Creates a fresh Systems42 requirements wiki
   that carries the product (schema, templates, anchors, workflows, skills,
   dashboard, docs) but none of this project's own requirements, or refreshes
   those product files in an existing one. Not for bootstrapping (naming,
@@ -76,14 +77,46 @@ If it is unclear, ask. Don't guess from the presence of a directory.
    `git -C <target-dir> status`. Do not commit there on their behalf.
 6. **Log it here**: `## [YYYY-MM-DD] sync | <target>` with the commit synced from.
 
+## Bringing method changes back (`harvest`)
+
+Method work often has to happen *in* a project, where real content shows what
+a new template or content type should look like. `harvest` is the way back.
+
+1. **In the project, keep method work in its own commits**, message prefixed
+   `method:` (a template, an anchor, a workflow, a skill, dashboard code, a
+   new `wiki/<type>/` folder). Project pages never travel; only the product
+   paths of the allow-list do.
+2. **Run here** `_system/scripts/new-project.sh harvest <target-dir>` (or
+   `make harvest TARGET=<dir>`). It writes `harvest-<project>-<date>.patch`
+   into this repository (git-ignored) with every difference on the product
+   paths, and prints two lists: `wiki/` folders the project has and this
+   repository lacks, and the project's own ADRs with this repository's next
+   free ADR number. It changes nothing else.
+3. **Review the patch with the user** — a project README or changelog line
+   that is project-specific does not belong here; drop those hunks. Then
+   `git apply --3way <patch>`.
+4. **Complete what a patch cannot carry**: `mkdir -p wiki/<type> && touch
+   wiki/<type>/.gitkeep` for each new content type, its row in the
+   `CLAUDE.md` type table, its `_templates/` file and dashboard catalog entry
+   if the patch did not bring them; re-record each *method* decision from the
+   project's ADRs here under the next free number, citing the project ADR it
+   came from (project-only decisions stay there).
+5. **Write the ADR, open a PR** (`CLAUDE.md` commit policy: schema changes go
+   via PR), and after the merge **`sync` the project** so both sides match.
+6. **Log it here**: `## [YYYY-MM-DD] harvest | <target>` naming the patch and
+   what was taken.
+
 ## Rules
 
-- **Method files are read-only in a spawned project.** When a template, anchor,
-  workflow, or skill turns out wrong while working there, fix it in the source
-  project and `sync`. Otherwise the two drift and the Starter Kit never learns.
+- **Method files are read-only in a spawned project — except as method work.**
+  A quick fix to a template or workflow goes into the source project and
+  `sync`s forward. Deliberate method development in a project (new content
+  types, dashboard changes) is kept in `method:` commits and comes back with
+  `harvest`; anything else drifts, and the Starter Kit never learns.
 - **Findings about the method travel back as sources.** Friction met in a
   spawned project is raw material for *this* wiki: a notes file dropped into
   this repository's `raw/` inbox and captured like any other source.
+  `harvest` carries files; sources carry the reasoning.
 - **Never widen the allow-list ad hoc.** It lives at the top of
   `new-project.sh` and is tested by `_system/scripts/test-new-project.sh`.
   Shipping a new path is an ADR-0031 amendment, not a quick edit.

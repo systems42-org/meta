@@ -178,5 +178,24 @@ files only; it never touches the project's pages, sources, identity, or
 ADRs. Treat method files in a spawned project as read-only: fix at the
 source, then sync (ADR-0031).
 
+**Bringing method changes back.** Sometimes the method has to grow inside a
+project, because only real content shows what a new type or template should
+look like. Do that work in the project in its own commits, message prefixed
+`method:`, and bring it back with
+
+```
+make harvest TARGET=../foo-shop
+```
+
+run in the original. It writes `harvest-foo-shop-<date>.patch` there with
+every difference on the method paths, lists the project's new `wiki/` folders
+(a new content type needs its folder here, or the next `make new` lacks it)
+and the project's own ADRs with the next free ADR number here. Review the
+patch, `git apply --3way` it, add the folders, re-record the method decisions
+as ADRs here with their project origin, open a PR, and after the merge
+`make sync` the project so both sides match again. Project pages never travel
+this way; lessons that are not files go into the original's `raw/` inbox as a
+source.
+
 For a *partial* undo — one bad page rather than the whole vault — use
 `git checkout -- <path>`.

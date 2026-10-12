@@ -5,7 +5,7 @@
 
 .DEFAULT_GOAL := help
 
-.PHONY: help dev down rebuild logs local new sync
+.PHONY: help dev down rebuild logs local new sync harvest
 
 help:
 	@echo "make dev      build + start the dashboard (Docker), opens your browser"
@@ -17,6 +17,8 @@ help:
 	@echo "              create a fresh wiki beside this one: method files, no content (ADR-0031)"
 	@echo "make sync TARGET=../foo"
 	@echo "              refresh the method files in a wiki created with 'make new'"
+	@echo "make harvest TARGET=../foo [OUT=file.patch]"
+	@echo "              bring method changes made in that wiki back here as a patch to review"
 
 # `new` / `sync` wrap _system/scripts/new-project.sh; see that file's header and
 # the new-project skill. TARGET is a directory, NAME the system whose
@@ -29,6 +31,10 @@ new:
 sync:
 	@test -n "$(TARGET)" || { echo "usage: make sync TARGET=<dir>"; exit 2; }
 	./_system/scripts/new-project.sh sync "$(TARGET)"
+
+harvest:
+	@test -n "$(TARGET)" || { echo "usage: make harvest TARGET=<dir> [OUT=<patch-file>]"; exit 2; }
+	./_system/scripts/new-project.sh harvest "$(TARGET)" $(if $(OUT),--out "$(OUT)",)
 
 dev:
 	./dashboard.sh up

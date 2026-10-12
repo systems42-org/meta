@@ -4,8 +4,9 @@
 # method files of an existing one — without ever copying project content
 # (ADR-0031, resolving ISS-006).
 #
-#   _system/scripts/new-project.sh new  <target-dir> --name "<System>" [--tagline "<one line>"] [--no-git]
-#   _system/scripts/new-project.sh sync <target-dir>
+#   _system/scripts/new-project.sh new     <target-dir> --name "<System>" [--tagline "<one line>"] [--no-git]
+#   _system/scripts/new-project.sh sync    <target-dir>
+#   _system/scripts/new-project.sh harvest <target-dir> [--out <patch-file>]
 #
 # `new`  copies the PRODUCT paths (schema, templates, anchors, workflows,
 #        skills, dashboard, docs) into an empty <target-dir>, resets the
@@ -16,6 +17,11 @@
 #        index.md or log.md, keeps skills and docs the project added, and
 #        leaves _system/adr/ alone (the project owns its decision history from
 #        creation on) — it only reports ADRs present here but absent there.
+# `harvest` is the way BACK: it diffs the product paths of a project against
+#        this repository and writes a patch you review and `git apply` here,
+#        then lists the project's new wiki/ folders (new content types need
+#        their folder here) and its own ADRs (method decisions get re-recorded
+#        here under the next free number). It writes nothing but the patch.
 #
 # Run it from the project you want to copy FROM: every Systems42 instance
 # carries this script, so a customised wiki can spawn another in its image.
@@ -49,7 +55,7 @@ RSYNC_EXCLUDES=(--exclude '/superpowers/' --exclude '.venv/' --exclude '__pycach
                 --exclude '*.pyc' --exclude '.pytest_cache/' --exclude '.DS_Store'
                 --exclude 'workspace.json' --exclude 'workspace-mobile.json')
 
-usage() { sed -n '2,24p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit "${1:-0}"; }
+usage() { sed -n '2,/^set -euo/p' "${BASH_SOURCE[0]}" | sed '$d' | sed 's/^# \{0,1\}//'; exit "${1:-0}"; }
 die()   { echo "new-project.sh: $*" >&2; exit 1; }
 
 copy_product() {  # copy_product <target> <mirror|merge-only>
@@ -250,9 +256,103 @@ cmd_sync() {
   echo "Done. Review with: git -C \"$target\" status"
 }
 
+cmd_harvest() {  # harvest <target-dir> [--out <patch-file>]
+  local target="${1:-}" out=""
+  [ -n "$target" ] || die "harvest: missing <target-dir>"
+  shift
+  while [ $# -gt 0 ]; do
+    case "$1" in
+      --out) out="${2:-}"; [ -n "$out" ] || die "harvest: --out needs a path"; shift 2 ;;
+      *) die "harvest: unknown option $1" ;;
+    esac
+  done
+  [ -f "$target/_system/wiki.yaml" ] || die "harvest: $target is not a Systems42 project (no _system/wiki.yaml)"
+  target="$(cd "$target" && pwd)"
+  [ "$target" != "$SRC_ROOT" ] || die "harvest: target is this project"
+
+  local slug
+  slug="$(sed -n 's/^system_name: *//p' "$target/_system/wiki.yaml" | head -1 | sed 's/#.*//' | tr -d '"' \
+          | tr '[:upper:]' '[:lower:]' | sed 's/[^a-z0-9]\{1,\}/-/g; s/^-//; s/-$//')"
+  [ -n "$slug" ] || slug="$(basename "$target")"
+  [ -n "$out" ] || out="$SRC_ROOT/harvest-$slug-$(date +%Y%m%d).patch"
+  case "$out" in /*) ;; *) out="$PWD/$out" ;; esac
+
+  # Diff every product path project -> here, from a scratch dir where `a` is this
+  # repository and `b` the project, so the patch carries a/ and b/ prefixes and
+  # `git apply` (-p1) applies it here. -N shows added/removed files; their
+  # 1970 timestamps become /dev/null so git creates or deletes them.
+  local work; work="$(mktemp -d)"
+  ln -s "$SRC_ROOT" "$work/a"; ln -s "$target" "$work/b"
+  local x=() e
+  for e in .venv __pycache__ '*.pyc' .pytest_cache .DS_Store workspace.json workspace-mobile.json superpowers; do
+    x+=(-x "$e")
+  done
+  : > "$out"
+  local p rc
+  for p in "${PRODUCT_FILES[@]}" "${PRODUCT_DIRS_MIRROR[@]}" "${PRODUCT_DIRS_MERGE[@]}"; do
+    [ -e "$work/a/$p" ] || [ -e "$work/b/$p" ] || continue
+    rc=0
+    (cd "$work" && diff -ruN "${x[@]}" "a/$p" "b/$p" >> "$out") || rc=$?
+    [ "$rc" -le 1 ] || die "harvest: diff failed on $p (exit $rc)"
+  done
+  rm -rf "$work"
+  sed -i.bak -E 's#^--- a/.*[[:space:]]1970-01-01 .*$#--- /dev/null#; s#^\+\+\+ b/.*[[:space:]]1970-01-01 .*$#+++ /dev/null#' "$out"
+  rm -f "$out.bak"
+  local n_files; n_files="$(grep -c '^+++ ' "$out" || true)"
+
+  # New content types need their wiki/ folder here, or the next `new` lacks it.
+  local d n folders=()
+  for d in "$target"/wiki/*/; do
+    [ -d "$d" ] || continue
+    n="$(basename "$d")"
+    [ -d "$SRC_ROOT/wiki/$n" ] || folders+=("$n")
+  done
+
+  # The project's own ADRs: method decisions among them get re-recorded here.
+  local f id adrs=() next=0
+  for f in "$SRC_ROOT/$ADR_DIR"/*.md; do
+    id="$(basename "$f" | cut -c1-4)"
+    case "$id" in [0-9][0-9][0-9][0-9]) [ "$((10#$id))" -gt "$next" ] && next="$((10#$id))" ;; esac
+  done
+  next="$((next + 1))"
+  for f in "$target/$ADR_DIR"/*.md; do
+    [ -e "$f" ] || continue
+    id="$(basename "$f" | cut -c1-4)"
+    case " $INHERITED_ADRS " in *" $id "*) continue ;; esac
+    adrs+=("$(basename "$f" .md) — $(adr_title "$f")")
+  done
+
+  echo "Harvesting method changes from $target into $SRC_ROOT"
+  echo
+  if [ "$n_files" -gt 0 ]; then
+    echo "Patch: $out ($n_files file(s) differ on the product paths)"
+    echo "  review it, then apply here:  git apply --3way \"$out\""
+    echo "  (dry run first:              git apply --check \"$out\")"
+  else
+    rm -f "$out"
+    echo "No differences on the product paths — nothing to patch."
+  fi
+  if [ "${#folders[@]}" -gt 0 ]; then
+    echo
+    echo "wiki/ folders the project has and this repository lacks (new content types?):"
+    for n in "${folders[@]}"; do
+      echo "  wiki/$n/   →  mkdir -p wiki/$n && touch wiki/$n/.gitkeep   (plus its _templates/ file, CLAUDE.md row, catalog entry)"
+    done
+  fi
+  if [ "${#adrs[@]}" -gt 0 ]; then
+    echo
+    echo "The project's own ADRs — re-record any method decision here, numbered from $(printf '%04d' "$next"), citing its origin:"
+    printf '  %s\n' "${adrs[@]}"
+  fi
+  echo
+  echo "After applying: write the ADR for schema changes, open a PR (CLAUDE.md commit policy), then"
+  echo "  $0 sync \"$target\"   # so the project matches again"
+}
+
 case "${1:-}" in
-  new)  shift; cmd_new "$@" ;;
-  sync) shift; cmd_sync "$@" ;;
+  new)     shift; cmd_new "$@" ;;
+  sync)    shift; cmd_sync "$@" ;;
+  harvest) shift; cmd_harvest "$@" ;;
   -h|--help|"") usage ;;
-  *) die "unknown command: $1 (expected new|sync)" ;;
+  *) die "unknown command: $1 (expected new|sync|harvest)" ;;
 esac
