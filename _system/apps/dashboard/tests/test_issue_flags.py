@@ -143,11 +143,15 @@ def test_open_issue_counts_by_folder():
 
 
 def test_tile_flag_and_plural():
-    body = app.app.test_client().get("/").get_data(as_text=True)
-    g = body[body.index("tile-glossary"):body.index("tile-issues")]
+    body = app.app.test_client().get("/commons").get_data(as_text=True)
+    g = body[body.index("tile-c5"):body.index("tile-c6")]
     assert 'class="tile-flag"' in g and "1 open issue<" in g, g
-    s = body[body.index("tile-stakeholders"):body.index("tile-scope")]
+    s = body[body.index("tile-c4"):body.index("tile-c5")]
     assert "tile-flag" not in s
+    # the same open issue shows as the area-level flag on the home Commons tile
+    home = app.app.test_client().get("/").get_data(as_text=True)
+    com = home[home.index("area-tile-commons"):]
+    assert 'class="tile-flag"' in com and "1 open issue<" in com, com
 
 
 def test_issues_page_preselects_open_filter():
@@ -184,8 +188,8 @@ def test_scope_tile_counts_one_issue_once():
     written[2].write_text(ISS_SCOPE, encoding="utf-8")
     try:
         app._PARSE_CACHE.clear()
-        body = app.app.test_client().get("/").get_data(as_text=True)
-        scope = body[body.index("tile-scope"):body.index("tile-backlog")]
+        body = app.app.test_client().get("/commons").get_data(as_text=True)
+        scope = body[body.index("tile-c3"):body.index("tile-c4")]
         assert "1 open issue" in scope, scope
         assert "2 open issue" not in scope, scope
     finally:

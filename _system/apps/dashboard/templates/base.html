@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}Dashboard{% endblock %} · {{ system_name }}</title>
-  <link rel="icon" type="image/png" href="{{ url_for('static', filename='etsu-favicon.png') }}">
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='systems42-favicon.png') }}">
   <script>
   // Theme, stamped before the stylesheet paints. Inline and in <head> on
   // purpose: an external file is a second round-trip, and the flash of dark
@@ -22,50 +22,74 @@
   <link rel="stylesheet" href="{{ static_url('style.css') }}">
 </head>
 <body>
-  {# One persistent topbar on every page: brand, the req42 reading order as a
-     nav, search, and this tab's own nickname. Breadcrumbs moved into <main>
+  {# One persistent topbar on every page: brand (omitted on the home page,
+     where the hero already carries mark and name — showing both stacked was
+     a duplicate), a short nav, search, and this tab's own nickname. The nav
+     holds the five sections a workshop keeps returning to (ADR-0032); the
+     rest of req42's reading order is one click away on the home tiles. Breadcrumbs moved into <main>
      (same capture-the-block pattern, one level down) so the nav keeps the top
      row to itself; index.html defines no crumbs block, so the row is absent
      on the home page. #}
   <header class="topbar">
-    <a class="brand" href="/"><img class="brand-mark" src="{{ url_for('static', filename='etsu-favicon.png') }}" alt=""> {{ system_name }}</a>
+    {% if request.path != '/' %}
+    <a class="brand" href="/"><img class="brand-mark" src="{{ url_for('static', filename='systems42-logo.svg') }}" alt=""> {{ system_name }}</a>
+    {% endif %}
     <nav class="mainnav" aria-label="Main">
-      {% for href, label in [('/goals','Goals'), ('/stakeholders','Stakeholders'), ('/req42/scope','Scope'), ('/req42/backlog','Backlog'), ('/req42/quality','Quality'), ('/glossary','Glossary'), ('/issues','Issues'), ('/adrs','ADRs'), ('/req42','req42')] %}
-      <a href="{{ href }}"{% if request.path == href or (href != '/req42' and request.path.startswith(href)) %} aria-current="page"{% endif %}>{{ label }}</a>
+      {% for href, label in nav_items %}
+      <a href="{{ href }}"{% if request.path.startswith(href) %} aria-current="page"{% endif %}>{{ label }}</a>
       {% endfor %}
     </nav>
     <form class="nav-search" action="/search" method="get" role="search">
-      <input type="search" name="q" id="nav-search" class="search-input" placeholder="Search  /" autocomplete="off" aria-label="Search the wiki">
+      <input type="search" name="q" id="nav-search" class="search-input" placeholder="Search" autocomplete="off" aria-label="Search the wiki">
     </form>
     <span class="my-nickname" id="my-nickname" hidden>
       <span id="my-nickname-label">You are</span> <strong id="my-nickname-text"></strong>
     </span>
+    <details class="menu" id="menu">
+      <summary class="menu-btn" aria-label="Menu" title="Menu"><span class="menu-bars" aria-hidden="true"></span></summary>
+      <ul class="menu-list" role="menu">
+        <li><button type="button" class="menu-item" id="open-settings" role="menuitem">Configure…</button></li>
+        <li><button type="button" class="menu-item" id="theme-toggle" role="menuitem"><span class="theme-toggle-label">Light theme</span></button></li>
+        <li><a class="menu-item" href="/who" role="menuitem">Who's here</a></li>
+        <li><a class="menu-item" href="/help" role="menuitem">Help</a></li>
+        <li><button type="button" class="menu-item" id="reload-data" role="menuitem" title="Re-read the wiki from disk and refresh this page">Reload</button></li>
+        <li><button type="button" class="menu-item disconnect-all" id="disconnect-all" role="menuitem" hidden>Disconnect all</button></li>
+      </ul>
+    </details>
   </header>
+  {% if current_area %}
+  <div class="area-bar{% if current_area.colors|length == 2 %} area-bar-2{% endif %}{% for c in current_area.colors %} area-bar-{{ c }}{% endfor %}" aria-hidden="true"></div>
+  {% endif %}
   <main class="wrap">
     {% set crumbs_html %}{% block crumbs %}{% endblock %}{% endset %}
     {% if crumbs_html|trim %}<div class="crumbs-row">{{ crumbs_html }}</div>{% endif %}
     {% block content %}{% endblock %}
   </main>
+  <dialog id="settings-dialog" class="settings-dialog" aria-labelledby="settings-title">
+    <form id="settings-form" method="dialog">
+      <h2 id="settings-title">Configure the dashboard</h2>
+      <p class="settings-lead">Untick an area or a section to hide it from the home page, the area pages and the nav. Hidden pages stay reachable by URL and in search.</p>
+      <div id="settings-groups" class="settings-groups"></div>
+      <p id="settings-note" class="settings-note" hidden>Only the facilitator (Yoda) can change this. Edit <code>_system/dashboard.yaml</code> by hand otherwise.</p>
+      <div class="settings-actions">
+        <button type="button" class="btn" id="settings-cancel">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="settings-save" disabled>Save</button>
+      </div>
+    </form>
+  </dialog>
+  <script src="{{ static_url('settings.js') }}" defer></script>
   <footer class="foot">
     <div class="foot-line">
-      <span class="foot-title">Live view · {{ system_name }} requirements wiki</span>
+      <span class="foot-title">Live view · {{ system_name }} wiki dashboard</span>
       <span class="presence" id="presence" hidden>
         <span class="presence-dot" aria-hidden="true"></span>
         <span class="presence-count" id="presence-count">0</span>
         <span class="presence-unit" id="presence-unit">clients</span>
       </span>
-      {% if request.path != '/who' %}
-      <a class="whos-here" href="/who">Who's here?</a>
-      {% endif %}
-      <button type="button" class="disconnect-all" id="disconnect-all" hidden>Disconnect all</button>
-      <button type="button" class="reload-data" id="reload-data"
-              title="Re-read the wiki from disk and refresh this page">Reload</button>
-      <button type="button" class="theme-toggle" id="theme-toggle">
-        <span class="theme-toggle-label">Light theme</span>
-      </button>
     </div>
     <div class="foot-sub">
-      Data last refreshed: {{ refreshed_at }} · read-only · Karpathy LLM-wiki ·
+      Data last refreshed: {{ refreshed_at }} · wiki read-only · Karpathy LLM-wiki ·
+      {% for href, label in footer_areas %}<a href="{{ href }}">{{ label }}</a> · {% endfor %}<a href="/glossary">Glossary</a> · <a href="/adrs">ADRs</a> · <a href="/help">Help</a> ·
       <span class="stack-badge" title="Built with Python + Flask">
         <svg class="stack-icon" viewBox="0 0 24 24" width="13" height="13" fill="none"
              stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
@@ -157,6 +181,7 @@
         // (and the button) moves to whoever's left with the next-earliest
         // connection, within one heartbeat cycle — no fixed id, no token.
         if (disconnectBtn) { disconnectBtn.hidden = !d.is_facilitator; }
+        document.documentElement.dataset.facilitator = d.is_facilitator ? "1" : "0";
       }).catch(markFailure);
     }
     ping();                     // immediately on load (cancels a "/leaving" from the previous page)
@@ -237,14 +262,15 @@
       });
     }
 
-    // "/" jumps to the nav search box — the shortcut every wiki-ish tool has,
-    // and the reason the placeholder advertises it. Ignored while typing in a
-    // field, and while a modifier is held (Cmd-/ etc. belong to the browser).
+    // Cmd-K (Ctrl-K elsewhere) jumps to the nav search box — the command-
+    // palette convention. The placeholder advertises whichever key the
+    // platform uses, so a projected page reads right for the room.
+    var isMac = /Mac|iPhone|iPad/.test(navigator.platform || "");
+    var box = document.getElementById("nav-search");
+    if (box) box.placeholder = "Search  " + (isMac ? "\u2318K" : "Ctrl K");
     document.addEventListener("keydown", function (e) {
-      var tag = (e.target.tagName || "").toLowerCase();
-      if (e.key === "/" && tag !== "input" && tag !== "textarea" && !e.metaKey && !e.ctrlKey) {
-        var box = document.getElementById("nav-search");
-        if (box) { e.preventDefault(); box.focus(); }
+      if ((e.key === "k" || e.key === "K") && (isMac ? e.metaKey : e.ctrlKey) && !e.altKey && !e.shiftKey) {
+        if (box) { e.preventDefault(); box.focus(); box.select(); }
       }
     });
   })();
@@ -304,6 +330,14 @@
     });
 
     paint();
+  })();
+  </script>
+  <script>
+  (function () {
+    var menu = document.getElementById("menu");
+    if (!menu) { return; }
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") { menu.removeAttribute("open"); } });
+    document.addEventListener("click", function (e) { if (!menu.contains(e.target)) { menu.removeAttribute("open"); } });
   })();
   </script>
 </body>

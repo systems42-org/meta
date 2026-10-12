@@ -26,6 +26,10 @@ export WIKI_DIR="$ROOT/wiki"
 export ADR_DIR="$ROOT/_system/adr"
 export SOURCES_DIR="$ROOT/raw/sources"
 export CONFIG_FILE="$ROOT/_system/wiki.yaml"
+export DASHBOARD_CONFIG="$ROOT/_system/dashboard.yaml"
+# Docker bind-mounts this single file; if it is missing at `up`, Docker would
+# create a *directory* in its place. Make sure it exists first.
+[ -f "$DASHBOARD_CONFIG" ] || printf 'hidden: []\n' > "$DASHBOARD_CONFIG"
 
 # Footer time in the host's zone, not UTC: Docker containers default to UTC.
 if [ -z "${TZ:-}" ] && [ -L /etc/localtime ]; then
@@ -109,7 +113,7 @@ case "$cmd" in
       python3 -m venv .venv
       .venv/bin/pip install -q --disable-pip-version-check -r requirements.txt
     fi
-    export WIKI_DIR ADR_DIR SOURCES_DIR CONFIG_FILE
+    export WIKI_DIR ADR_DIR SOURCES_DIR CONFIG_FILE DASHBOARD_CONFIG
     export WIKI_CONFIG="$CONFIG_FILE"
     export RAW_SOURCES_DIR="$SOURCES_DIR"
     export DASH_PUBLIC_URL="${DASH_PUBLIC_URL:-http://${LAN_IP:-localhost}:8000}"

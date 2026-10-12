@@ -1,0 +1,75 @@
+# Changelog
+
+What changed in the Systems42 **product** — the method files a project ships
+with: `CLAUDE.md`, templates, anchors, workflows, skills, dashboard, docs. One
+entry per user-visible change, newest first. Decisions behind the changes are
+in `_system/adr/`; day-to-day operations on *this* wiki's content are in
+`_system/log.md`, not here.
+
+Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+Unreleased changes sit at the top until the next Starter Kit release.
+
+## [Unreleased]
+
+### Added
+- `_system/scripts/new-project.sh` and the `new-project` skill: create a fresh
+  wiki from this one (`new`) carrying the method files and none of the content,
+  or refresh those method files in a wiki created that way (`sync`). ADRs are
+  inherited on creation and never synced. Tested by
+  `_system/scripts/test-new-project.sh`. (ADR-0031, resolves ISS-006)
+- `make new TARGET=<dir> NAME="<System>" [TAGLINE="..."]` and
+  `make sync TARGET=<dir>`, wrapping the script.
+- `CHANGELOG.md` (this file), shipped with every project.
+- Dashboard: Configure dialog (facilitator only) writes a hide list to
+  `_system/dashboard.yaml`, which is hand-editable; hidden sections keep their
+  routes and search hits. `make new` creates the file, `make sync` leaves it
+  alone. The dashboard is no longer strictly read-only: this is the one file it
+  writes. (ADR-0033)
+
+### Changed
+- `make new` takes over only ADR-0001 to ADR-0003 (plus the template) into a
+  new project; its own decisions start at ADR-0004, `make sync` never touches
+  ADRs, and the help page, READMEs, skill and log entry say so (ADR-0031
+  amendment).
+- Dashboard term network (ADR-0023 amendment): nodes are card-coloured boxes
+  with a thick type-coloured frame, styled from the theme tokens in both
+  themes; neighbour labels show ID plus a clipped title with the full title on
+  hover; no overlapping boxes after expanding a layer.
+
+### Fixed
+- The Obsidian vault settings (`.obsidian/`, excluded files and themes) now
+  ship with a spawned project; the guide had relied on them without the
+  allow-list carrying them.
+
+### Changed
+- Dashboard follows the Systems42 sections diagram: one section catalog with
+  three areas (Requirements, Architecture, Commons) and eighteen sections
+  replaces the eleven req42-ordered home tiles. (ADR-0033)
+- Dashboard: two-level navigation. Home shows Requirements and Architecture as
+  two peaks, a valley with vault status, latest changes, open issues and ADRs,
+  and Commons underneath; `/req42`, `/arc42` and `/commons` are area pages and
+  breadcrumbs gain the area level. Section routes are unchanged; `/req42` is now
+  the Requirements area page, not the reading-order overview. (ADR-0033)
+- Dashboard: Architecture ships visible and empty ("not captured yet"). (ADR-0033)
+- Dashboard: the hamburger menu (Configure, Theme, Who's here, Help, Reload,
+  Disconnect all) replaces the footer buttons; new `/help` page explains the
+  dashboard and the sections model. (ADR-0033)
+- Dashboard: area colours (green Requirements, blue Architecture, red
+  organisation) on tile eyebrows, area headings and a thin bar under the topbar.
+  (ADR-0033)
+- Dashboard: the Systems42 mark replaces the placeholder eye artwork in the
+  hero, the topbar and the favicon (`static/systems42-logo.svg`,
+  `static/systems42-favicon.png`).
+- Dashboard: the topbar brand is omitted on the home page, where the hero
+  already shows mark and name. (ADR-0032)
+- Dashboard: the nav drops from nine entries to five — Goals · Stakeholders ·
+  Backlog · Quality · Issues. Scope, Glossary, ADRs and the req42 reading-order
+  page stay on the home tiles and gain a footer link row. (ADR-0032;
+  superseded by ADR-0033)
+- Dashboard: ⌘K (Ctrl K on Windows/Linux) focuses search; `/` no longer does.
+  (ADR-0032)
+- `docs/GETTING-STARTED.md`: "Starting over" now describes spawning a fresh
+  project instead of the removed `reset.sh`; file tree updated.
+
+### Removed
+- Dashboard placeholder artwork `etsu-logo.png` and `etsu-favicon.png`.

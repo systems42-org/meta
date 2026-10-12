@@ -93,6 +93,29 @@ greppable: `grep '^## \[' _system/log.md | tail -5`.
 - Root cause recorded: ADR-0001's "every structural decision" and CLAUDE.md's "never invent fields without an ADR" route non-architectural change through the ADR gate; no lighter changelog channel exists.
 - Recommendation to the human (decision pending): harden ADR-0001 with the three-part test (cross-cutting, expensive to reverse, alternatives weighed) and introduce a schema changelog for field/naming/rename records.
 
+## [2026-10-10] adr | ADR-0031 product export via allow-list script (resolves ISS-006)
+- Trigger: the first real-world validation project needed a fresh wiki carrying the method but none of Systems42's own requirements, and a way to pull method fixes forward.
+- Created ADR-0031; ISS-006 resolved with its option 3 (export step), status `resolved`, resolution recorded on the page.
+- Added `_system/scripts/new-project.sh` (`new <dir> --name … [--tagline …]`, `sync <dir>`), its smoke test `_system/scripts/test-new-project.sh` (71 checks, green), and the `new-project` skill in `.claude/skills/new-project/`.
+- ADRs are inherited on `new` and never synced; `sync` reports the gap. Method files are read-only in spawned projects; findings about the method come back here as `raw/` sources.
+- Dashboard: replaced the placeholder eye artwork (`etsu-logo.png`, `etsu-favicon.png`) with the Systems42 mark (`systems42-logo.svg`, `systems42-favicon.png`) in hero, topbar and favicon; `.hero-mark` no longer needs the `--plate` backing. Dashboard tests 24/24 green. Bootstrap step 1 and the dashboard README updated to name the new files.
+
+## [2026-10-10] adr | ADR-0032 dashboard short nav, single brand on home, ⌘K search
+- Human review of the home page after the logo swap: mark + name appeared twice (topbar brand over the hero); nine nav entries too many; search shortcut should be ⌘K, not `/`.
+- Nav cut to Goals · Stakeholders · Backlog · Quality · Issues; Scope, Glossary, ADRs and the req42 page moved to a footer link row and remain on the home tiles. Topbar brand omitted on `/` only. ⌘K (Ctrl K elsewhere) focuses search; placeholder shows the platform key.
+- `tests/test_home_layout.py` gained a test pinning all four; dashboard tests 24/24 green. Dashboard README navigation section updated.
+
 ## [2026-10-10] schema | Commit policy by status
 - Added a "Commit policy" section to CLAUDE.md: drafts and Issues go straight to `main`; promotions to `accepted`/`deprecated` and schema changes (`CLAUDE.md`, `_templates/`, `_system/`) go via PR; edits to `accepted` pages drop back to `review` or take a PR.
 - No ADR: fails ISS-018's reversibility test (one-line policy, trivially reversed), so it lives in the schema layer. Rationale for the PR description.
+
+## [2026-10-11] docs | CHANGELOG, make new/sync, guide refresh; .obsidian added to the product
+- Added root `CHANGELOG.md` (Keep a Changelog, product changes only; decisions stay in ADRs, operations here) and shipped it via the allow-list.
+- `Makefile`: `make new TARGET= NAME= [TAGLINE=]` and `make sync TARGET=` wrap `new-project.sh`, with usage errors when arguments are missing.
+- Found `.obsidian/` (vault settings the guide relies on) missing from the allow-list — added as a merged directory, workspace state excluded; ADR-0031 carries the amendment note; smoke test extended (73 checks, green).
+- `docs/GETTING-STARTED.md`: tree updated (scripts, dashboard app, four skills, CHANGELOG, Makefile); stale `reset.sh` section replaced by "Starting another project (or starting over)"; ⌘K noted. Root README and `_system/README.md` point at the new script and changelog.
+
+## [2026-10-11] dashboard | three-area restructure (ADR-0033)
+- Home: Requirements / valley / Architecture, Commons below; area pages /req42 /arc42 /commons; section routes unchanged.
+- Settings: `_system/dashboard.yaml` hide list, Configure dialog (facilitator only); menu replaces footer buttons; /help.
+- Spec `docs/superpowers/specs/2026-10-11-three-area-dashboard-design.md`, plan `docs/superpowers/plans/2026-10-11-three-area-dashboard.md`.

@@ -28,6 +28,8 @@ from flask import (Flask, abort, g, has_request_context, redirect,
                    render_template, request, url_for)
 from markupsafe import escape
 
+import catalog  # the section catalog (ADR-0033)
+
 # some slim base images lack a webp entry in their mime.types
 mimetypes.add_type("image/webp", ".webp")
 
@@ -37,6 +39,108 @@ app = Flask(__name__)
 # Empty (not "UTC") when unset, so inject_refresh_time can fall back to the
 # host's own local zone instead of forcing UTC.
 DISPLAY_TZ = os.environ.get("TZ") or ""
+
+
+# Dashboard settings — the ONE file the dashboard writes (ADR-0033). A hide
+# list of area keys / section IDs; everything is visible by default. Read per
+# call like wiki.yaml (the Configure dialog and hand edits both land on the
+# next request); written in place because under Docker it is a bind-mounted
+# single file, and a temp-and-rename would swap the inode out from under the
+# mount.
+_env_dash = os.environ.get("DASHBOARD_CONFIG")
+DASHBOARD_CONFIG_PATH = (Path(_env_dash) if _env_dash
+                         else Path(__file__).resolve().parents[2] / "dashboard.yaml")
+
+_DASHBOARD_CONFIG_HEADER = """\
+# Dashboard settings — written by the dashboard's Configure dialog (facilitator
+# only); hand-editable too. Everything is visible unless listed here.
+# `hidden` takes area keys (requirements | architecture | commons) and/or
+# section IDs (R1-R6, A1-A6, C1-C6) from the Systems42 sections diagram.
+"""
+
+_VALID_HIDE_KEYS = [a["key"] for a in catalog.AREAS] + [s["id"] for s in catalog.SECTIONS]
+
+
+def _normalise_hide_entry(raw) -> str | None:
+    """'c6' → 'C6', ' Architecture ' → 'architecture'; None if not in the catalog."""
+    s = str(raw or "").strip()
+    if not s:
+        return None
+    if s.lower() in catalog.AREA_BY_KEY:
+        return s.lower()
+    if s.upper() in catalog.SECTION_BY_ID:
+        return s.upper()
+    return None
+
+
+def _request_cached(func):
+    """Memoize a builder for the current request (keyed by name + args). The
+    cached objects are treated as read-only by every caller, so sharing the same
+    reference across calls within a request is safe."""
+    @functools.wraps(func)
+    def wrapper(*args):
+        if not has_request_context():
+            return func(*args)
+        cache = g.setdefault("_build_cache", {})
+        key = (func.__name__, args)
+        if key not in cache:
+            cache[key] = func(*args)
+        return cache[key]
+    return wrapper
+
+
+def _validate_hidden(entries) -> tuple[list[str], list[str]]:
+    """Split raw entries into (valid in catalog order, unknown as given)."""
+    valid, unknown = set(), []
+    if isinstance(entries, str):          # `hidden: C6` is a one-item list
+        entries = [entries]
+    for raw in entries if isinstance(entries, list) else []:
+        key = _normalise_hide_entry(raw)
+        if key:
+            valid.add(key)
+        else:
+            unknown.append(str(raw))
+    return [k for k in _VALID_HIDE_KEYS if k in valid], unknown
+
+
+@_request_cached
+def dashboard_config() -> dict:
+    """`hidden`: valid area keys / section IDs, deduped, in catalog order.
+    `unknown`: entries that match nothing — reported on the home page, never
+    an error. A missing, empty or malformed file hides nothing."""
+    try:
+        data = yaml.safe_load(DASHBOARD_CONFIG_PATH.read_text(encoding="utf-8")) or {}
+    except (OSError, yaml.YAMLError):
+        data = {}
+    if not isinstance(data, dict):
+        data = {}
+    hidden, unknown = _validate_hidden(data.get("hidden"))
+    return {"hidden": hidden, "unknown": unknown}
+
+
+def is_hidden(key_or_id: str) -> bool:
+    hidden = set(dashboard_config()["hidden"])
+    if key_or_id in hidden:
+        return True
+    s = catalog.SECTION_BY_ID.get(key_or_id)
+    return bool(s and s["area"] in hidden)
+
+
+def visible_areas() -> list[dict]:
+    return [a for a in catalog.AREAS if not is_hidden(a["key"])]
+
+
+def visible_sections(area_key: str) -> list[dict]:
+    return [s for s in catalog.sections_of(area_key) if not is_hidden(s["id"])]
+
+
+def write_dashboard_config(hidden: list[str]) -> None:
+    """Rewrite the settings file in place (see the note above)."""
+    valid, _ = _validate_hidden(list(hidden))
+    body = _DASHBOARD_CONFIG_HEADER + yaml.safe_dump(
+        {"hidden": valid}, default_flow_style=None, sort_keys=False)
+    with open(DASHBOARD_CONFIG_PATH, "w", encoding="utf-8") as fh:
+        fh.write(body)
 
 
 @app.context_processor
@@ -109,6 +213,37 @@ def wiki_config() -> dict:
 def inject_identity():
     """Make the project identity available to every template."""
     return wiki_config()
+
+
+@app.context_processor
+def inject_area():
+    """The area the current page belongs to (None on home, ADRs, help…), for
+    the breadcrumb's area level and the colour bar. A hidden area yields None
+    so its bar disappears while its pages stay reachable by URL."""
+    if not has_request_context():
+        return {"current_area": None}
+    area = catalog.area_for_path(request.path)
+    if area and is_hidden(area["key"]):
+        area = None
+    return {"current_area": area}
+
+
+# Nav entries tagged with the section each one opens, so a hidden section
+# leaves the nav (spec section 4). Order is the nav order.
+_NAV_ENTRIES = [("R1", "/goals", "Goals"), ("C4", "/stakeholders", "Stakeholders"),
+                ("R3", "/req42/backlog", "Backlog"), ("C1", "/req42/quality", "Quality"),
+                ("C6", "/issues", "Issues")]
+
+
+@app.context_processor
+def inject_nav():
+    """`nav_items` (hidden sections dropped) and `footer_areas` (hidden areas
+    dropped) for base.html."""
+    if not has_request_context():
+        return {"nav_items": [(h, l) for _, h, l in _NAV_ENTRIES],
+                "footer_areas": [(a["href"], a["label"]) for a in catalog.AREAS]}
+    return {"nav_items": [(h, l) for sid, h, l in _NAV_ENTRIES if not is_hidden(sid)],
+            "footer_areas": [(a["href"], a["label"]) for a in visible_areas()]}
 
 
 def static_url(filename: str) -> str:
@@ -202,22 +337,6 @@ class Page:
 # (path -> (mtime, parsed Page or None)); folder is deterministic from the path
 # (always path.parent.name at every call site), so the path alone is the key.
 _PARSE_CACHE: dict[Path, tuple[float, "Page | None"]] = {}
-
-
-def _request_cached(func):
-    """Memoize a builder for the current request (keyed by name + args). The
-    cached objects are treated as read-only by every caller, so sharing the same
-    reference across calls within a request is safe."""
-    @functools.wraps(func)
-    def wrapper(*args):
-        if not has_request_context():
-            return func(*args)
-        cache = g.setdefault("_build_cache", {})
-        key = (func.__name__, args)
-        if key not in cache:
-            cache[key] = func(*args)
-        return cache[key]
-    return wrapper
 
 
 def _parse(path: Path, folder: str) -> Page | None:
@@ -378,6 +497,7 @@ def provenance(page: Page) -> list[dict]:
     return rows
 
 
+@_request_cached
 def open_issue_counts() -> dict[str, set[str]]:
     """folder -> ids of OPEN issues whose links (frontmatter `related:` or body
     wikilinks) resolve to a page in that folder. One issue's id can appear in
@@ -634,51 +754,14 @@ def load_adrs() -> list[dict]:
     return adrs
 
 
-# --- req42 schema (the 12 building blocks) ---------------------------------
+# --- Systems42 sections (ADR-0033) ------------------------------------------
 #
-# The umbrella methodical reference (_system/anchors/req42.md). Each block maps
-# to zero or more wiki folders; an "entry" is one page in those folders. Blocks
-# 09–11 are deliberately out of scope (project-management concerns). "href" is
-# where the block's "View all" link points: an existing rich view where one
-# exists (glossary/stakeholders/issues), otherwise a generic /req42/<slug> list.
-
-REQ42_BLOCKS = [
-    {"num": "01", "title": "Business Goals",
-     "folders": ["goals"], "scope": "in", "href": "/goals", "slug": None,
-     "note": ""},
-    {"num": "02", "title": "Stakeholders",
-     "folders": ["stakeholders"], "scope": "in", "href": "/stakeholders", "slug": None, "note": ""},
-    {"num": "03", "title": "Scope",
-     "folders": ["context", "external-interfaces"], "scope": "in",
-     "href": "/req42/scope", "slug": "scope", "note": ""},
-    {"num": "04", "title": "Product Backlog",
-     "folders": ["functional-requirements"], "scope": "in",
-     "href": "/req42/backlog", "slug": "backlog",
-     "note": "One type, stereotype epic|feature|story; hierarchy via parent: (ADR-0012)."},
-    {"num": "05", "title": "Supporting Models",
-     "folders": ["use-cases", "activity-models", "data-models"], "scope": "in",
-     "href": "/req42/models", "slug": "models", "note": ""},
-    {"num": "06", "title": "Quality Requirements",
-     "folders": ["quality-requirements"], "scope": "in",
-     "href": "/req42/quality", "slug": "quality", "note": ""},
-    {"num": "07", "title": "Constraints",
-     "folders": ["constraints"], "scope": "in",
-     "href": "/req42/constraints", "slug": "constraints", "note": ""},
-    {"num": "08", "title": "Domain Terminology",
-     "folders": ["glossary"], "scope": "in", "href": "/glossary", "slug": None, "note": ""},
-    {"num": "09", "title": "Assets",
-     "folders": [], "scope": "out", "href": None, "slug": None,
-     "note": "Project resources — deliberately not captured."},
-    {"num": "10", "title": "Teams",
-     "folders": [], "scope": "out", "href": None, "slug": None,
-     "note": "Organisation / team setup — deliberately not captured."},
-    {"num": "11", "title": "Roadmaps",
-     "folders": [], "scope": "out", "href": None, "slug": None,
-     "note": "Release planning — deliberately not captured."},
-    {"num": "12", "title": "Risks & Assumptions",
-     "folders": ["issues"], "scope": "in", "href": "/issues", "slug": None,
-     "note": "Issues (especially kind: risk) plus [!assumption] markers."},
-]
+# The section catalog (catalog.py) is the single source: three areas
+# (Requirements, Architecture, Commons), eighteen sections R1-R6, A1-A6, C1-C6.
+# Each section maps to zero or more wiki folders; an "entry" is one page in
+# those folders. "href" is where the section's "View all" link points: an
+# existing rich view where one exists (glossary/stakeholders/issues), otherwise
+# a generic /req42/<slug> list.
 
 # Human-readable type label per wiki folder, for the "Type" column.
 FOLDER_LABELS = {
@@ -696,7 +779,7 @@ FOLDER_LABELS = {
     "issues": "Issue",
 }
 
-REQ42_BY_SLUG = {b["slug"]: b for b in REQ42_BLOCKS if b["slug"]}
+REQ42_BY_SLUG = catalog.SECTION_BY_SLUG
 
 
 def _block_pages(block: dict) -> list[Page]:
@@ -705,37 +788,6 @@ def _block_pages(block: dict) -> list[Page]:
     for folder in block["folders"]:
         pages.extend(load_folder(folder))
     return sorted(pages, key=lambda p: p.id)
-
-
-def build_req42_blocks(sample: int = 5) -> list[dict]:
-    """Enrich each block with its entry count and a few sample entries —
-    shared by the index tile (counts) and the /req42 overview (samples).
-
-    Block 01 (Business Goals) gets a special `diagram` payload: the Vision
-    →Objectives tree replaces the sample list on the /req42 overview, and
-    `claim` carries the Vision tagline as a sub-headline."""
-    out = []
-    for b in REQ42_BLOCKS:
-        entries = [
-            {"id": p.id, "title": p.title,
-             "type": FOLDER_LABELS.get(p.folder, p.folder),
-             "status": p.status, "relations": len(p.link_targets())}
-            for p in _block_pages(b)
-        ]
-        block = {**b, "count": len(entries),
-                 "entries": entries, "sample": entries[:sample]}
-        if b["num"] == "01":
-            goals = load_goals()
-            block["diagram"] = _mermaid_goal_tree(goals["vision"], goals["objectives"])
-            block["claim"] = (str(goals["vision"].meta.get("tile_claim") or "").strip()
-                              if goals["vision"] else "")
-        if b["num"] == "05":
-            # collapse 13+ entity pages into one row per model TYPE
-            type_rows = _supporting_model_entries()
-            block["sample"] = type_rows
-            block["entries"] = type_rows
-        out.append(block)
-    return out
 
 
 # --- context diagram (req42 block 03) --------------------------------------
@@ -1575,114 +1627,132 @@ def build_search_records() -> list[dict]:
 
 # --- views -----------------------------------------------------------------
 
-@app.route("/")
-def index():
-    """The home page: one tile per req42 building block, in the order the
-    framework reads them (01 Business Goals → 12 Risks), then the method
-    decisions and what changed last. The projector audience should be able to
-    walk the page top to bottom and get the whole requirements story."""
-    titles = title_index()
-    issues = load_folder("issues")
-    adrs = load_adrs()
+def _tile_rows_by_relations(pages):
+    return sorted(
+        ({"title": p.title, "id": p.id, "relations": len(p.link_targets())} for p in pages),
+        key=lambda r: (-r["relations"], r["id"]),
+    )
 
-    def by_relations(pages):
-        return sorted(
-            ({"title": p.title, "id": p.id, "relations": len(p.link_targets())} for p in pages),
-            key=lambda r: (-r["relations"], r["id"]),
-        )
 
-    open_issues = [i for i in issues if i.status not in CLOSED_STATUSES]
+def build_section_tile(section: dict) -> dict:
+    """The tile payload for one catalog section, keyed by section ID. Vision
+    (R1), Backlog (R3), Supporting Models (R4), Scope (C3), Domain Terms (C5)
+    and Issues (C6) keep their special bodies; everything else is a count plus
+    a relation-ranked preview."""
+    sid = section["id"]
+    base = {"key": sid.lower(), "id": sid, "label": section["title"],
+            "eyebrow": f"{sid} · {section['title']}", "href": section["href"],
+            "folders": section["folders"], "scope": section["scope"],
+            "colors": section["colors"], "note": section["note"],
+            "links": [], "rows": [], "active": section["scope"] == "in",
+            "sub": "", "sub_units": [], "unit": "page", "unit_many": None, "count": 0}
+    if section["scope"] != "in":
+        base["maturity"] = maturity([])
+        base["open_issues"] = 0
+        return base
+    pages = [p for f in section["folders"] for p in load_folder(f)]
+    t = {**base, "count": len(pages), "rows": _tile_rows_by_relations(pages)}
+    if sid == "R1":
+        t.update(build_vision_tile(load_goals(), title_index()))
+        t.update({"key": "r1", "id": "R1", "eyebrow": "R1 · Vision & Goals",
+                  "label": "Vision & Goals", "scope": "in", "colors": section["colors"]})
+    elif sid == "R3":
+        backlog = build_backlog()
+        t.update({"count": backlog["total_epics"], "unit": "epic",
+                  # counted nouns, not a pre-built string: the template runs
+                  # each through `plural`, so one feature reads "1 feature".
+                  "sub_units": [{"n": backlog["total_features"], "one": "feature", "many": None},
+                                {"n": backlog["total_stories"], "one": "story", "many": "stories"}],
+                  "epic_rows": [{"id": e["id"], "title": e["title"], "n_features": e["n_features"],
+                                 "n_stories": e["n_stories"]} for e in backlog["epics"]]})
+    elif sid == "R4":
+        # `relations` there is a page count per model type, not a link count
+        t.update({"unit": "model page",
+                  "rows": [{"title": m["title"], "pages": m["relations"]}
+                           for m in _supporting_model_entries()]})
+    elif sid == "C1":
+        t["unit"] = "scenario"
+    elif sid == "C2":
+        t["unit"] = "constraint"
+    elif sid == "C3":
+        # folders carries both (maturity and issue flags span the context page
+        # too), but the headline number is what the unit says: interfaces.
+        eifs = load_folder("external-interfaces")
+        t.update({"unit": "external interface", "count": len(eifs),
+                  "rows": _tile_rows_by_relations(eifs),
+                  "sub": "context described" if load_folder("context") else "no context page yet"})
+    elif sid == "C4":
+        t["unit"] = "persona"
+    elif sid == "C5":
+        t.update({"unit": "term", "href": None,
+                  "links": [{"label": "Table", "href": "/glossary"},
+                            {"label": "Term network", "href": "/graph/glossary"}]})
+    elif sid == "C6":
+        issues = pages
+        open_issues = [i for i in issues if i.status not in CLOSED_STATUSES]
+        t.update({"count": len(open_issues), "total": len(issues),
+                  # "open" is the adjective, not a noun: it never takes an -s
+                  "unit": "open", "unit_many": "open",
+                  "href": "/issues?filter=open" if open_issues else "/issues",
+                  "sub": f"{len(issues)} in total",
+                  "rows": [{"id": i.id, "title": i.title, "severity": str(i.meta.get("severity") or "")}
+                           for i in sorted(open_issues,
+                                           key=lambda i: ({"blocker": 0, "major": 1, "minor": 2}
+                                                          .get(str(i.meta.get("severity") or ""), 3), i.id))][:5]})
+    t["maturity"] = maturity(p.status for p in pages)
+    flags = open_issue_counts()
+    # union, not sum: an issue linking pages in two of this section's folders
+    # must count once, not twice.
+    t["open_issues"] = 0 if sid == "C6" else len(set().union(*(flags.get(f, set()) for f in section["folders"])))
+    return t
 
-    vision_tile = build_vision_tile(load_goals(), titles)
-    backlog = build_backlog()
-    backlog_tile = {
-        "key": "backlog", "label": "Product Backlog", "href": "/req42/backlog",
-        "count": backlog["total_epics"], "unit": "epic",
-        # counted nouns, not a pre-built string: index.html runs each through
-        # the `plural` macro, so one feature reads "1 feature".
-        "sub_units": [{"n": backlog["total_features"], "one": "feature", "many": None},
-                      {"n": backlog["total_stories"], "one": "story", "many": "stories"}],
-        "active": True,
-        "epic_rows": [
-            {"id": e["id"], "title": e["title"],
-             "n_features": e["n_features"], "n_stories": e["n_stories"]}
-            for e in backlog["epics"]
-        ],
+
+def build_area_tile(area: dict) -> dict:
+    """Home-page tile for one cabinet: count, maturity and open-issue flag
+    over its visible, captured sections, plus the section list as links."""
+    sections = visible_sections(area["key"])
+    folders = [f for s in sections for f in s["folders"]]
+    pages = [p for f in folders for p in load_folder(f)]
+    flags = open_issue_counts()
+    return {
+        "key": area["key"], "label": area["label"], "subtitle": area["subtitle"],
+        "href": area["href"], "colors": area["colors"],
+        "count": len(pages), "maturity": maturity(p.status for p in pages),
+        "open_issues": len(set().union(*(flags.get(f, set()) for f in folders if f != "issues"))),
+        "sections": [{"id": s["id"], "title": s["title"], "href": s["href"], "scope": s["scope"]}
+                     for s in sections],
+        "planned": not sections or all(s["scope"] == "planned" for s in sections),
     }
 
-    def plain(key, label, eyebrow, href, folders, unit, rows=None, links=None, sub="",
-              count=None, unit_many=None):
-        """The default tile: a count over one or more wiki folders plus a
-        relation-ranked preview list. Tiles that need a different body (vision,
-        backlog, issues, ADRs, latest changes) are spelled out below.
-        `count` overrides the page total where the headline number is narrower
-        than `folders` (Scope counts interfaces, not its context page).
-        `unit` is the *singular* noun — the template pluralises it against
-        `count`; pass `unit_many` where adding an -s is wrong."""
-        pages = [p for f in folders for p in load_folder(f)]
-        return {"key": key, "label": label, "eyebrow": eyebrow, "href": href, "folders": folders,
-                "count": len(pages) if count is None else count,
-                "unit": unit, "unit_many": unit_many, "sub": sub, "active": True,
-                "rows": rows if rows is not None else by_relations(pages), "links": links or []}
 
-    context = load_folder("context")
-    eifs = load_folder("external-interfaces")
-    tiles = [
-        vision_tile,
-        plain("stakeholders", "Stakeholders", "02 · Stakeholders", "/stakeholders",
-              ["stakeholders"], "persona"),
-        # folders carries both (Scope's maturity and issue flags span the context
-        # page too), but the headline number is what the unit says: interfaces.
-        plain("scope", "Scope", "03 · Scope", "/req42/scope", ["context", "external-interfaces"],
-              "external interface", rows=by_relations(eifs), count=len(eifs),
-              sub=("context described" if context else "no context page yet")),
-        {**backlog_tile, "eyebrow": "04 · Product Backlog", "folders": ["functional-requirements"]},
-        plain("models", "Supporting models", "05 · Supporting Models", "/req42/models",
-              ["use-cases", "activity-models", "data-models"], "model page",
-              # `relations` there is a page count per model type, not a link
-              # count — carried under its own key so the row says "pages".
-              rows=[{"title": m["title"], "pages": m["relations"]}
-                    for m in _supporting_model_entries()]),
-        plain("quality", "Quality requirements", "06 · Quality Requirements", "/req42/quality",
-              ["quality-requirements"], "scenario"),
-        plain("constraints", "Constraints", "07 · Constraints", "/req42/constraints",
-              ["constraints"], "constraint"),
-        plain("glossary", "Glossary", "08 · Domain Terminology", None, ["glossary"], "term",
-              links=[{"label": "Table", "href": "/glossary"},
-                     {"label": "Term network", "href": "/graph/glossary"}]),
-        {"key": "issues", "label": "Issues", "eyebrow": "12 · Risks & Assumptions",
-         "href": "/issues?filter=open" if open_issues else "/issues",
-         "folders": ["issues"], "count": len(open_issues), "total": len(issues),
-         # "open" is the adjective, not a noun: it never takes an -s
-         "unit": "open", "unit_many": "open", "active": True,
-         "sub": f"{len(issues)} in total",
-         "rows": [{"id": i.id, "title": i.title, "severity": str(i.meta.get("severity") or "")}
-                  for i in sorted(open_issues,
-                                  key=lambda i: ({"blocker": 0, "major": 1, "minor": 2}
-                                                 .get(str(i.meta.get("severity") or ""), 3), i.id))][:5]},
-        {"key": "adrs", "label": "Architecture decisions", "eyebrow": "ADR · method decisions",
-         "href": "/adrs", "folders": [], "count": len(adrs), "unit": "decision", "active": True,
-         "rows": [{"id": a["id"], "title": a["title"], "status": a["status"]} for a in adrs]},
-        {"key": "changes", "label": "Latest changes", "eyebrow": "Recently modified", "href": None,
-         "folders": [], "active": True, "rows": recent_changes(5)},
-    ]
-    flags = open_issue_counts()
-    for t in tiles:
-        if t["key"] == "changes":
-            continue
-        if t["key"] == "adrs":
-            t["maturity"] = maturity([a["status"] for a in adrs])
-        else:
-            t["maturity"] = maturity(
-                p.status for f in t["folders"] for p in load_folder(f))
-        if t["key"] not in ("issues", "changes"):
-            # union, not sum: an issue linking pages in two of this tile's
-            # folders (e.g. Scope's context + external-interfaces) must count
-            # once, not twice.
-            t["open_issues"] = len(set().union(*(flags.get(f, set()) for f in t.get("folders", []))))
+def build_valley() -> dict:
+    """What the agent did: the vault's state, what moved last, what is open.
+    Sits between the two peaks on the home page (ADR-0033)."""
+    issues = load_folder("issues")
+    open_issues = sorted((i for i in issues if i.status not in CLOSED_STATUSES),
+                         key=lambda i: ({"blocker": 0, "major": 1, "minor": 2}
+                                        .get(str(i.meta.get("severity") or ""), 3), i.id))
+    cfg = dashboard_config()
+    return {
+        "status": vault_status(),
+        "changes": recent_changes(5),
+        "open_issues": [{"id": i.id, "title": i.title, "stem": i.stem,
+                         "url": _page_url("issues", i.stem),
+                         "severity": str(i.meta.get("severity") or "")} for i in open_issues[:5]],
+        "open_total": len(open_issues),
+        "adr_count": len(load_adrs()),
+        "warnings": [f"Unknown entry in dashboard.yaml: {u}" for u in cfg["unknown"]],
+    }
+
+
+@app.route("/")
+def index():
+    """Home: Requirements and Architecture as two peaks, the valley between
+    them showing the agent's work, Commons as the ground both stand on."""
+    areas = {a["key"]: build_area_tile(a) for a in visible_areas()}
     join_url = public_url()
-    return render_template("index.html", tiles=tiles, status=vault_status(),
-                            join_url=join_url, join_qr=qr_svg(join_url))
+    return render_template("index.html", areas=areas, valley=build_valley(),
+                           join_url=join_url, join_qr=qr_svg(join_url))
 
 
 @app.route("/glossary")
@@ -2388,14 +2458,21 @@ def data_model_view():
                            needs_mermaid=True)
 
 
-@app.route("/req42")
-def req42_view():
-    """The req42 schema overview: every building block as a section, each with
-    its first few entries and a link to the full list. Block 01 carries the
-    Vision→Objectives diagram instead of a sample list (see build_req42_blocks)."""
-    blocks = build_req42_blocks(sample=5)
-    needs_mermaid = any(b.get("diagram") for b in blocks)
-    return render_template("req42.html", blocks=blocks, needs_mermaid=needs_mermaid)
+@app.route("/req42", defaults={"area_key": "requirements"})
+@app.route("/arc42", defaults={"area_key": "architecture"})
+@app.route("/commons", defaults={"area_key": "commons"})
+def area_view(area_key):
+    """One cabinet of the Systems42 sections diagram: its visible sections as
+    tiles (ADR-0033). Reachable by URL even when the area is hidden — hiding
+    removes tiles and links, never pages."""
+    area = catalog.AREA_BY_KEY.get(area_key) or abort(404)
+    # Hiding the area hides its sections from the home page; here only a
+    # section hidden on its own is dropped.
+    tiles = [build_section_tile(s) for s in catalog.sections_of(area_key)
+             if s["id"] not in dashboard_config()["hidden"]]
+    pages = [p for t in tiles for f in t["folders"] for p in load_folder(f)]
+    return render_template("area.html", area=area, tiles=tiles, count=len(pages),
+                           maturity=maturity(p.status for p in pages), needs_mermaid=False)
 
 
 @app.route("/req42/backlog")
@@ -2884,6 +2961,49 @@ def reload_caches():
     return {"ok": True}
 
 
+@app.route("/settings", methods=["GET"])
+def settings_get():
+    """The Configure dialog's data: the catalog grouped by area plus the
+    current hide list. Open to every viewer (it is the same information the
+    home page shows); saving is facilitator-only (POST below)."""
+    cfg = dashboard_config()
+    return {
+        "areas": [{"key": a["key"], "label": a["label"], "colors": a["colors"],
+                   "sections": [{"id": s["id"], "title": s["title"], "colors": s["colors"],
+                                 "scope": s["scope"]}
+                                for s in catalog.sections_of(a["key"])]}
+                  for a in catalog.AREAS],
+        "hidden": cfg["hidden"],
+    }
+
+
+@app.route("/settings", methods=["POST"])
+def settings_post():
+    """Facilitator-only: replace the hide list and rewrite dashboard.yaml.
+    Same self-asserted client_id check as /disconnect-all — the facilitator is
+    whoever connected first and is still here. Unknown IDs are a 400 and
+    nothing is written; the dialog only ever sends catalog IDs, so a 400 here
+    means a stale page or a hand-crafted request."""
+    cid = _client_id(request)
+    with _lifecycle_lock:
+        if cid != _facilitator_client_id():
+            abort(403)
+    try:
+        data = request.get_json(silent=True, force=True) or {}
+    except Exception:
+        data = {}
+    valid, unknown = _validate_hidden(data.get("hidden"))
+    if unknown or not isinstance(data.get("hidden"), list):
+        return {"error": "unknown", "unknown": unknown}, 400
+    write_dashboard_config(valid)
+    if has_request_context():             # drop this request's memoised config
+        g.get("_build_cache", {}).pop(("dashboard_config", ()), None)
+    _PARSE_CACHE.clear()
+    if app.jinja_env.cache is not None:
+        app.jinja_env.cache.clear()
+    return {"ok": True, "hidden": valid}
+
+
 # --- Facilitator-only controls -------------------------------------------
 #
 # No token, no cookie, no `remote_addr` check (which can't work here anyway:
@@ -2914,6 +3034,22 @@ def disconnect_all():
 # Start the watchdog on import (in the gunicorn worker or dev process), so the
 # startup grace period also applies if no /ping ever arrives.
 _ensure_watchdog()
+
+HELP_PATH = Path(__file__).resolve().parent / "help.md"
+
+
+@app.route("/help")
+def help_view():
+    """Dashboard help, rendered from help.md: how to read the page, and the
+    Systems42 model in brief with the sections diagram (ADR-0033)."""
+    try:
+        text = HELP_PATH.read_text(encoding="utf-8")
+    except OSError:
+        text = "# Help\n\nhelp.md is missing from the image."
+    img = (f'<figure class="help-diagram"><img src="{static_url("systems42-sections.svg")}" '
+           f'alt="Systems42 sections: req42, arc42 and Common" width="660" height="608"></figure>')
+    html = md.markdown(text.replace("{{DIAGRAM}}", img), extensions=["extra", "sane_lists"])
+    return render_template("help.html", html=html)
 
 
 if __name__ == "__main__":

@@ -2,7 +2,7 @@
 {% from "_provenance.html" import provenance_chips %}
 {% from "_macros.html" import plural %}
 {% block title %}{{ fr.id }} · {{ fr.title }}{% endblock %}
-{% block crumbs %}<nav class="crumbs"><a href="/">Overview</a> <span>/</span> <a href="/req42/backlog">Product Backlog</a>{% for a in ancestors %} <span>/</span> <a href="/functional-requirements/{{ a.stem }}">{{ a.id }}</a>{% endfor %} <span>/</span> {{ fr.id }}</nav>{% endblock %}
+{% block crumbs %}<nav class="crumbs"><a href="/">Home</a> <span>/</span> {% if current_area %}<a href="{{ current_area.href }}">{{ current_area.label }}</a> <span>/</span> {% endif %}<a href="/req42/backlog">Product Backlog</a>{% for a in ancestors %} <span>/</span> <a href="/functional-requirements/{{ a.stem }}">{{ a.id }}</a>{% endfor %} <span>/</span> {{ fr.id }}</nav>{% endblock %}
 {% block content %}
 
 <div class="detail-head">

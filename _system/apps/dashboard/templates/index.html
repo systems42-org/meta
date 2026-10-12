@@ -1,11 +1,11 @@
 {% extends "base.html" %}
-{% from "_empty.html" import empty_state, empty_bootstrap, empty_adrs %}
 {% from "_maturity.html" import maturity_bar, maturity_legend %}
 {% from "_macros.html" import plural, noun %}
+{% from "_empty.html" import empty_state %}
 {% block content %}
 <header class="hero">
   <div class="hero-row">
-    <img class="hero-mark" src="{{ url_for('static', filename='etsu-logo.png') }}"
+    <img class="hero-mark" src="{{ url_for('static', filename='systems42-logo.svg') }}"
          alt="{{ system_name }}">
     <div class="hero-text">
       <h1 class="hero-title">{{ system_name }}</h1>
@@ -22,101 +22,66 @@
   {% endif %}
 </header>
 
-<p class="vault-status">
-  <span><strong>{{ status.pages }}</strong> {{ noun(status.pages, 'page') }}</span>
-  <span><strong>{{ status.open_issues }}</strong> open {{ noun(status.open_issues, 'issue') }}</span>
-  <span><strong>{{ status.sources }}</strong> {{ noun(status.sources, 'source') }} ingested</span>
-  <span>last change <strong>{{ status.last_change }}</strong></span>
-</p>
+{% for w in valley.warnings %}<p class="config-warning">{{ w }} — see <code>_system/dashboard.yaml</code>.</p>{% endfor %}
 {{ maturity_legend() }}
 
-<section class="tiles">
-  {% for t in tiles %}
-  {% set inner %}
-    <div class="tile-head">
-      <span class="tile-eyebrow">{{ t.eyebrow }}</span>
-      <h2 class="tile-title">{{ t.label }}</h2>
-      {% if t.open_issues %}<span class="tile-flag" title="Open issues that point at pages of this type">{{ t.open_issues }} open {{ noun(t.open_issues, 'issue') }}</span>{% endif %}
-    </div>
-    {% if t.key == 'vision' and t.active %}
-    {{ maturity_bar(t.maturity) }}
-    {% if t.claim %}<p class="tile-vision-claim">{{ t.claim }}</p>{% endif %}
-    {% if t.objective_rows %}
-    <ul class="mini-list mini-list-vision">
-      {% for o in t.objective_rows %}
-      <li>
-        <span class="ml-title"><code class="ml-id">{{ o.id }}</code> {{ o.title }}</span>
-        <span class="ml-count" title="covering epics">{{ plural(o.epics, 'epic') }}</span>
-      </li>
-      {% endfor %}
-    </ul>
-    {% else %}
-    <p class="empty-state empty-state-tight">No objectives yet — ask the agent:
-      <em>“derive objectives from the vision”</em>.</p>
-    {% endif %}
-    {% elif t.key == 'vision' %}
-    {# day one: no vision page yet. Same shape as every other empty tile —
-       heading + next step, no "Demo" chip, no placeholder counter. #}
-    {{ maturity_bar(t.maturity) }}
-    {{ empty_bootstrap("vision") }}
-    {% elif t.key == 'changes' %}
-    {% if t.rows %}
-    <ul class="mini-list">
-      {% for r in t.rows %}
-      <li>
-        <a class="ml-hit" href="{{ r.url }}">
-          <code class="ml-id">{{ r.id }}</code>
-          <span class="ml-title">{{ r.title }}</span>
-          <span class="ml-when">{{ r.when }}</span>
-        </a>
-      </li>
-      {% endfor %}
-    </ul>
-    {% else %}{{ empty_state("pages") }}{% endif %}
-    {% else %}
-    <div class="tile-count"><span class="num">{{ t.count }}</span><span class="unit">{{ noun(t.count, t.unit, t.unit_many) }}{% for u in t.sub_units or [] %} · {{ plural(u.n, u.one, u.many) }}{% endfor %}{% if t.sub %} · {{ t.sub }}{% endif %}</span></div>
-    {{ maturity_bar(t.maturity) }}
-    {% if t.key == 'backlog' and t.epic_rows %}
-    <ul class="mini-list">
-      {% for e in t.epic_rows %}
-      <li>
-        <span class="ml-title"><code class="ml-id">{{ e.id }}</code> {{ e.title }}</span>
-        <span class="ml-count{% if e.n_features == 0 and e.n_stories == 0 %} ml-out{% endif %}">{{ plural(e.n_stories, 'story', 'stories') }} · {{ plural(e.n_features, 'feature') }}</span>
-      </li>
-      {% endfor %}
-    </ul>
-    {% elif t.rows %}
-    <ul class="mini-list">
-      {% for r in t.rows %}
-      <li>
-        <span class="ml-title">{% if r.id %}<code class="ml-id">{{ r.id }}</code> {% endif %}{{ r.title }}</span>
-        {% if r.severity is defined %}<span class="ml-count">{{ r.severity }}</span>
-        {% elif r.pages is defined %}<span class="ml-count" title="pages of this type">{{ plural(r.pages, 'page') }}</span>
-        {% elif r.relations is defined %}<span class="ml-count" title="linked wiki pages">{{ plural(r.relations, 'link') }}</span>{% endif %}
-      </li>
-      {% endfor %}
-    </ul>
-    {% elif t.count == 0 %}
-      {# the empty state names what is missing, so it needs the noun, not the
-         counter's label: the Issues tile counts "open", not "issues". #}
-      {% if t.key == 'adrs' %}{{ empty_adrs() }}
-      {% elif t.key == 'issues' and t.total %}<p class="empty-state empty-state-tight">No open issues — all {{ t.total }} resolved.</p>
-      {% elif t.key == 'issues' %}{{ empty_state("issues") }}
-      {% else %}{{ empty_state(noun(0, t.unit, t.unit_many)) }}{% endif %}
-    {% endif %}
-    {% endif %}
-    {% if t.links %}
-    <div class="tile-ctas">{% for l in t.links %}<a class="tile-cta" href="{{ l.href }}">{{ l.label }} →</a>{% endfor %}</div>
-    {% elif t.href %}<span class="tile-cta">View details →</span>{% endif %}
-  {% endset %}
-
-  {% if t.href and not t.links %}
-    <a class="tile tile-link tile-{{ t.key }}{% if t.span == 2 %} tile-span-2{% endif %}" href="{{ t.href }}">{{ inner }}</a>
+{% macro area_tile(a, wide=False) %}
+<section class="area-tile area-tile-{{ a.key }}{% if wide %} area-tile-wide{% endif %}{% for c in a.colors %} area-{{ c }}{% endfor %}">
+  {# the whole upper block — eyebrow, title, subtitle, issue flag, count, maturity — is one link #}
+  <a class="area-tile-top" href="{{ a.href }}">
+  <div class="tile-head">
+    <span class="tile-eyebrow{% for c in a.colors %} eyebrow-{{ c }}{% endfor %}">{{ a.key }}</span>
+    <h2 class="tile-title">{{ a.label }}</h2>
+    <p class="area-subtitle">{{ a.subtitle }}</p>
+    {% if a.open_issues %}<span class="tile-flag" title="Open issues that point at pages of this area">{{ a.open_issues }} open {{ noun(a.open_issues, 'issue') }}</span>{% endif %}
+  </div>
+  {% if a.planned %}
+  <p class="empty-state empty-state-tight">Not captured yet{% if a.key == 'architecture' %} — arc42 content types are a planned extension{% endif %}.</p>
   {% else %}
-    {# multiple CTAs (glossary) or in-tile row links (latest changes) → no
-       whole-tile anchor, an <a> may not nest inside another one. #}
-    <div class="tile tile-{{ t.key }}{% if t.span == 2 %} tile-span-2{% endif %}">{{ inner }}</div>
+  <div class="tile-count"><span class="num">{{ a.count }}</span><span class="unit">{{ noun(a.count, 'page') }}</span></div>
+  {{ maturity_bar(a.maturity) }}
   {% endif %}
-  {% endfor %}
+  </a>
+  <ul class="area-sections">
+    {# a section with a page of its own links there; one without (R2, A1-A6) links to its tile on the area page #}
+    {% for s in a.sections %}<li class="area-section{% if s.scope != 'in' %} is-out{% endif %}"><a class="area-section-link" href="{{ s.href or (a.href ~ '#tile-' ~ s.id|lower) }}"><code class="ml-id">{{ s.id }}</code> {{ s.title }}</a></li>{% endfor %}
+  </ul>
+  <a class="tile-cta" href="{{ a.href }}">Open {{ a.label }} →</a>
+</section>
+{% endmacro %}
+
+<section class="home-grid">
+  {% if areas.requirements %}{{ area_tile(areas.requirements) }}{% endif %}
+  <div class="valley">
+    <p class="vault-status">
+      <span><strong>{{ valley.status.pages }}</strong> {{ noun(valley.status.pages, 'page') }}</span>
+      <span><strong>{{ valley.status.open_issues }}</strong> open {{ noun(valley.status.open_issues, 'issue') }}</span>
+      <span><strong>{{ valley.status.sources }}</strong> {{ noun(valley.status.sources, 'source') }} ingested</span>
+      <span>last change <strong>{{ valley.status.last_change }}</strong></span>
+    </p>
+    <div class="valley-block">
+      <h2 class="valley-h">Latest changes</h2>
+      {% if valley.changes %}
+      <ul class="mini-list">
+        {% for r in valley.changes %}
+        <li><a class="ml-hit" href="{{ r.url }}"><code class="ml-id">{{ r.id }}</code> <span class="ml-title">{{ r.title }}</span> <span class="ml-when">{{ r.when }}</span></a></li>
+        {% endfor %}
+      </ul>
+      {% else %}{{ empty_state("pages") }}{% endif %}
+    </div>
+    <div class="valley-block">
+      <h2 class="valley-h"><a href="{{ '/issues?filter=open' if valley.open_total else '/issues' }}">Open issues</a> <span class="count-pill">{{ valley.open_total }}</span></h2>
+      {% if valley.open_issues %}
+      <ul class="mini-list">
+        {% for i in valley.open_issues %}
+        <li><a class="ml-hit" href="{{ i.url }}"><code class="ml-id">{{ i.id }}</code> <span class="ml-title">{{ i.title }}</span>{% if i.severity %} <span class="ml-count">{{ i.severity }}</span>{% endif %}</a></li>
+        {% endfor %}
+      </ul>
+      {% else %}<p class="empty-state empty-state-tight">No open issues.</p>{% endif %}
+    </div>
+    <p class="valley-foot"><a href="/adrs">{{ plural(valley.adr_count, 'method decision') }} (ADRs)</a> · <a href="/help">Help</a></p>
+  </div>
+  {% if areas.architecture %}{{ area_tile(areas.architecture) }}{% endif %}
+  {% if areas.commons %}{{ area_tile(areas.commons, wide=True) }}{% endif %}
 </section>
 {% endblock %}

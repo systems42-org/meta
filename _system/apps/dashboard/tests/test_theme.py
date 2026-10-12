@@ -81,10 +81,10 @@ check("etsu-theme" in head, "the theme stamp is not in <head>")
 check(head.index("localStorage.getItem") < head.index("style.css"),
       "the theme stamp must precede the stylesheet link, or the page flashes")
 
-check('id="theme-toggle"' in BASE, "the footer theme control is missing")
+check('id="theme-toggle"' in BASE, "the menu theme control is missing")
 if 'id="theme-toggle"' in BASE:
-    check(BASE.index('id="theme-toggle"') < BASE.index("</footer>"),
-          "the theme control must live inside the footer")
+    check(BASE.index('id="theme-toggle"') < BASE.index("</details>"),
+          "the theme control must live inside the hamburger menu (<details class=\"menu\">)")
 check("ETSU_RERENDER_MERMAID" in BASE, "the switch never re-renders mermaid")
 check("ETSU_RERENDER_MERMAID" in MERMAID, "_mermaid.html publishes no re-render hook")
 check("mermaidSrc" in MERMAID,
