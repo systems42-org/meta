@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Palette Specification: Requirements &amp; Architecture Domains</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      /* Domain: Requirements (Pine / Organic Value) */
+      --color-req-primary: #1B493A;
+      --color-req-surface: #E8F1ED;
+      --color-req-border: #9CBDB0;
+
+      /* Domain: Architecture (Blueprint Navy / Structural Solution) */
+      --color-arch-primary: #1B2A4A;
+      --color-arch-surface: #EAF0F6;
+      --color-arch-border: #9BB3CE;
+
+      /* Neutrals & Infrastructure */
+      --color-neutral-canvas: #FFFFFF;
+      --color-neutral-line: #D0D7DE;
+      --color-neutral-text: #111827;
+      --color-neutral-subtext: #4B5563;
+      --color-neutral-card: #F9FAFB;
+
+      /* Decoupled Lifecycle States */
+      --color-state-accepted: #059669;
+      --color-state-wip: #D97706;
+      --color-state-rejected: #C53030;
+      --color-state-draft: #6B7280;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--color-neutral-text);
+      background-color: #F8F9FA;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-mono-tech {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .swiss-grid-pattern {
+      background-size: 24px 24px;
+      background-image: 
+        linear-gradient(to right, rgba(0, 0, 0, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
+    }
+  </style>
+<body class="min-h-screen text-slate-900 bg-slate-50 swiss-grid-pattern flex flex-col">
+
+  <header class="border-b border-slate-300 bg-white sticky top-0 z-40 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div>
+        <div class="flex items-center gap-2 mb-1">
+          <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-mono-tech font-semibold bg-slate-900 text-white">
+            SPEC-SYS-082
+          </span>
+          <span class="text-xs font-mono-tech text-slate-500 uppercase tracking-widest">
+            Domain Chromatics • Rev 2.4
+          </span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">
+          Palette Specification: Requirements &amp; Architecture Domains
+        </h1>
+        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+          Disambiguating semantic ownership (Requirements vs. Architecture) from verification and lifecycle states.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="downloadBtn" class="inline-flex items-center gap-2 px-3 py-2 rounded-md bg-slate-900 text-white text-xs font-mono-tech font-medium hover:bg-slate-800 transition active:scale-95 shadow-sm">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+          </svg>
+          Download HTML
+        </button>
+        <button id="exportJsonBtn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-md bg-white border border-slate-300 text-slate-700 text-xs font-mono-tech hover:bg-slate-50 transition active:scale-95">
+          JSON Tokens
+        </button>
+        <button id="copyCssBtn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-md bg-white border border-slate-300 text-slate-700 text-xs font-mono-tech hover:bg-slate-50 transition active:scale-95">
+          Copy :root CSS
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow space-y-12">
+
+    <!-- Overview Abstract -->
+    <section class="bg-white border border-slate-200 rounded-lg p-6 shadow-xs">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
+        <div class="border-l-2 border-[#1B493A] pl-4">
+          <span class="text-xs font-mono-tech uppercase tracking-wider text-emerald-800 font-bold block mb-1">Problem Space</span>
+          <h3 class="font-semibold text-slate-900 mb-1">Requirements (Pine #1B493A)</h3>
+          <p class="text-slate-600 text-xs leading-relaxed">
+            Derived from organic business context, value delivery, and user intent. Nordic pine avoids standard bright green to prevent visual collision with "pass/success" status flags.
+          </p>
+        </div>
+        <div class="border-l-2 border-[#1B2A4A] pl-4">
+          <span class="text-xs font-mono-tech uppercase tracking-wider text-blue-900 font-bold block mb-1">Solution Space</span>
+          <h3 class="font-semibold text-slate-900 mb-1">Architecture (Navy #1B2A4A)</h3>
+          <p class="text-slate-600 text-xs leading-relaxed">
+            Anchored in the blueprint lineage. Signifies structural composition, structural boundaries, technical specs, and components (C4 model alignment).
+          </p>
+        </div>
+        <div class="border-l-2 border-[#059669] pl-4">
+          <span class="text-xs font-mono-tech uppercase tracking-wider text-slate-500 font-bold block mb-1">Verification Space</span>
+          <h3 class="font-semibold text-slate-900 mb-1">Decoupled Lifecycle States</h3>
+          <p class="text-slate-600 text-xs leading-relaxed">
+            Status flags (Verified, In Progress, Rejected) carry secondary glyphs and distinct chromas so a requirement is never judged complete solely by its domain color.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="space-y-6">
+      <div class="flex items-baseline justify-between border-b border-slate-300 pb-2">
+        <h2 class="text-base font-bold uppercase tracking-wider font-mono-tech text-slate-800">
+          01 // Design Tokens &amp; Swatch Gallery
+        </h2>
+        <span class="text-xs font-mono-tech text-slate-500">Click any card to copy HEX value</span>
+      </div>
+
+      <!-- Domain Swatches -->
+      <div>
+        <h3 class="text-xs font-mono-tech uppercase tracking-wider text-slate-500 mb-3">Domain Identity Tokens</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="domainTokensGrid"><div class="bg-white border border-slate-200 rounded-lg overflow-hidden shadow-xs hover:border-slate-400 cursor-pointer transition flex flex-col group">
+          <div class="h-20 w-full relative flex items-end p-3 transition-transform group-hover:scale-[1.02]" style="background-color: #1B493A">
+            <span class="text-[11px] font-mono-tech font-bold uppercase tracking-wider px-2 py-0.5 rounded shadow-xs bg-black/40 text-white">
+              #1B493A
+            </span>
+          </div>
+          <div class="p-3.5 flex flex-col flex-grow bg-white">
+            <span class="text-[10px] font-mono-tech text-slate-500 uppercase tracking-wider block mb-0.5">Requirements (Primary)</span>
+            <span class="font-bold text-xs text-slate-900">Deep Pine</span>
+            <span class="text-[11px] font-mono-tech text-slate-400 mt-1">RGB: 27, 73, 58</span>
+            <p class="text-[11px] text-slate-500 mt-2 pt-2 border-t border-slate-100 flex-grow">Boundary strokes, headers, domain chips</p>
+          </div>
+        </div><div class="bg-white border border-slate-200 rounded-lg overflow-hidden shadow-xs hover:border-slate-400 cursor-pointer transition flex flex-col group">
+          <div class="h-20 w-full relative flex items-end p-3 transition-transform group-hover:scale-[1.02]" style="background-color: #E8F1ED">
+            <span class="text-[11px] font-mono-tech font-bold uppercase tracking-wider px-2 py-0.5 rounded shadow-xs bg-white/80 text-slate-900">
+              #E8F1ED
+            </span>
+          </div>
+          <div class="p-3.5 flex flex-col flex-grow bg-white">
+            <span class="text-[10px] font-mono-tech text-slate-500 uppercase tracking-wider block mb-0.5">Requirements (Surface)</span>
+            <span class="font-bold text-xs text-slate-900">Mint Fog</span>
+            <span class="text-[11px] font-mono-tech text-slate-400 mt-1">RGB: 232, 241, 237</span>
+            <p class="text-[11px] text-slate-500 mt-2 pt-2 border-t border-slate-100 flex-grow">Container fill, canvas lanes, background</p>
+          </div>
+        </div><div class="bg-white border border-slate-200 rounded-lg overflow-hidden shadow-xs hover:border-slate-400 cursor-pointer transition flex flex-col group">
+          <div class="h-20 w-full relative flex items-end p-3 transition-transform group-hover:scale-[1.02]" style="background-color: #1B2A4A">
+            <span class="text-[11px] font-mono-tech font-bold uppercase tracking-wider px-2 py-0.5 rounded shadow-xs bg-black/40 text-white">
+              #1B2A4A
+            </span>
+          </div>
+          <div class="p-3.5 flex flex-col flex-grow bg-white">
+            <span class="text-[10px] font-mono-tech text-slate-500 uppercase tracking-wider block mb-0.5">Architecture (Primary)</span>
+            <span class="font-bold text-xs text-slate-900">Blueprint Navy</span>
+            <span class="text-[11px] font-mono-tech text-slate-400 mt-1">RGB: 27, 42, 74</span>
+            <p class="text-[11px] text-slate-500 mt-2 pt-2 border-t border-slate-100 flex-grow">Component frames, service boxes, structural heads</p>
+          </div>
+        </div><div class="bg-white border border-slate-200 rounded-lg overflow-hidden shadow-xs hover:border-slate-400 cursor-pointer transition flex flex-col group">
+          <div class="h-20 w-full relative flex items-end p-3 transition-transform group-hover:scale-[1.02]" style="background-color: #EAF0F6">
+            <span class="text-[11px] font-mono-tech font-bold uppercase tracking-wider px-2 py-0.5 rounded shadow-xs bg-white/80 text-slate-900">
+              #EAF0F6
+            </span>
+          </div>
+          <div class="p-3.5 flex flex-col flex-grow bg-white">
+            <span class="text-[10px] font-mono-tech text-slate-500 uppercase tracking-wider block mb-0.5">Architecture (Surface)</span>
+            <span class="font-bold text-xs text-slate-900">Icy Slate</span>
+            <span class="text-[11px] font-mono-tech text-slate-400 mt-1">RGB: 234, 240, 246</span>
+            <p class="text-[11px] text-slate-500 mt-2 pt-2 border-t border-slate-100 flex-grow">System block fill, diagrams, secondary containers</p>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- Neutral & Structural Swatches -->
+      <div class="pt-4">
+        <h3 class="text-xs font-mono-tech uppercase tracking-wider text-slate-500 mb-3">Neutral Canvas &amp; Structural Grid</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="neutralTokensGrid"><div class="bg-white border border-slate-200 rounded-lg overflow-hidden shadow-xs hover:border-slate-400 cursor-pointer transition flex flex-col group">
+          <div class="h-20 w-full relative flex items-end p-3 transition-transform group-hover:scale-[1.02]" style="background-color: #FFFFFF">
+            <span class="text-[11px] font-mono-tech font-bold uppercase tracking-wider px-2 py-0.5 rounded shadow-xs bg-white/80 text-slate-900">
+              #FFFFFF
+            </span>
+          </div>
+          <div class="p-3.5 flex flex-col flex-grow bg-white">
+            <span class="text-[10px] font-mono-tech text-slate-500 uppercase tracking-wider block mb-0.5">Clean Canvas</span>
+            <span class="font-bold text-xs text-slate-900">Pure White</span>
+            <span class="text-[11px] font-mono-tech text-slate-400 mt-1">RGB: 255, 255, 255</span>
+            <p class="text-[11px] text-slate-500 mt-2 pt-2 border-t border-slate-100 flex-grow">Primary viewport background</p>
+          </div>
+        </div><div class="bg-white border border-slate-200 rounded-lg overflow-hidden shadow-xs hover:border-slate-400 cursor-pointer transition flex flex-col group">
+          <div class="h-20 w-full relative flex items-end p-3 transition-transform group-hover:scale-[1.02]" style="background-color: #D0D7DE">
+            <span class="text-[11px] font-mono-tech font-bold uppercase tracking-wider px-2 py-0.5 rounded shadow-xs bg-white/80 text-slate-900">
+              #D0D7DE
+            </span>
+          </div>
+          <div class="p-3.5 flex flex-col flex-grow bg-white">
+            <span class="text-[10px] font-mono-tech text-slate-500 uppercase tracking-wider block mb-0.5">Border &amp; Orthogonal Lines</span>
+            <span class="font-bold text-xs text-slate-900">Cool Muted Line</span>
+            <span class="text-[11px] font-mono-tech text-slate-400 mt-1">RGB: 208, 215, 222</span>
+            <p class="text-[11px] text-slate-500 mt-2 pt-2 border-t border-slate-100 flex-grow">Neutral relationship connectors</p>
+          </div>
+        </div><div class="bg-white border border-slate-200 rounded-lg overflow-hidden shadow-xs hover:border-slate-400 cursor-pointer transition flex flex-col group">
+          <div class="h-20 w-full relative flex items-end p-3 transition-transform group-hover:scale-[1.02]" style="background-color: #111827">
+            <span class="text-[11px] font-mono-tech font-bold uppercase tracking-wider px-2 py-0.5 rounded shadow-xs bg-black/40 text-white">
+              #111827
+            </span>
+          </div>
+          <div class="p-3.5 flex flex-col flex-grow bg-white">
+            <span class="text-[10px] font-mono-tech text-slate-500 uppercase tracking-wider block mb-0.5">Primary Typography</span>
+            <span class="font-bold text-xs text-slate-900">Charcoal Navy</span>
+            <span class="text-[11px] font-mono-tech text-slate-400 mt-1">RGB: 17, 24, 39</span>
+            <p class="text-[11px] text-slate-500 mt-2 pt-2 border-t border-slate-100 flex-grow">High contrast technical titles</p>
+          </div>
+        </div><div class="bg-white border border-slate-200 rounded-lg overflow-hidden shadow-xs hover:border-slate-400 cursor-pointer transition flex flex-col group">
+          <div class="h-20 w-full relative flex items-end p-3 transition-transform group-hover:scale-[1.02]" style="background-color: #4B5563">
+            <span class="text-[11px] font-mono-tech font-bold uppercase tracking-wider px-2 py-0.5 rounded shadow-xs bg-black/40 text-white">
+              #4B5563
+            </span>
+          </div>
+          <div class="p-3.5 flex flex-col flex-grow bg-white">
+            <span class="text-[10px] font-mono-tech text-slate-500 uppercase tracking-wider block mb-0.5">Secondary Typography</span>
+            <span class="font-bold text-xs text-slate-900">Technical Slate</span>
+            <span class="text-[11px] font-mono-tech text-slate-400 mt-1">RGB: 75, 85, 99</span>
+            <p class="text-[11px] text-slate-500 mt-2 pt-2 border-t border-slate-100 flex-grow">Cardinality, metadata, subtext</p>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- Decoupled Lifecycle States -->
+      <div class="pt-4">
+        <h3 class="text-xs font-mono-tech uppercase tracking-wider text-slate-500 mb-3">Decoupled Lifecycle &amp; Verification Flags</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="lifecycleTokensGrid"><div class="bg-white border border-slate-200 rounded-lg overflow-hidden shadow-xs hover:border-slate-400 cursor-pointer transition flex flex-col group">
+          <div class="h-20 w-full relative flex items-end p-3 transition-transform group-hover:scale-[1.02]" style="background-color: #059669">
+            <span class="text-[11px] font-mono-tech font-bold uppercase tracking-wider px-2 py-0.5 rounded shadow-xs bg-black/40 text-white">
+              #059669
+            </span>
+          </div>
+          <div class="p-3.5 flex flex-col flex-grow bg-white">
+            <span class="text-[10px] font-mono-tech text-slate-500 uppercase tracking-wider block mb-0.5">State: Accepted / Verified</span>
+            <span class="font-bold text-xs text-slate-900">Electric Mint</span>
+            <span class="text-[11px] font-mono-tech text-slate-400 mt-1">RGB: 5, 150, 105</span>
+            <p class="text-[11px] text-slate-500 mt-2 pt-2 border-t border-slate-100 flex-grow">Always accompany with check glyph [✓]</p>
+          </div>
+        </div><div class="bg-white border border-slate-200 rounded-lg overflow-hidden shadow-xs hover:border-slate-400 cursor-pointer transition flex flex-col group">
+          <div class="h-20 w-full relative flex items-end p-3 transition-transform group-hover:scale-[1.02]" style="background-color: #D97706">
+            <span class="text-[11px] font-mono-tech font-bold uppercase tracking-wider px-2 py-0.5 rounded shadow-xs bg-black/40 text-white">
+              #D97706
+            </span>
+          </div>
+          <div class="p-3.5 flex flex-col flex-grow bg-white">
+            <span class="text-[10px] font-mono-tech text-slate-500 uppercase tracking-wider block mb-0.5">State: In Clarification / WIP</span>
+            <span class="font-bold text-xs text-slate-900">Warm Amber</span>
+            <span class="text-[11px] font-mono-tech text-slate-400 mt-1">RGB: 217, 119, 6</span>
+            <p class="text-[11px] text-slate-500 mt-2 pt-2 border-t border-slate-100 flex-grow">RFC in review, pending architectural sign-off</p>
+          </div>
+        </div><div class="bg-white border border-slate-200 rounded-lg overflow-hidden shadow-xs hover:border-slate-400 cursor-pointer transition flex flex-col group">
+          <div class="h-20 w-full relative flex items-end p-3 transition-transform group-hover:scale-[1.02]" style="background-color: #C53030">
+            <span class="text-[11px] font-mono-tech font-bold uppercase tracking-wider px-2 py-0.5 rounded shadow-xs bg-black/40 text-white">
+              #C53030
+            </span>
+          </div>
+          <div class="p-3.5 flex flex-col flex-grow bg-white">
+            <span class="text-[10px] font-mono-tech text-slate-500 uppercase tracking-wider block mb-0.5">State: Rejected / Obsolete</span>
+            <span class="font-bold text-xs text-slate-900">Terracotta Coral</span>
+            <span class="text-[11px] font-mono-tech text-slate-400 mt-1">RGB: 197, 48, 48</span>
+            <p class="text-[11px] text-slate-500 mt-2 pt-2 border-t border-slate-100 flex-grow">Deprecated requirement or decommissioned service</p>
+          </div>
+        </div><div class="bg-white border border-slate-200 rounded-lg overflow-hidden shadow-xs hover:border-slate-400 cursor-pointer transition flex flex-col group">
+          <div class="h-20 w-full relative flex items-end p-3 transition-transform group-hover:scale-[1.02]" style="background-color: #6B7280">
+            <span class="text-[11px] font-mono-tech font-bold uppercase tracking-wider px-2 py-0.5 rounded shadow-xs bg-black/40 text-white">
+              #6B7280
+            </span>
+          </div>
+          <div class="p-3.5 flex flex-col flex-grow bg-white">
+            <span class="text-[10px] font-mono-tech text-slate-500 uppercase tracking-wider block mb-0.5">State: Draft / Proposed</span>
+            <span class="font-bold text-xs text-slate-900">Slate Graphite</span>
+            <span class="text-[11px] font-mono-tech text-slate-400 mt-1">RGB: 107, 114, 128</span>
+            <p class="text-[11px] text-slate-500 mt-2 pt-2 border-t border-slate-100 flex-grow">Initial submission, unvalidated baseline</p>
+          </div>
+        </div></div>
+      </div>
+    </section>
+
+    <section class="space-y-4">
+      <div class="flex items-baseline justify-between border-b border-slate-300 pb-2">
+        <h2 class="text-base font-bold uppercase tracking-wider font-mono-tech text-slate-800">
+          02 // Live Architectural Traceability Preview
+        </h2>
+        <span class="text-xs font-mono-tech text-slate-500">Diagram demonstration in context</span>
+      </div>
+
+      <div class="bg-white border border-slate-300 rounded-lg p-6 shadow-sm overflow-x-auto">
+        <div class="min-w-[760px] space-y-6">
+
+          <!-- Diagram Columns Header -->
+          <div class="grid grid-cols-2 gap-8 text-xs font-mono-tech uppercase tracking-wider font-bold">
+            <div class="flex items-center gap-2 text-[#1B493A] pb-2 border-b-2 border-[#1B493A]">
+              <span class="w-3 h-3 rounded-xs bg-[#1B493A] inline-block"></span>
+              Requirements Domain (The "What" &amp; "Why")
+            </div>
+            <div class="flex items-center gap-2 text-[#1B2A4A] pb-2 border-b-2 border-[#1B2A4A]">
+              <span class="w-3 h-3 rounded-xs bg-[#1B2A4A] inline-block"></span>
+              Architecture / Solution Domain (The "How")
+            </div>
+          </div>
+
+          <!-- Traceability Pair 1 -->
+          <div class="grid grid-cols-2 gap-8 relative items-center">
+            
+            <!-- Requirement Card -->
+            <div class="bg-[#E8F1ED] border-2 border-[#1B493A] rounded-lg p-4 shadow-sm relative">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="font-mono-tech text-xs font-bold text-[#1B493A] bg-white px-2 py-0.5 rounded border border-[#1B493A]">
+                  REQ-01
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-xs font-medium bg-emerald-100 text-[#059669] border border-emerald-300">
+                  <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                  Verified / Approved
+                </span>
+              </div>
+              <h4 class="font-bold text-[#111827] text-sm">High-Throughput Telemetry Ingestion</h4>
+              <p class="text-xs text-[#4B5563] mt-1 leading-relaxed">
+                System must sustain 50,000 events/sec peak ingestion with p99 latency sub-200ms without packet loss.
+              </p>
+              <div class="mt-3 flex items-center gap-2 text-[10px] font-mono-tech text-[#1B493A]">
+                <span>CRITICALITY: TIER 1</span> • <span>SOURCE: RFC-410</span>
+              </div>
+            </div>
+
+            <!-- Architecture Card -->
+            <div class="bg-[#EAF0F6] border-2 border-[#1B2A4A] rounded-lg p-4 shadow-sm relative">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="font-mono-tech text-xs font-bold text-[#1B2A4A] bg-white px-2 py-0.5 rounded border border-[#1B2A4A]">
+                  ARCH-INGEST-GATEWAY
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-xs font-medium bg-emerald-100 text-[#059669] border border-emerald-300">
+                  <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                  Implemented
+                </span>
+              </div>
+              <h4 class="font-bold text-[#111827] text-sm">Distributed Kafka Consumer Cluster</h4>
+              <p class="text-xs text-[#4B5563] mt-1 leading-relaxed">
+                Horizontal Pod Autoscaling on Kubernetes with partitioned ring buffer and local NVMe write buffering.
+              </p>
+              <div class="mt-3 flex items-center gap-2 text-[10px] font-mono-tech text-[#1B2A4A]">
+                <span>PATTERN: PIPELINE BUFFER</span> • <span>SLO: 180MS</span>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Traceability Pair 2 -->
+          <div class="grid grid-cols-2 gap-8 relative items-center">
+            
+            <!-- Requirement Card -->
+            <div class="bg-[#E8F1ED] border-2 border-[#1B493A] rounded-lg p-4 shadow-sm relative">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="font-mono-tech text-xs font-bold text-[#1B493A] bg-white px-2 py-0.5 rounded border border-[#1B493A]">
+                  REQ-02
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-xs font-medium bg-amber-50 text-[#D97706] border border-amber-300">
+                  <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                  In Clarification / Review
+                </span>
+              </div>
+              <h4 class="font-bold text-[#111827] text-sm">Immutable Financial Audit Trail</h4>
+              <p class="text-xs text-[#4B5563] mt-1 leading-relaxed">
+                Records must remain tamper-proof for 7 years conforming to SOC2 trust services criteria.
+              </p>
+              <div class="mt-3 flex items-center gap-2 text-[10px] font-mono-tech text-[#1B493A]">
+                <span>CRITICALITY: COMPLIANCE</span> • <span>LEGAL DEPT REVIEW</span>
+              </div>
+            </div>
+
+            <!-- Architecture Card -->
+            <div class="bg-[#EAF0F6] border-2 border-[#1B2A4A] rounded-lg p-4 shadow-sm relative">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="font-mono-tech text-xs font-bold text-[#1B2A4A] bg-white px-2 py-0.5 rounded border border-[#1B2A4A]">
+                  ARCH-LEDGER-STORAGE
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-xs font-medium bg-amber-50 text-[#D97706] border border-amber-300">
+                  <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                  ADR Under Review
+                </span>
+              </div>
+              <h4 class="font-bold text-[#111827] text-sm">WORM Object Storage with Merkle Tree</h4>
+              <p class="text-xs text-[#4B5563] mt-1 leading-relaxed">
+                Cryptographic signature chain anchored to an immutable AWS S3 Object Lock vault with weekly audit digest.
+              </p>
+              <div class="mt-3 flex items-center gap-2 text-[10px] font-mono-tech text-[#1B2A4A]">
+                <span>ADR-084</span> • <span>EVALUATING QLDB VS S3-LOCK</span>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Traceability Pair 3 (Rejected/Deprecated Example) -->
+          <div class="grid grid-cols-2 gap-8 relative items-center opacity-85">
+            
+            <!-- Requirement Card -->
+            <div class="bg-[#E8F1ED] border border-[#1B493A] rounded-lg p-4 shadow-sm relative">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="font-mono-tech text-xs font-bold text-[#1B493A] bg-white px-2 py-0.5 rounded border border-[#1B493A]">
+                  REQ-03
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-xs font-medium bg-red-50 text-[#C53030] border border-red-300">
+                  <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path></svg>
+                  Superseded / Deprecated
+                </span>
+              </div>
+              <h4 class="font-bold text-[#111827] text-sm line-through">Synchronous SOAP Gateway Integration</h4>
+              <p class="text-xs text-[#4B5563] mt-1 leading-relaxed">
+                Legacy synchronous connector for billing reconciliation via XML RPC endpoints.
+              </p>
+            </div>
+
+            <!-- Architecture Card -->
+            <div class="bg-[#EAF0F6] border border-[#1B2A4A] rounded-lg p-4 shadow-sm relative">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="font-mono-tech text-xs font-bold text-[#1B2A4A] bg-white px-2 py-0.5 rounded border border-[#1B2A4A]">
+                  ARCH-LEGACY-BRIDGE
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-xs font-medium bg-red-50 text-[#C53030] border border-red-300">
+                  <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path></svg>
+                  Decommissioned
+                </span>
+              </div>
+              <h4 class="font-bold text-[#111827] text-sm line-through">Enterprise Service Bus SOAP Proxy</h4>
+              <p class="text-xs text-[#4B5563] mt-1 leading-relaxed">
+                Monolithic payload translator cluster. Replaced by direct gRPC streaming service.
+              </p>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="space-y-4">
+      <div class="flex items-baseline justify-between border-b border-slate-300 pb-2">
+        <h2 class="text-base font-bold uppercase tracking-wider font-mono-tech text-slate-800">
+          03 // Production Tokens &amp; Implementation Code
+        </h2>
+        <div class="flex gap-2">
+          <button id="tabCssBtn" class="px-2.5 py-1 text-xs font-mono-tech font-bold rounded bg-slate-900 text-white transition">CSS Variables</button>
+          <button id="tabTailwindBtn" class="px-2.5 py-1 text-xs font-mono-tech text-slate-600 hover:text-slate-900 transition">Tailwind Config</button>
+          <button id="tabJsonBtn" class="px-2.5 py-1 text-xs font-mono-tech text-slate-600 hover:text-slate-900 transition">Design Tokens JSON</button>
+        </div>
+      </div>
+
+      <div class="bg-slate-900 rounded-lg p-4 relative group">
+        <button id="copySnippetBtn" class="absolute top-3 right-3 px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs font-mono-tech text-slate-200 border border-slate-700 transition">
+          Copy Code
+        </button>
+        <pre class="font-mono-tech text-xs text-slate-200 overflow-x-auto p-2 leading-relaxed"><code id="codeSnippetDisplay">:root {
+  /* Requirements Domain (Pine &amp; Mint) */
+  --req-primary: #1B493A;
+  --req-surface: #E8F1ED;
+  --req-border:  #9CBDB0;
+
+  /* Architecture Domain (Blueprint Navy &amp; Icy Slate) */
+  --arch-primary: #1B2A4A;
+  --arch-surface: #EAF0F6;
+  --arch-border:  #9BB3CE;
+
+  /* Neutral Structural Elements */
+  --canvas-bg:    #FFFFFF;
+  --line-neutral: #D0D7DE;
+  --text-main:    #111827;
+  --text-muted:   #4B5563;
+
+  /* Decoupled Verification / Lifecycle Flags */
+  --state-accepted: #059669;
+  --state-wip:      #D97706;
+  --state-rejected: #C53030;
+  --state-draft:    #6B7280;
+}</code></pre>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-slate-300 bg-white py-6 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono-tech text-slate-500">
+      <div>
+        <span>DOMAIN-CHROMATICS-SPEC</span> • <span>CONFORMS TO ISO/IEC/IEEE 42010 ARCHITECTURE VIEWPOINTS</span>
+      </div>
+      <div>
+        <span>ACCESSIBILITY: WCAG 2.1 AAA PASS FOR CORE IDENTIFIERS</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Notification Toast -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-16 opacity-0 transition-all duration-300 pointer-events-none bg-slate-900 text-white px-4 py-2.5 rounded shadow-lg border border-slate-700 text-xs font-mono-tech flex items-center gap-2">
+    <span class="text-emerald-400">●</span>
+    <span id="toastMsg">Copied to clipboard</span>
+  </div>
+
+  <script>
+    // Token Data Definitions
+    const TOKENS = {
+      domain: [
+        { role: "Requirements (Primary)", name: "Deep Pine", hex: "#1B493A", rgb: "27, 73, 58", textLight: true, note: "Boundary strokes, headers, domain chips" },
+        { role: "Requirements (Surface)", name: "Mint Fog", hex: "#E8F1ED", rgb: "232, 241, 237", textLight: false, note: "Container fill, canvas lanes, background" },
+        { role: "Architecture (Primary)", name: "Blueprint Navy", hex: "#1B2A4A", rgb: "27, 42, 74", textLight: true, note: "Component frames, service boxes, structural heads" },
+        { role: "Architecture (Surface)", name: "Icy Slate", hex: "#EAF0F6", rgb: "234, 240, 246", textLight: false, note: "System block fill, diagrams, secondary containers" }
+      ],
+      neutral: [
+        { role: "Clean Canvas", name: "Pure White", hex: "#FFFFFF", rgb: "255, 255, 255", textLight: false, note: "Primary viewport background" },
+        { role: "Border & Orthogonal Lines", name: "Cool Muted Line", hex: "#D0D7DE", rgb: "208, 215, 222", textLight: false, note: "Neutral relationship connectors" },
+        { role: "Primary Typography", name: "Charcoal Navy", hex: "#111827", rgb: "17, 24, 39", textLight: true, note: "High contrast technical titles" },
+        { role: "Secondary Typography", name: "Technical Slate", hex: "#4B5563", rgb: "75, 85, 99", textLight: true, note: "Cardinality, metadata, subtext" }
+      ],
+      lifecycle: [
+        { role: "State: Accepted / Verified", name: "Electric Mint", hex: "#059669", rgb: "5, 150, 105", textLight: true, note: "Always accompany with check glyph [✓]" },
+        { role: "State: In Clarification / WIP", name: "Warm Amber", hex: "#D97706", rgb: "217, 119, 6", textLight: true, note: "RFC in review, pending architectural sign-off" },
+        { role: "State: Rejected / Obsolete", name: "Terracotta Coral", hex: "#C53030", rgb: "197, 48, 48", textLight: true, note: "Deprecated requirement or decommissioned service" },
+        { role: "State: Draft / Proposed", name: "Slate Graphite", hex: "#6B7280", rgb: "107, 114, 128", textLight: true, note: "Initial submission, unvalidated baseline" }
+      ]
+    };
+
+    // Render Swatches
+    function renderGrid(containerId, list) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = "";
+      list.forEach(token => {
+        const card = document.createElement("div");
+        card.className = "bg-white border border-slate-200 rounded-lg overflow-hidden shadow-xs hover:border-slate-400 cursor-pointer transition flex flex-col group";
+        card.onclick = () => copyText(token.hex, `Copied ${token.name} (${token.hex})`);
+
+        card.innerHTML = `
+          <div class="h-20 w-full relative flex items-end p-3 transition-transform group-hover:scale-[1.02]" style="background-color: ${token.hex}">
+            <span class="text-[11px] font-mono-tech font-bold uppercase tracking-wider px-2 py-0.5 rounded shadow-xs ${token.textLight ? 'bg-black/40 text-white' : 'bg-white/80 text-slate-900'}">
+              ${token.hex}
+            </span>
+          </div>
+          <div class="p-3.5 flex flex-col flex-grow bg-white">
+            <span class="text-[10px] font-mono-tech text-slate-500 uppercase tracking-wider block mb-0.5">${token.role}</span>
+            <span class="font-bold text-xs text-slate-900">${token.name}</span>
+            <span class="text-[11px] font-mono-tech text-slate-400 mt-1">RGB: ${token.rgb}</span>
+            <p class="text-[11px] text-slate-500 mt-2 pt-2 border-t border-slate-100 flex-grow">${token.note}</p>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    renderGrid("domainTokensGrid", TOKENS.domain);
+    renderGrid("neutralTokensGrid", TOKENS.neutral);
+    renderGrid("lifecycleTokensGrid", TOKENS.lifecycle);
+
+    // Toast Utility
+    let toastTimeout;
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      const toastMsg = document.getElementById("toastMsg");
+      toastMsg.textContent = msg;
+      toast.classList.remove("translate-y-16", "opacity-0");
+      toast.classList.add("translate-y-0", "opacity-100");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove("translate-y-0", "opacity-100");
+        toast.classList.add("translate-y-16", "opacity-0");
+      }, 2400);
+    }
+
+    function copyText(str, msg = "Copied to clipboard") {
+      const textarea = document.createElement("textarea");
+      textarea.value = str;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        showToast(msg);
+      } catch (e) {
+        showToast("Unable to copy to clipboard");
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // Code Snippets Data
+    const CSS_SNIPPET = `:root {
+  /* Requirements Domain (Pine & Mint) */
+  --req-primary: #1B493A;
+  --req-surface: #E8F1ED;
+  --req-border:  #9CBDB0;
+
+  /* Architecture Domain (Blueprint Navy & Icy Slate) */
+  --arch-primary: #1B2A4A;
+  --arch-surface: #EAF0F6;
+  --arch-border:  #9BB3CE;
+
+  /* Neutral Structural Elements */
+  --canvas-bg:    #FFFFFF;
+  --line-neutral: #D0D7DE;
+  --text-main:    #111827;
+  --text-muted:   #4B5563;
+
+  /* Decoupled Verification / Lifecycle Flags */
+  --state-accepted: #059669;
+  --state-wip:      #D97706;
+  --state-rejected: #C53030;
+  --state-draft:    #6B7280;
+}`;
+
+    const TAILWIND_SNIPPET = `// tailwind.config.js
+module.exports = {
+  theme: {
+    extend: {
+      colors: {
+        req: {
+          DEFAULT: '#1B493A',
+          surface: '#E8F1ED',
+          border: '#9CBDB0',
+        },
+        arch: {
+          DEFAULT: '#1B2A4A',
+          surface: '#EAF0F6',
+          border: '#9BB3CE',
+        },
+        state: {
+          accepted: '#059669',
+          wip: '#D97706',
+          rejected: '#C53030',
+          draft: '#6B7280',
+        }
+      }
+    }
+  }
+};`;
+
+    const JSON_SNIPPET = JSON.stringify({
+      design_tokens: {
+        domains: {
+          requirements: { primary: "#1B493A", surface: "#E8F1ED", border: "#9CBDB0" },
+          architecture: { primary: "#1B2A4A", surface: "#EAF0F6", border: "#9BB3CE" }
+        },
+        neutrals: {
+          canvas: "#FFFFFF",
+          connector: "#D0D7DE",
+          text_primary: "#111827",
+          text_secondary: "#4B5563"
+        },
+        lifecycle: {
+          accepted: "#059669",
+          in_clarification: "#D97706",
+          rejected: "#C53030",
+          draft: "#6B7280"
+        }
+      }
+    }, null, 2);
+
+    let activeTab = "css";
+    const snippetDisplay = document.getElementById("codeSnippetDisplay");
+    function updateSnippetView() {
+      if (activeTab === "css") snippetDisplay.textContent = CSS_SNIPPET;
+      else if (activeTab === "tailwind") snippetDisplay.textContent = TAILWIND_SNIPPET;
+      else snippetDisplay.textContent = JSON_SNIPPET;
+    }
+    updateSnippetView();
+
+    // Tab buttons
+    const tabCssBtn = document.getElementById("tabCssBtn");
+    const tabTailwindBtn = document.getElementById("tabTailwindBtn");
+    const tabJsonBtn = document.getElementById("tabJsonBtn");
+
+    function setTab(name) {
+      activeTab = name;
+      [tabCssBtn, tabTailwindBtn, tabJsonBtn].forEach(btn => {
+        btn.classList.remove("bg-slate-900", "text-white");
+        btn.classList.add("text-slate-600");
+      });
+      if (name === "css") {
+        tabCssBtn.classList.add("bg-slate-900", "text-white");
+      } else if (name === "tailwind") {
+        tabTailwindBtn.classList.add("bg-slate-900", "text-white");
+      } else {
+        tabJsonBtn.classList.add("bg-slate-900", "text-white");
+      }
+      updateSnippetView();
+    }
+
+    tabCssBtn.onclick = () => setTab("css");
+    tabTailwindBtn.onclick = () => setTab("tailwind");
+    tabJsonBtn.onclick = () => setTab("json");
+
+    document.getElementById("copySnippetBtn").onclick = () => {
+      copyText(snippetDisplay.textContent, "Snippet copied to clipboard");
+    };
+
+    document.getElementById("copyCssBtn").onclick = () => {
+      copyText(CSS_SNIPPET, "CSS variables copied to clipboard");
+    };
+
+    document.getElementById("exportJsonBtn").onclick = () => {
+      copyText(JSON_SNIPPET, "JSON design tokens copied to clipboard");
+    };
+
+    // Download standalone HTML page
+    document.getElementById("downloadBtn").onclick = () => {
+      const fullHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([fullHtml], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "palette_specification.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Downloaded palette_specification.html");
+    };
+  </script>
+
+</body></html>
