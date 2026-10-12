@@ -115,11 +115,23 @@ def test_area_tokens_exist_and_pass_aa_on_cards():
             assert ratio >= 4.5, f"{tok} on --card is {ratio:.2f}:1"
 
 
+def test_chip_text_passes_aa_on_every_chip_background():
+    """The Configure dialog paints section IDs on area-coloured chips. Those
+    colours are pale in the dark theme and deep in the light one, so the chip
+    text needs its own per-theme token rather than the QR plate's ink."""
+    for theme_block in (_block(":root"), _block(':root[data-theme="light"]')):
+        ink = _hex("--on-area", theme_block)
+        for tok in ("--area-req", "--area-arc", "--area-org", "--ink-soft"):
+            ratio = _contrast(ink, _hex(tok, theme_block))
+            assert ratio >= 4.5, f"--on-area on {tok} is {ratio:.2f}:1"
+
+
 if __name__ == "__main__":
     test_fonts_are_vendored()
     test_no_gradients_or_glow()
     test_no_emoji_in_ui()
     test_area_tokens_exist_and_pass_aa_on_cards()
+    test_chip_text_passes_aa_on_every_chip_background()
     test_every_token_exists_in_both_themes()
     test_every_template_class_has_a_rule_or_a_reason()
     print("OK: design tokens")

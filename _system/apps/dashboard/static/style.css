@@ -64,6 +64,8 @@
   --area-req: #7fd4a0;
   --area-arc: #7fb3f0;
   --area-org: #f09a9a;
+  --on-area: #0e1726;          /* text on an area-coloured chip: the dark theme's
+                                  area colours are pale, so ink goes dark */
 }
 :root[data-theme="light"] {
   --font-text: "Bricolage Grotesque", "Segoe UI", Helvetica, Arial, sans-serif;
@@ -109,6 +111,8 @@
   --area-req: #1f7a46;
   --area-arc: #1d5fb0;
   --area-org: #b03a3a;
+  --on-area: #ffffff;          /* the light theme's area colours are deep, so
+                                  chip text goes white (>= 5.3:1 on each) */
 }
 * { box-sizing: border-box; }
 body {
@@ -196,7 +200,7 @@ h2 { letter-spacing: -.01em; }
 .settings-area-commons input { accent-color: var(--accent); }
 .settings-section { display: flex; align-items: center; gap: var(--space-2); padding: 2px 0 2px var(--space-4); }
 .settings-id { font: 600 .72rem/1.5 var(--font-mono); letter-spacing: .04em; padding: 0 .4em; border-radius: 4px;
-  color: var(--on-plate); background: var(--ink-soft); }
+  color: var(--on-area); background: var(--ink-soft); }
 .settings-id-req { background: var(--area-req); }
 .settings-id-arc { background: var(--area-arc); }
 .settings-id-org { background: var(--area-org); }
