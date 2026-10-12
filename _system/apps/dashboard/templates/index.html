@@ -27,9 +27,11 @@
 
 {% macro area_tile(a, wide=False) %}
 <section class="area-tile area-tile-{{ a.key }}{% if wide %} area-tile-wide{% endif %}{% for c in a.colors %} area-{{ c }}{% endfor %}">
+  {# the whole upper block — eyebrow, title, subtitle, issue flag, count, maturity — is one link #}
+  <a class="area-tile-top" href="{{ a.href }}">
   <div class="tile-head">
     <span class="tile-eyebrow{% for c in a.colors %} eyebrow-{{ c }}{% endfor %}">{{ a.key }}</span>
-    <h2 class="tile-title"><a class="area-tile-link" href="{{ a.href }}">{{ a.label }}</a></h2>
+    <h2 class="tile-title">{{ a.label }}</h2>
     <p class="area-subtitle">{{ a.subtitle }}</p>
     {% if a.open_issues %}<span class="tile-flag" title="Open issues that point at pages of this area">{{ a.open_issues }} open {{ noun(a.open_issues, 'issue') }}</span>{% endif %}
   </div>
@@ -39,8 +41,10 @@
   <div class="tile-count"><span class="num">{{ a.count }}</span><span class="unit">{{ noun(a.count, 'page') }}</span></div>
   {{ maturity_bar(a.maturity) }}
   {% endif %}
+  </a>
   <ul class="area-sections">
-    {% for s in a.sections %}<li class="area-section{% if s.scope != 'in' %} is-out{% endif %}">{% if s.href %}<a class="area-section-link" href="{{ s.href }}"><code class="ml-id">{{ s.id }}</code> {{ s.title }}</a>{% else %}<code class="ml-id">{{ s.id }}</code> {{ s.title }}{% endif %}</li>{% endfor %}
+    {# a section with a page of its own links there; one without (R2, A1-A6) links to its tile on the area page #}
+    {% for s in a.sections %}<li class="area-section{% if s.scope != 'in' %} is-out{% endif %}"><a class="area-section-link" href="{{ s.href or (a.href ~ '#tile-' ~ s.id|lower) }}"><code class="ml-id">{{ s.id }}</code> {{ s.title }}</a></li>{% endfor %}
   </ul>
   <a class="tile-cta" href="{{ a.href }}">Open {{ a.label }} →</a>
 </section>

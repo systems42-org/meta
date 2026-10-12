@@ -72,9 +72,9 @@
     {% elif t.href %}<span class="tile-cta">View details →</span>{% endif %}
   {% endset %}
   {% if t.href and not t.links %}
-    <a class="tile tile-link tile-{{ t.key }}{% if t.scope != 'in' %} is-out{% endif %}{% if t.span == 2 %} tile-span-2{% endif %}" href="{{ t.href }}">{{ inner }}</a>
+    <a id="tile-{{ t.key }}" class="tile tile-link tile-{{ t.key }}{% if t.scope != 'in' %} is-out{% endif %}{% if t.span == 2 %} tile-span-2{% endif %}" href="{{ t.href }}">{{ inner }}</a>
   {% else %}
     {# multiple CTAs (glossary) → no whole-tile anchor, an <a> may not nest inside another one. #}
-    <div class="tile tile-{{ t.key }}{% if t.scope != 'in' %} is-out{% endif %}{% if t.span == 2 %} tile-span-2{% endif %}">{{ inner }}</div>
+    <div id="tile-{{ t.key }}" class="tile tile-{{ t.key }}{% if t.scope != 'in' %} is-out{% endif %}{% if t.span == 2 %} tile-span-2{% endif %}">{{ inner }}</div>
   {% endif %}
 {% endmacro %}

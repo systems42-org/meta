@@ -105,19 +105,28 @@ def test_area_tiles_link_to_area_pages_and_list_sections():
 
 
 def test_section_lines_link_to_their_pages_and_tiles_are_not_one_big_link():
-    """R1/C1/... on a home tile open that section's page; sections without a
-    page of their own (R2, A1-A6) stay plain text. The tile itself is a section
-    element so these inner links are valid HTML (no <a> inside <a>)."""
+    """The upper block of a home tile (head, count, maturity) is one link to the
+    area page. R1/C1/... open that section's page; a section without a page of
+    its own (R2, A1-A6) deep-links to its tile on the area page. The tile itself
+    is a section element so these inner links are valid HTML (no <a> in <a>)."""
     body = _home()
     assert not re.search(r'<a class="area-tile[ "]', body), "the tile must not be one big link"
     req = body[body.index("area-tile-requirements"):body.index("valley")]
+    top = req[req.index('<a class="area-tile-top" href="/req42">'):req.index("</a>")]
+    for part in ('class="tile-title"', 'class="area-subtitle"', 'class="tile-count"'):
+        assert part in top, part
     assert '<a class="area-section-link" href="/goals"><code class="ml-id">R1</code>' in req, req
     assert 'href="/req42/backlog"><code class="ml-id">R3</code>' in req
-    assert '<code class="ml-id">R2</code>' in req and 'href="None"' not in req
+    assert 'href="/req42#tile-r2"><code class="ml-id">R2</code>' in req
+    arc = body[body.index("area-tile-architecture"):body.index("area-tile-commons")]
+    assert 'href="/arc42#tile-a1"><code class="ml-id">A1</code>' in arc and 'href="/arc42#tile-a6">' in arc
     com = body[body.index("area-tile-commons"):]
     for sid, href in (("C1", "/req42/quality"), ("C4", "/stakeholders"), ("C5", "/glossary"), ("C6", "/issues")):
         assert f'href="{href}"><code class="ml-id">{sid}</code>' in com, sid
-    assert 'class="area-tile-link" href="/commons"' in com and 'class="tile-cta" href="/commons"' in com
+    assert 'class="area-tile-top" href="/commons"' in com and 'class="tile-cta" href="/commons"' in com
+    assert 'href="None"' not in body
+    arc_page = app.app.test_client().get("/arc42").get_data(as_text=True)
+    assert 'id="tile-a1"' in arc_page and 'id="tile-a6"' in arc_page, "deep-link targets exist"
 
 
 def test_valley_carries_status_changes_issues_and_adr_link():
