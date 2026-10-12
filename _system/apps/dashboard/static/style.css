@@ -440,6 +440,10 @@ a.wl:hover { border-bottom-style: solid; border-bottom-color: var(--accent); }
   background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: .4rem .9rem;
   display: inline-flex; align-items: center; gap: .4rem; transition: all .12s ease; }
 .fbtn:hover { border-color: var(--accent); color: var(--ink); }
+/* a link styled like a filter button, parked at the right end of the bar
+   (glossary → term network, ADR-0023 §5) */
+.fbtn-link { margin-left: auto; text-decoration: none; color: var(--accent); }
+.fbtn-link:hover { color: var(--accent); text-decoration: underline; }
 .fbtn.active { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
 .fnum { font-variant-numeric: tabular-nums; opacity: .8; }
 .fbtn.active .fnum { opacity: 1; }
