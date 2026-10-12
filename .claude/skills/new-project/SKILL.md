@@ -45,8 +45,10 @@ If it is unclear, ask. Don't guess from the presence of a directory.
    It makes an initial git commit in the target. Pass `--no-git` only if the
    user says the target will live inside another repository.
 3. **Read the script's output back** to the user: where the project is, that
-   all ADRs were inherited as schema history (the new project numbers its own
-   from the next free number), and that `wiki/` and `raw/` are empty.
+   only ADR-0001 to ADR-0003 (and the template) were taken over — the project
+   numbers its own decisions from ADR-0004, and other ADR numbers cited in
+   `CLAUDE.md` point at the meta repository — and that `wiki/` and `raw/`
+   are empty.
 4. **Hand off.** Do **not** run the bootstrap workflow from here: the new
    folder's own `CLAUDE.md` must drive it. Tell the user to open the new
    directory in Obsidian and Claude Code and say "Run the bootstrap workflow".
@@ -57,7 +59,7 @@ If it is unclear, ask. Don't guess from the presence of a directory.
 ## `sync` — refresh method files in an existing project
 
 1. **Confirm the target** was created from this repository (it has
-   `_system/wiki.yaml` and the inherited ADRs). The script refuses anything
+   `_system/wiki.yaml` and ADR-0001..0003). The script refuses anything
    else.
 2. **Warn once** that `sync` overwrites `CLAUDE.md`, `_templates/`,
    `_system/anchors/`, `_system/workflows/`, `_system/scripts/`,

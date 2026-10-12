@@ -118,7 +118,9 @@ wiki folders), `out` (deliberately not captured, an inactive tile) or `planned`
 | **C6** Risks & Assumptions | Commons | open issues, most severe first; filterable All / Open / Closed | `/issues` |
 
 Method ADRs are reached from the valley and `/adrs` (filterable by status,
-expands the full text of a row). Section routes are unchanged from before the
+expands the full text of a row). In a project spawned with `make new` that
+list holds ADR-0001..0003 and the project's own decisions from 0004 on; the
+help page explains the takeover. Section routes are unchanged from before the
 restructure; `/req42` changed meaning from reading-order overview to the
 Requirements area page.
 

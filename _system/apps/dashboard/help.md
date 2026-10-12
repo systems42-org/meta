@@ -51,5 +51,18 @@ the shape is already visible.
 Requirements, Constraints, Scope & Context, Stakeholders, Domain Terms and
 Risks & Assumptions.
 
+## Spawned from Systems42
+
+A project wiki is created from the Systems42 meta repository with `make new`
+(or the `/new-project` skill). It receives the method — `CLAUDE.md`,
+templates, anchors, workflows, skills, this dashboard, the docs — and none of
+the meta repository's content. **Of the meta repository's decision records
+only ADR-0001 to ADR-0003 are taken over** (how decisions are recorded, the
+content-type taxonomy, issues as a meta type), plus the ADR template. The
+project's own decisions start at ADR-0004. Other ADR numbers you meet in
+`CLAUDE.md` or a template point at the meta repository, not at this wiki's
+`_system/adr/`. `make sync` later refreshes the method files and never touches
+ADRs.
+
 For the full method see `docs/GETTING-STARTED.md` and `docs/req42/` in the
 repository.

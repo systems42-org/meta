@@ -74,3 +74,27 @@ This resolves ISS-006 with its option 3.
   gap report makes the collision visible; porting stays a human decision.
 - Every Systems42 instance carries the script, so a customised wiki can spawn
   another in its own image, not only from this repository.
+
+## Amendment (2026-10-12, ADR takeover limited to 0001–0003)
+
+§2 said a new project inherits *all* ADRs as schema history. In practice the
+bulk of this repository's decisions concern this repository — its dashboard,
+its own capture history, naming of its loops — and carrying thirty of them
+into a fresh project buried the three that define the method. **A new
+project now inherits only the Nygard template and ADR-0001 (record
+decisions), ADR-0002 (content-type taxonomy) and ADR-0003 (issues as a meta
+type).** Its own decisions start at ADR-0004.
+
+Consequences:
+
+- Numbers diverge from ADR-0004 on: a project's 0004 is not this
+  repository's 0004. ADR numbers cited in `CLAUDE.md`, templates and
+  workflows refer to this repository; a spawned project reads them as
+  pointers into the Systems42 method, not into its own `_system/adr/`.
+- `sync` still never touches ADRs; its gap report shrinks to a count with a
+  hint how to list the difference, since a long gap is now the normal state.
+- The takeover rule is stated where a new project's reader meets it: the
+  dashboard help page, the root README, the system README, the getting-started
+  guide, the `new-project` skill and the creation entry in the project's log.
+
+Tested by `_system/scripts/test-new-project.sh`.

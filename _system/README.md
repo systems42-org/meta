@@ -5,7 +5,9 @@ Internal machinery for the wiki. Not requirements content — this is *about* th
 - `workflows/` — the operating procedures the agent follows: **capture** (formerly ingest), **inspect**
   (formerly audit; content lint), **relations** (graph/link lint), **report**. `CLAUDE.md` points here.
 - `adr/` — Architecture Decision Records documenting how this wiki is structured
-  and why. Add a new ADR whenever a structural convention changes.
+  and why. Add a new ADR whenever a structural convention changes. A project
+  spawned with `make new` takes over only ADR-0001..0003 (plus the template)
+  and numbers its own from 0004 (ADR-0031 amendment).
 - `anchors/` — reusable methodological standards (SMART, PAM, user-story-format,
   INVEST, MoSCoW) cited across content types. Method, not domain knowledge; see its
   own README.

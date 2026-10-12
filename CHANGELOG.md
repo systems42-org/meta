@@ -27,6 +27,10 @@ Unreleased changes sit at the top until the next Starter Kit release.
   writes. (ADR-0033)
 
 ### Changed
+- `make new` takes over only ADR-0001 to ADR-0003 (plus the template) into a
+  new project; its own decisions start at ADR-0004, `make sync` never touches
+  ADRs, and the help page, READMEs, skill and log entry say so (ADR-0031
+  amendment).
 - Dashboard term network (ADR-0023 amendment): nodes are card-coloured boxes
   with a thick type-coloured frame, styled from the theme tokens in both
   themes; neighbour labels show ID plus a clipped title with the full title on

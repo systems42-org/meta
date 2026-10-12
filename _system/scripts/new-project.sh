@@ -36,6 +36,12 @@ PRODUCT_DIRS_MIRROR=(_templates _system/anchors _system/workflows _system/script
 PRODUCT_DIRS_MERGE=(docs .claude/skills .obsidian)
 # Copied on `new` only — see header.
 ADR_DIR=_system/adr
+# ADRs a new project inherits: the Nygard template and the three foundational
+# decisions (record decisions, the content-type taxonomy, issues as a meta
+# type). Every other ADR is this repository's own history and stays here; a
+# project numbers its decisions from 0004. CLAUDE.md and the templates still
+# cite meta ADRs by number — those point at this repository.
+INHERITED_ADRS="0000 0001 0002 0003"
 # Never shipped. Patterns are relative to each rsync'd directory, so the
 # anchored '/superpowers/' hits docs/superpowers (this repo's own dev specs and
 # plans) and nothing else.
@@ -133,7 +139,7 @@ greppable: \`grep '^## \[' _system/log.md | tail -5\`.
 
 ## [$(date +%Y-%m-%d)] new-project | $name
 - Created with \`_system/scripts/new-project.sh new\` from $ref.
-- Product paths copied (schema, templates, anchors, workflows, skills, dashboard, docs); $(ls "$target/$ADR_DIR" | wc -l | tr -d ' ') ADRs inherited as schema history — number this project's own decisions from the next free number.
+- Product paths copied (schema, templates, anchors, workflows, skills, dashboard, docs); ADR-0001 to ADR-0003 inherited as the foundation (plus the template) — this project's own decisions start at ADR-0004. Other ADR numbers cited in CLAUDE.md refer to the Systems42 meta repository.
 - \`wiki/\` and \`raw/\` start empty. Next step: \`_system/workflows/bootstrap.md\`.
 EOF
 }
@@ -181,7 +187,11 @@ cmd_new() {
 
   echo "Creating $name in $target"
   copy_product "$target" mirror
-  rsync -a "$SRC_ROOT/$ADR_DIR/" "$target/$ADR_DIR/"
+  mkdir -p "$target/$ADR_DIR"
+  local id
+  for id in $INHERITED_ADRS; do
+    cp "$SRC_ROOT/$ADR_DIR"/"$id"-*.md "$target/$ADR_DIR/"
+  done
 
   local d
   for d in "$SRC_ROOT"/wiki/*/; do
@@ -227,14 +237,14 @@ cmd_sync() {
   echo "Syncing product files from $SRC_ROOT into $target"
   copy_product "$target" mirror
 
-  local f missing=()
+  local f missing=0
   for f in "$SRC_ROOT/$ADR_DIR"/*.md; do
-    [ -e "$target/$ADR_DIR/$(basename "$f")" ] || missing+=("$(basename "$f")")
+    [ -e "$target/$ADR_DIR/$(basename "$f")" ] || missing=$((missing + 1))
   done
-  if [ "${#missing[@]}" -gt 0 ]; then
+  if [ "$missing" -gt 0 ]; then
     echo
-    echo "ADRs present here but not in the target (ADRs are never synced — port by hand if they concern the schema):"
-    printf '  %s\n' "${missing[@]}"
+    echo "$missing ADRs of this repository are not in the target — by design: a project inherits"
+    echo "only ADR-0001..0003 and ADRs are never synced. To see them: diff <(ls $SRC_ROOT/$ADR_DIR) <(ls $target/$ADR_DIR)"
   fi
   echo
   echo "Done. Review with: git -C \"$target\" status"

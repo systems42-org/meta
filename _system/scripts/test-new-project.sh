@@ -41,8 +41,12 @@ for p in CLAUDE.md README.md CHANGELOG.md Makefile dashboard.sh .gitignore _syst
 done
 cmp -s "$SRC_ROOT/CLAUDE.md" "$TARGET/CLAUDE.md"; check $? "CLAUDE.md is byte-identical to the source"
 [ -x "$TARGET/dashboard.sh" ]; check $? "dashboard.sh stays executable"
-n_src=$(ls "$SRC_ROOT/_system/adr" | wc -l); n_dst=$(ls "$TARGET/_system/adr" | wc -l)
-[ "$n_src" -eq "$n_dst" ]; check $? "all ADRs copied as inherited schema history ($n_dst)"
+n_dst=$(ls "$TARGET/_system/adr" | wc -l)
+[ "$n_dst" -eq 4 ]; check $? "exactly the template and ADR-0001..0003 inherited ($n_dst files)"
+for id in 0000 0001 0002 0003; do
+  ls "$TARGET/_system/adr/$id"-*.md >/dev/null 2>&1; check $? "ADR $id inherited"
+done
+! ls "$TARGET/_system/adr/"00[0-9][4-9]-*.md "$TARGET/_system/adr/"00[1-9][0-9]-*.md >/dev/null 2>&1; check $? "no ADR beyond 0003 inherited"
 
 # project content NOT shipped
 [ ! -e "$TARGET/docs/superpowers" ]; check $? "docs/superpowers (meta's own dev specs) not shipped"
@@ -73,6 +77,7 @@ for h in Glossary Goals Stakeholders Context "External interfaces" "Data models"
 done
 n_idx=$(grep -c '^- \[[0-9]\{4\}-' "$TARGET/_system/index.md")
 [ "$n_idx" -eq "$n_dst" ]; check $? "index.md lists every inherited ADR ($n_idx)"
+grep -q 'ADR-0001 to ADR-0003 inherited' "$TARGET/_system/log.md"; check $? "log.md states the ADR takeover rule"
 grep -q '^## \[[0-9-]*\] new-project | Foo Shop' "$TARGET/_system/log.md"; check $? "log.md has the creation entry"
 [ "$(grep -c '^## \[' "$TARGET/_system/log.md")" -eq 1 ]; check $? "log.md has exactly one entry"
 

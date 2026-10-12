@@ -163,16 +163,19 @@ make new TARGET=../foo-shop NAME="Foo Shop" TAGLINE="Buy foo, fast."
 ```
 
 (or tell the agent: *"start a new project"*). The new folder gets every method
-file — `CLAUDE.md`, templates, anchors, workflows, skills, dashboard, this guide,
-the ADRs as inherited history — and an empty `wiki/` and `raw/`, with its own
-name in `wiki.yaml` and an initial git commit. Open it in Obsidian and Claude
+file — `CLAUDE.md`, templates, anchors, workflows, skills, dashboard, this guide
+— and an empty `wiki/` and `raw/`, with its own name in `wiki.yaml` and an
+initial git commit. Of the ADRs it takes over only **ADR-0001 to ADR-0003**
+(how decisions are recorded, the content-type taxonomy, issues as a meta type)
+plus the template; its own decisions start at ADR-0004. ADR numbers cited in
+`CLAUDE.md` and the templates refer to the meta repository. Open it in Obsidian and Claude
 Code and run the bootstrap workflow there. The vault you spawned it from is
 untouched.
 
 When you later fix a template or workflow in the original, push the fix into
 the spawned project with `make sync TARGET=../foo-shop`. Sync refreshes method
-files only; it never touches the project's pages, sources, identity, or its
-own ADRs. Treat method files in a spawned project as read-only: fix at the
+files only; it never touches the project's pages, sources, identity, or
+ADRs. Treat method files in a spawned project as read-only: fix at the
 source, then sync (ADR-0031).
 
 For a *partial* undo — one bad page rather than the whole vault — use
