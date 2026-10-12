@@ -12,6 +12,11 @@ Unreleased changes sit at the top until the next Starter Kit release.
 ## [Unreleased]
 
 ### Added
+- `new-project.sh harvest` / `make harvest TARGET=<dir>`: the way back from a
+  spawned project. Diffs the product paths into a git-applicable patch here,
+  lists the project's new `wiki/` folders and its own ADRs with the next free
+  number; writes nothing else. Documented in the skill, the guide and the
+  READMEs (ADR-0031 amendment).
 - `_system/scripts/new-project.sh` and the `new-project` skill: create a fresh
   wiki from this one (`new`) carrying the method files and none of the content,
   or refresh those method files in a wiki created that way (`sync`). ADRs are

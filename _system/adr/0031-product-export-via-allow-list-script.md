@@ -98,3 +98,26 @@ Consequences:
   guide, the `new-project` skill and the creation entry in the project's log.
 
 Tested by `_system/scripts/test-new-project.sh`.
+
+## Amendment (2026-10-12, `harvest`: the way back)
+
+§5 made method files read-only in spawned projects and routed findings back
+as sources. That covers lessons, not files — and the first real project will
+grow the method itself (arc42 content types, templates, dashboard code),
+which only works against real content, in the project. Without tooling that
+work comes back by hand from a dozen files or not at all.
+
+**`new-project.sh harvest <project>`** reverses the allow-list: it diffs the
+product paths of the project against this repository into a patch with `a/`
+`b/` prefixes (added files via `/dev/null`) that `git apply` applies here,
+and prints what a patch cannot carry — `wiki/` folders the project has and
+this repository lacks, and the project's own ADRs with this repository's next
+free number. It never writes into this repository beyond the patch file
+(git-ignored); review, apply, ADR and PR stay human steps, and `sync`
+afterwards makes both sides equal again. Discipline on the project side:
+method work in its own commits, prefixed `method:`.
+
+§5 now reads: method files are read-only in a spawned project *except as
+deliberate method work, which comes back through `harvest`*; findings that
+are not files still travel as sources. Tested by
+`_system/scripts/test-new-project.sh`.

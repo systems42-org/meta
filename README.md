@@ -27,6 +27,10 @@ and evolves with you over time.
    (or ask the agent: "start a new project"). Of the ADRs only 0001–0003 are
    taken over; the new project's own decisions start at 0004. `make sync
    TARGET=../foo` later pushes method fixes made here into it, never ADRs.
+   Method work done *in* the project — new content types, templates, dashboard
+   changes, kept in `method:` commits — comes back with `make harvest
+   TARGET=../foo`: a patch to review and apply here, plus the list of new
+   `wiki/` folders and project ADRs to re-record. See `docs/GETTING-STARTED.md`.
 
 What changed recently: [`CHANGELOG.md`](CHANGELOG.md).
 
