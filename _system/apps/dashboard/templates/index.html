@@ -26,10 +26,10 @@
 {{ maturity_legend() }}
 
 {% macro area_tile(a, wide=False) %}
-<a class="area-tile area-tile-{{ a.key }}{% if wide %} area-tile-wide{% endif %}{% for c in a.colors %} area-{{ c }}{% endfor %}" href="{{ a.href }}">
+<section class="area-tile area-tile-{{ a.key }}{% if wide %} area-tile-wide{% endif %}{% for c in a.colors %} area-{{ c }}{% endfor %}">
   <div class="tile-head">
     <span class="tile-eyebrow{% for c in a.colors %} eyebrow-{{ c }}{% endfor %}">{{ a.key }}</span>
-    <h2 class="tile-title">{{ a.label }}</h2>
+    <h2 class="tile-title"><a class="area-tile-link" href="{{ a.href }}">{{ a.label }}</a></h2>
     <p class="area-subtitle">{{ a.subtitle }}</p>
     {% if a.open_issues %}<span class="tile-flag" title="Open issues that point at pages of this area">{{ a.open_issues }} open {{ noun(a.open_issues, 'issue') }}</span>{% endif %}
   </div>
@@ -40,10 +40,10 @@
   {{ maturity_bar(a.maturity) }}
   {% endif %}
   <ul class="area-sections">
-    {% for s in a.sections %}<li class="area-section{% if s.scope != 'in' %} is-out{% endif %}"><code class="ml-id">{{ s.id }}</code> {{ s.title }}</li>{% endfor %}
+    {% for s in a.sections %}<li class="area-section{% if s.scope != 'in' %} is-out{% endif %}">{% if s.href %}<a class="area-section-link" href="{{ s.href }}"><code class="ml-id">{{ s.id }}</code> {{ s.title }}</a>{% else %}<code class="ml-id">{{ s.id }}</code> {{ s.title }}{% endif %}</li>{% endfor %}
   </ul>
-  <span class="tile-cta">Open {{ a.label }} →</span>
-</a>
+  <a class="tile-cta" href="{{ a.href }}">Open {{ a.label }} →</a>
+</section>
 {% endmacro %}
 
 <section class="home-grid">

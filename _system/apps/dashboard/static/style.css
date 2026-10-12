@@ -1054,8 +1054,16 @@ html.etsu-disconnected {
 /* Home: two peaks, the valley between them, Commons as the ground (ADR-0033) */
 .home-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1.2fr); gap: var(--space-4); }
 .area-tile { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line);
-  border-top-width: 3px; border-radius: var(--radius); padding: var(--space-4); color: inherit; text-decoration: none; }
+  border-top-width: 3px; border-radius: var(--radius); padding: var(--space-4); }
 .area-tile:hover, .area-tile:focus-within { border-color: var(--accent); }
+/* the tile is a section, not one big link: title and CTA open the area page,
+   each section line with a page of its own links straight to it */
+.area-tile-link { color: inherit; text-decoration: none; }
+.area-tile-link:hover, .area-tile-link:focus-visible { text-decoration: underline; }
+.area-section-link { color: inherit; text-decoration: none; }
+.area-section-link:hover, .area-section-link:focus-visible { color: var(--accent); text-decoration: underline; }
+.area-section-link:hover .ml-id { color: var(--accent); }
+.area-tile .tile-cta:hover { text-decoration: underline; }
 .area-req { border-top-color: var(--area-req); }
 .area-arc { border-top-color: var(--area-arc); }
 .area-org { border-top-color: var(--area-org); }

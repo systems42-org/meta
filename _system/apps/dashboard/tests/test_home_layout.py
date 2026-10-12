@@ -104,6 +104,22 @@ def test_area_tiles_link_to_area_pages_and_list_sections():
     assert "Not captured yet" in arc
 
 
+def test_section_lines_link_to_their_pages_and_tiles_are_not_one_big_link():
+    """R1/C1/... on a home tile open that section's page; sections without a
+    page of their own (R2, A1-A6) stay plain text. The tile itself is a section
+    element so these inner links are valid HTML (no <a> inside <a>)."""
+    body = _home()
+    assert not re.search(r'<a class="area-tile[ "]', body), "the tile must not be one big link"
+    req = body[body.index("area-tile-requirements"):body.index("valley")]
+    assert '<a class="area-section-link" href="/goals"><code class="ml-id">R1</code>' in req, req
+    assert 'href="/req42/backlog"><code class="ml-id">R3</code>' in req
+    assert '<code class="ml-id">R2</code>' in req and 'href="None"' not in req
+    com = body[body.index("area-tile-commons"):]
+    for sid, href in (("C1", "/req42/quality"), ("C4", "/stakeholders"), ("C5", "/glossary"), ("C6", "/issues")):
+        assert f'href="{href}"><code class="ml-id">{sid}</code>' in com, sid
+    assert 'class="area-tile-link" href="/commons"' in com and 'class="tile-cta" href="/commons"' in com
+
+
 def test_valley_carries_status_changes_issues_and_adr_link():
     body = _home()
     valley = body[body.index('class="valley"'):body.index("area-tile-architecture")]
@@ -241,6 +257,7 @@ def test_supporting_model_rows_say_pages_not_links():
 if __name__ == "__main__":
     test_home_shows_two_peaks_the_valley_and_commons_in_order()
     test_area_tiles_link_to_area_pages_and_list_sections()
+    test_section_lines_link_to_their_pages_and_tiles_are_not_one_big_link()
     test_valley_carries_status_changes_issues_and_adr_link()
     test_hidden_area_and_section_leave_home()
     test_area_with_every_section_hidden_reads_not_captured_yet()
