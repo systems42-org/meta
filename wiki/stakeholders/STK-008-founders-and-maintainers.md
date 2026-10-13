@@ -4,9 +4,9 @@ type: stakeholder
 title: Founders and maintainers
 status: draft
 created: 2026-10-07
-updated: 2026-10-07
+updated: 2026-10-13
 sources: ["[[SRC-003-assets-and-team]]"]
-related: ["[[CON-002-open-source]]", "[[GOAL-001-systems42-vision]]", "[[ISS-004-term-asset-is-ambiguous]]", "[[ISS-005-req42-assets-and-teams-excluded-without-rationale]]"]
+related: ["[[CON-002-open-source]]", "[[GOAL-001-systems42-vision]]", "[[ISS-004-term-asset-is-ambiguous]]", "[[ISS-005-req42-assets-and-teams-excluded-without-rationale]]", "[[ISS-019-use-cases-folder-redundant]]"]
 tags: [stakeholder]
 aliases: ["maintainers", "founders"]
 role: Founders and maintainers of Systems42

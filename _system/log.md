@@ -130,3 +130,12 @@ greppable: `grep '^## \[' _system/log.md | tail -5`.
 - Closing questions (in chat; `grilling` skill not among available skills) both answered: FR-010 Must confirmed; new stakeholder STK-009 Workshop facilitator (a role, often the same person as a BA or RE), used by FR-011.
 - Issues raised: none.
 - Inbox still holds `raw/backlog-requirements.md` (refines FR-003 and ISS-017) and `Clarify - the third loop.md`.
+
+## [2026-10-13] capture | Backlog structuring requirements
+- Source: SRC-008 (`raw/backlog-requirements.md` → `raw/ingested/`). Grilled with `grill-requirements` (11 questions) before writing; closing round in chat because the `grilling` skill is not registered in this session.
+- First captured locally as SRC-007/GLO-005…/FR-003…FR-009 in parallel to the team-meeting capture (PR #14); the push was rejected and the two collided in IDs **and** content (ISS-017's second recorded collision). Human decision: `main`'s pages are canonical; this capture was rebuilt on top as one commit.
+- Decisions: arc42 prerequisite as a constraint binding every project and Systems42 itself; "component" = arc42 building block; req42's 12 chapters are "req42 sections", never "building blocks"; goal level (Cockburn) and scope independent, exactly one scope building block per use case; hierarchy 2–4 levels, default Epic → Feature → Story; presets Cockburn goal levels **and** Use Case → Activity → Subactivity (meaning of "Activity" open on ISS-019); per-block hierarchy Could; IDs `TYPE-BLOCK-NNN` for FRs and use cases only, duplicate-ID check in Inspect; a move gives a new ID, atomic and deterministic; sub-indexes a logical tree generated from frontmatter, no folders; QR-003 numbers confirmed.
+- Created: GLO-006 … GLO-012, CON-004, FR-019 (story under FR-003), FR-020, FR-021, FR-022, QR-003, ISS-019 (at the human's request; extended with the "Activity" meaning and "why stored activity models?", for Hruschka/Starke).
+- Merged into existing: FR-003 (2–4 levels, presets, rejected business-process layer, req42 note, schema follow-ups), FR-004 (default, presets, two-level AC), FR-005 (one scope building block per use case, scope ⟂ goal level).
+- Updated: FR-006, FR-007 (link CON-004), ISS-017 (option 7, second collision, human position on IDs), STK-008 (link ISS-019).
+- Schema follow-up: wording "building blocks" → "req42 sections" in a separate PR now; ADR-0012 supersession, use-case template levels, `aliases:` on FR/UC templates, ID and index rules, req42 mapping table wait for ISS-017 and ISS-019.

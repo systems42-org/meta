@@ -6,7 +6,7 @@ status: draft
 created: 2026-10-13
 updated: 2026-10-13
 sources: ["[[SRC-007-team-meeting-2026-10-12]]"]
-related: ["[[STK-004-software-system-architects]]", "[[FR-005-link-a-requirement-to-a-building-block]]"]
+related: ["[[STK-004-software-system-architects]]", "[[FR-005-link-a-requirement-to-a-building-block]]", "[[CON-004-architecture-documented-with-arc42]]", "[[GLO-006-building-block]]"]
 tags: [functional-requirement]
 stereotype: story
 parent: ["[[FR-006-architecture-documentation-arc42]]"]

@@ -5,8 +5,8 @@ title: Link a requirement to a building block
 status: draft
 created: 2026-10-13
 updated: 2026-10-13
-sources: ["[[SRC-007-team-meeting-2026-10-12]]"]
-related: ["[[STK-002-requirements-engineers]]", "[[STK-004-software-system-architects]]", "[[FR-007-record-the-level-1-building-block-view]]"]
+sources: ["[[SRC-007-team-meeting-2026-10-12]]", "[[SRC-008-backlog-structuring-requirements]]"]
+related: ["[[STK-002-requirements-engineers]]", "[[STK-004-software-system-architects]]", "[[FR-007-record-the-level-1-building-block-view]]", "[[GLO-006-building-block]]", "[[GLO-010-scope-building-block]]", "[[CON-004-architecture-documented-with-arc42]]"]
 tags: [functional-requirement]
 stereotype: story
 parent: ["[[FR-003-configurable-requirements-hierarchy]]", "[[FR-006-architecture-documentation-arc42]]"]
@@ -36,6 +36,13 @@ requirement touches, and which requirements a building block serves**.
   activity), when I link it, then the link works the same way at every level.
 - Given a requirement linked to several building blocks, then all of them are
   shown.
+- Given a use case, then it names **exactly one**
+  [[GLO-010-scope-building-block|scope building block]] (its system under
+  discussion, at any building-block level); further building blocks that take
+  part in or realize it are additional links (human, 2026-10-13).
+- Given two sea-level use cases, one scoped to Systems42 (Level 1) and one to
+  the Dashboard (Level 2), then both are valid: scope and
+  [[GLO-009-goal-level|goal level]] are independent.
 
 ## Hierarchy
 
@@ -48,5 +55,7 @@ requirement touches, and which requirements a building block serves**.
 >   architecture building blocks"; architecture integration: "link architecture
 >   elements to requirements"); merged here on the human's confirmation
 >   (2026-10-13). Priority Must.
+> - A building block is a cross-reference, never a hierarchy of its own
+>   ([[SRC-008-backlog-structuring-requirements|SRC-008]]).
 > - Needs building blocks to exist first:
 >   [[FR-007-record-the-level-1-building-block-view|FR-007]].

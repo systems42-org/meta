@@ -1,0 +1,26 @@
+---
+id: GLO-008
+type: glossary-term
+title: req42 section
+status: draft
+created: 2026-10-13
+updated: 2026-10-13
+sources: ["[[SRC-008-backlog-structuring-requirements]]"]
+related: ["[[GLO-006-building-block]]", "[[0007-req42-as-umbrella-anchor]]"]
+tags: [glossary]
+aliases: [req42 block]
+bounded-context: Systems42 method
+agreed: false
+stereotype:
+---
+
+# req42 section
+
+**Definition.** One of the 12 numbered chapters of the req42 framework (01 Business Goals … 12 Risks & Assumptions), each answering one question about the product and implemented in this wiki by one or more content types.
+
+**In context.** Used wherever the wiki refers to req42's structure, e.g. "req42 section 04 Product Backlog" — see the [[req42]] anchor.
+
+**Distinguish from.** [[GLO-006-building-block|Building block]] — an arc42 structural unit of the system. req42 sections must not be called "building blocks", because requirements now link to arc42 building blocks and the phrase would carry two meanings (human decision, 2026-10-13).
+
+> [!note] Notes
+> The anchors (`_system/anchors/req42.md`, `_system/anchors/README.md`), `CLAUDE.md`, [[0007-req42-as-umbrella-anchor|ADR-0007]] and `docs/req42/README.md` still say "building blocks" for req42's sections. Rewording them is a schema change and goes into a separate PR.

@@ -10,6 +10,13 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [GLO-003](../wiki/glossary/GLO-003-capture.md) — Capture: the loop in which humans supply raw input and the AI fills the spec. draft.
 - [GLO-004](../wiki/glossary/GLO-004-inspect.md) — Inspect: the loop in which the AI checks the spec against its guardrails and files findings as Issues. draft.
 - [GLO-005](../wiki/glossary/GLO-005-decision-record.md) — Decision record: a recorded decision of kind architecture, business or undefined. draft.
+- [GLO-006](../wiki/glossary/GLO-006-building-block.md) — Building block: arc42 static structural unit (section 5), refined level by level; carries a block code. draft.
+- [GLO-007](../wiki/glossary/GLO-007-building-block-level.md) — Building-block level: arc42 refinement depth (Level 1 = whole system). draft.
+- [GLO-008](../wiki/glossary/GLO-008-req42-section.md) — req42 section: one of req42's 12 chapters; never called "building block". draft.
+- [GLO-009](../wiki/glossary/GLO-009-goal-level.md) — Goal level: Cockburn's cloud/kite/sea/fish/clam; independent of scope. draft.
+- [GLO-010](../wiki/glossary/GLO-010-scope-building-block.md) — Scope building block: the one building block forming a use case's system under discussion. draft.
+- [GLO-011](../wiki/glossary/GLO-011-backlog-axis.md) — Backlog axis: the configured 2–4-level hierarchy vocabulary; default Epic → Feature → Story. draft.
+- [GLO-012](../wiki/glossary/GLO-012-sub-index.md) — Sub-index: generated per-building-block catalog nested under the root index. draft.
 
 ## Goals
 
@@ -52,7 +59,7 @@ every capture (`_system/workflows/capture.md`, step 7).
 
 - [FR-001](../wiki/functional-requirements/FR-001-order-objectives-by-importance.md) — Order objectives by importance (story, Should).
 - [FR-002](../wiki/functional-requirements/FR-002-multi-format-source-capture.md) — Multi-format source capture (feature, Must; text Must, graphics/slides Should, audio Could).
-- [FR-003](../wiki/functional-requirements/FR-003-configurable-requirements-hierarchy.md) — Configurable requirements hierarchy (feature, Must; 3–4 levels, vocabulary per project; supersedes ADR-0012's fixed stereotype once built).
+- [FR-003](../wiki/functional-requirements/FR-003-configurable-requirements-hierarchy.md) — Configurable requirements hierarchy (feature, Must; 2–4 levels, default Epic → Feature → Story, vocabulary per project; supersedes ADR-0012's fixed stereotype once built).
 - [FR-004](../wiki/functional-requirements/FR-004-choose-the-hierarchy-vocabulary-per-project.md) — Choose the hierarchy vocabulary per project (story, Must; parent FR-003).
 - [FR-005](../wiki/functional-requirements/FR-005-link-a-requirement-to-a-building-block.md) — Link a requirement to a building block (story, Must; parents FR-003 and FR-006).
 - [FR-006](../wiki/functional-requirements/FR-006-architecture-documentation-arc42.md) — Architecture documentation (arc42): content types and schema (feature, Must).
@@ -68,17 +75,23 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [FR-016](../wiki/functional-requirements/FR-016-spec-inspection.md) — Spec inspection (feature, Should).
 - [FR-017](../wiki/functional-requirements/FR-017-define-consistency-rules-as-checkable-guardrails.md) — Define consistency rules as checkable guardrails (story, Could; parent FR-016).
 - [FR-018](../wiki/functional-requirements/FR-018-suggest-related-requirements.md) — Suggest related requirements (story, Could; parent FR-016).
+- [FR-019](../wiki/functional-requirements/FR-019-choose-a-hierarchy-per-building-block.md) — Choose a hierarchy per building block (story, Could; parent FR-003).
+- [FR-020](../wiki/functional-requirements/FR-020-block-scoped-requirement-ids.md) — Block-scoped requirement IDs, `FR-DASH-001` (feature, Should).
+- [FR-021](../wiki/functional-requirements/FR-021-move-a-requirement-to-another-building-block.md) — Move a requirement to another building block, atomic and deterministic (story, Should; parent FR-020).
+- [FR-022](../wiki/functional-requirements/FR-022-hierarchical-sub-indexes.md) — Hierarchical sub-indexes, generated from frontmatter (feature, Should).
 
 ## Quality requirements
 
 - [QR-001](../wiki/quality-requirements/QR-001-model-independence.md) — Model independence (portability; frontier + local LLMs). testable: false.
 - [QR-002](../wiki/quality-requirements/QR-002-harness-independence.md) — Harness independence (compatibility; Claude Code, Copilot, Codex, AGY, OpenCode). testable: false.
+- [QR-003](../wiki/quality-requirements/QR-003-sub-index-navigability.md) — Sub-index navigability (maintainability; ≤ 2 reads from root, ≤ ~100 entries per sub-index). testable: true.
 
 ## Constraints
 
 - [CON-001](../wiki/constraints/CON-001-human-decides-agent-proposes.md) — Human decides, agent proposes (organizational).
 - [CON-002](../wiki/constraints/CON-002-open-source.md) — Systems42 is open source; consulting/training as business-model context (economic).
 - [CON-003](../wiki/constraints/CON-003-systems42-is-built-with-systems42.md) — Systems42 is built with Systems42; product is a by-product (organizational).
+- [CON-004](../wiki/constraints/CON-004-architecture-documented-with-arc42.md) — Architecture is documented with the full arc42 template (technical).
 
 ## Issues
 
@@ -91,8 +104,9 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [ISS-007](../wiki/issues/ISS-007-pass-thresholds-for-model-and-harness-independence.md) — How many models and harnesses must pass QR-001/QR-002? open, minor, question.
 - [ISS-008](../wiki/issues/ISS-008-clarify-loop-is-referenced-but-undefined.md) — The Clarify loop is referenced by Capture and Inspect but nowhere defined. open, major, gap.
 - [ISS-009](../wiki/issues/ISS-009-inspect-vocabulary-collides-with-constraint-type.md) — Inspect's "rules/guardrails/constraints" collides with the Constraint content type. open, minor, ambiguity.
-- [ISS-017](../wiki/issues/ISS-017-id-allocation-across-parallel-branches.md) — How are IDs allocated when pages are created on parallel branches? open, major, gap; "no IDs for requirements" recorded as an idea (2026-10-12 meeting).
+- [ISS-017](../wiki/issues/ISS-017-id-allocation-across-parallel-branches.md) — How are IDs allocated when pages are created on parallel branches? open, major, gap; "no IDs for requirements" recorded as an idea (2026-10-12 meeting); option 7 block-scoped IDs (FR-020); second collision 2026-10-13 recorded.
 - [ISS-018](../wiki/issues/ISS-018-several-adrs-are-requirements-in-disguise.md) — Several ADRs are requirements or conventions in disguise, and the ADR rule is too soft. in-progress (closes with FR-009), major, gap.
+- [ISS-019](../wiki/issues/ISS-019-use-cases-folder-redundant.md) — Are separate use-case and activity-model types redundant? Incl. the meaning of "Activity" levels. open, major, question (for the human with Hruschka/Starke).
 
 ## Sources
 
@@ -103,6 +117,7 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [SRC-005](../raw/sources/SRC-005-capture-loop-definition.md) — Capture loop definition, dictated 2026-10-06. Origin: `raw/ingested/capture - the new name for the former ingest loop.md`.
 - [SRC-006](../raw/sources/SRC-006-inspect-loop-definition.md) — Inspect loop definition, dictated 2026-10-06. Origin: `raw/ingested/inspect - the new name for the former audit loop.md`.
 - [SRC-007](../raw/sources/SRC-007-team-meeting-2026-10-12.md) — Team meeting decisions, 2026-10-12. Origin: `raw/ingested/entscheidungen-meeting-12-10-2026.md`.
+- [SRC-008](../raw/sources/SRC-008-backlog-structuring-requirements.md) — Backlog structuring requirements. Origin: `raw/ingested/backlog-requirements.md`.
 
 ## Architecture Decisions (ADR)
 

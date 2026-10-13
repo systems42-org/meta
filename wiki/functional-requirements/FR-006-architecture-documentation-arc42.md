@@ -6,7 +6,7 @@ status: draft
 created: 2026-10-13
 updated: 2026-10-13
 sources: ["[[SRC-007-team-meeting-2026-10-12]]"]
-related: ["[[0033-dashboard-three-areas-two-levels-hide-list]]", "[[STK-004-software-system-architects]]", "[[STK-005-development-teams]]", "[[FR-009-decision-records]]"]
+related: ["[[0033-dashboard-three-areas-two-levels-hide-list]]", "[[STK-004-software-system-architects]]", "[[STK-005-development-teams]]", "[[FR-009-decision-records]]", "[[CON-004-architecture-documented-with-arc42]]"]
 tags: [functional-requirement]
 stereotype: feature
 parent: []
@@ -51,7 +51,8 @@ arc42-only type — decisions are shared, see [[FR-009-decision-records|FR-009]]
   [[FR-008-use-architecture-information-in-code-generation-and-planning|FR-008]].
 
 > [!note] Open points
-> - Always planned, not yet done (human, 2026-10-13); priority Must.
+> - Always planned, not yet done (human, 2026-10-13); priority Must. Using the
+>   full arc42 template is itself settled: [[CON-004-architecture-documented-with-arc42|CON-004]].
 > - As soon as the arc42 sections exist, add **Dashboard** as the first
 >   building block of this vault (the meeting's example).
 > - Adding content types is a schema change (`CLAUDE.md`, `_templates/`),
