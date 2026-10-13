@@ -139,3 +139,7 @@ greppable: `grep '^## \[' _system/log.md | tail -5`.
 - Merged into existing: FR-003 (2–4 levels, presets, rejected business-process layer, req42 note, schema follow-ups), FR-004 (default, presets, two-level AC), FR-005 (one scope building block per use case, scope ⟂ goal level).
 - Updated: FR-006, FR-007 (link CON-004), ISS-017 (option 7, second collision, human position on IDs), STK-008 (link ISS-019).
 - Schema follow-up: wording "building blocks" → "req42 sections" in a separate PR now; ADR-0012 supersession, use-case template levels, `aliases:` on FR/UC templates, ID and index rules, req42 mapping table wait for ISS-017 and ISS-019.
+
+## [2026-10-13] schema | Capture skill: final report separates open decisions from uncaptured sources
+- Human feedback after the SRC-008 capture: "still open" mixed recorded-but-undecided Issues with inbox sources nobody had captured.
+- `.claude/skills/capture/SKILL.md` § "Done means": report created/updated pages, open decisions (open Issues, who decides), parked follow-ups (and where noted), not-yet-captured inbox sources; say so when every grilling question was answered.
