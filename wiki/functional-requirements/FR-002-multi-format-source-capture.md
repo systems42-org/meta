@@ -4,9 +4,9 @@ type: functional-requirement
 title: Multi-format source capture
 status: draft
 created: 2026-10-07
-updated: 2026-10-07
-sources: ["[[SRC-004-additional-requirements]]"]
-related: ["[[STK-001-business-analysts]]", "[[STK-002-requirements-engineers]]", "[[GLO-002-starter-kit]]"]
+updated: 2026-10-13
+sources: ["[[SRC-004-additional-requirements]]", "[[SRC-007-team-meeting-2026-10-12]]"]
+related: ["[[STK-001-business-analysts]]", "[[STK-002-requirements-engineers]]", "[[GLO-002-starter-kit]]", "[[FR-014-capture-a-meeting-transcript]]", "[[FR-015-prepare-and-redact-a-meeting-source-before-it-enters-raw]]"]
 tags: [functional-requirement]
 stereotype: feature
 parent: []
@@ -38,6 +38,10 @@ one story per format as the backlog grows.
 ## Hierarchy
 
 No parent epic yet.
+
+- **Children:** [[FR-014-capture-a-meeting-transcript|FR-014]].
+- **Related:** [[FR-015-prepare-and-redact-a-meeting-source-before-it-enters-raw|FR-015]]
+  (an idea, Won't: a helper that redacts a meeting source before it enters `raw/`).
 
 > [!note] Open points
 > - Source lists inputs as "various kinds of text documents, graphics,

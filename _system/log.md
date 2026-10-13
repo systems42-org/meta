@@ -119,3 +119,14 @@ greppable: `grep '^## \[' _system/log.md | tail -5`.
 - Home: Requirements / valley / Architecture, Commons below; area pages /req42 /arc42 /commons; section routes unchanged.
 - Settings: `_system/dashboard.yaml` hide list, Configure dialog (facilitator only); menu replaces footer buttons; /help.
 - Spec `docs/superpowers/specs/2026-10-11-three-area-dashboard-design.md`, plan `docs/superpowers/plans/2026-10-11-three-area-dashboard.md`.
+
+## [2026-10-13] capture | Team meeting decisions, 2026-10-12
+- Source: SRC-007 (`raw/entscheidungen-meeting-12-10-2026.md`, German minutes; Starke, Gerstbach, Hruschka). Captured on branch `meetings/2026-10-12` so source and consequences merge to `main` in one step (human).
+- Grilled with `grill-requirements` (9 questions, all answered). Priority mapping agreed: Hoch → Should, Mittel → Could, with Musts set explicitly.
+- Created: FR-003 … FR-018 (features FR-003 hierarchy, FR-006 arc42, FR-009 decision records, FR-010 dashboard, FR-016 spec inspection; stories beneath), GLO-005 decision record.
+- Updated: FR-002 (child FR-014, related FR-015), CON-003 (working agreements: draft-only for now, coordination on `main`; CLAUDE.md unchanged), ISS-017 ("no IDs for requirements" recorded as an idea, discussion not finished; still open), ISS-018 (→ in-progress; ADR review decided, rule hardened together with FR-009; ADR-0004 named as candidate).
+- Not captured, on purpose: semantic anchor library and "LLM knows the anchors" (already exist; move out of ADR-0004 during the ADR review); dashboard settings "in a database instead of a cookie" (out of date — the hide list is already server-side in `_system/dashboard.yaml`); "Commons/System" naming (area stays Commons). "PEM" in the minutes read as PAM.
+- Schema untouched: ADR-0012, ADR-0033, templates and CLAUDE.md change only when FR-003/FR-006/FR-009 are implemented, by PR.
+- Closing questions (in chat; `grilling` skill not among available skills) both answered: FR-010 Must confirmed; new stakeholder STK-009 Workshop facilitator (a role, often the same person as a BA or RE), used by FR-011.
+- Issues raised: none.
+- Inbox still holds `raw/backlog-requirements.md` (refines FR-003 and ISS-017) and `Clarify - the third loop.md`.

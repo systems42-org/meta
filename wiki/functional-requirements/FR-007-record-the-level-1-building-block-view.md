@@ -1,0 +1,46 @@
+---
+id: FR-007
+type: functional-requirement
+title: Record the level-1 building block view
+status: draft
+created: 2026-10-13
+updated: 2026-10-13
+sources: ["[[SRC-007-team-meeting-2026-10-12]]"]
+related: ["[[STK-004-software-system-architects]]", "[[FR-005-link-a-requirement-to-a-building-block]]"]
+tags: [functional-requirement]
+stereotype: story
+parent: ["[[FR-006-architecture-documentation-arc42]]"]
+priority: Must
+release: backlog
+lane: backbone
+order:
+goal: ["[[GOAL-004-spec-and-code-in-sync]]"]
+---
+
+# Record the level-1 building block view
+
+## Story
+
+> follows [[user-story-format]], [[INVEST]]
+
+As a [[STK-004-software-system-architects|software architect]] I want **to record
+the top-level building blocks of the system and the coarse decisions behind
+them**, so that **requirements can be linked to them and everyone sees the
+system's main parts**.
+
+**Acceptance criteria.** > follows [[acceptance-criteria]]
+- Given a vault with arc42 content types, when I capture a building block
+  (e.g. "Dashboard"), then it appears in the Building Block View section of the
+  dashboard's Architecture area.
+- Given a level-1 building block, then it can carry a short responsibility
+  statement and links to the requirements it serves.
+
+## Hierarchy
+
+- **Parent:** [[FR-006-architecture-documentation-arc42|FR-006]].
+
+> [!note] Open points
+> - Rated "Hoch" in the meeting (→ Should by the agreed mapping); raised to
+>   **Must** because the Must story
+>   [[FR-005-link-a-requirement-to-a-building-block|FR-005]] has nothing to link
+>   to without it (2026-10-13).

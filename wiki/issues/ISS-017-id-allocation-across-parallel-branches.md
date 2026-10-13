@@ -4,9 +4,9 @@ type: issue
 title: How are IDs allocated when pages are created on parallel branches?
 status: open
 created: 2026-10-09
-updated: 2026-10-09
-sources: []
-related: ["[[GLO-003-capture]]", "[[GLO-004-inspect]]", "[[ISS-008-clarify-loop-is-referenced-but-undefined]]", "[[ISS-009-inspect-vocabulary-collides-with-constraint-type]]", "[[0029-rename-ingest-loop-to-capture]]", "[[0030-rename-audit-loop-to-inspect]]", "[[CON-003-systems42-is-built-with-systems42]]"]
+updated: 2026-10-13
+sources: ["[[SRC-007-team-meeting-2026-10-12]]"]
+related: ["[[GLO-003-capture]]", "[[GLO-004-inspect]]", "[[ISS-008-clarify-loop-is-referenced-but-undefined]]", "[[ISS-009-inspect-vocabulary-collides-with-constraint-type]]", "[[0029-rename-ingest-loop-to-capture]]", "[[0030-rename-audit-loop-to-inspect]]", "[[CON-003-systems42-is-built-with-systems42]]", "[[FR-003-configurable-requirements-hierarchy]]", "[[FR-009-decision-records]]"]
 tags: [issue]
 severity: major
 kind: gap
@@ -49,6 +49,16 @@ repo makes parallel branches the normal case.
   ISS-010. None of these pages exist here. The renumbering assigned ISS-009 to
   a new page, so ISS-009 now means two things depending on where it is read.
   This issue took ISS-017 to stay clear of all referenced numbers.
+
+- **Idea from the team meeting of 2026-10-12** ([[SRC-007-team-meeting-2026-10-12|SRC-007]]):
+  *no IDs for requirements* — requirements are structured as a tree
+  ([[FR-003-configurable-requirements-hierarchy|FR-003]]), so IDs are not
+  needed; IDs possibly only for decisions ([[FR-009-decision-records|FR-009]]).
+  The minutes word it as a decision, but the human clarified on 2026-10-13
+  that the discussion is **not finished**: an idea, not an agreed requirement.
+  It is a variant of option 5 below. It differs from the earlier inbox source
+  `raw/backlog-requirements.md` (2026-10-10), which proposes IDs unique per
+  component rather than globally (a variant of option 3).
 
 **Options.**
 1. **Renumber at merge, manually** (status quo) — no new machinery; error-prone, the collision is easy to miss because Git stays silent.

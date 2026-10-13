@@ -1,0 +1,48 @@
+---
+id: FR-011
+type: functional-requirement
+title: Configure what the dashboard shows
+status: draft
+created: 2026-10-13
+updated: 2026-10-13
+sources: ["[[SRC-007-team-meeting-2026-10-12]]"]
+related: ["[[0033-dashboard-three-areas-two-levels-hide-list]]", "[[STK-009-workshop-facilitator]]"]
+tags: [functional-requirement, implemented]
+stereotype: story
+parent: ["[[FR-010-requirements-dashboard]]"]
+priority: Should
+release: backlog
+lane: display
+order:
+goal: ["[[GOAL-005-fast-adoption]]"]
+---
+
+# Configure what the dashboard shows
+
+## Story
+
+> follows [[user-story-format]], [[INVEST]]
+
+As a [[STK-009-workshop-facilitator|workshop facilitator]] I want **to choose which areas and sections the dashboard
+shows**, so that **a small project is not cluttered by sections it does not
+use**.
+
+**Acceptance criteria.** > follows [[acceptance-criteria]]
+- Given the Configure dialog, when the facilitator hides a section, then it no
+  longer appears for any viewer, while its route and search hits remain.
+- Given the dashboard is restarted, then the hidden sections stay hidden.
+
+## Hierarchy
+
+- **Parent:** [[FR-010-requirements-dashboard|FR-010]].
+
+> [!done] Implemented
+> By [[0033-dashboard-three-areas-two-levels-hide-list|ADR-0033]]: a hide list
+> in `_system/dashboard.yaml`, written from the facilitator-only Configure
+> dialog. Recorded so the backlog reflects it.
+
+## History
+
+> The minutes also asked to persist dashboard settings "in a database instead
+> of only a browser cookie". The hide list is already stored server-side, so
+> the item was judged out of date and dropped (human, 2026-10-13).

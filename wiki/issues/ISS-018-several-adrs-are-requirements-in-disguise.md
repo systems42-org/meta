@@ -2,11 +2,11 @@
 id: ISS-018
 type: issue
 title: Several ADRs are requirements or conventions in disguise, and the ADR rule is too soft
-status: open
+status: in-progress
 created: 2026-10-09
-updated: 2026-10-09
-sources: []
-related: ["[[0001-record-architecture-decisions]]", "[[0005-ubiquitous-language-english]]", "[[0010-stakeholder-aliases-field]]", "[[0015-backlog-naming-convention]]", "[[0017-functional-requirement-lane-field]]", "[[0029-rename-ingest-loop-to-capture]]", "[[0030-rename-audit-loop-to-inspect]]", "[[CON-001-human-decides-agent-proposes]]"]
+updated: 2026-10-13
+sources: ["[[SRC-007-team-meeting-2026-10-12]]"]
+related: ["[[0001-record-architecture-decisions]]", "[[0005-ubiquitous-language-english]]", "[[0010-stakeholder-aliases-field]]", "[[0015-backlog-naming-convention]]", "[[0017-functional-requirement-lane-field]]", "[[0029-rename-ingest-loop-to-capture]]", "[[0030-rename-audit-loop-to-inspect]]", "[[CON-001-human-decides-agent-proposes]]", "[[FR-009-decision-records]]", "[[GLO-005-decision-record]]", "[[0004-semantic-anchors]]"]
 tags: [issue]
 severity: major
 kind: gap
@@ -141,4 +141,20 @@ as historical records but are annotated, and ADR-0001 is amended (or
 superseded) with the narrowed definition so future captures file
 correctly.
 
-**Resolution.** <open>
+**Progress (2026-10-13).** The team meeting of 2026-10-12
+([[SRC-007-team-meeting-2026-10-12|SRC-007]]) decided:
+- ADRs and business decisions merge into one category, *Decisions*, typed
+  architecture / business / undefined, in the Commons area —
+  [[FR-009-decision-records|FR-009]], [[GLO-005-decision-record|GLO-005]].
+- The existing ADRs are reviewed and, where they are really requirements,
+  turned into requirements.
+- The ADR rule is hardened **in the same change that ships FR-009**, not
+  before (human, 2026-10-13) — recorded as an acceptance criterion there. The
+  wording of the rule (option 2 above) is settled then.
+- Candidate for that review, beyond the six: [[0004-semantic-anchors|ADR-0004]].
+  The meeting confirmed the semantic anchor library (SMART, PAM, …) and "the
+  LLM already knows these terms, they need not be re-explained" as
+  requirements; both already exist, so they were not captured as new pages but
+  move out of the ADR when it is reviewed.
+
+**Resolution.** <open — closes when FR-009 ships>
