@@ -31,6 +31,7 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [STK-006](../wiki/stakeholders/STK-006-it-management.md) — IT Management. influence: high, interest: medium.
 - [STK-007](../wiki/stakeholders/STK-007-subject-matter-experts.md) — Subject Matter Experts ("power users"). influence: medium, interest: high.
 - [STK-008](../wiki/stakeholders/STK-008-founders-and-maintainers.md) — Founders and maintainers (Starke, Hruschka, Gerstbach). influence: high, interest: high. Not a goal beneficiary.
+- [STK-009](../wiki/stakeholders/STK-009-workshop-facilitator.md) — Workshop facilitator: runs a workshop and the shared dashboard; often the same person as a BA/RE. influence: medium, interest: high.
 
 ## Context
 
@@ -58,7 +59,7 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [FR-007](../wiki/functional-requirements/FR-007-record-the-level-1-building-block-view.md) — Record the level-1 building block view (story, Must; parent FR-006).
 - [FR-008](../wiki/functional-requirements/FR-008-use-architecture-information-in-code-generation-and-planning.md) — Use architecture information in code generation and planning (story, Could; parent FR-006).
 - [FR-009](../wiki/functional-requirements/FR-009-decision-records.md) — Decision records: one type, kind architecture/business/undefined, in Commons; hardens the ADR rule (feature, Should).
-- [FR-010](../wiki/functional-requirements/FR-010-requirements-dashboard.md) — Requirements dashboard (feature, Must; grouping parent).
+- [FR-010](../wiki/functional-requirements/FR-010-requirements-dashboard.md) — Requirements dashboard (feature, Must; grouping parent; Must confirmed).
 - [FR-011](../wiki/functional-requirements/FR-011-configure-what-the-dashboard-shows.md) — Configure what the dashboard shows (story, Should; **implemented** by ADR-0033).
 - [FR-012](../wiki/functional-requirements/FR-012-visualise-the-requirements-hierarchy.md) — Visualise the requirements hierarchy (story, Should; parent FR-010).
 - [FR-013](../wiki/functional-requirements/FR-013-hide-cross-references-and-metadata.md) — Hide cross-references and metadata, setting stored in the browser (story, Should; parent FR-010).

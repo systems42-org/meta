@@ -6,7 +6,7 @@ status: draft
 created: 2026-10-13
 updated: 2026-10-13
 sources: ["[[SRC-007-team-meeting-2026-10-12]]"]
-related: ["[[0033-dashboard-three-areas-two-levels-hide-list]]", "[[STK-008-founders-and-maintainers]]"]
+related: ["[[0033-dashboard-three-areas-two-levels-hide-list]]", "[[STK-009-workshop-facilitator]]"]
 tags: [functional-requirement, implemented]
 stereotype: story
 parent: ["[[FR-010-requirements-dashboard]]"]
@@ -23,7 +23,7 @@ goal: ["[[GOAL-005-fast-adoption]]"]
 
 > follows [[user-story-format]], [[INVEST]]
 
-As a facilitator I want **to choose which areas and sections the dashboard
+As a [[STK-009-workshop-facilitator|workshop facilitator]] I want **to choose which areas and sections the dashboard
 shows**, so that **a small project is not cluttered by sections it does not
 use**.
 

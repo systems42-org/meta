@@ -6,7 +6,7 @@ status: draft
 created: 2026-10-13
 updated: 2026-10-13
 sources: ["[[SRC-007-team-meeting-2026-10-12]]"]
-related: ["[[GLO-002-starter-kit]]", "[[0033-dashboard-three-areas-two-levels-hide-list]]", "[[STK-001-business-analysts]]", "[[STK-007-subject-matter-experts]]"]
+related: ["[[GLO-002-starter-kit]]", "[[0033-dashboard-three-areas-two-levels-hide-list]]", "[[STK-001-business-analysts]]", "[[STK-007-subject-matter-experts]]", "[[STK-009-workshop-facilitator]]"]
 tags: [functional-requirement]
 stereotype: feature
 parent: []
@@ -46,6 +46,6 @@ filters noise. · out: editing requirements in the dashboard.
 
 > [!note] Open points
 > - Created during capture as the grouping parent for the meeting's
->   "Dashboard" table. Priority Must because the dashboard is part of the
->   Starter Kit by definition ([[GLO-002-starter-kit|GLO-002]]) — agent
->   inference, to be confirmed.
+>   "Dashboard" table. Priority Must — the dashboard is part of the Starter Kit
+>   by definition ([[GLO-002-starter-kit|GLO-002]]); confirmed by the human
+>   (2026-10-13).
