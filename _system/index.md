@@ -9,6 +9,7 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [GLO-002](../wiki/glossary/GLO-002-starter-kit.md) — Starter Kit: the shipped open-source artifact (Karpathy wiki + dashboard) that packages the Systems42 method. `agreed: false`.
 - [GLO-003](../wiki/glossary/GLO-003-capture.md) — Capture: the loop in which humans supply raw input and the AI fills the spec. draft.
 - [GLO-004](../wiki/glossary/GLO-004-inspect.md) — Inspect: the loop in which the AI checks the spec against its guardrails and files findings as Issues. draft.
+- [GLO-005](../wiki/glossary/GLO-005-decision-record.md) — Decision record: a recorded decision of kind architecture, business or undefined. draft.
 
 ## Goals
 
@@ -50,6 +51,22 @@ every capture (`_system/workflows/capture.md`, step 7).
 
 - [FR-001](../wiki/functional-requirements/FR-001-order-objectives-by-importance.md) — Order objectives by importance (story, Should).
 - [FR-002](../wiki/functional-requirements/FR-002-multi-format-source-capture.md) — Multi-format source capture (feature, Must; text Must, graphics/slides Should, audio Could).
+- [FR-003](../wiki/functional-requirements/FR-003-configurable-requirements-hierarchy.md) — Configurable requirements hierarchy (feature, Must; 3–4 levels, vocabulary per project; supersedes ADR-0012's fixed stereotype once built).
+- [FR-004](../wiki/functional-requirements/FR-004-choose-the-hierarchy-vocabulary-per-project.md) — Choose the hierarchy vocabulary per project (story, Must; parent FR-003).
+- [FR-005](../wiki/functional-requirements/FR-005-link-a-requirement-to-a-building-block.md) — Link a requirement to a building block (story, Must; parents FR-003 and FR-006).
+- [FR-006](../wiki/functional-requirements/FR-006-architecture-documentation-arc42.md) — Architecture documentation (arc42): content types and schema (feature, Must).
+- [FR-007](../wiki/functional-requirements/FR-007-record-the-level-1-building-block-view.md) — Record the level-1 building block view (story, Must; parent FR-006).
+- [FR-008](../wiki/functional-requirements/FR-008-use-architecture-information-in-code-generation-and-planning.md) — Use architecture information in code generation and planning (story, Could; parent FR-006).
+- [FR-009](../wiki/functional-requirements/FR-009-decision-records.md) — Decision records: one type, kind architecture/business/undefined, in Commons; hardens the ADR rule (feature, Should).
+- [FR-010](../wiki/functional-requirements/FR-010-requirements-dashboard.md) — Requirements dashboard (feature, Must; grouping parent).
+- [FR-011](../wiki/functional-requirements/FR-011-configure-what-the-dashboard-shows.md) — Configure what the dashboard shows (story, Should; **implemented** by ADR-0033).
+- [FR-012](../wiki/functional-requirements/FR-012-visualise-the-requirements-hierarchy.md) — Visualise the requirements hierarchy (story, Should; parent FR-010).
+- [FR-013](../wiki/functional-requirements/FR-013-hide-cross-references-and-metadata.md) — Hide cross-references and metadata, setting stored in the browser (story, Should; parent FR-010).
+- [FR-014](../wiki/functional-requirements/FR-014-capture-a-meeting-transcript.md) — Capture a meeting transcript (story, Should; parent FR-002).
+- [FR-015](../wiki/functional-requirements/FR-015-prepare-and-redact-a-meeting-source-before-it-enters-raw.md) — Prepare and redact a meeting source before it enters raw (story, Won't; idea).
+- [FR-016](../wiki/functional-requirements/FR-016-spec-inspection.md) — Spec inspection (feature, Should).
+- [FR-017](../wiki/functional-requirements/FR-017-define-consistency-rules-as-checkable-guardrails.md) — Define consistency rules as checkable guardrails (story, Could; parent FR-016).
+- [FR-018](../wiki/functional-requirements/FR-018-suggest-related-requirements.md) — Suggest related requirements (story, Could; parent FR-016).
 
 ## Quality requirements
 
@@ -73,8 +90,8 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [ISS-007](../wiki/issues/ISS-007-pass-thresholds-for-model-and-harness-independence.md) — How many models and harnesses must pass QR-001/QR-002? open, minor, question.
 - [ISS-008](../wiki/issues/ISS-008-clarify-loop-is-referenced-but-undefined.md) — The Clarify loop is referenced by Capture and Inspect but nowhere defined. open, major, gap.
 - [ISS-009](../wiki/issues/ISS-009-inspect-vocabulary-collides-with-constraint-type.md) — Inspect's "rules/guardrails/constraints" collides with the Constraint content type. open, minor, ambiguity.
-- [ISS-017](../wiki/issues/ISS-017-id-allocation-across-parallel-branches.md) — How are IDs allocated when pages are created on parallel branches? open, major, gap.
-- [ISS-018](../wiki/issues/ISS-018-several-adrs-are-requirements-in-disguise.md) — Several ADRs are requirements or conventions in disguise, and the ADR rule is too soft. open, major, gap.
+- [ISS-017](../wiki/issues/ISS-017-id-allocation-across-parallel-branches.md) — How are IDs allocated when pages are created on parallel branches? open, major, gap; "no IDs for requirements" recorded as an idea (2026-10-12 meeting).
+- [ISS-018](../wiki/issues/ISS-018-several-adrs-are-requirements-in-disguise.md) — Several ADRs are requirements or conventions in disguise, and the ADR rule is too soft. in-progress (closes with FR-009), major, gap.
 
 ## Sources
 
@@ -84,6 +101,7 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [SRC-004](../raw/sources/SRC-004-additional-requirements.md) — Additional Requirements. Origin: `raw/ingested/Additional Requirements.md`.
 - [SRC-005](../raw/sources/SRC-005-capture-loop-definition.md) — Capture loop definition, dictated 2026-10-06. Origin: `raw/ingested/capture - the new name for the former ingest loop.md`.
 - [SRC-006](../raw/sources/SRC-006-inspect-loop-definition.md) — Inspect loop definition, dictated 2026-10-06. Origin: `raw/ingested/inspect - the new name for the former audit loop.md`.
+- [SRC-007](../raw/sources/SRC-007-team-meeting-2026-10-12.md) — Team meeting decisions, 2026-10-12. Origin: `raw/ingested/entscheidungen-meeting-12-10-2026.md`.
 
 ## Architecture Decisions (ADR)
 
