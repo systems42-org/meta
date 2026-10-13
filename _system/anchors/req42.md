@@ -11,8 +11,8 @@ applies-to: [whole-vault taxonomy, requirements coverage]
 The pragmatic, agile, *just-in-time* framework for requirements documentation and
 communication, by **Dr. Peter Hruschka & Markus Meuten** (CC BY-SA 4.0). It is the
 **umbrella methodical reference for this vault**: our content types are essentially
-req42's building blocks, and the smaller anchors ([[SMART]], [[PAM]], [[INVEST]],
-[[MoSCoW]], [[user-story-format]]) are standards req42 uses *inside* those blocks.
+req42's sections, and the smaller anchors ([[SMART]], [[PAM]], [[INVEST]],
+[[MoSCoW]], [[user-story-format]]) are standards req42 uses *inside* those sections.
 Fuller reading copy: `docs/req42/`. Canonical source: <https://github.com/Hruschka/req42-framework>.
 
 Guiding stance (Hruschka): a **"Schrank" (cabinet) of ordered knowledge, not a
@@ -27,12 +27,12 @@ The 12 drawers fall into three groups: **Clean Start** (01 Business Goals · 09 
 08 Domain Terminology · 06 Quality Requirements · 07 Constraints · 05 Supporting Models), and
 **Management** (11 Roadmaps · 10 Teams · 12 Risks & Assumptions).
 
-## The 12 building blocks → where they live here
+## The 12 sections → where they live here
 
-req42's own block names are German in origin (Hruschka & Meuten); this vault names
+req42's own section names are German in origin (Hruschka & Meuten); this vault names
 them in English throughout, per its ubiquitous-language decision (ADR-0005).
 
-| # | req42 block | Home in this vault |
+| # | req42 section | Home in this vault |
 |---|-------------|--------------------|
 | 01 | Business Goals | `wiki/goals/` — one type, `stereotype: vision\|objective`; the vision is the roof, objectives hang under it via `parent:`; framed via [[PAM]] (req42's primary notation), promoted to [[SMART]] once a horizon is set (ADR-0016) |
 | 02 | Stakeholders | `wiki/stakeholders/` |
@@ -47,8 +47,8 @@ them in English throughout, per its ubiquitous-language decision (ADR-0005).
 | 11 | Roadmaps | *out of scope* — release planning |
 | 12 | Risks & Assumptions | `wiki/issues/` (`kind: risk`) + `> [!assumption]` flags |
 
-Blocks 01–08 and 12 are modelled here; 09–11 are project-management concerns we
-deliberately don't capture. Block 03 gained types in ADR-0009.
+Sections 01–08 and 12 are modelled here; 09–11 are project-management concerns we
+deliberately don't capture. Section 03 gained types in ADR-0009.
 
 ## Checklist (audit / grill — coverage lens)
 - [ ] Goals are explicit and framed ([[PAM]]/[[SMART]]) — no silent work without goals.

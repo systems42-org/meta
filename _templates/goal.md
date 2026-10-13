@@ -18,7 +18,7 @@ horizon:                # time horizon (e.g. "from season 2027"); empty → stil
 short_title:            # optional: a shorter label for diagram nodes and tile rows
                         # (the goal tree and the backlog map are tight). Empty -> `title`.
 tile_claim:             # vision only: ONE short line (≤ ~90 chars) for the dashboard's
-                        # Vision tile and the req42 block-01 sub-headline. The tile is small —
+                        # Vision tile and the req42 section-01 sub-headline. The tile is small —
                         # this is the pitch, not the full Moore paragraph below. Empty → no claim shown.
 ---
 
@@ -56,5 +56,5 @@ positive, inviting vision, **omit it**.
 > [!note] Open points
 > <missing baseline, untestable metric, unclear horizon → capture as [[ISS-...]]>
 
-<!-- Goals cover req42 block 01 "Business Goals" (ADR-0016). They are the goal
+<!-- Goals cover req42 section 01 "Business Goals" (ADR-0016). They are the goal
      space (why), not the solution space (how); FR/QR/CON carry the latter. -->

@@ -28,8 +28,8 @@ open-source project ([[SRC-003-assets-and-team|SRC-003]]). Members:
 
 **Assets they bring.** [[req42]] and arc42 — the field-proven frameworks
 Systems42 builds on, authored by members of this group. "Asset" in the req42
-sense (block 09) per the human; the term itself is open —
-[[ISS-004-term-asset-is-ambiguous|ISS-004]], and block 09 is currently not
+sense (section 09) per the human; the term itself is open —
+[[ISS-004-term-asset-is-ambiguous|ISS-004]], and section 09 is currently not
 modelled — [[ISS-005-req42-assets-and-teams-excluded-without-rationale|ISS-005]].
 
 **Goals.**

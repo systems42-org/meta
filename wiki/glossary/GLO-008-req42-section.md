@@ -23,4 +23,4 @@ stereotype:
 **Distinguish from.** [[GLO-006-building-block|Building block]] — an arc42 structural unit of the system. req42 sections must not be called "building blocks", because requirements now link to arc42 building blocks and the phrase would carry two meanings (human decision, 2026-10-13).
 
 > [!note] Notes
-> The anchors (`_system/anchors/req42.md`, `_system/anchors/README.md`), `CLAUDE.md`, [[0007-req42-as-umbrella-anchor|ADR-0007]] and `docs/req42/README.md` still say "building blocks" for req42's sections. Rewording them is a schema change and goes into a separate PR.
+> Current prose was reworded on 2026-10-13: the anchors, `CLAUDE.md`, `_templates/goal.md`, [[0007-req42-as-umbrella-anchor|ADR-0007]], `docs/req42/README.md`, the index, live wiki pages and the dashboard's empty-section hint. Older ADR bodies, design plans and code identifiers (e.g. `req42_block.html`) keep "block" as historical wording.

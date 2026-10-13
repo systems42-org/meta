@@ -39,9 +39,9 @@ are a **hierarchy Epic → Feature → Story**, *not* a flat backlog — best ma
 **story map** (Patton; see `docs/methods/story-mapping.md`). req42 shares several drawers
 with **arc42**, so if you use both, some drawers are managed jointly.
 
-## The 12 building blocks
+## The 12 sections
 
-Each block answers a question; you fill the ones your product needs, when it needs them.
+Each section answers a question; you fill the ones your product needs, when it needs them.
 
 1. **Visionen & Ziele** (Business Goals) — *Why does this product exist?* Vision and
    business goals, clarified so everyone shares "what is to be achieved in which
@@ -81,7 +81,7 @@ This requirements wiki implements req42's *requirements* blocks (01–08, 12) as
 content units, and uses req42's recommended standards as semantic anchors. It does
 **not** model the project-management blocks (09 Assets, 10 Teams, 11 Roadmaps).
 
-| req42 building block | This vault |
+| req42 section | This vault |
 |----------------------|------------|
 | 01 Business Goals (Visionen & Ziele) | `wiki/goals/`, framed via `[[PAM]]` / `[[SMART]]` (ADR-0016) |
 | 02 Stakeholder | `wiki/stakeholders/` |

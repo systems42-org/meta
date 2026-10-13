@@ -139,3 +139,8 @@ greppable: `grep '^## \[' _system/log.md | tail -5`.
 - Merged into existing: FR-003 (2–4 levels, presets, rejected business-process layer, req42 note, schema follow-ups), FR-004 (default, presets, two-level AC), FR-005 (one scope building block per use case, scope ⟂ goal level).
 - Updated: FR-006, FR-007 (link CON-004), ISS-017 (option 7, second collision, human position on IDs), STK-008 (link ISS-019).
 - Schema follow-up: wording "building blocks" → "req42 sections" in a separate PR now; ADR-0012 supersession, use-case template levels, `aliases:` on FR/UC templates, ID and index rules, req42 mapping table wait for ISS-017 and ISS-019.
+
+## [2026-10-13] schema | req42 "building blocks" → "req42 sections"
+- Follow-up of the SRC-008 capture: "building block" is reserved for arc42 (GLO-006); req42's 12 chapters are "req42 sections" (GLO-008), human decision.
+- Reworded: CLAUDE.md (plus a one-line rule), `_system/anchors/req42.md`, `README.md`, `story-mapping.md`, `_templates/goal.md`, ADR-0007, `docs/req42/README.md`, `_system/index.md`, ISS-004, ISS-005, STK-008, GLO-003, the dashboard's empty-section hint; GLO-008 and FR-003 notes updated.
+- Left as historical wording: other ADR bodies, `docs/superpowers/` plans/specs, code comments and identifiers (`req42_block.html`, `app.py`).

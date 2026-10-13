@@ -7,9 +7,9 @@ not domain knowledge: authored and stable, never ingested from sources. They dif
 define a page's *shape*) and from `wiki/glossary/` (project-specific *vocabulary*).
 
 **[[req42]]** is the **umbrella** among them: the requirements framework (Hruschka &
-Meuten, CC BY-SA 4.0) whose 12 building blocks our content types implement, and
+Meuten, CC BY-SA 4.0) whose 12 sections our content types implement, and
 inside which the standards above are applied. The smaller anchors are method *within*
-req42's blocks. Fuller reading copy: `docs/req42/`. See ADR-0007.
+req42's sections. Fuller reading copy: `docs/req42/`. See ADR-0007.
 
 Each anchor is the single source of truth for its standard. Templates cite anchors
 by wikilink rather than re-explaining them; instances may cite them too
