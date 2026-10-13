@@ -4,7 +4,7 @@ type: glossary-term
 title: Capture
 status: draft
 created: 2026-10-06
-updated: 2026-10-06
+updated: 2026-10-13
 sources: ["[[raw/sources/SRC-005-capture-loop-definition]]"]
 related: ["[[ACT-001-capture]]", "[[GLO-004-inspect]]", "[[ISS-008-clarify-loop-is-referenced-but-undefined]]"]
 tags: [glossary]
@@ -23,4 +23,4 @@ stereotype:
 **Distinguish from.** [[GLO-004-inspect|Inspect]] — checks the spec against its guardrails and raises findings; never adds knowledge, only judges what Capture filed. *Clarify* — the loop that answers the questions Capture leaves behind; referenced by the source, its own source is in the inbox but not yet captured, see [[ISS-008-clarify-loop-is-referenced-but-undefined]].
 
 > [!note] Notes
-> "Spec chapters" in the source are read as the req42 / arc42 building blocks ([[req42]]); confirmation from the team is pending.
+> "Spec chapters" in the source are read as the req42 sections ([[req42]]) and arc42 sections; confirmation from the team is pending.
