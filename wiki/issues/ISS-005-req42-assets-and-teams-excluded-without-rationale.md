@@ -1,10 +1,10 @@
 ---
 id: ISS-005
 type: issue
-title: Why are req42 blocks 09 Assets and 10 Teams out of scope?
+title: Why are req42 sections 09 Assets and 10 Teams out of scope?
 status: open
 created: 2026-10-07
-updated: 2026-10-07
+updated: 2026-10-13
 sources: ["[[SRC-003-assets-and-team]]"]
 related: ["[[ISS-004-term-asset-is-ambiguous]]", "[[STK-008-founders-and-maintainers]]", "[[req42]]"]
 tags: [issue]
@@ -14,9 +14,9 @@ raised-by: "[[STK-008-founders-and-maintainers]]"
 resolved: null
 ---
 
-# Why are req42 blocks 09 Assets and 10 Teams out of scope?
+# Why are req42 sections 09 Assets and 10 Teams out of scope?
 
-**What's unresolved.** The wiki declares req42 blocks **09 Assets**, **10 Teams**
+**What's unresolved.** The wiki declares req42 sections **09 Assets**, **10 Teams**
 (and **11 Roadmaps**) out of scope, but no ADR records why. The human disagrees
 that Assets and Teams should be excluded (2026-10-07) and deferred the decision.
 

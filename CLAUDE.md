@@ -30,9 +30,9 @@ recording an ADR. The thirteen types:
 | Type | Folder | Purpose |
 |------|--------|---------|
 | Glossary term | `wiki/glossary/` | Ubiquitous language. One canonical meaning per term, per bounded context. |
-| Goal | `wiki/goals/` | req42 Block 01 "Business Goals". One type, `stereotype: vision \| objective`; Vision = the overarching narrative, Objective = a [[PAM]] sub-goal with `beneficiary`/`metric`/`baseline`/`target`/`horizon`; hierarchy via `parent:`. ADR-0016. |
+| Goal | `wiki/goals/` | req42 section 01 "Business Goals". One type, `stereotype: vision \| objective`; Vision = the overarching narrative, Objective = a [[PAM]] sub-goal with `beneficiary`/`metric`/`baseline`/`target`/`horizon`; hierarchy via `parent:`. ADR-0016. |
 | Stakeholder | `wiki/stakeholders/` | Simplified persona: goals, concerns, influence/interest. |
-| Context (scope) | `wiki/context/` | System boundary: context diagram (projected from edges, not stored — ADR-0013), in/out-of-scope (explicit non-goals), user roles ([[STK-...]]), external interfaces. req42 block 03; see ADR-0009. |
+| Context (scope) | `wiki/context/` | System boundary: context diagram (projected from edges, not stored — ADR-0013), in/out-of-scope (explicit non-goals), user roles ([[STK-...]]), external interfaces. req42 section 03; see ADR-0009. |
 | External interface | `wiki/external-interfaces/` | Real external **systems** only, one neighbour per node: `partner` + a `flows:` list (data/direction/format/trigger). Human-actor channels live as `provides:`/`receives:` on the [[STK-...]] stakeholder, not as EIF (ADR-0013). Referenced by the context node. |
 | Data model | `wiki/data-models/` | Entities, attributes, relationships, source-of-truth, bounded context. |
 | Activity model | `wiki/activity-models/` | Actor-driven process/workflow: trigger → steps → outcome. |
@@ -49,9 +49,10 @@ recording an ADR. The thirteen types:
 ([[SMART]], [[PAM]]), the [[user-story-format]], story quality ([[INVEST]]),
 prioritization ([[MoSCoW]]). They are method, not domain knowledge: authored,
 stable, never captured. The umbrella anchor is **[[req42]]** — the requirements
-framework whose building blocks the content types above implement (fuller reference
+framework whose sections the content types above implement (fuller reference
 in `docs/req42/`, ADR-0007); the other anchors are standards applied within its
-blocks. Cite them by alias from templates and instances rather than
+sections. req42's chapters are called **req42 sections**, never "building blocks" —
+that term is reserved for arc42 ([[GLO-008-req42-section]], [[GLO-006-building-block]]). Cite them by alias from templates and instances rather than
 restating their definitions. When you apply a standard, you may note it inline
 (`> follows [[PAM]]`).
 

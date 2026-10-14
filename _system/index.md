@@ -99,7 +99,7 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [ISS-002](../wiki/issues/ISS-002-goal-baselines-missing.md) — Objectives lack baselines, targets and horizons. open, minor, gap.
 - [ISS-003](../wiki/issues/ISS-003-standard-definition-for-review-ready-spec.md) — Which standard defines "review-ready", "contradiction-free" and "traceable"? open, minor, question.
 - [ISS-004](../wiki/issues/ISS-004-term-asset-is-ambiguous.md) — The term "asset" is ambiguous. open, minor, ambiguity.
-- [ISS-005](../wiki/issues/ISS-005-req42-assets-and-teams-excluded-without-rationale.md) — Why are req42 blocks 09 Assets and 10 Teams out of scope? open, major, gap.
+- [ISS-005](../wiki/issues/ISS-005-req42-assets-and-teams-excluded-without-rationale.md) — Why are req42 sections 09 Assets and 10 Teams out of scope? open, major, gap.
 - [ISS-006](../wiki/issues/ISS-006-separate-product-from-project-content.md) — How are product files separated from project content? resolved 2026-10-10 by ADR-0031 (export script over an allow-list), major, risk.
 - [ISS-007](../wiki/issues/ISS-007-pass-thresholds-for-model-and-harness-independence.md) — How many models and harnesses must pass QR-001/QR-002? open, minor, question.
 - [ISS-008](../wiki/issues/ISS-008-clarify-loop-is-referenced-but-undefined.md) — The Clarify loop is referenced by Capture and Inspect but nowhere defined. open, major, gap.
@@ -137,7 +137,7 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [0013-data-flows-as-edges-context-diagram-as-projection](adr/0013-data-flows-as-edges-context-diagram-as-projection.md) — ADR-0013, the context diagram is projected from typed data-flow edges rather than stored directly
 - [0014-context-diagram-actor-roles-and-shapes](adr/0014-context-diagram-actor-roles-and-shapes.md) — ADR-0014, the context diagram distinguishes human actors from systems/organizations by shape and collapses duplicate context-level roles
 - [0015-backlog-naming-convention](adr/0015-backlog-naming-convention.md) — ADR-0015, backlog naming convention: epics and features are named as nouns, stories and use cases as verb phrases
-- [0016-goals-content-type](adr/0016-goals-content-type.md) — ADR-0016, introduces the Goal content type for req42 Block 01 (vision and objectives)
+- [0016-goals-content-type](adr/0016-goals-content-type.md) — ADR-0016, introduces the Goal content type for req42 section 01 (vision and objectives)
 - [0017-functional-requirement-lane-field](adr/0017-functional-requirement-lane-field.md) — ADR-0017, adds a `lane:` field to functional requirements for story-map swimlanes when the backlog spans multiple surfaces
 - [0018-projections-from-typed-edges](adr/0018-projections-from-typed-edges.md) — ADR-0018, diagrams and cross-cutting matrices are generated as projections of typed edges rather than hand-maintained
 - [0019-data-model-product-and-sum-types](adr/0019-data-model-product-and-sum-types.md) — ADR-0019, data-model stereotypes distinguish product types (all fields present) from sum types (one-of variants)

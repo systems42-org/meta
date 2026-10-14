@@ -3,7 +3,7 @@ type: anchor
 title: Story Mapping
 aliases: [story-mapping, story-map, user-story-map]
 tags: [anchor, technique, backlog]
-applies-to: [product backlog (req42 block 04), epics, features, user-stories]
+applies-to: [product backlog (req42 section 04), epics, features, user-stories]
 ---
 
 # Story Mapping

@@ -76,7 +76,7 @@ levels later. · out: an arc42 building block as a decomposition axis of its own
 >   2026-10-13): supersede ADR-0012; goal levels in the use-case template;
 >   `aliases:` on FR/UC templates; ID and index rules in `CLAUDE.md`; the req42
 >   mapping table. The wording change "building blocks" → [[GLO-008-req42-section|req42 sections]]
->   goes ahead now in its own PR.
+>   was done on 2026-10-13 in its own PR.
 > - The same meeting floated "no IDs for requirements, tree structure instead".
 >   That is an idea under discussion, not a decision — recorded on
 >   [[ISS-017-id-allocation-across-parallel-branches|ISS-017]].
