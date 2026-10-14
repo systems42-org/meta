@@ -50,7 +50,20 @@ source, in the order given, and keep separate log entries.
 The source has a `SRC-NNN` in `raw/sources/` with a sha256, the original is moved to
 `raw/ingested/` with `origin:` updated, every page created or touched is in
 `_system/index.md`, and `_system/log.md` has a `## [YYYY-MM-DD] capture | <title>`
-entry. Report what was created, what was updated, which questions are still open.
+entry.
+
+Then report to the human, keeping these apart — never lump them under "still open":
+
+- **Created** and **updated** pages.
+- **Open decisions** — Issues with `status: open` this capture raised or touched.
+  They are recorded; what is missing is the decision. Name who decides.
+- **Parked follow-ups** — work deliberately deferred (e.g. schema changes waiting
+  for an Issue), and the page where it is noted.
+- **Not yet captured** — other sources still in the `raw/` inbox. Nothing about
+  them is recorded yet; each needs its own capture run.
+
+Say explicitly when the human answered every grilling question, so no Issues
+were needed.
 
 ## Red flags
 

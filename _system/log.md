@@ -144,3 +144,7 @@ greppable: `grep '^## \[' _system/log.md | tail -5`.
 - Follow-up of the SRC-008 capture: "building block" is reserved for arc42 (GLO-006); req42's 12 chapters are "req42 sections" (GLO-008), human decision.
 - Reworded: CLAUDE.md (plus a one-line rule), `_system/anchors/req42.md`, `README.md`, `story-mapping.md`, `_templates/goal.md`, ADR-0007, `docs/req42/README.md`, `_system/index.md`, ISS-004, ISS-005, STK-008, GLO-003, the dashboard's empty-section hint; GLO-008 and FR-003 notes updated.
 - Left as historical wording: other ADR bodies, `docs/superpowers/` plans/specs, code comments and identifiers (`req42_block.html`, `app.py`).
+
+## [2026-10-13] schema | Capture skill: final report separates open decisions from uncaptured sources
+- Human feedback after the SRC-008 capture: "still open" mixed recorded-but-undecided Issues with inbox sources nobody had captured.
+- `.claude/skills/capture/SKILL.md` § "Done means": report created/updated pages, open decisions (open Issues, who decides), parked follow-ups (and where noted), not-yet-captured inbox sources; say so when every grilling question was answered.
