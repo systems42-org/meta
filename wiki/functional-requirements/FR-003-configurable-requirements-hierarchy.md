@@ -4,9 +4,9 @@ type: functional-requirement
 title: Configurable requirements hierarchy
 status: draft
 created: 2026-10-13
-updated: 2026-10-13
-sources: ["[[SRC-007-team-meeting-2026-10-12]]", "[[SRC-008-backlog-structuring-requirements]]"]
-related: ["[[0012-functional-requirement-stereotypes]]", "[[FR-006-architecture-documentation-arc42]]", "[[STK-002-requirements-engineers]]", "[[STK-003-product-owners]]", "[[ISS-017-id-allocation-across-parallel-branches]]", "[[CON-004-architecture-documented-with-arc42]]", "[[GLO-011-backlog-axis]]", "[[ISS-019-use-cases-folder-redundant]]", "[[FR-020-block-scoped-requirement-ids]]", "[[FR-022-hierarchical-sub-indexes]]"]
+updated: 2026-10-15
+sources: ["[[SRC-007-team-meeting-2026-10-12]]", "[[SRC-008-backlog-structuring-requirements]]", "[[SRC-009-additional-requirement-types]]"]
+related: ["[[0012-functional-requirement-stereotypes]]", "[[FR-006-architecture-documentation-arc42]]", "[[STK-002-requirements-engineers]]", "[[STK-003-product-owners]]", "[[ISS-017-id-allocation-across-parallel-branches]]", "[[CON-004-architecture-documented-with-arc42]]", "[[GLO-011-backlog-axis]]", "[[ISS-019-use-cases-folder-redundant]]", "[[FR-020-block-scoped-requirement-ids]]", "[[FR-022-hierarchical-sub-indexes]]", "[[FR-023-requirements-schemas]]", "[[GLO-015-requirements-schema]]"]
 tags: [functional-requirement]
 stereotype: feature
 parent: []
@@ -58,6 +58,10 @@ levels later. · out: an arc42 building block as a decomposition axis of its own
   [[FR-019-choose-a-hierarchy-per-building-block|FR-019]].
 - **Related features** from the same source: [[FR-020-block-scoped-requirement-ids|FR-020]]
   (IDs per building block), [[FR-022-hierarchical-sub-indexes|FR-022]] (sub-indexes).
+- **Sibling:** [[FR-023-requirements-schemas|FR-023]] (requirements schemas,
+  [[SRC-009-additional-requirement-types|SRC-009]]). The hierarchy vocabulary is
+  one half of a [[GLO-015-requirements-schema|requirements schema]]; the
+  notation is the other (human, 2026-10-15).
 
 > [!note] Relation to req42
 > req42 section 04 structures the backlog as Epics → Features → User Stories; that stays the default. The [[req42]] anchor's mapping lists use cases under section 05 (Supporting Models). The human's reading (2026-10-13): a use case **is** a functional requirement (section 04); only a use-case *diagram* is a supporting model (section 05). Whether `wiki/use-cases/` stays a separate type is open — [[ISS-019-use-cases-folder-redundant|ISS-019]].

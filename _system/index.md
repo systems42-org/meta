@@ -17,6 +17,11 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [GLO-010](../wiki/glossary/GLO-010-scope-building-block.md) — Scope building block: the one building block forming a use case's system under discussion. draft.
 - [GLO-011](../wiki/glossary/GLO-011-backlog-axis.md) — Backlog axis: the configured 2–4-level hierarchy vocabulary; default Epic → Feature → Story. draft.
 - [GLO-012](../wiki/glossary/GLO-012-sub-index.md) — Sub-index: generated per-building-block catalog nested under the root index. draft.
+- [GLO-013](../wiki/glossary/GLO-013-requirement-notation.md) — Requirement notation: the form a single requirement is written in (user story, use case, EARS, prose, report brief/metric); not a content type. draft.
+- [GLO-015](../wiki/glossary/GLO-015-requirements-schema.md) — Requirements schema: bundle of backlog axis + notation chosen per project or building block (agile, use case, EARS, prose, data). draft.
+- [GLO-016](../wiki/glossary/GLO-016-ears-requirement.md) — EARS requirement: one testable sentence in one of five EARS patterns; obligation in the sentence, priority separate. draft.
+- [GLO-017](../wiki/glossary/GLO-017-report-brief.md) — Report brief: an information need described by purpose, audience and content. draft.
+- [GLO-019](../wiki/glossary/GLO-019-metric-definition.md) — Metric definition: what one figure means and how it is computed; calculation rule and worked example mandatory. draft.
 
 ## Goals
 
@@ -79,6 +84,11 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [FR-020](../wiki/functional-requirements/FR-020-block-scoped-requirement-ids.md) — Block-scoped requirement IDs, `FR-DASH-001` (feature, Should).
 - [FR-021](../wiki/functional-requirements/FR-021-move-a-requirement-to-another-building-block.md) — Move a requirement to another building block, atomic and deterministic (story, Should; parent FR-020).
 - [FR-022](../wiki/functional-requirements/FR-022-hierarchical-sub-indexes.md) — Hierarchical sub-indexes, generated from frontmatter (feature, Should).
+- [FR-023](../wiki/functional-requirements/FR-023-requirements-schemas.md) — Requirements schemas: agile, use case, EARS, prose, data; one per project, overridable per building block (feature, Should).
+- [FR-024](../wiki/functional-requirements/FR-024-write-requirements-as-cockburn-style-use-cases.md) — Write requirements as Cockburn-style use cases (story, Should; parent FR-023).
+- [FR-025](../wiki/functional-requirements/FR-025-write-requirements-as-ears-sentences.md) — Write requirements as EARS sentences (story, Should; parent FR-023).
+- [FR-026](../wiki/functional-requirements/FR-026-write-requirements-in-prose-with-acceptance-criteria.md) — Write requirements in prose with acceptance criteria (story, Could; parent FR-023).
+- [FR-027](../wiki/functional-requirements/FR-027-specify-an-information-need-as-report-brief-and-metric-definitions.md) — Specify an information need as report brief and metric definitions (story, Could; parent FR-023).
 
 ## Quality requirements
 
@@ -97,7 +107,7 @@ every capture (`_system/workflows/capture.md`, step 7).
 
 - [ISS-001](../wiki/issues/ISS-001-open-source-license-not-chosen.md) — Which open-source license does Systems42 use? open, minor, gap.
 - [ISS-002](../wiki/issues/ISS-002-goal-baselines-missing.md) — Objectives lack baselines, targets and horizons. open, minor, gap.
-- [ISS-003](../wiki/issues/ISS-003-standard-definition-for-review-ready-spec.md) — Which standard defines "review-ready", "contradiction-free" and "traceable"? open, minor, question.
+- [ISS-003](../wiki/issues/ISS-003-standard-definition-for-review-ready-spec.md) — Which standard defines "review-ready", "contradiction-free" and "traceable"? open, minor, question; ISO/IEC/IEEE 29148 added as option 5.
 - [ISS-004](../wiki/issues/ISS-004-term-asset-is-ambiguous.md) — The term "asset" is ambiguous. open, minor, ambiguity.
 - [ISS-005](../wiki/issues/ISS-005-req42-assets-and-teams-excluded-without-rationale.md) — Why are req42 sections 09 Assets and 10 Teams out of scope? open, major, gap.
 - [ISS-006](../wiki/issues/ISS-006-separate-product-from-project-content.md) — How are product files separated from project content? resolved 2026-10-10 by ADR-0031 (export script over an allow-list), major, risk.
@@ -106,7 +116,8 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [ISS-009](../wiki/issues/ISS-009-inspect-vocabulary-collides-with-constraint-type.md) — Inspect's "rules/guardrails/constraints" collides with the Constraint content type. open, minor, ambiguity.
 - [ISS-017](../wiki/issues/ISS-017-id-allocation-across-parallel-branches.md) — How are IDs allocated when pages are created on parallel branches? open, major, gap; "no IDs for requirements" recorded as an idea (2026-10-12 meeting); option 7 block-scoped IDs (FR-020); second collision 2026-10-13 recorded.
 - [ISS-018](../wiki/issues/ISS-018-several-adrs-are-requirements-in-disguise.md) — Several ADRs are requirements or conventions in disguise, and the ADR rule is too soft. in-progress (closes with FR-009), major, gap.
-- [ISS-019](../wiki/issues/ISS-019-use-cases-folder-redundant.md) — Are separate use-case and activity-model types redundant? Incl. the meaning of "Activity" levels. open, major, question (for the human with Hruschka/Starke).
+- [ISS-019](../wiki/issues/ISS-019-use-cases-folder-redundant.md) — Are separate use-case and activity-model types redundant? Incl. the meaning of "Activity" levels. open, major, question (for the human with Hruschka/Starke); SRC-009 evidence recorded.
+- [ISS-020](../wiki/issues/ISS-020-metric-definition-versus-glossary-term.md) — How does a metric definition relate to a glossary term of the same name? open, minor, question.
 
 ## Sources
 
@@ -118,6 +129,7 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [SRC-006](../raw/sources/SRC-006-inspect-loop-definition.md) — Inspect loop definition, dictated 2026-10-06. Origin: `raw/ingested/inspect - the new name for the former audit loop.md`.
 - [SRC-007](../raw/sources/SRC-007-team-meeting-2026-10-12.md) — Team meeting decisions, 2026-10-12. Origin: `raw/ingested/entscheidungen-meeting-12-10-2026.md`.
 - [SRC-008](../raw/sources/SRC-008-backlog-structuring-requirements.md) — Backlog structuring requirements. Origin: `raw/ingested/backlog-requirements.md`.
+- [SRC-009](../raw/sources/SRC-009-additional-requirement-types.md) — Additional requirement types. Origin: `raw/ingested/requirement-types.md`.
 
 ## Architecture Decisions (ADR)
 

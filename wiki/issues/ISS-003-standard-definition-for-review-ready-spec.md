@@ -4,9 +4,9 @@ type: issue
 title: Which standard defines "review-ready", "contradiction-free" and "traceable"?
 status: open
 created: 2026-10-07
-updated: 2026-10-07
-sources: ["[[SRC-002-visions-and-goals]]"]
-related: ["[[GOAL-002-reliable-specifications-faster]]"]
+updated: 2026-10-15
+sources: ["[[SRC-002-visions-and-goals]]", "[[SRC-009-additional-requirement-types]]"]
+related: ["[[GOAL-002-reliable-specifications-faster]]", "[[FR-025-write-requirements-as-ears-sentences]]"]
 tags: [issue]
 severity: minor
 kind: question
@@ -33,5 +33,6 @@ defined); future glossary terms for *consistency* and *traceability*.
 2. IREB CPRE — widely taught quality criteria for requirements (consistent, traceable, verifiable…).
 3. BABOK — business-analysis framing; broader than RE.
 4. Combine: req42 as frame, IREB quality criteria as the precise definitions.
+5. ISO/IEC/IEEE 29148: the international standard on requirements engineering, which defines quality characteristics of individual requirements and requirement sets. It came up in [[SRC-009-additional-requirement-types|SRC-009]], which says EARS ([[FR-025-write-requirements-as-ears-sentences|FR-025]]) fits it. Added as a candidate (human, 2026-10-15).
 
 **Resolution.**

@@ -4,9 +4,9 @@ type: issue
 title: Are separate use-case and activity-model types redundant in a configurable requirements hierarchy?
 status: open
 created: 2026-10-13
-updated: 2026-10-13
-sources: ["[[SRC-008-backlog-structuring-requirements]]", "[[SRC-007-team-meeting-2026-10-12]]"]
-related: ["[[FR-003-configurable-requirements-hierarchy]]", "[[FR-004-choose-the-hierarchy-vocabulary-per-project]]", "[[FR-012-visualise-the-requirements-hierarchy]]", "[[GLO-011-backlog-axis]]", "[[GLO-009-goal-level]]", "[[GLO-008-req42-section]]", "[[ACT-001-capture]]", "[[ACT-002-inspect]]", "[[0012-functional-requirement-stereotypes]]", "[[0018-projections-from-typed-edges]]", "[[STK-008-founders-and-maintainers]]"]
+updated: 2026-10-15
+sources: ["[[SRC-008-backlog-structuring-requirements]]", "[[SRC-007-team-meeting-2026-10-12]]", "[[SRC-009-additional-requirement-types]]"]
+related: ["[[FR-003-configurable-requirements-hierarchy]]", "[[FR-004-choose-the-hierarchy-vocabulary-per-project]]", "[[FR-012-visualise-the-requirements-hierarchy]]", "[[GLO-011-backlog-axis]]", "[[GLO-009-goal-level]]", "[[GLO-008-req42-section]]", "[[ACT-001-capture]]", "[[ACT-002-inspect]]", "[[0012-functional-requirement-stereotypes]]", "[[0018-projections-from-typed-edges]]", "[[STK-008-founders-and-maintainers]]", "[[FR-023-requirements-schemas]]", "[[FR-024-write-requirements-as-cockburn-style-use-cases]]", "[[GLO-013-requirement-notation]]"]
 tags: [issue]
 severity: major
 kind: question
@@ -29,6 +29,7 @@ resolved: null
 - [[SRC-007-team-meeting-2026-10-12|SRC-007]] (minutes, German): the configurable terminology lists "Use Case → Activity → Subactivity" with no further detail.
 - ADR-0012: "The use-case template was enriched (Cockburn style) but remains its **own** type."
 - `docs/req42/README.md`: "05 Supporting Models … `wiki/use-cases/`, `wiki/activity-models/`, `wiki/data-models/`". req42 itself describes supporting models as graphical aids linked to backlog items, used when they help.
+- [[SRC-009-additional-requirement-types|SRC-009]] (2026-10-15) treats the Cockburn-style use case as one [[GLO-013-requirement-notation|requirement notation]] among user story, EARS, prose and report brief, chosen per project or building block as part of a requirements schema ([[FR-023-requirements-schemas|FR-023]], [[FR-024-write-requirements-as-cockburn-style-use-cases|FR-024]]). That supports the human's reading in question 1. Recorded as evidence; the issue stays open for Hruschka/Starke (human, 2026-10-15).
 - No `UC-` pages exist yet. Two `ACT-` pages exist (the Capture and Inspect loops); they would need to become requirement pages or be regenerated as views.
 
 **Options.**

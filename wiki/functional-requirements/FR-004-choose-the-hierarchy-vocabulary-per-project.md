@@ -4,9 +4,9 @@ type: functional-requirement
 title: Choose the hierarchy vocabulary per project
 status: draft
 created: 2026-10-13
-updated: 2026-10-13
-sources: ["[[SRC-007-team-meeting-2026-10-12]]", "[[SRC-008-backlog-structuring-requirements]]"]
-related: ["[[0012-functional-requirement-stereotypes]]", "[[STK-002-requirements-engineers]]", "[[STK-003-product-owners]]", "[[GLO-011-backlog-axis]]", "[[GLO-009-goal-level]]", "[[ISS-019-use-cases-folder-redundant]]"]
+updated: 2026-10-15
+sources: ["[[SRC-007-team-meeting-2026-10-12]]", "[[SRC-008-backlog-structuring-requirements]]", "[[SRC-009-additional-requirement-types]]"]
+related: ["[[0012-functional-requirement-stereotypes]]", "[[STK-002-requirements-engineers]]", "[[STK-003-product-owners]]", "[[GLO-011-backlog-axis]]", "[[GLO-009-goal-level]]", "[[ISS-019-use-cases-folder-redundant]]", "[[FR-023-requirements-schemas]]", "[[GLO-015-requirements-schema]]", "[[GLO-013-requirement-notation]]"]
 tags: [functional-requirement]
 stereotype: story
 parent: ["[[FR-003-configurable-requirements-hierarchy]]"]
@@ -42,12 +42,21 @@ one**.
   (2–4 levels), then they are used everywhere the offered ones would be.
 - Given a project with captured requirements, when I rename or add a level
   later, then existing requirements keep their place in the hierarchy.
+- Given a new project, when I pick a vocabulary, then I pick a whole
+  [[GLO-015-requirements-schema|requirements schema]]: agile, use case, EARS,
+  prose or data, each bundling its levels with its
+  [[GLO-013-requirement-notation|notation]] ([[FR-023-requirements-schemas|FR-023]]).
 
 > [!note] Open points
 > Two readings of "Use Case → Activity → Subactivity" exist: each Activity a
 > requirement page, or a node of an activity model. Both presets are offered;
 > the meaning is settled on [[ISS-019-use-cases-folder-redundant|ISS-019]]
 > (human, 2026-10-13).
+>
+> Extended by [[SRC-009-additional-requirement-types|SRC-009]] (human,
+> 2026-10-15): choosing the vocabulary and choosing the notation are one
+> setting, the requirements schema. Title and ID are kept; the choice now
+> covers the whole schema.
 
 ## Hierarchy
 
