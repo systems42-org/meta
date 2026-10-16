@@ -43,3 +43,35 @@ where the approach breaks. Keep the numbers when referring to a scenario.
     *(shape of the trace)*
 16. **The AI claims "pass" wrongly.** How far can a human trust the evidence a
     run records, and how would a wrong claim be noticed? *(trust)*
+
+Added after the first scorecard (proposed by the judge):
+
+17. **Notation change without behaviour change.** A story is rewritten as EARS
+    sentences or as a Cockburn use case (FR-024 to FR-026). Like scenario 2,
+    but every element changes form, so word-for-word, fingerprint and anchor
+    matching all break at once. *(spec moves)*
+18. **Trace-schema migration.** The fingerprint rule, the parser for criteria
+    and steps, or a template heading such as "Acceptance criteria" changes.
+    Does every requirement turn outdated at once, and how is the mass
+    re-baseline approved? *(environment)*
+19. **Deliberate code-first change.** An intended hotfix changes behaviour,
+    and the spec is captured afterwards. Scenario 6 covers *unintended* drift;
+    this is the negative case of GOAL-004's spec-first ratio, and it must be
+    recorded honestly, not as a normal run. *(code moves)*
+20. **Harvest back.** Method work done with implement in a spawned project
+    returns through `new-project.sh harvest` (ADR-0031). Scenario 14 asks what
+    ships out; what happens to the project's trace on the way back?
+    *(environment)*
+21. **One-off criteria.** A criterion is true once, e.g. "when this feature
+    ships, existing ADRs have been reviewed" (FR-009). How is it treated
+    after the release? *(shape of the trace)*
+22. **Abandoned or crashed run.** A run stops after some deliverables are
+    written but before the check and the record. What is left on the branch
+    or in the working tree (especially without git), and what does the state
+    show? *(delivery in progress)*
+23. **A different model or harness re-runs a check.** Is a "pass"
+    reproducible across models (QR-001, QR-002, ISS-007), and does the record
+    say which model produced it? *(trust)*
+24. **Non-file deliverables.** A deliverable is a setting, a release tag or a
+    published Starter Kit version rather than a file in the repository.
+    *(shape of the trace)*
