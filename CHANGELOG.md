@@ -12,6 +12,12 @@ Unreleased changes sit at the top until the next Starter Kit release.
 ## [Unreleased]
 
 ### Added
+- Dashboard: an optional `/about` page. `about:` in `_system/wiki.yaml` names a
+  markdown page under `docs/` (e.g. a brand guide); the hero mark and a text
+  link under the tagline lead there, and the files it links to under `docs/`
+  (`../` included) are served with it. `about_label:` sets the link text.
+  `docs/` is mounted read-only; paths leading out of it, by `..` or by symlink,
+  are refused. Harvested from isaqb-atrium.
 - `new-project.sh harvest` / `make harvest TARGET=<dir>`: the way back from a
   spawned project. Diffs the product paths into a git-applicable patch here,
   lists the project's new `wiki/` folders and its own ADRs with the next free
@@ -42,6 +48,12 @@ Unreleased changes sit at the top until the next Starter Kit release.
   hover; no overlapping boxes after expanding a layer.
 
 ### Fixed
+- Dashboard: the data-model class diagram drew a title with an umlaut as a
+  broken identifier (`Durchführungsart` → `DurchfHrungsart`). Identifiers are
+  now transliterated (ä→ae, ö→oe, ü→ue, ß→ss, other diacritics stripped) and
+  every class whose identifier differs from its title carries the title as a
+  mermaid class label, so multi-word titles read as written too. Harvested
+  from isaqb-atrium.
 - The Obsidian vault settings (`.obsidian/`, excluded files and themes) now
   ship with a spawned project; the guide had relied on them without the
   allow-list carrying them.

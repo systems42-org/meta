@@ -4,7 +4,8 @@ ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
     WIKI_DIR=/wiki \
     ADR_DIR=/adr \
-    RAW_SOURCES_DIR=/sources
+    RAW_SOURCES_DIR=/sources \
+    DOCS_DIR=/docs
 
 WORKDIR /app
 
