@@ -20,7 +20,7 @@ hierarchy (Hruschka cites Patton).
 - **Swim-lanes** = releases. The top row across the whole map is the **walking skeleton /
   MVP** — the smallest end-to-end system. You don't prioritise the backbone against
   itself; you prioritise the ribs.
-- **Naming (convention A, ADR-0015):** backbone items (epics) and features are **noun
+- **Naming (convention A):** backbone items (epics) and features are **noun
   phrases** naming an outcome; the ribs (stories) and use cases are **verb + object**
   (active goal). The word class signals the granularity.
 
@@ -52,9 +52,9 @@ examples: `docs/methods/story-mapping.md`.
 - [ ] Every rib traces up to its backbone item (`parent:` set) **and** to one or
       more goals (`goal: [[GOAL-...]]`) — **or** is an explicit Enabler
       (`goal: []` with `lane: platform`/`display`). Goal-Coverage projects from
-      this field (ADR-0018); missing goals on a backbone/feature item ⇒ flag as
+      this field; missing goals on a backbone/feature item ⇒ flag as
       `[[ISS-...]]`.
-- [ ] Naming grammar — epics/features noun phrases, stories/use-cases verb+object (convention A, ADR-0015)?
+- [ ] Naming grammar — epics/features noun phrases, stories/use-cases verb+object (convention A)?
 
 A backlog that is a flat list with no backbone → suggest mapping it; raise an `ISS-NNN`
 if scope-completeness is in doubt.

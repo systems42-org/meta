@@ -36,7 +36,7 @@ tile_claim:
 ## Impact
 
 - **Addressed stakeholders:** see `beneficiary:`.
-- **Served by:** projected from the **FR backlinks** (ADR-0018) — none yet. The
+- **Served by:** projected from the **FR backlinks** ([[DR-018-projections-from-typed-edges|DR-018]]) — none yet. The
   source's method guide ("Users Guide for Systems42") is one *means* to this
   objective, not the objective itself.
 

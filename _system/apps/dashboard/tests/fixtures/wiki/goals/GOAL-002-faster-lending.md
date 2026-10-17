@@ -34,7 +34,7 @@ horizon:
 - **Addressed stakeholders:** see `beneficiary:` (plus any further under `related:`).
 - **Served by:** projected from the FR backlinks (dashboard coverage matrix).
   Every `[[FR-...]]` that carries this goal in its `goal:` field appears here
-  automatically — not maintained by hand (projection principle, ADR-0018).
+  automatically — not maintained by hand (projection principle, DR-018).
 
 > [!note] Open points
 > No horizon set yet, so this objective is still PAM, not SMART.

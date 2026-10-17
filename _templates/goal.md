@@ -1,7 +1,7 @@
 ---
 id: GOAL-NNN
 type: goal
-title: <Name>           # Noun phrase, outcome-oriented (e.g. "Real-time transparency for families"), EN (ADR-0005)
+title: <Name>           # Noun phrase, outcome-oriented (e.g. "Real-time transparency for families"), EN
 status: draft           # draft | review | accepted | deprecated
 created: {{date}}
 updated: {{date}}
@@ -24,10 +24,10 @@ tile_claim:             # vision only: ONE short line (≤ ~90 chars) for the da
 
 # {{title}}
 
-<!-- One type, two stereotypes — mirrors ADR-0012 (FR with epic|feature|story).
+<!-- One type, two stereotypes — mirrors the functional requirement (one type, stereotype epic|feature|story).
      Vision = the roof (exactly one GOAL per system); Objectives = sub-goals under
      the vision. Hierarchy via `parent:` wikilinks. Title grammar: noun phrase with
-     a clear outcome (ADR-0015). English ubiquitous language (ADR-0005). -->
+     a clear outcome. English ubiquitous language. -->
 
 ## Vision  — when `stereotype: vision`   > follows the Geoffrey Moore format (contrast clause optional)
 
@@ -51,10 +51,10 @@ positive, inviting vision, **omit it**.
 ## Impact
 
 - **Addressed stakeholders:** see `beneficiary:` (plus any further ones under `related:`).
-- **Served by:** projected from the **FR backlinks** (Obsidian backlink pane / dashboard coverage matrix). Every `[[FR-...]]` that names this goal in its `goal:` field appears here automatically — **do not** maintain this by hand (projection principle, ADR-0018).
+- **Served by:** projected from the **FR backlinks** (Obsidian backlink pane / dashboard coverage matrix). Every `[[FR-...]]` that names this goal in its `goal:` field appears here automatically — **do not** maintain this by hand (projection principle).
 
 > [!note] Open points
 > <missing baseline, untestable metric, unclear horizon → capture as [[ISS-...]]>
 
-<!-- Goals cover req42 section 01 "Business Goals" (ADR-0016). They are the goal
+<!-- Goals cover req42 section 01 "Business Goals". They are the goal
      space (why), not the solution space (how); FR/QR/CON carry the latter. -->

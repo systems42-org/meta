@@ -3,7 +3,7 @@ name: grill-requirements
 description: >
   A grilling session that stress-tests a requirements plan, draft, or idea against
   the existing requirements wiki — sharpening the ubiquitous language, exposing
-  contradictions and gaps, and updating wiki pages, Issues, and ADRs inline as
+  contradictions and gaps, and updating wiki pages, Issues, and decision records inline as
   decisions crystallise. Claude MUST invoke this skill on its own before writing any
   wiki page from a new or changed source — every capture is grill-gated (CLAUDE.md,
   `_system/workflows/capture.md`) — and SHOULD invoke it whenever requirements are being
@@ -31,10 +31,10 @@ Ask the questions **one at a time**, waiting for feedback on each before continu
 If a question can be answered by exploring the wiki or the `raw/` sources, explore
 them instead of asking.
 
-**Language ([[0005-ubiquitous-language-english|ADR-0005]]):** The ubiquitous
+**Language (the **Language** convention in `CLAUDE.md`):** The ubiquitous
 language is English. You may grill and ask in **any language** — whatever flows
 best with the human — but anything you write into the wiki (terms, requirements,
-Issues, ADRs) is captured **in English.**
+Issues, decision records) is captured **in English.**
 
 ## Orient first
 
@@ -83,12 +83,13 @@ typed page (per its template and anchors) — don't batch. Append the session's
 touches to `_system/log.md`. Keep pages free of implementation detail; record only what is
 meaningful at the requirements level.
 
-### Offer an ADR sparingly
-Only offer an `_system/adr/` record when all three hold:
-1. **Hard to reverse** — changing course later is costly.
-2. **Surprising without context** — a future reader will ask "why this way?"
-3. **A real trade-off** — genuine alternatives existed and one was chosen for reasons.
+### Offer a decision record sparingly
+Only offer a decision record (`wiki/decisions/`, `DR-NNN`, follows [[MADR]]) when
+all three tests of the **Decisions** convention in `CLAUDE.md` hold:
+1. **Cross-cutting** — it shapes more than one requirement, content type or component.
+2. **Expensive to reverse** — changing course later costs real migration or rework.
+3. **A real choice** — genuine alternatives were weighed, and one was chosen for reasons.
 
-If any is missing, skip it. Structural decisions about the wiki itself are also ADRs.
-When you do write one, list it in the **Architecture Decisions (ADR)** section of
-`_system/index.md` (one line, link via filename, displayed as `ADR-NNNN`).
+If any is missing, skip it: a standing rule is a requirement, a field addition or
+rename is a `CHANGELOG.md` entry. When unsure, ask. When you do write one, list it
+under **Decisions** in `_system/index.md` like any other type.

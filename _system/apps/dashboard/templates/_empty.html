@@ -12,9 +12,10 @@
 </p>
 {% endmacro %}
 
-{% macro empty_adrs() %}
+{% macro empty_decisions() %}
 <p class="empty-state">
-  No architecture decisions yet — the agent records one under <code>_system/adr/</code>
-  whenever it makes a structural decision; you can also ask: <em>“record an ADR for …”</em>.
+  No decisions yet — the agent records one in <code>wiki/decisions/</code> when a
+  choice is cross-cutting, hard to reverse and weighed against alternatives; you can
+  also ask: <em>“record the decision to …”</em>.
 </p>
 {% endmacro %}

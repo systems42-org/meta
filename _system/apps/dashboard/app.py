@@ -28,7 +28,7 @@ from flask import (Flask, abort, g, has_request_context, redirect,
                    render_template, request, url_for)
 from markupsafe import escape
 
-import catalog  # the section catalog (ADR-0033)
+import catalog  # the section catalog (DR-033)
 
 # some slim base images lack a webp entry in their mime.types
 mimetypes.add_type("image/webp", ".webp")
@@ -41,7 +41,7 @@ app = Flask(__name__)
 DISPLAY_TZ = os.environ.get("TZ") or ""
 
 
-# Dashboard settings — the ONE file the dashboard writes (ADR-0033). A hide
+# Dashboard settings — the ONE file the dashboard writes (DR-033). A hide
 # list of area keys / section IDs; everything is visible by default. Read per
 # call like wiki.yaml (the Configure dialog and hand edits both land on the
 # next request); written in place because under Docker it is a bind-mounted
@@ -55,7 +55,7 @@ _DASHBOARD_CONFIG_HEADER = """\
 # Dashboard settings — written by the dashboard's Configure dialog (facilitator
 # only); hand-editable too. Everything is visible unless listed here.
 # `hidden` takes area keys (requirements | architecture | commons) and/or
-# section IDs (R1-R6, A1-A6, C1-C6) from the Systems42 sections diagram.
+# section IDs (R1-R6, A1-A5, C1-C7) from the Systems42 sections catalog.
 """
 
 _VALID_HIDE_KEYS = [a["key"] for a in catalog.AREAS] + [s["id"] for s in catalog.SECTIONS]
@@ -164,12 +164,7 @@ def inject_refresh_time():
 _env_wiki = os.environ.get("WIKI_DIR")
 WIKI_DIR = Path(_env_wiki) if _env_wiki else Path(__file__).resolve().parents[3] / "wiki"
 
-# ADRs live in _system/adr/ (outside the wiki layer). Mounted read-only at /adr
-# in Docker; falls back to the repo's _system/adr/ for local runs.
-_env_adr = os.environ.get("ADR_DIR")
-ADR_DIR = Path(_env_adr) if _env_adr else Path(__file__).resolve().parents[3] / "_system" / "adr"
-
-# Provenance records (raw/sources/, Source type, ADR-0006). Read-only mount at
+# Provenance records (raw/sources/, Source type, DR-006). Read-only mount at
 # /sources in Docker; repo fallback for local runs. Only ever read.
 _env_src = os.environ.get("RAW_SOURCES_DIR")
 SOURCES_DIR = Path(_env_src) if _env_src else Path(__file__).resolve().parents[3] / "raw" / "sources"
@@ -217,7 +212,7 @@ def inject_identity():
 
 @app.context_processor
 def inject_area():
-    """The area the current page belongs to (None on home, ADRs, help…), for
+    """The area the current page belongs to (None on home, help…), for
     the breadcrumb's area level and the colour bar. A hidden area yields None
     so its bar disappears while its pages stay reachable by URL."""
     if not has_request_context():
@@ -329,7 +324,7 @@ class Page:
 #           lifetime; each gunicorn worker warms its own.
 #
 #   Tier 2  the aggregate builders (load_folder / load_all_pages / title_index /
-#           link_index / load_adrs) are memoized for the duration of ONE request
+#           link_index / load_decisions) are memoized for the duration of ONE request
 #           via flask.g, so the tree is walked once per request instead of once
 #           per markdown block rendered. Outside a request context they run
 #           uncached (keeps build_* helpers usable standalone, e.g. for ISS-010).
@@ -668,7 +663,7 @@ CLOSED_STATUSES = {"resolved", "wontfix"}
 
 
 # The four-step lifecycle every content type shares (CLAUDE.md: draft → review →
-# accepted → deprecated). ADR and issue statuses are mapped onto it so one thin
+# accepted → deprecated). Issue statuses are mapped onto it so one thin
 # bar reads the same on every tile.
 MATURITY_ORDER = ["accepted", "review", "draft", "deprecated"]
 _MATURITY_ALIASES = {
@@ -693,71 +688,49 @@ def maturity(statuses) -> dict:
     return {"total": total, "segments": segments, "label": label}
 
 
-# --- ADRs (Nygard format, no frontmatter) ----------------------------------
+# --- decision records (wiki/decisions/, MADR, DR-034) ----------------------
 
-ADR_HEADING_RE = re.compile(r"^#\s*(ADR-\d{3,4})\s*:\s*(.+?)\s*$", re.MULTILINE)
-ADR_STATUS_RE = re.compile(r"\*\*Status:\*\*\s*(.+?)\s*$", re.MULTILINE)
-ADR_DATE_RE = re.compile(r"\*\*Date:\*\*\s*(.+?)\s*$", re.MULTILINE)
+DECISION_KINDS = ["architecture", "business", "undefined"]
 
 
 _INLINE_MD_RE = re.compile(r"\*\*(?P<b>[^*]+)\*\*|`(?P<c>[^`]+)`|\*(?P<i>[^*]+)\*")
 
 
 def _strip_inline_markdown(text: str) -> str:
-    """ADR headings are read as raw text, not rendered, so `**bold**` and
-    `` `code` `` reached the /adrs list and the home tile with their asterisks
-    and backticks on screen. Titles are plain text there."""
+    """Titles are read as raw text, not rendered, so `**bold**` and
+    `` `code` `` would reach the /decisions list with their asterisks and
+    backticks on screen. Titles are plain text there."""
     return _INLINE_MD_RE.sub(lambda m: m.group("b") or m.group("c") or m.group("i"),
                              text).strip()
 
 
-def _normalize_adr_status(raw: str) -> str:
-    """Collapse 'superseded by ADR-0007' etc. to a single filterable keyword."""
-    s = raw.strip().lower()
-    for key in ("proposed", "accepted", "superseded", "deprecated", "rejected"):
-        if s.startswith(key):
-            return key
-    return s.split()[0] if s else "unknown"
-
-
 @_request_cached
-def load_adrs() -> list[dict]:
-    """Parse _system/adr/*.md (skipping the template) into rendered records."""
-    if not ADR_DIR.is_dir():
-        return []
-    titles = title_index()  # so [[wikilinks]] inside ADRs resolve to readable text
-    adrs = []
-    for p in sorted(ADR_DIR.glob("*.md")):
-        if p.stem.startswith("0000"):
-            continue  # the 0000-template.md is not a real decision
-        text = p.read_text(encoding="utf-8")
-        hm = ADR_HEADING_RE.search(text)
-        if not hm or "NNNN" in hm.group(1):
-            continue
-        adr_id, title = hm.group(1), _strip_inline_markdown(hm.group(2))
-        sm, dm = ADR_STATUS_RE.search(text), ADR_DATE_RE.search(text)
-        status_raw = sm.group(1).strip() if sm else ""
-        date = dm.group(1).strip() if dm else ""
-        if date in ("{{date}}", "YYYY-MM-DD", ""):
-            date = "—"
-        adrs.append({
-            "id": adr_id,
-            "num": int(re.sub(r"\D", "", adr_id)),
+def load_decisions() -> list[dict]:
+    """Decision records (wiki/decisions/) as list rows with rendered bodies, in
+    ID order. `kind` outside architecture|business falls back to undefined."""
+    titles = title_index()
+    out = []
+    for p in sorted(load_folder("decisions"), key=lambda p: p.id):
+        kind = str(p.meta.get("kind") or "").strip().lower()
+        decided = p.meta.get("decided") or p.meta.get("created") or ""
+        out.append({
+            "id": p.id,
             "stem": p.stem,
-            "title": title,
-            "status": _normalize_adr_status(status_raw),
-            "status_raw": status_raw,
-            "date": date,
-            "html": render_markdown(text, titles),
+            "title": _strip_inline_markdown(str(p.title)),
+            "status": str(p.status or "draft").strip().lower(),
+            "kind": kind if kind in DECISION_KINDS else "undefined",
+            "decided": str(decided) or "—",
+            "aliases": p.aliases,
+            "url": _page_url("decisions", p.stem),
+            "html": render_markdown(p.body, titles),
         })
-    adrs.sort(key=lambda a: a["num"])
-    return adrs
+    return out
 
 
-# --- Systems42 sections (ADR-0033) ------------------------------------------
+# --- Systems42 sections (DR-033) ------------------------------------------
 #
 # The section catalog (catalog.py) is the single source: three areas
-# (Requirements, Architecture, Commons), eighteen sections R1-R6, A1-A6, C1-C6.
+# (Requirements, Architecture, Commons), eighteen sections R1-R6, A1-A5, C1-C7.
 # Each section maps to zero or more wiki folders; an "entry" is one page in
 # those folders. "href" is where the section's "View all" link points: an
 # existing rich view where one exists (glossary/stakeholders/issues), otherwise
@@ -777,6 +750,7 @@ FOLDER_LABELS = {
     "glossary": "Glossary term",
     "stakeholders": "Stakeholder",
     "issues": "Issue",
+    "decisions": "Decision record",
 }
 
 REQ42_BY_SLUG = catalog.SECTION_BY_SLUG
@@ -792,12 +766,12 @@ def _block_pages(block: dict) -> list[Page]:
 
 # --- context diagram (req42 block 03) --------------------------------------
 #
-# The system context is NOT stored as a diagram (ADR-0013, ISS-010): it is
+# The system context is NOT stored as a diagram (DR-013, ISS-010): it is
 # projected live from the structured edges — each external interface's `flows`
 # and each stakeholder's `provides:`/`receives:` — into a mermaid flowchart.
 # Center = the system (blueish box); systems/organizations = light-grey boxes;
 # human roles = actor symbol ("Person"). Stakeholders are merged/hidden/shaped per their
-# `context_role`/`nature` fields (ADR-0014). No node links (not needed yet).
+# `context_role`/`nature` fields (DR-014). No node links (not needed yet).
 
 _NID_RE = re.compile(r"[^A-Za-z0-9]")
 
@@ -828,7 +802,7 @@ def _clean_label(s: object, drop_parenthetical: bool = True) -> str:
     return re.sub(r"\s+", " ", t).strip()
 
 
-# Layout bands (ADR-0026 `tier:`). Neighbours that feed the system are ranked
+# Layout bands (DR-026 `tier:`). Neighbours that feed the system are ranked
 # BEFORE the centre, those it serves AFTER it, so mermaid's LR layout puts
 # supply/support on the left and demand/operations on the right instead of
 # scattering fourteen nodes around one box.
@@ -903,7 +877,7 @@ def build_context_diagram(center: str | None = None) -> str | None:
             return
         edges.append(f'  {src} {arrow}|"{lab}"| {dst}' if lab else f"  {src} {arrow} {dst}")
 
-    # real external systems — one node each (ADR-0013), one line each (ADR-0026).
+    # real external systems — one node each (DR-013), one line each (DR-026).
     # A deprecated interface is one the boundary decision moved *inside* the
     # system (ISS-010), so it is no longer a neighbour and must not be drawn.
     for p in load_folder("external-interfaces"):
@@ -919,7 +893,7 @@ def build_context_diagram(center: str | None = None) -> str | None:
             (nid, _eif_node_label(p), "system"))
         add_edge(nid, ins, outs, side, ordered)
 
-    # user roles — flows live on the stakeholder, not as EIF nodes. ADR-0014:
+    # user roles — flows live on the stakeholder, not as EIF nodes. DR-014:
     # several stakeholders sharing a `context_role` merge into ONE node (union of
     # their flows); `context_role: none` hides the role; `nature: organization`
     # draws a box instead of the person/actor symbol.
@@ -983,7 +957,7 @@ def build_context_diagram(center: str | None = None) -> str | None:
 def build_context_flows() -> list[dict]:
     """The diagram's edges, spelled out. One group per neighbour, both
     directions listed — this is where the detail that was removed from the
-    node and edge labels goes (ADR-0026). `unknown`/empty cells come back as
+    node and edge labels goes (DR-026). `unknown`/empty cells come back as
     None so the template can render a dash instead of the word."""
     def cell(v) -> str | None:
         s = _clean_label(v or "")
@@ -1009,7 +983,7 @@ def build_context_flows() -> list[dict]:
     return groups
 
 
-# --- glossary term network (ADR-0023) --------------------------------------
+# --- glossary term network (DR-023) --------------------------------------
 #
 # A force-directed graph of the glossary, projected from the `related:` edges.
 # The server emits cytoscape elements ({nodes, edges}); the browser lays them
@@ -1025,6 +999,7 @@ _TYPE_FOLDER = {
     "EIF": "external-interfaces", "GOAL": "goals", "CTX": "context",
     "FR": "functional-requirements", "CON": "constraints", "ISS": "issues",
     "UC": "use-cases", "ACT": "activity-models", "QR": "quality-requirements",
+    "DR": "decisions",
 }
 
 
@@ -1043,7 +1018,7 @@ def _type_of(stem: str) -> str:
 
 
 def build_glossary_graph() -> dict:
-    """Project the glossary term network from `related:` edges (ADR-0023).
+    """Project the glossary term network from `related:` edges (DR-023).
 
     Pure and dict-only, so it is testable and reusable outside a request.
     Returns cytoscape elements: {"nodes", "edges", "layer_counts"}. GLO nodes
@@ -1116,14 +1091,14 @@ def build_glossary_graph() -> dict:
     }
 
 
-# Neighbour types the per-term ego snippet offers as buttons (ADR-0023): GLO shown by
+# Neighbour types the per-term ego snippet offers as buttons (DR-023): GLO shown by
 # default, DM/STK/GOAL revealed on demand. A focused 1-hop slice for a glossary detail page.
 _EGO_TYPES = {"GLO", "DM", "STK", "GOAL"}
 
 
 def build_glossary_ego_graph(stem: str) -> dict | None:
     """1-hop ego network of a single glossary term for the detail-page snippet
-    (ADR-0023): the focal GLO node + its immediate neighbours of type GLO/DM/STK/GOAL
+    (DR-023): the focal GLO node + its immediate neighbours of type GLO/DM/STK/GOAL
     and the edges among them. A pure filtered projection of build_glossary_graph();
     returns None if the term has no node (not a glossary page)."""
     full = build_glossary_graph()
@@ -1165,15 +1140,15 @@ _TYPE_LABEL = {
     "GLO": "Glossary", "STK": "Stakeholders", "DM": "Data models", "CTX": "Context",
     "EIF": "External interfaces", "GOAL": "Goals", "FR": "Functional requirements",
     "UC": "Use cases", "ACT": "Activity models", "QR": "Quality requirements",
-    "CON": "Constraints", "ISS": "Issues",
+    "CON": "Constraints", "DR": "Decisions", "ISS": "Issues",
 }
-_REL_TYPE_ORDER = ["GLO", "STK", "DM", "CTX", "EIF", "GOAL", "FR", "UC", "ACT", "QR", "CON", "ISS"]
+_REL_TYPE_ORDER = ["GLO", "STK", "DM", "CTX", "EIF", "GOAL", "FR", "UC", "ACT", "QR", "CON", "DR", "ISS"]
 
 
 def build_relations_panel(stem: str) -> dict:
     """Outbound links (this page's `related:` + body wikilinks) and inbound
     backlinks (other pages that reference it), grouped by type, as link dicts.
-    A pure projection over the link graph (ADR-0018) — powers the outbound
+    A pure projection over the link graph (DR-018) — powers the outbound
     / inbound relations section on a detail page."""
     titles = title_index()
     pages = load_all_pages()
@@ -1212,12 +1187,12 @@ def build_relations_panel(stem: str) -> dict:
 
 # --- goals (req42 block 01: vision + objectives) ---------------------------
 #
-# One content type `goal` with stereotype `vision | objective` (ADR-0016).
+# One content type `goal` with stereotype `vision | objective` (DR-016).
 # The vision is the goal page carrying `stereotype: vision` (bootstrap.md step 3
 # writes it as GOAL-001); every other goal page is an objective. Nothing is
 # keyed off an ID list — a vault may hold any number of objectives at any IDs,
 # and all of them must reach the screen.
-# The Goal↔Epic edge is pinned at the Epic (`goal:` field on each FR, ADR-0018);
+# The Goal↔Epic edge is pinned at the Epic (`goal:` field on each FR, DR-018);
 # coverage and tile counters are pure projections from those edges.
 
 
@@ -1233,7 +1208,7 @@ def _goal_id_from_ref(ref: object) -> str:
 
 
 def _goal_maturity(p: Page) -> str:
-    """PAM until `horizon:` is set, then promotion to SMART (ADR-0016 / anchor)."""
+    """PAM until `horizon:` is set, then promotion to SMART (DR-016 / anchor)."""
     return "SMART" if str(p.meta.get("horizon") or "").strip() else "PAM"
 
 
@@ -1263,7 +1238,7 @@ def load_goals() -> dict:
       vision     — the goal Page with `stereotype: vision`, or None
       objectives — every other goal Page, ordered by id (GOAL-002, -003, …)
       coverage   — { 'GOAL-NNN': [FR-Page, ...] } from FR.goal: backlinks
-      enablers   — list of FR-Pages with goal: [] (explicit enablers, ADR-0018)
+      enablers   — list of FR-Pages with goal: [] (explicit enablers, DR-018)
       frs        — all FR-Pages sorted by id (column order for the matrix)
 
     Derived entirely from the vault, never from a fixed ID list: a group may
@@ -1331,7 +1306,7 @@ def build_vision_tile(data: dict, titles: dict[str, str]) -> dict:
 # --- product backlog (req42 block 04: Epic→Feature→Story hierarchy) ---------
 #
 # One content type `functional-requirement` with stereotype epic|feature|story
-# (ADR-0012). The hierarchy edge is the `parent:` wikilink field; build_backlog
+# (DR-012). The hierarchy edge is the `parent:` wikilink field; build_backlog
 # is a pure projection over those edges — the single source for both the home
 # tile and the /req42/backlog page (cf. load_goals / _mermaid_goal_tree).
 
@@ -1454,7 +1429,7 @@ def build_backlog() -> dict:
 
 def _mermaid_goal_epic_tree(goals: dict, backlog: dict) -> str | None:
     """Compact top-of-backlog map: each Objective links down to the Epics that
-    contribute to it (FR `goal:` coverage, ADR-0018). Enabler epics (`goal: []`)
+    contribute to it (FR `goal:` coverage, DR-018). Enabler epics (`goal: []`)
     hang under a shared `Platform / Enabler` node so they stay visible. Two
     levels only — it must stay readable as the backlog grows, which is exactly
     why the old full Epic→Feature→Story tree was split out to the epic pages.
@@ -1592,7 +1567,7 @@ def _fr_ancestors(stem: str) -> list[dict]:
 # --- global search ---------------------------------------------------------
 
 def build_search_records() -> list[dict]:
-    """A flat, lower-cased index over every wiki page plus the ADRs. Each record
+    """A flat, lower-cased index over every wiki page. Each record
     links to that unit's own detail page and carries both the full searchable
     text (for the /search page) and a slim title/id key (for the tile preview).
     Small enough to filter client-side today; the same shape feeds lunr.js later."""
@@ -1610,17 +1585,6 @@ def build_search_records() -> list[dict]:
                     else f"/page/{p.folder}/{p.stem}"),
             "text": re.sub(r"\s+", " ", text).strip().lower(),
             "key": " ".join([p.id, p.title, " ".join(p.aliases), kind]).strip().lower(),
-        })
-    for a in load_adrs():
-        plain = re.sub(r"<[^>]+>", " ", a["html"])  # strip tags from rendered body
-        records.append({
-            "id": a["id"],
-            "type": "ADR",
-            "title": a["title"],
-            "status": a["status"],
-            "url": f"/page/adr/{a['stem']}",
-            "text": re.sub(r"\s+", " ", f'{a["id"]} {a["title"]} {plain}').strip().lower(),
-            "key": f'{a["id"]} {a["title"]} adr'.lower(),
         })
     return records
 
@@ -1727,7 +1691,7 @@ def build_area_tile(area: dict) -> dict:
 
 def build_valley() -> dict:
     """What the agent did: the vault's state, what moved last, what is open.
-    Sits between the two peaks on the home page (ADR-0033)."""
+    Sits between the two peaks on the home page (DR-033)."""
     issues = load_folder("issues")
     open_issues = sorted((i for i in issues if i.status not in CLOSED_STATUSES),
                          key=lambda i: ({"blocker": 0, "major": 1, "minor": 2}
@@ -1740,7 +1704,7 @@ def build_valley() -> dict:
                          "url": _page_url("issues", i.stem),
                          "severity": str(i.meta.get("severity") or "")} for i in open_issues[:5]],
         "open_total": len(open_issues),
-        "adr_count": len(load_adrs()),
+        "decision_count": len(load_folder("decisions")),
         "warnings": [f"Unknown entry in dashboard.yaml: {u}" for u in cfg["unknown"]],
     }
 
@@ -1782,7 +1746,7 @@ def glossary_view():
 
 @app.route("/graph/glossary")
 def glossary_graph_view():
-    """Force-directed glossary term network (ADR-0023). The graph data is a
+    """Force-directed glossary term network (DR-023). The graph data is a
     deterministic server projection; cytoscape.js lays it out client-side."""
     graph = build_glossary_graph()
     counts = graph["layer_counts"]
@@ -1855,46 +1819,37 @@ def stakeholders_view():
                            maturity=maturity(p.status for p in pages))
 
 
+@app.route("/decisions")
+def decisions_view():
+    """C7 Decisions: every decision record, filterable by kind (FR-009)."""
+    items = load_decisions()
+    labels = {"architecture": "Architecture", "business": "Business", "undefined": "Undefined"}
+    buckets = [{"key": k, "label": labels[k], "count": sum(1 for d in items if d["kind"] == k)}
+               for k in DECISION_KINDS]
+    return render_template("decisions.html", items=items, total=len(items), buckets=buckets,
+                           maturity=maturity(d["status"] for d in items))
+
+
 @app.route("/adrs")
-def adrs_view():
-    items = load_adrs()
-    # Fixed state buckets for the filter bar; anything that is not accepted /
-    # rejected / deprecated (proposed, superseded, unknown, …) falls under "other".
-    primary = ["accepted", "rejected", "deprecated"]
-    labels = {"accepted": "Accepted", "rejected": "Rejected",
-              "deprecated": "Deprecated", "other": "Other"}
-    tally = {k: 0 for k in primary}
-    other = 0
-    for a in items:
-        if a["status"] in tally:
-            tally[a["status"]] += 1
-        else:
-            other += 1
-    buckets = [{"key": k, "label": labels[k], "count": tally[k]} for k in primary]
-    buckets.append({"key": "other", "label": labels["other"], "count": other})
-    return render_template("adrs.html", items=items, total=len(items), buckets=buckets,
-                           maturity=maturity(a["status"] for a in items))
+def adrs_redirect():
+    """The former method-ADR list; decisions now live in wiki/decisions/."""
+    return redirect("/decisions", code=301)
 
 
 @app.route("/page/<folder>/<stem>")
 def page_detail(folder, stem):
-    """Detail page for a single content unit (any wiki page, or an ADR when
-    folder == 'adr'). Search results link here."""
+    """Detail page for a single content unit (any wiki page). Search results
+    link here."""
     titles = title_index()
     if folder == "adr":
-        for a in load_adrs():
-            if a["stem"] == stem:
-                # drop the body's leading "# ADR-…" heading; the page header shows it
-                body_html = re.sub(r"<h1>.*?</h1>", "", a["html"], count=1, flags=re.DOTALL)
-                return render_template(
-                    "detail.html", kind="ADR", id=a["id"], title=a["title"],
-                    status=a["status"], created="", updated=a["date"],
-                    tags=[], body_html=body_html, crumb="ADRs", crumb_href="/adrs",
-                    context_diagram=None, context_flows=None,
-                    needs_mermaid="language-mermaid" in body_html,
-                    sources=None,  # ADRs carry no provenance
-                )
-        abort(404)
+        # Former ADR URLs (/page/adr/0012-…) land on the decision record that
+        # kept their number (DR-012-…), or on the list if it was re-filed.
+        m = re.match(r"(\d{4})-(.+)$", stem)
+        if m:
+            new_stem = f"DR-{int(m.group(1)):03d}-{m.group(2)}"
+            if (WIKI_DIR / "decisions" / f"{new_stem}.md").is_file():
+                return redirect(_page_url("decisions", new_stem), code=301)
+        return redirect("/decisions", code=301)
 
     # FRs have their own rich page (full text + hierarchy breakdown) under the
     # functional-requirements/ path; send any /page link there so the whole
@@ -1910,10 +1865,10 @@ def page_detail(folder, stem):
     # drop the leading "# Title" heading from the body — shown in the page header
     body = re.sub(r"^\s*#\s+.*(?:\n|$)", "", page.body, count=1)
     body_html = render_markdown(body, titles)
-    # context pages carry the system-context diagram, projected live (ADR-0013)
+    # context pages carry the system-context diagram, projected live (DR-013)
     context_diagram = build_context_diagram() if folder == "context" else None
     context_flows = build_context_flows() if folder == "context" else None
-    # glossary pages carry a focused ego-graph snippet above the definition (ADR-0023)
+    # glossary pages carry a focused ego-graph snippet above the definition (DR-023)
     ego_graph = build_glossary_ego_graph(stem) if folder == "glossary" else None
     ego_layers = None
     if ego_graph:
@@ -1970,7 +1925,7 @@ def source_detail(stem):
 
 @app.route("/search")
 def search_view():
-    """Global search across all wiki content + ADRs. Results render once and are
+    """Global search across all wiki content. Results render once and are
     filtered incrementally client-side; type facets allow browsing by content type."""
     records = build_search_records()
     tally: dict[str, int] = {}
@@ -1988,7 +1943,7 @@ def _short_title(p: Page) -> str:
 
 
 def _mermaid_goal_tree(vision: Page, objectives: list[Page]) -> str | None:
-    """Project the Vision→Objectives tree from `parent:` edges (ADR-0018 style).
+    """Project the Vision→Objectives tree from `parent:` edges (DR-018 style).
     Top-down, short-name nodes; clicking a goal jumps to its anchor below.
     Default `useMaxWidth: true` so the SVG fits the container at typical
     desktop widths (≥1000 px) without horizontal scrolling."""
@@ -2010,12 +1965,12 @@ def _mermaid_goal_tree(vision: Page, objectives: list[Page]) -> str | None:
     return "\n".join(lines)
 
 
-# --- data model projection (ADR-0027) --------------------------------------
+# --- data model projection (DR-027) --------------------------------------
 #
 # Two carriers, one diagram. A `DM-` page is the carrier of record: identity,
 # attributes, and a `relationships:` list in frontmatter, which is where the
 # edges come from. Body prose is for humans; frontmatter is for the projection,
-# the same split that makes the context diagram work (`flows:`, ADR-0026).
+# the same split that makes the context diagram work (`flows:`, DR-026).
 #
 # A glossary term marked `stereotype: entity` (or `value-object`) is promoted
 # into the diagram as a STUB: named, empty, annotated `<<term>>`. That is the
@@ -2110,7 +2065,7 @@ def data_model_edges() -> list[dict]:
     by_stem = {n["key"] for n in data_model_nodes()}
     out = []
     for p in sorted(load_folder("data-models"), key=lambda p: p.id):
-        # A sum-type variant already names its sum type in `parent:` (ADR-0019).
+        # A sum-type variant already names its sum type in `parent:` (DR-019).
         # Draw that as the inheritance it is, rather than make the author repeat
         # it as a relationship entry — one fact, one place.
         for raw in (p.meta.get("parent") or []):
@@ -2143,11 +2098,11 @@ def data_model_contexts() -> list[str]:
 
 def build_data_model_full_diagram(context: str | None = None,
                                   focus: str | None = None) -> str | None:
-    """Project a mermaid class diagram of the model (ADR-0027).
+    """Project a mermaid class diagram of the model (DR-027).
 
     `context` narrows to one bounded context; `focus` narrows to one entity and
     its direct neighbours, which is what makes this readable in a room — the
-    context diagram's own regression was fourteen nodes drawn at once (ADR-0026)
+    context diagram's own regression was fourteen nodes drawn at once (DR-026)
     and this model will get larger than that.
 
     Returns None when nothing survives the filter. `data_model.html` guards on
@@ -2340,7 +2295,7 @@ def _epic_label(fr_id: str) -> str:
 def goals_view():
     """req42 Block 01 — Vision + Objectives. Three sections top-down:
     Mermaid tree, full-text cards (vision then objectives), goal-coverage matrix.
-    Goal↔Epic edges are read from each FR's `goal:` field (ADR-0018)."""
+    Goal↔Epic edges are read from each FR's `goal:` field (DR-018)."""
     titles = title_index()
     links = link_index()       # vision/objective prose wikilinks become real links
     data = load_goals()
@@ -2463,7 +2418,7 @@ def data_model_view():
 @app.route("/commons", defaults={"area_key": "commons"})
 def area_view(area_key):
     """One cabinet of the Systems42 sections diagram: its visible sections as
-    tiles (ADR-0033). Reachable by URL even when the area is hidden — hiding
+    tiles (DR-033). Reachable by URL even when the area is hidden — hiding
     removes tiles and links, never pages."""
     area = catalog.AREA_BY_KEY.get(area_key) or abort(404)
     # Hiding the area hides its sections from the home page; here only a
@@ -2630,7 +2585,7 @@ def join_page():
 # entirely. The grace period is generous so a tab throttled in the background
 # (browsers throttle timers to ~1x/min) stays alive; only a genuinely closed
 # tab stops pinging altogether. A single worker keeps the state
-# process-coherent (Dockerfile: --workers 1). See ADR-0022 and its addendum.
+# process-coherent (Dockerfile: --workers 1). See DR-022 and its addendum.
 # ---------------------------------------------------------------------------
 
 
@@ -2837,7 +2792,7 @@ def presence_count():
     """How many distinct tabs have pinged within `_PRESENCE_WINDOW` — the
     number shown in the footer. Yoda's own tab counts like any other: the
     facilitator alone in the room reads "1 client", not "0 clients" beside
-    "Welcome, Yoda" (an earlier version excluded Yoda; see ADR-0022's
+    "Welcome, Yoda" (an earlier version excluded Yoda; see DR-022's
     2026-09-08 note). Polled every few seconds; cheap (an in-memory dict
     scan, no I/O, no thread held)."""
     now = time.monotonic()
@@ -3041,7 +2996,7 @@ HELP_PATH = Path(__file__).resolve().parent / "help.md"
 @app.route("/help")
 def help_view():
     """Dashboard help, rendered from help.md: how to read the page, and the
-    Systems42 model in brief with the sections diagram (ADR-0033)."""
+    Systems42 model in brief with the sections diagram (DR-033)."""
     try:
         text = HELP_PATH.read_text(encoding="utf-8")
     except OSError:

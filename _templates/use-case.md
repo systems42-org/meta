@@ -1,7 +1,7 @@
 ---
 id: UC-NNN
 type: use-case
-title: <Goal as actor intent — verb + object>   # convention A, ADR-0015
+title: <Goal as actor intent — verb + object>   # naming convention A, see [[story-mapping]]
 status: draft
 created: {{date}}
 updated: {{date}}

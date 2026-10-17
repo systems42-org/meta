@@ -8,11 +8,11 @@ updated: {{date}}
 sources: []
 related: []           # [[GLO-...]] glossary anchor(s) for the same concept; [[STK-...]] / [[FR-...]] consumers
 tags: [data-model]
-stereotype: entity    # entity | value-object | sum-type   (product types vs. tagged union, ADR-0019)
+stereotype: entity    # entity | value-object | sum-type   (product types vs. tagged union)
 parent: []            # [[DM-...]] — used by sum-type variants to point at their sum-type; empty for top-level
 bounded-context: <context name>
 source-of-truth: <system/owner of this data>
-relationships:        # the projected class diagram reads THESE, not the prose below (ADR-0027)
+relationships:        # the projected class diagram reads THESE, not the prose below
   - { verb: <contains>, target: "[[DM-...]]", cardinality: <1..*>, kind: association, mandatory: true }
 # `kind:` is association | aggregation | composition | inheritance. `cardinality:`
 # is the multiplicity at the TARGET end only, and is ignored for inheritance.
@@ -21,7 +21,7 @@ relationships:        # the projected class diagram reads THESE, not the prose b
 
 # {{title}}
 
-<!-- One file = one entity / value-object / sum-type (ADR-0019). NOT a whole aggregate.
+<!-- One file = one entity / value-object / sum-type. NOT a whole aggregate.
      Stereotypes:
        entity       — product type WITH identity (lifecycle, key)
        value-object — product type WITHOUT identity (equality by value)

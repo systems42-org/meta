@@ -27,12 +27,10 @@ _tmp = Path(tempfile.mkdtemp())
 _wiki = _tmp / "wiki"
 for _f in WIKI_FOLDERS:
     (_wiki / _f).mkdir(parents=True)
-(_tmp / "adr").mkdir()
 (_tmp / "sources").mkdir()
 _cfg = _tmp / "dashboard.yaml"
 os.environ["DASHBOARD_CONFIG"] = str(_cfg)
 os.environ["WIKI_DIR"] = str(_wiki)
-os.environ["ADR_DIR"] = str(_tmp / "adr")
 os.environ["RAW_SOURCES_DIR"] = str(_tmp / "sources")
 os.environ["WIKI_CONFIG"] = str(_tmp / "wiki.yaml")
 os.environ["DASH_STARTUP_GRACE"] = "3600"
@@ -72,7 +70,7 @@ tags: [{type}]
 """
 
 ORDER = ["area-tile-requirements", "valley", "area-tile-architecture", "area-tile-commons"]
-NAV = ["Goals", "Stakeholders", "Backlog", "Quality", "Issues"]   # ADR-0032
+NAV = ["Goals", "Stakeholders", "Backlog", "Quality", "Issues"]   # DR-032
 
 
 def _home():
@@ -88,7 +86,7 @@ def test_home_shows_two_peaks_the_valley_and_commons_in_order():
     assert positions == sorted(positions), positions
     for old in ("tile-r1", "tile-c6", "tile-adrs", "tile-changes", "tile-issues", 'class="tiles"'):
         assert old not in body, old
-    for sub in ("goals, needs, constraints", "structure, interfaces, decisions", "shared by both peaks"):
+    for sub in ("goals, needs, constraints", "structure, interfaces, views", "shared by both peaks"):
         assert sub in body, sub
 
 
@@ -107,7 +105,7 @@ def test_area_tiles_link_to_area_pages_and_list_sections():
 def test_section_lines_link_to_their_pages_and_tiles_are_not_one_big_link():
     """The upper block of a home tile (head, count, maturity) is one link to the
     area page. R1/C1/... open that section's page; a section without a page of
-    its own (R2, A1-A6) deep-links to its tile on the area page. The tile itself
+    its own (R2, A1-A5) deep-links to its tile on the area page. The tile itself
     is a section element so these inner links are valid HTML (no <a> in <a>)."""
     body = _home()
     assert not re.search(r'<a class="area-tile[ "]', body), "the tile must not be one big link"
@@ -119,23 +117,25 @@ def test_section_lines_link_to_their_pages_and_tiles_are_not_one_big_link():
     assert 'href="/req42/backlog"><code class="ml-id">R3</code>' in req
     assert 'href="/req42#tile-r2"><code class="ml-id">R2</code>' in req
     arc = body[body.index("area-tile-architecture"):body.index("area-tile-commons")]
-    assert 'href="/arc42#tile-a1"><code class="ml-id">A1</code>' in arc and 'href="/arc42#tile-a6">' in arc
+    assert 'href="/arc42#tile-a1"><code class="ml-id">A1</code>' in arc and 'href="/arc42#tile-a5">' in arc
+    assert "tile-a6" not in arc, "A6 moved to Commons as C7 Decisions (FR-009)"
     com = body[body.index("area-tile-commons"):]
-    for sid, href in (("C1", "/req42/quality"), ("C4", "/stakeholders"), ("C5", "/glossary"), ("C6", "/issues")):
+    for sid, href in (("C1", "/req42/quality"), ("C4", "/stakeholders"), ("C5", "/glossary"), ("C6", "/issues"),
+                      ("C7", "/decisions")):
         assert f'href="{href}"><code class="ml-id">{sid}</code>' in com, sid
     assert 'class="area-tile-top" href="/commons"' in com and 'class="tile-cta" href="/commons"' in com
     assert 'href="None"' not in body
     arc_page = app.app.test_client().get("/arc42").get_data(as_text=True)
-    assert 'id="tile-a1"' in arc_page and 'id="tile-a6"' in arc_page, "deep-link targets exist"
+    assert 'id="tile-a1"' in arc_page and 'id="tile-a5"' in arc_page, "deep-link targets exist"
 
 
-def test_valley_carries_status_changes_issues_and_adr_link():
+def test_valley_carries_status_changes_issues_and_decisions_link():
     body = _home()
     valley = body[body.index('class="valley"'):body.index("area-tile-architecture")]
     assert 'class="vault-status"' in valley
     assert "open issue" in valley
     assert "Latest changes" in valley and "Open issues" in valley
-    assert 'href="/adrs"' in valley
+    assert 'href="/decisions"' in valley
 
 
 def test_hidden_area_and_section_leave_home():
@@ -150,7 +150,7 @@ def test_hidden_area_and_section_leave_home():
 
 
 def test_area_with_every_section_hidden_reads_not_captured_yet():
-    _cfg.write_text("hidden: [A1, A2, A3, A4, A5, A6]\n", encoding="utf-8")
+    _cfg.write_text("hidden: [A1, A2, A3, A4, A5]\n", encoding="utf-8")
     try:
         body = _home()
         arc = body[body.index("area-tile-architecture"):body.index("area-tile-commons")]
@@ -185,7 +185,7 @@ def test_nav_is_short_and_brand_is_not_duplicated_on_home():
     assert re.findall(r">([^<]+)</a>", nav) == NAV, nav
     assert 'class="brand"' not in home and 'class="hero-mark"' in home
     assert 'class="brand"' in sub
-    for href in ('href="/req42"', 'href="/arc42"', 'href="/commons"', 'href="/glossary"', 'href="/adrs"'):
+    for href in ('href="/req42"', 'href="/arc42"', 'href="/commons"', 'href="/glossary"', 'href="/decisions"'):
         assert href in home, href
     assert "e.key === \"k\"" in home and "e.key === \"/\"" not in home
 
@@ -267,7 +267,7 @@ if __name__ == "__main__":
     test_home_shows_two_peaks_the_valley_and_commons_in_order()
     test_area_tiles_link_to_area_pages_and_list_sections()
     test_section_lines_link_to_their_pages_and_tiles_are_not_one_big_link()
-    test_valley_carries_status_changes_issues_and_adr_link()
+    test_valley_carries_status_changes_issues_and_decisions_link()
     test_hidden_area_and_section_leave_home()
     test_area_with_every_section_hidden_reads_not_captured_yet()
     test_unknown_hide_entry_is_a_warning_not_an_error()

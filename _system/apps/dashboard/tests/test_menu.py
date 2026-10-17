@@ -1,4 +1,4 @@
-"""Hamburger menu and footer contract (ADR-0033). No pytest.
+"""Hamburger menu and footer contract (DR-033). No pytest.
 
 Run from the dashboard dir:
     .venv/bin/python tests/test_menu.py
@@ -18,10 +18,8 @@ _tmp = Path(tempfile.mkdtemp())
 _wiki = _tmp / "wiki"
 for _f in WIKI_FOLDERS:
     (_wiki / _f).mkdir(parents=True)
-(_tmp / "adr").mkdir()
 (_tmp / "sources").mkdir()
 os.environ["WIKI_DIR"] = str(_wiki)
-os.environ["ADR_DIR"] = str(_tmp / "adr")
 os.environ["RAW_SOURCES_DIR"] = str(_tmp / "sources")
 os.environ["WIKI_CONFIG"] = str(_tmp / "wiki.yaml")
 os.environ["DASHBOARD_CONFIG"] = str(_tmp / "dashboard.yaml")
@@ -56,7 +54,7 @@ def test_footer_lost_its_buttons_and_says_wiki_dashboard():
     assert "wiki dashboard" in foot and "requirements wiki" not in foot
     assert "wiki read-only" in foot
     for href in ('href="/req42"', 'href="/arc42"', 'href="/commons"', 'href="/glossary"',
-                 'href="/adrs"', 'href="/help"'):
+                 'href="/decisions"', 'href="/help"'):
         assert href in foot, href
 
 

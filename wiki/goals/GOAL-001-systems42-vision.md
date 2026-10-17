@@ -45,7 +45,7 @@ field-proven discipline of req42 and arc42, extended to AI-native systems.
 
 - **Addressed stakeholders:** see `beneficiary:`. Product Owners and Subject
   Matter Experts are served through the objectives, not named in the vision.
-- **Served by:** projected from the **FR backlinks** (ADR-0018) — none yet.
+- **Served by:** projected from the **FR backlinks** ([[DR-018-projections-from-typed-edges|DR-018]]) — none yet.
 - **Bounded by:** [[CON-001-human-decides-agent-proposes|CON-001]] (human judgment
   as the measure of all things) and [[CON-002-open-source|CON-002]].
 

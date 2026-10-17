@@ -14,7 +14,6 @@ from pathlib import Path
 
 _FIXTURE = Path(__file__).resolve().parent / "fixtures" / "wiki"
 os.environ["WIKI_DIR"] = str(_FIXTURE)
-os.environ["ADR_DIR"] = str(_FIXTURE.parent / "adr")
 os.environ["DASH_STARTUP_GRACE"] = "3600"
 os.environ["DASH_HEARTBEAT_GRACE"] = "3600"
 
@@ -104,7 +103,7 @@ def test_build_glossary_graph_shape_and_invariants():
 
 
 def test_glossary_table_links_to_the_term_network():
-    """ADR-0023 §5: the graph is a view onto the glossary, so the table page
+    """DR-023 §5: the graph is a view onto the glossary, so the table page
     offers it; the graph page's crumbs lead back."""
     c = app.app.test_client()
     table = c.get("/glossary").get_data(as_text=True)

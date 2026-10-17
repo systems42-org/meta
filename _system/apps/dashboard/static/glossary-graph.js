@@ -1,4 +1,4 @@
-/* Shared glossary term-network rendering (ADR-0023).
+/* Shared glossary term-network rendering (DR-023).
  *
  * Single source of the cytoscape style, the layout-engine registration and the
  * layout options, used by BOTH the full view (`/graph/glossary`, graph.html) and

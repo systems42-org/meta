@@ -89,7 +89,7 @@ Copy tiers from the source vault. Every file lands in the same relative path.
   `_ID_LABELS`, tile `label`/`unit` values, `REQ42_BLOCKS`
 - `_system/apps/dashboard/templates/*.html` — ~30 strings: headings, empty states,
   link captions
-- `_system/workflows/ingest.md` — the ADR-0005 language clause
+- `_system/workflows/ingest.md` — the CON-005 language clause
 - `_system/workflows/audit.md` — the German "Kontext-Kanten & Projektion" section
 - `_templates/goal.md` — the only template with German prose
 - `.claude/skills/grill-requirements/SKILL.md` — its language clause
@@ -109,9 +109,9 @@ Copy tiers from the source vault. Every file lands in the same relative path.
 
 ### Tier 3 — rewrite
 
-- `ADR-0005` — retitle from `fachsprache-deutsch` to `0005-ubiquitous-language-english.md`,
+- `CON-005` — retitle from `fachsprache-deutsch` to `0005-ubiquitous-language-english.md`,
   content replaced. Note in it that the choice is per-project and may be re-decided.
-- `ADR-0024` (graphical brand) — strip Aquarius brand specifics; keep the principle.
+- `DR-024` (graphical brand) — strip Aquarius brand specifics; keep the principle.
 - `_system/index.md` — headings only, every section empty
 - `_system/log.md` — header only, no entries
 - `_system/README.md` — mention `wiki.yaml`

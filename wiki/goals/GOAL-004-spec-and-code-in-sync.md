@@ -37,7 +37,7 @@ tile_claim:
 ## Impact
 
 - **Addressed stakeholders:** see `beneficiary:`.
-- **Served by:** projected from the **FR backlinks** (ADR-0018) — none yet.
+- **Served by:** projected from the **FR backlinks** ([[DR-018-projections-from-typed-edges|DR-018]]) — none yet.
 
 > [!assumption] Two unverified assumptions carry this objective:
 > 1. Spec–code sync is only achievable when implementation runs in tandem with

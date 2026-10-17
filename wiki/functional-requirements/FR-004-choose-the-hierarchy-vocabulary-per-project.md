@@ -6,7 +6,7 @@ status: draft
 created: 2026-10-13
 updated: 2026-10-15
 sources: ["[[SRC-007-team-meeting-2026-10-12]]", "[[SRC-008-backlog-structuring-requirements]]", "[[SRC-009-additional-requirement-types]]"]
-related: ["[[0012-functional-requirement-stereotypes]]", "[[STK-002-requirements-engineers]]", "[[STK-003-product-owners]]", "[[GLO-011-backlog-axis]]", "[[GLO-009-goal-level]]", "[[ISS-019-use-cases-folder-redundant]]", "[[FR-023-requirements-schemas]]", "[[GLO-015-requirements-schema]]", "[[GLO-013-requirement-notation]]"]
+related: ["[[DR-012-functional-requirement-stereotypes]]", "[[STK-002-requirements-engineers]]", "[[STK-003-product-owners]]", "[[GLO-011-backlog-axis]]", "[[GLO-009-goal-level]]", "[[ISS-019-use-cases-folder-redundant]]", "[[FR-023-requirements-schemas]]", "[[GLO-015-requirements-schema]]", "[[GLO-013-requirement-notation]]"]
 tags: [functional-requirement]
 stereotype: story
 parent: ["[[FR-003-configurable-requirements-hierarchy]]"]

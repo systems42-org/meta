@@ -6,7 +6,7 @@ status: draft
 created: 2026-10-15
 updated: 2026-10-15
 sources: ["[[SRC-009-additional-requirement-types]]"]
-related: ["[[FR-003-configurable-requirements-hierarchy]]", "[[FR-004-choose-the-hierarchy-vocabulary-per-project]]", "[[FR-019-choose-a-hierarchy-per-building-block]]", "[[GLO-015-requirements-schema]]", "[[GLO-013-requirement-notation]]", "[[GLO-011-backlog-axis]]", "[[GLO-003-capture]]", "[[ISS-019-use-cases-folder-redundant]]", "[[0012-functional-requirement-stereotypes]]", "[[STK-002-requirements-engineers]]", "[[STK-005-development-teams]]"]
+related: ["[[FR-003-configurable-requirements-hierarchy]]", "[[FR-004-choose-the-hierarchy-vocabulary-per-project]]", "[[FR-019-choose-a-hierarchy-per-building-block]]", "[[GLO-015-requirements-schema]]", "[[GLO-013-requirement-notation]]", "[[GLO-011-backlog-axis]]", "[[GLO-003-capture]]", "[[ISS-019-use-cases-folder-redundant]]", "[[DR-012-functional-requirement-stereotypes]]", "[[STK-002-requirements-engineers]]", "[[STK-005-development-teams]]"]
 tags: [functional-requirement]
 stereotype: feature
 parent: []
@@ -30,7 +30,7 @@ AI agent acting on them has nothing to guess**.
 **PROBLEM / GOAL**
 
 Functional requirements are written only as epics and user stories today
-([[0012-functional-requirement-stereotypes|ADR-0012]]). Stories work well as
+([[DR-012-functional-requirement-stereotypes|DR-012]]). Stories work well as
 units of planning, but they fit three recurring kinds of requirement badly
 ([[SRC-009-additional-requirement-types|SRC-009]]):
 
@@ -110,6 +110,6 @@ mixing notations requirement by requirement inside one schema.
 >   per-schema templates, a rationale field outside the agile schema, EARS and
 >   Cockburn use-case anchors in `_system/anchors/`, and the `CLAUDE.md` type
 >   table. All of this is delivered by PR once built, together with FR-003's
->   supersession of ADR-0012.
+>   supersession of [[DR-012-functional-requirement-stereotypes|DR-012]].
 > - Whether the use-case schema writes `UC-` pages or FR pages in use-case
 >   notation depends on [[ISS-019-use-cases-folder-redundant|ISS-019]].

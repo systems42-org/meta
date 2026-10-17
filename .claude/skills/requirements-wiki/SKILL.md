@@ -64,7 +64,7 @@ recreate them from `CLAUDE.md`'s schema), then write `CLAUDE.md` and `_system/`.
 
 ## Domain conventions
 
-- **The ubiquitous language is English** ([[0005-ubiquitous-language-english|ADR-0005]]).
+- **The ubiquitous language is English**.
   Write every requirement page in English; converse/ask in any language that suits
   the human, but capture content in English. `_system/anchors/` and machinery stay
   English too.

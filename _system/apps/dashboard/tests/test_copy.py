@@ -21,9 +21,7 @@ _tmp = Path(tempfile.mkdtemp())
 _wiki = _tmp / "wiki"
 for _f in WIKI_FOLDERS:
     (_wiki / _f).mkdir(parents=True)
-(_tmp / "adr").mkdir()
 os.environ["WIKI_DIR"] = str(_wiki)
-os.environ["ADR_DIR"] = str(_tmp / "adr")
 os.environ["WIKI_CONFIG"] = str(_tmp / "wiki.yaml")
 os.environ["DASH_STARTUP_GRACE"] = "3600"
 os.environ["DASH_HEARTBEAT_GRACE"] = "3600"
@@ -82,11 +80,10 @@ def test_footer_has_a_pluralisable_unit():
     assert 'id="presence-count"' in body
 
 
-def test_adr_empty_state_does_not_suggest_ingest():
-    body = _client().get("/adrs").get_data(as_text=True)
-    assert "architecture decision" in body.lower()
-    assert "raw/" not in body, "ADRs are never produced by ingesting raw/"
-    # (the home ADR tile is gone; /adrs is the only place the ADR copy lives)
+def test_decision_empty_state_does_not_suggest_ingest():
+    body = _client().get("/decisions").get_data(as_text=True)
+    assert "no decisions yet" in body.lower()
+    assert "raw/" not in body, "decisions are never produced by capturing raw/ alone"
 
 
 def test_vision_without_objectives_has_a_hint():
@@ -128,22 +125,22 @@ def test_refresh_time_survives_an_unusable_tz():
         app.DISPLAY_TZ = saved
 
 
-def test_adr_0025_is_indexed():
+def test_dr_025_is_indexed():
     # HERE is the dashboard dir itself (tests/test_copy.py's parent.parent),
-    # so parents[1] is _system/ (parents[0] is apps/).
-    adr = HERE.parents[1] / "adr" / "0025-dashboard-req42-home-and-visual-identity.md"
-    assert adr.is_file()
-    assert "0025-dashboard-req42-home-and-visual-identity" in (HERE.parents[1] / "index.md").read_text(encoding="utf-8")
+    # so parents[1] is _system/ (parents[0] is apps/) and parents[2] the repo.
+    dr = HERE.parents[2] / "wiki" / "decisions" / "DR-025-dashboard-req42-home-and-visual-identity.md"
+    assert dr.is_file()
+    assert "DR-025-dashboard-req42-home-and-visual-identity" in (HERE.parents[1] / "index.md").read_text(encoding="utf-8")
 
 
 if __name__ == "__main__":
     test_no_participant_wording_anywhere()
     test_presence_list_uses_clients_key()
     test_footer_has_a_pluralisable_unit()
-    test_adr_empty_state_does_not_suggest_ingest()
+    test_decision_empty_state_does_not_suggest_ingest()
     test_vision_without_objectives_has_a_hint()
     test_search_counts_are_live()
     test_no_bare_glyph_abbreviations()
     test_refresh_time_survives_an_unusable_tz()
-    test_adr_0025_is_indexed()
+    test_dr_025_is_indexed()
     print("OK: copy contract")

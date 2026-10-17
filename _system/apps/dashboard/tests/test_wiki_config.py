@@ -10,11 +10,9 @@ from pathlib import Path
 
 _tmp = Path(tempfile.mkdtemp())
 (_tmp / "wiki").mkdir()
-(_tmp / "adr").mkdir()
 os.environ["WIKI_DIR"] = str(_tmp / "wiki")
-os.environ["ADR_DIR"] = str(_tmp / "adr")
 os.environ["WIKI_CONFIG"] = str(_tmp / "wiki.yaml")
-# the dashboard SIGTERMs itself without a browser heartbeat (ADR-0022)
+# the dashboard SIGTERMs itself without a browser heartbeat (DR-022)
 os.environ["DASH_STARTUP_GRACE"] = "3600"
 os.environ["DASH_HEARTBEAT_GRACE"] = "3600"
 

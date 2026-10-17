@@ -48,7 +48,7 @@ requirement touches, and which requirements a building block serves**.
 
 - **Parents:** [[FR-003-configurable-requirements-hierarchy|FR-003]] and
   [[FR-006-architecture-documentation-arc42|FR-006]] — one story serving both
-  features (the backlog is a graph, [[0012-functional-requirement-stereotypes|ADR-0012]]).
+  features (the backlog is a graph, [[DR-012-functional-requirement-stereotypes|DR-012]]).
 
 > [!note] Open points
 > - The meeting listed this twice (hierarchy: "each level can be linked to

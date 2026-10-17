@@ -6,7 +6,7 @@ status: draft
 created: 2026-10-13
 updated: 2026-10-13
 sources: ["[[SRC-008-backlog-structuring-requirements]]"]
-related: ["[[GLO-006-building-block]]", "[[0007-req42-as-umbrella-anchor]]"]
+related: ["[[GLO-006-building-block]]", "[[DR-007-req42-as-umbrella-anchor]]"]
 tags: [glossary]
 aliases: [req42 block]
 bounded-context: Systems42 method
@@ -23,4 +23,4 @@ stereotype:
 **Distinguish from.** [[GLO-006-building-block|Building block]] — an arc42 structural unit of the system. req42 sections must not be called "building blocks", because requirements now link to arc42 building blocks and the phrase would carry two meanings (human decision, 2026-10-13).
 
 > [!note] Notes
-> Current prose was reworded on 2026-10-13: the anchors, `CLAUDE.md`, `_templates/goal.md`, [[0007-req42-as-umbrella-anchor|ADR-0007]], `docs/req42/README.md`, the index, live wiki pages and the dashboard's empty-section hint. Older ADR bodies, design plans and code identifiers (e.g. `req42_block.html`) keep "block" as historical wording.
+> Current prose was reworded on 2026-10-13: the anchors, `CLAUDE.md`, `_templates/goal.md`, [[DR-007-req42-as-umbrella-anchor|DR-007]], `docs/req42/README.md`, the index, live wiki pages and the dashboard's empty-section hint. Older ADR bodies, design plans and code identifiers (e.g. `req42_block.html`) keep "block" as historical wording.

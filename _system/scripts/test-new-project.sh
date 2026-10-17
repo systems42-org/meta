@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Smoke test for new-project.sh (ADR-0031). Plain bash asserts, no runner.
+# Smoke test for new-project.sh (DR-031). Plain bash asserts, no runner.
 #
 #   _system/scripts/test-new-project.sh
 #
@@ -41,12 +41,14 @@ for p in CLAUDE.md README.md CHANGELOG.md Makefile dashboard.sh .gitignore _syst
 done
 cmp -s "$SRC_ROOT/CLAUDE.md" "$TARGET/CLAUDE.md"; check $? "CLAUDE.md is byte-identical to the source"
 [ -x "$TARGET/dashboard.sh" ]; check $? "dashboard.sh stays executable"
-n_dst=$(ls "$TARGET/_system/adr" | wc -l)
-[ "$n_dst" -eq 4 ]; check $? "exactly the template and ADR-0001..0003 inherited ($n_dst files)"
-for id in 0000 0001 0002 0003; do
-  ls "$TARGET/_system/adr/$id"-*.md >/dev/null 2>&1; check $? "ADR $id inherited"
-done
-! ls "$TARGET/_system/adr/"00[0-9][4-9]-*.md "$TARGET/_system/adr/"00[1-9][0-9]-*.md >/dev/null 2>&1; check $? "no ADR beyond 0003 inherited"
+[ ! -e "$TARGET/_system/adr" ]; check $? "no _system/adr/ (decisions are wiki content, DR-034)"
+[ -d "$TARGET/wiki/decisions" ] && only_gitkeep "$TARGET/wiki/decisions"; check $? "wiki/decisions exists and is empty"
+[ -e "$TARGET/_templates/decision-record.md" ]; check $? "ships the decision-record template"
+[ -e "$TARGET/_system/anchors/madr.md" ]; check $? "ships the MADR anchor"
+# Shipped Markdown states its rules in place and links no decision of this
+# repository (DR-034): a [[DR- link would dangle or hit the project's own DR.
+[ -z "$(grep -rlE '\[\[(DR-[0-9]{3}|ADR-[0-9]{4}|00[0-9]{2}-)' --include='*.md' "$TARGET" --exclude-dir=wiki --exclude-dir=.git --exclude=decision-record.md)" ]
+check $? "no shipped Markdown links a decision record"
 
 # project content NOT shipped
 [ ! -e "$TARGET/docs/superpowers" ]; check $? "docs/superpowers (meta's own dev specs) not shipped"
@@ -61,7 +63,7 @@ done
 [ -d "$TARGET/raw/sources" ]  && only_gitkeep "$TARGET/raw/sources";  check $? "raw/sources exists and is empty"
 [ -d "$TARGET/raw/assets" ]   && only_gitkeep "$TARGET/raw/assets";   check $? "raw/assets exists and is empty"
 [ -z "$(find "$TARGET/raw" -maxdepth 1 -type f ! -name .gitkeep -print -quit)" ]; check $? "raw/ inbox is empty"
-[ -z "$(grep -rl -E '\[\[(GOAL|STK|GLO|SRC|ISS|FR|QR|CON|CTX|EIF|DM|AM|UC)-[0-9]{3}' "$TARGET/_system/index.md" "$TARGET/_system/log.md" 2>/dev/null)" ]
+[ -z "$(grep -rl -E '\[\[(GOAL|STK|GLO|SRC|ISS|FR|QR|CON|CTX|EIF|DM|AM|UC|DR)-[0-9]{3}' "$TARGET/_system/index.md" "$TARGET/_system/log.md" 2>/dev/null)" ]
 check $? "index/log carry no page links from the source project"
 
 # project identity reset
@@ -71,13 +73,12 @@ grep -q '^tagline: "Buy foo, fast."' "$TARGET/_system/wiki.yaml"; check $? "wiki
 [ -f "$TARGET/_system/dashboard.yaml" ]; check $? "dashboard.yaml created on new"
 grep -q '^hidden: \[\]' "$TARGET/_system/dashboard.yaml"; check $? "dashboard.yaml starts with nothing hidden"
 for h in Glossary Goals Stakeholders Context "External interfaces" "Data models" "Activity models" \
-         "Use cases" "Functional requirements" "Quality requirements" Constraints Issues Sources \
-         "Architecture Decisions (ADR)"; do
+         "Use cases" "Functional requirements" "Quality requirements" Constraints Decisions Issues Sources; do
   grep -q "^## $h\$" "$TARGET/_system/index.md"; check $? "index.md has heading '$h'"
 done
-n_idx=$(grep -c '^- \[[0-9]\{4\}-' "$TARGET/_system/index.md")
-[ "$n_idx" -eq "$n_dst" ]; check $? "index.md lists every inherited ADR ($n_idx)"
-grep -q 'ADR-0001 to ADR-0003 inherited' "$TARGET/_system/log.md"; check $? "log.md states the ADR takeover rule"
+! grep -q '^- \[' "$TARGET/_system/index.md"; check $? "index.md lists no entries"
+grep -q 'No decision records are inherited' "$TARGET/_system/log.md"; check $? "log.md states that no decisions are inherited"
+! grep -q 'Architecture Decisions\|_system/adr' "$TARGET/_system/index.md" "$TARGET/_system/log.md"; check $? "index/log no longer mention ADRs"
 grep -q '^## \[[0-9-]*\] new-project | Foo Shop' "$TARGET/_system/log.md"; check $? "log.md has the creation entry"
 [ "$(grep -c '^## \[' "$TARGET/_system/log.md")" -eq 1 ]; check $? "log.md has exactly one entry"
 
@@ -93,7 +94,8 @@ echo "== sync"
 mkdir -p "$TARGET/wiki/goals"
 echo "planted" > "$TARGET/wiki/goals/GOAL-001-foo.md"
 echo "project-specific edit" >> "$TARGET/CLAUDE.md"
-echo "# ADR-9999: project's own decision" > "$TARGET/_system/adr/9999-own-decision.md"
+mkdir -p "$TARGET/wiki/decisions"
+printf -- '---\nid: DR-001\ntitle: "Own decision"\n---\n' > "$TARGET/wiki/decisions/DR-001-own-decision.md"
 mkdir -p "$TARGET/.claude/skills/own-skill" && echo "mine" > "$TARGET/.claude/skills/own-skill/SKILL.md"
 cp "$TARGET/_system/wiki.yaml" "$TMP/wiki.yaml.before"
 cp "$TARGET/_system/log.md" "$TMP/log.md.before"
@@ -105,7 +107,8 @@ cmp -s "$SRC_ROOT/CLAUDE.md" "$TARGET/CLAUDE.md"; check $? "sync refreshes CLAUD
 cmp -s "$TMP/wiki.yaml.before" "$TARGET/_system/wiki.yaml"; check $? "sync leaves wiki.yaml alone"
 cmp -s "$TMP/log.md.before" "$TARGET/_system/log.md"; check $? "sync leaves log.md alone"
 grep -q '^hidden: \[C6\]' "$TARGET/_system/dashboard.yaml"; check $? "sync leaves dashboard.yaml alone"
-[ -e "$TARGET/_system/adr/9999-own-decision.md" ]; check $? "sync keeps the project's own ADRs"
+[ -e "$TARGET/wiki/decisions/DR-001-own-decision.md" ]; check $? "sync keeps the project's own decision records"
+[ ! -e "$TARGET/wiki/decisions/DR-034-decisions-as-madr-records-in-the-wiki.md" ]; check $? "sync ships no decision record of this repository"
 [ -e "$TARGET/.claude/skills/own-skill/SKILL.md" ]; check $? "sync keeps the project's own skills"
 [ ! -e "$TARGET/docs/superpowers" ]; check $? "sync still excludes docs/superpowers"
 
@@ -113,7 +116,7 @@ echo "== harvest"
 tmpl="$(ls "$TARGET/_templates"/*.md | head -1)"
 echo "# harvested tweak" >> "$tmpl"
 mkdir -p "$TARGET/wiki/building-blocks" && touch "$TARGET/wiki/building-blocks/.gitkeep"
-echo "# ADR-0004: Building blocks as a content type" > "$TARGET/_system/adr/0004-building-blocks.md"
+printf -- '---\nid: DR-002\ntitle: "Building blocks as a content type"\n---\n' > "$TARGET/wiki/decisions/DR-002-building-blocks.md"
 echo "identity: changed" >> "$TARGET/_system/wiki.yaml"
 echo "content" > "$TARGET/wiki/goals/GOAL-002-bar.md"
 "$SCRIPT" harvest "$TARGET" --out "$TMP/h.patch" >"$TMP/harvest.out" 2>&1 || { cat "$TMP/harvest.out"; echo "harvest failed"; exit 1; }
@@ -125,9 +128,10 @@ grep -q '^--- /dev/null' "$TMP/h.patch"; check $? "added files use /dev/null so 
 ! grep -q '1970-01-01' "$TMP/h.patch"; check $? "no epoch timestamps left in the patch"
 git -C "$SRC_ROOT" apply --check "$TMP/h.patch"; check $? "patch applies here (git apply --check)"
 grep -q 'wiki/building-blocks/' "$TMP/harvest.out"; check $? "reports the project's new wiki folder"
-grep -q '0004-building-blocks — Building blocks as a content type' "$TMP/harvest.out"; check $? "lists the project's own ADR with its title"
-! grep -q '0001-record-architecture-decisions' "$TMP/harvest.out"; check $? "does not list inherited ADRs"
-grep -q 'numbered from 00[0-9][0-9]' "$TMP/harvest.out"; check $? "names the next free ADR number here"
+grep -q 'DR-002-building-blocks — Building blocks as a content type' "$TMP/harvest.out"; check $? "lists the project's decision records with their titles"
+! grep -q 'DR-001-record-architecture-decisions' "$TMP/harvest.out"; check $? "does not list this repository's decision records"
+grep -q 'as DR-[0-9][0-9][0-9] onward' "$TMP/harvest.out"; check $? "names the next free DR number here"
+! grep -q 'decisions/DR-' "$TMP/h.patch"; check $? "patch carries no decision record"
 "$SCRIPT" harvest "$TARGET" >"$TMP/harvest2.out" 2>&1; check $? "harvest without --out succeeds"
 ls "$SRC_ROOT"/harvest-foo-shop-[0-9]*.patch >/dev/null 2>&1; check $? "default patch lands in the source root, named after the project (no yaml comment in the name)"
 rm -f "$SRC_ROOT"/harvest-foo-shop-*.patch

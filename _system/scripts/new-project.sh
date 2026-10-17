@@ -2,7 +2,7 @@
 #
 # Create a fresh Systems42 requirements wiki from this one, or refresh the
 # method files of an existing one — without ever copying project content
-# (ADR-0031, resolving ISS-006).
+# (DR-031, resolving ISS-006).
 #
 #   _system/scripts/new-project.sh new     <target-dir> --name "<System>" [--tagline "<one line>"] [--no-git]
 #   _system/scripts/new-project.sh sync    <target-dir>
@@ -14,14 +14,14 @@
 #        an initial git commit.
 # `sync` re-copies the product paths into an existing project so that method
 #        fixes made here flow forward. It never touches wiki/, raw/, wiki.yaml,
-#        index.md or log.md, keeps skills and docs the project added, and
-#        leaves _system/adr/ alone (the project owns its decision history from
-#        creation on) — it only reports ADRs present here but absent there.
+#        index.md or log.md (decision records are wiki content, so they never
+#        travel either way), and keeps skills and docs the project added.
 # `harvest` is the way BACK: it diffs the product paths of a project against
 #        this repository and writes a patch you review and `git apply` here,
 #        then lists the project's new wiki/ folders (new content types need
-#        their folder here) and its own ADRs (method decisions get re-recorded
-#        here under the next free number). It writes nothing but the patch.
+#        their folder here) and its own decision records (a method decision
+#        among them gets re-recorded here as a DR under the next free number).
+#        It writes nothing but the patch.
 #
 # Run it from the project you want to copy FROM: every Systems42 instance
 # carries this script, so a customised wiki can spawn another in its image.
@@ -40,14 +40,9 @@ PRODUCT_DIRS_MIRROR=(_templates _system/anchors _system/workflows _system/script
 # .obsidian carries the vault settings the guide relies on (excluded files, themes);
 # workspace.json is gitignored and never travels.
 PRODUCT_DIRS_MERGE=(docs .claude/skills .obsidian)
-# Copied on `new` only — see header.
-ADR_DIR=_system/adr
-# ADRs a new project inherits: the Nygard template and the three foundational
-# decisions (record decisions, the content-type taxonomy, issues as a meta
-# type). Every other ADR is this repository's own history and stays here; a
-# project numbers its decisions from 0004. CLAUDE.md and the templates still
-# cite meta ADRs by number — those point at this repository.
-INHERITED_ADRS="0000 0001 0002 0003"
+# Decision records are wiki content (wiki/decisions/, DR-034): a new project
+# inherits none and starts at DR-001; the product states its rules in place.
+DR_DIR=wiki/decisions
 # Never shipped. Patterns are relative to each rsync'd directory, so the
 # anchored '/superpowers/' hits docs/superpowers (this repo's own dev specs and
 # plans) and nothing else.
@@ -80,12 +75,12 @@ copy_product() {  # copy_product <target> <mirror|merge-only>
   done
 }
 
-adr_title() {  # first "# ADR-NNNN: Title" line -> "Title"
-  sed -n 's/^# ADR-[0-9]*: *//p' "$1" | head -1
+dr_title() {  # frontmatter "title:" of a decision record, unquoted
+  sed -n 's/^title: *//p' "$1" | head -1 | sed -E 's/^"(.*)"$/\1/'
 }
 
 write_index() {  # write_index <target>
-  local target="$1" f base id title
+  local target="$1"
   {
     cat <<'EOF'
 # Index
@@ -115,18 +110,12 @@ every capture (`_system/workflows/capture.md`, step 7).
 
 ## Constraints
 
+## Decisions
+
 ## Issues
 
 ## Sources
-
-## Architecture Decisions (ADR)
-
 EOF
-    for f in "$target/$ADR_DIR"/*.md; do
-      base="$(basename "$f" .md)"; id="${base%%-*}"
-      if [ "$id" = 0000 ]; then title="the Nygard template"; else title="$(adr_title "$f")"; fi
-      echo "- [$base](adr/$base.md) — ADR-$id, $title"
-    done
   } > "$target/_system/index.md"
 }
 
@@ -145,7 +134,7 @@ greppable: \`grep '^## \[' _system/log.md | tail -5\`.
 
 ## [$(date +%Y-%m-%d)] new-project | $name
 - Created with \`_system/scripts/new-project.sh new\` from $ref.
-- Product paths copied (schema, templates, anchors, workflows, skills, dashboard, docs); ADR-0001 to ADR-0003 inherited as the foundation (plus the template) — this project's own decisions start at ADR-0004. Other ADR numbers cited in CLAUDE.md refer to the Systems42 meta repository.
+- Product paths copied (schema, templates, anchors, workflows, skills, dashboard, docs). No decision records are inherited: \`wiki/decisions/\` starts empty and this project's own decisions start at DR-001.
 - \`wiki/\` and \`raw/\` start empty. Next step: \`_system/workflows/bootstrap.md\`.
 EOF
 }
@@ -166,7 +155,7 @@ write_dashboard_yaml() {  # write_dashboard_yaml <target>
 # Dashboard settings — written by the dashboard's Configure dialog (facilitator
 # only); hand-editable too. Everything is visible unless listed here.
 # `hidden` takes area keys (requirements | architecture | commons) and/or
-# section IDs (R1-R6, A1-A6, C1-C6) from the Systems42 sections diagram.
+# section IDs (R1-R6, A1-A5, C1-C7) from the Systems42 sections diagram.
 hidden: []
 EOF
 }
@@ -193,11 +182,6 @@ cmd_new() {
 
   echo "Creating $name in $target"
   copy_product "$target" mirror
-  mkdir -p "$target/$ADR_DIR"
-  local id
-  for id in $INHERITED_ADRS; do
-    cp "$SRC_ROOT/$ADR_DIR"/"$id"-*.md "$target/$ADR_DIR/"
-  done
 
   local d
   for d in "$SRC_ROOT"/wiki/*/; do
@@ -242,16 +226,6 @@ cmd_sync() {
 
   echo "Syncing product files from $SRC_ROOT into $target"
   copy_product "$target" mirror
-
-  local f missing=0
-  for f in "$SRC_ROOT/$ADR_DIR"/*.md; do
-    [ -e "$target/$ADR_DIR/$(basename "$f")" ] || missing=$((missing + 1))
-  done
-  if [ "$missing" -gt 0 ]; then
-    echo
-    echo "$missing ADRs of this repository are not in the target — by design: a project inherits"
-    echo "only ADR-0001..0003 and ADRs are never synced. To see them: diff <(ls $SRC_ROOT/$ADR_DIR) <(ls $target/$ADR_DIR)"
-  fi
   echo
   echo "Done. Review with: git -C \"$target\" status"
 }
@@ -308,18 +282,18 @@ cmd_harvest() {  # harvest <target-dir> [--out <patch-file>]
     [ -d "$SRC_ROOT/wiki/$n" ] || folders+=("$n")
   done
 
-  # The project's own ADRs: method decisions among them get re-recorded here.
-  local f id adrs=() next=0
-  for f in "$SRC_ROOT/$ADR_DIR"/*.md; do
-    id="$(basename "$f" | cut -c1-4)"
-    case "$id" in [0-9][0-9][0-9][0-9]) [ "$((10#$id))" -gt "$next" ] && next="$((10#$id))" ;; esac
+  # The project's own decision records: a method decision among them gets
+  # re-recorded here as a DR; decisions about the project's system stay there.
+  local f id drs=() next=0
+  for f in "$SRC_ROOT/$DR_DIR"/DR-*.md; do
+    [ -e "$f" ] || continue
+    id="$(basename "$f" | cut -c4-6)"
+    [ "$((10#$id))" -gt "$next" ] && next="$((10#$id))"
   done
   next="$((next + 1))"
-  for f in "$target/$ADR_DIR"/*.md; do
+  for f in "$target/$DR_DIR"/DR-*.md; do
     [ -e "$f" ] || continue
-    id="$(basename "$f" | cut -c1-4)"
-    case " $INHERITED_ADRS " in *" $id "*) continue ;; esac
-    adrs+=("$(basename "$f" .md) — $(adr_title "$f")")
+    drs+=("$(basename "$f" .md) — $(dr_title "$f")")
   done
 
   echo "Harvesting method changes from $target into $SRC_ROOT"
@@ -339,13 +313,13 @@ cmd_harvest() {  # harvest <target-dir> [--out <patch-file>]
       echo "  wiki/$n/   →  mkdir -p wiki/$n && touch wiki/$n/.gitkeep   (plus its _templates/ file, CLAUDE.md row, catalog entry)"
     done
   fi
-  if [ "${#adrs[@]}" -gt 0 ]; then
+  if [ "${#drs[@]}" -gt 0 ]; then
     echo
-    echo "The project's own ADRs — re-record any method decision here, numbered from $(printf '%04d' "$next"), citing its origin:"
-    printf '  %s\n' "${adrs[@]}"
+    echo "The project's decision records — re-record any method decision here as DR-$(printf '%03d' "$next") onward, citing its origin:"
+    printf '  %s\n' "${drs[@]}"
   fi
   echo
-  echo "After applying: write the ADR for schema changes, open a PR (CLAUDE.md commit policy), then"
+  echo "After applying: record the decision behind a schema change, open a PR (CLAUDE.md commit policy), then"
   echo "  $0 sync \"$target\"   # so the project matches again"
 }
 

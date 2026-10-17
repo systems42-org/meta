@@ -22,7 +22,7 @@ skills and dashboard — is a by-product of this process.
 [[SRC-004-additional-requirements|SRC-004]] (2026-10-07); the repository name
 "meta" reflects it. Every product capability has to prove itself on this project
 first (dogfooding), which also backs the vision's credibility. Repository-level
-decision: [[0028-systems42-built-with-itself|ADR-0028]].
+decision: [[DR-028-systems42-built-with-itself|DR-028]].
 
 **Impact.** Requirements on the product (e.g. [[FR-001-order-objectives-by-importance|FR-001]])
 arise from using it here. Product files and project content currently share one

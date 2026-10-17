@@ -1,7 +1,7 @@
 # Thin wrapper around dashboard.sh so day-to-day commands read as
 # `make dev` / `make down` instead of `./dashboard.sh up` / `./dashboard.sh down`.
 # All the actual logic (Docker vs. local fallback, the facilitator link,
-# ADR-0022's lifecycle) lives in dashboard.sh — this just names the targets.
+# the dashboard's self-shutdown lifecycle) lives in dashboard.sh — this just names the targets.
 
 .DEFAULT_GOAL := help
 
@@ -14,7 +14,7 @@ help:
 	@echo "make logs     follow the dashboard's container logs"
 	@echo "make local    run Flask directly, no Docker (workshop-laptop fallback)"
 	@echo "make new TARGET=../foo NAME=\"Foo Shop\" [TAGLINE=\"...\"]"
-	@echo "              create a fresh wiki beside this one: method files, no content (ADR-0031)"
+	@echo "              create a fresh wiki beside this one: method files, no content"
 	@echo "make sync TARGET=../foo"
 	@echo "              refresh the method files in a wiki created with 'make new'"
 	@echo "make harvest TARGET=../foo [OUT=file.patch]"

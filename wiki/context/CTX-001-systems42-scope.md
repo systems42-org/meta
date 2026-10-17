@@ -15,7 +15,7 @@ diagram: generated
 # Systems42 scope
 
 **Diagram.** _Projected_ — generated from the external interfaces (`EIF.flows`) and the
-user roles' `provides:`/`receives:` edges (ADR-0013); not hand-maintained here.
+user roles' `provides:`/`receives:` edges ([[DR-013-data-flows-as-edges-context-diagram-as-projection|DR-013]]); not hand-maintained here.
 
 **In scope.** Systems42 delivers, as open source ([[CON-002-open-source|CON-002]]):
 - the [[GLO-002-starter-kit|Starter Kit]] — a ZIP (Karpathy-pattern wiki +

@@ -18,11 +18,9 @@ _tmp = Path(tempfile.mkdtemp())
 _wiki = _tmp / "wiki"
 for _f in WIKI_FOLDERS:
     (_wiki / _f).mkdir(parents=True)
-(_tmp / "adr").mkdir()
 (_tmp / "sources").mkdir()
 _cfg = _tmp / "dashboard.yaml"
 os.environ["WIKI_DIR"] = str(_wiki)
-os.environ["ADR_DIR"] = str(_tmp / "adr")
 os.environ["RAW_SOURCES_DIR"] = str(_tmp / "sources")
 os.environ["WIKI_CONFIG"] = str(_tmp / "wiki.yaml")
 os.environ["DASHBOARD_CONFIG"] = str(_cfg)
@@ -71,15 +69,15 @@ def test_requirements_area_lists_its_sections_in_order():
 def test_architecture_area_is_visible_and_empty():
     code, body = _get("/arc42")
     assert code == 200
-    assert _tiles(body) == ["a1", "a2", "a3", "a4", "a5", "a6"]
-    assert body.count("Not captured yet") == 6
+    assert _tiles(body) == ["a1", "a2", "a3", "a4", "a5"]
+    assert body.count("Not captured yet") == 5
     assert 'class="tile-count"' not in body
 
 
-def test_commons_area_lists_c1_to_c6():
+def test_commons_area_lists_c1_to_c7():
     code, body = _get("/commons")
     assert code == 200
-    assert _tiles(body) == ["c1", "c2", "c3", "c4", "c5", "c6"]
+    assert _tiles(body) == ["c1", "c2", "c3", "c4", "c5", "c6", "c7"]
 
 
 def test_hidden_section_drops_tile_but_route_stays():
@@ -96,7 +94,7 @@ def test_hidden_section_drops_tile_but_route_stays():
 def test_hidden_area_page_still_renders_by_url():
     _cfg.write_text("hidden: [architecture]\n", encoding="utf-8")
     code, body = _get("/arc42")
-    assert code == 200 and _tiles(body) == ["a1", "a2", "a3", "a4", "a5", "a6"]
+    assert code == 200 and _tiles(body) == ["a1", "a2", "a3", "a4", "a5"]
     _cfg.unlink()
 
 
@@ -125,7 +123,7 @@ def test_unknown_area_404s():
 if __name__ == "__main__":
     test_requirements_area_lists_its_sections_in_order()
     test_architecture_area_is_visible_and_empty()
-    test_commons_area_lists_c1_to_c6()
+    test_commons_area_lists_c1_to_c7()
     test_hidden_section_drops_tile_but_route_stays()
     test_hidden_area_page_still_renders_by_url()
     test_breadcrumbs_carry_the_area()

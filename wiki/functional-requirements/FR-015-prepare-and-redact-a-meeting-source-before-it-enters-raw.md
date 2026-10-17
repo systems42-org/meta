@@ -6,7 +6,7 @@ status: draft
 created: 2026-10-13
 updated: 2026-10-13
 sources: ["[[SRC-007-team-meeting-2026-10-12]]"]
-related: ["[[FR-002-multi-format-source-capture]]", "[[FR-014-capture-a-meeting-transcript]]", "[[0008-raw-inbox-ingested-archive]]", "[[CON-001-human-decides-agent-proposes]]", "[[STK-008-founders-and-maintainers]]"]
+related: ["[[FR-002-multi-format-source-capture]]", "[[FR-014-capture-a-meeting-transcript]]", "[[DR-008-raw-inbox-ingested-archive]]", "[[CON-001-human-decides-agent-proposes]]", "[[STK-008-founders-and-maintainers]]"]
 tags: [functional-requirement, idea]
 stereotype: story
 parent: []
@@ -40,7 +40,7 @@ conversation ends up in the repository**.
 ## Hierarchy
 
 - **Parent:** none — it runs *before* capture, outside the wiki
-  ([[0008-raw-inbox-ingested-archive|ADR-0008]]: what enters `raw/` is
+  ([[DR-008-raw-inbox-ingested-archive|DR-008]]: what enters `raw/` is
   human-owned). Related to [[FR-002-multi-format-source-capture|FR-002]].
 
 > [!note] Open points

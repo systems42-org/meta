@@ -79,7 +79,7 @@
       </ul>
       {% else %}<p class="empty-state empty-state-tight">No open issues.</p>{% endif %}
     </div>
-    <p class="valley-foot"><a href="/adrs">{{ plural(valley.adr_count, 'method decision') }} (ADRs)</a> · <a href="/help">Help</a></p>
+    <p class="valley-foot"><a href="/decisions">{{ plural(valley.decision_count, 'decision') }}</a> · <a href="/help">Help</a></p>
   </div>
   {% if areas.architecture %}{{ area_tile(areas.architecture) }}{% endif %}
   {% if areas.commons %}{{ area_tile(areas.commons, wide=True) }}{% endif %}
