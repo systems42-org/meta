@@ -103,7 +103,21 @@ def main() -> None:
         body = re.sub(r"^## Decision\s*$", f"## Considered Options\n\n{options}\n\n## Decision Outcome",
                       body, count=1, flags=re.M)
         body = re.sub(r"^## Consequences\s*$", "### Consequences", body, flags=re.M)
-        note = f"**Status note (as an ADR):** {status_raw}\n\n" if ";" in status_raw else ""
+        # Header bullets beyond Status/Date (Supersedes, Related, …) and any
+        # status text beyond the keyword survive as notes, links rewritten.
+        notes = []
+        if status_raw and len(status_raw.split()) > 1:
+            notes.append(f"**Status (as an ADR):** {status_raw}")
+        for bm in re.finditer(r"^- \*\*(?!Status|Date)([^*:]+):\*\*\s*(.+?)(?=\n- \*\*|\n\n|\Z)",
+                              head, flags=re.M | re.S):
+            notes.append(f"**{bm.group(1).strip()}:** " + " ".join(bm.group(2).split()))
+        note = "".join(rewrite(x) + "\n\n" for x in notes)
+        sup = re.search(r"superseded by\s+(?:\[\[)?(?:ADR-)?(\d{4})", status_raw, flags=re.I)
+        sup_by = f'["[[{dr[int(sup.group(1))]}]]"]' if sup and int(sup.group(1)) in own else "[]"
+        sup_m = re.search(r"\*\*Supersedes:\*\*\s*(?:\[\[)?(?:ADR-)?(\d{4})", head)
+        related = [f'"[[{dr[int(x)]}]]"' for x in
+                   ([sup.group(1)] if sup else []) + ([sup_m.group(1)] if sup_m else [])
+                   if int(x) in own]
 
         page = f"""---
 id: DR-{n:03d}
@@ -113,7 +127,7 @@ status: {status}
 created: {date}
 updated: {date}
 sources: []
-related: []
+related: [{', '.join(related)}]
 tags: [decision-record]
 aliases: [ADR-{n:04d}]
 kind: undefined
@@ -122,7 +136,7 @@ decision-makers: []
 consulted: []
 informed: []
 amends: []
-superseded-by: []
+superseded-by: {sup_by}
 ---
 
 # {title_md}
@@ -132,7 +146,8 @@ superseded-by: []
 {note}{rewrite(body).strip()}
 """
         (out_dir / f"{dr[n]}.md").write_text(page, encoding="utf-8")
-        index_lines.append(f"- [DR-{n:03d}](../wiki/decisions/{dr[n]}.md) — {title}.")
+        flag = " (deprecated)" if status == "deprecated" else ""
+        index_lines.append(f"- [DR-{n:03d}](../wiki/decisions/{dr[n]}.md) — {title}{flag}.")
         print(f"  ADR-{n:04d} -> wiki/decisions/{dr[n]}.md")
 
     touched = 0
