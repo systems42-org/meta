@@ -165,6 +165,17 @@ the file are replaced by the standard header on the next Configure save.
 explains how to read the dashboard and the area model; it is linked from the
 ≡ menu and the valley on the home page.
 
+## About page
+
+`/about` shows one page of the project's own documentation, for example a brand
+guide explaining the system's name and mark. It exists only while `about:` in
+`_system/wiki.yaml` names a markdown file under `docs/`
+(`about: docs/brand/README.md`); then the hero mark becomes a link to it and a
+text link appears under the tagline. `about_label:` sets the link text and page
+title (default "About <system_name>"). Relative image and link URLs in the page
+are served from its folder (`/about/files/…`); anything outside `docs/` is
+refused with 404. `docs/` is mounted read-only at `/docs` (`DOCS_DIR`).
+
 ## Diagrams (mermaid)
 
 The **system-context diagram** is not stored — it is *projected live* from the
@@ -221,7 +232,7 @@ _system/apps/dashboard/
   tests/             plain-assert test scripts (no pytest) + a fixture vault
   Dockerfile         python:3.12-slim + gunicorn
   compose.yaml       service def, mounts ${WIKI_DIR}:/wiki:ro, ${ADR_DIR}:/adr:ro,
-                     ${SOURCES_DIR}:/sources:ro, and the one read-write settings
+                     ${SOURCES_DIR}:/sources:ro, ${DOCS_DIR}:/docs:ro, and the one read-write settings
                      mount ${DASHBOARD_CONFIG}:/config/dashboard.yaml
 ```
 
@@ -249,7 +260,7 @@ fixture vault, the backlog and goal projections, the glossary graphs, the
 context diagram projection (one line per neighbour, short labels, `tier:` bands,
 and deprecated interfaces drawn nowhere), the data-model class diagram (DM pages
 plus marked glossary terms as `<<term>>` stubs, context and focus filters),
-`wiki_config()`, the ADR metadata in
+`wiki_config()`, the `/about` page and its path guard, the ADR metadata in
 `_system/adr/`, presence and the "Yoda" facilitator, the light/dark theme
 contract, the `/reload` control (server-side caches cleared, `static_url`
 versioning), the copy contract (client wording with correct plurals, no glyph
