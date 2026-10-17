@@ -58,8 +58,8 @@ every capture (`_system/workflows/capture.md`, step 7).
 ## Activity models
 
 - [ACT-001](../wiki/activity-models/ACT-001-capture.md) — Capture raw input into the spec: normalise → file & cross-link, or → questions/Issues. draft.
-- [ACT-003](../wiki/activity-models/ACT-003-clarify.md) — Clarify open Issues and update the spec: dashboard → human picks and discusses an Issue → AI updates the spec. draft.
 - [ACT-002](../wiki/activity-models/ACT-002-inspect.md) — Inspect the spec against its guardrails: automatic or on request → check → findings become Issues. draft.
+- [ACT-003](../wiki/activity-models/ACT-003-clarify.md) — Clarify open Issues and update the spec: dashboard → human picks and discusses an Issue → AI updates the spec. draft.
 
 ## Use cases
 
