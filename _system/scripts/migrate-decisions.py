@@ -100,7 +100,9 @@ def main() -> None:
         if alt:
             body = body.replace(alt.group(0), "")
             options = alt.group(1).strip()
-        body = re.sub(r"^## Decision\s*$", f"## Considered Options\n\n{options}\n\n## Decision Outcome",
+        # callable replacement: option text is content, not a regex template
+        outcome = f"## Considered Options\n\n{options}\n\n## Decision Outcome"
+        body = re.sub(r"^## Decision\s*$", lambda _m: outcome,
                       body, count=1, flags=re.M)
         body = re.sub(r"^## Consequences\s*$", "### Consequences", body, flags=re.M)
         # Header bullets beyond Status/Date (Supersedes, Related, …) and any
@@ -166,7 +168,7 @@ superseded-by: {sup_by}
         t = re.sub(r"\n## Architecture Decisions \(ADR\)\n.*?(?=\n## |\Z)", "\n", t, flags=re.S)
         block = "## Decisions\n\n" + "\n".join(index_lines) + ("\n" if index_lines else "") + "\n"
         if re.search(r"^## Decisions\s*$", t, flags=re.M):
-            t = re.sub(r"^## Decisions\s*\n\n?", block, t, count=1, flags=re.M)
+            t = re.sub(r"^## Decisions\s*\n\n?", lambda _m: block, t, count=1, flags=re.M)
         elif "\n## Issues\n" in t:
             t = t.replace("\n## Issues\n", "\n" + block + "## Issues\n", 1)
         else:
