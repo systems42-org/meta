@@ -27,6 +27,7 @@ _tmp = Path(tempfile.mkdtemp())
 os.environ["WIKI_DIR"] = str(_tmp / "wiki")
 os.environ["ADR_DIR"] = str(REPO / "_system" / "adr")   # the real ADRs
 os.environ["WIKI_CONFIG"] = str(_tmp / "wiki.yaml")
+os.environ["DASHBOARD_CONFIG"] = str(_tmp / "dashboard.yaml")
 os.environ["DASH_STARTUP_GRACE"] = "3600"
 os.environ["DASH_HEARTBEAT_GRACE"] = "3600"
 

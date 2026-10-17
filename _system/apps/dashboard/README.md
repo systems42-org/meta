@@ -260,6 +260,8 @@ three-area restructure is pinned by `test_catalog.py` (every wiki folder
 belongs to exactly one section), `test_dashboard_config.py` (the hide list and
 its in-place write), `test_areas.py`, `test_area_chrome.py` (breadcrumbs,
 colour bar), `test_menu.py`, `test_help.py` and `test_home_layout.py`.
+`test_config_isolation.py` keeps every script that imports `app` on its own
+`DASHBOARD_CONFIG`, so a project's hide list never reaches the tests.
 
 ## Obsidian
 
