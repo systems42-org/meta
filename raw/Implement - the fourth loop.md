@@ -4,7 +4,10 @@
 (`drafts/scorecard.md`): the record of draft B, the scope and re-baseline of
 draft A, the normalised compare of drafts D/E, the evidence kinds of draft C,
 plus a generated delivery field and a harness-first way of working. Played
-through all 24 scenarios in `drafts/stress-scenarios.md`.*
+through all 24 scenarios in `drafts/stress-scenarios.md`. Revised on
+2026-10-17 after an external review for AI fitness: the script now writes the
+check-table rows, the judgement steps have decision rules, and test evidence,
+trailers and the merge gate are enforced mechanically in stage 0.*
 
 ---
 
@@ -55,38 +58,73 @@ Implement is triggered by a human who wants one or more items realised.
    "what is outdated?" / "what has no record under FR-010?" and the agent
    lists candidates from the delivery state. Epics and features are not
    implemented directly; they roll up from their children.
-2. **Ready?** For each item the agent checks: it has elements (see
-   Snapshot), no open Issue affects it, it is testable. If not, it says why
-   and sends the item to clarify or capture. It never implements around an
-   open question. A deprecated item means a removal run (scenario 3).
+2. **Ready?** An item is ready when all of these hold — a rule, not a
+   judgement:
+   - it has at least one element (see Snapshot);
+   - no open Issue lists it in `affects`;
+   - every element can be given an evidence kind at plan time. An element
+     without one is either a question for clarify or a `deferred` row the
+     human accepts.
+
+   If an item is not ready, the agent says which rule failed and sends it to
+   clarify or capture. It never implements around an open question. A
+   deprecated item means a removal run (scenario 3).
 3. **Plan.** The agent reads the items, their parents, related QR/CON pages,
    decisions, and the earlier changes for the items (their `deliverables`
    show where previous work went). Once arc42 exists, it also reads the
    building blocks linked to the items (FR-005). It writes a new **change**
-   with `status: proposed`. The plan says:
+   with `status: proposed`, and runs `delivery.py rows <items>`, which writes
+   the skeleton of the check table: one row per element, word for word, with
+   its fingerprint. The plan **starts with a short summary** — which
+   elements, which files, which evidence kinds, in a few lines — and then
+   says:
    - for each element, what changes in which file, and how it will be
      checked (and with which kind of evidence);
    - the full list of files to create, change or remove;
    - which decisions the change needs;
-   - what is explicitly out of scope.
-4. **Approve.** The human reads the plan, edits it or says go. The agent
-   sets `status: approved` and commits the change alone to `main`, so planned
-   work is visible to everyone.
+   - what is out of scope. **In scope** means exactly the listed elements and
+     files; everything else is out of scope.
+
+   Changes stay small: by default one story or one use case per change, so
+   that a plan can really be read.
+4. **Approve.** The human reads the summary (and the details as needed),
+   edits the plan or says go. The agent sets `status: approved` and commits
+   the change alone to `main`, so planned work is visible to everyone.
 5. **Build.** On a branch `implement/<change-slug>`. The agent stays inside
-   the plan; if the plan has to change in substance, it goes back to step 4.
-   Every commit carries the trailer `Change: <change-id>`.
-6. **Check.** The agent re-reads the items (scenario 9) and walks **every**
-   element of every item it implements — old and new — and fills the check
-   table: element word for word, its fingerprint, the result, the kind of
-   evidence, the evidence.
-7. **Record.** `deliverables` gets the files actually changed, `status`
+   the plan. A **change in substance** — a rule, not a judgement — is any of:
+   a file added to or removed from the plan's list, an element added or
+   removed, an evidence kind changed. Then the agent goes back to step 4.
+   Anything smaller it may do, but it writes an **amendment note** in the
+   change's Notes saying what and why. Every commit carries the trailer
+   `Change: <change-id>`; a git `commit-msg` hook rejects commits on
+   `implement/*` branches without it.
+6. **Check.** The agent re-runs `delivery.py rows`: if an element changed
+   since the plan (scenario 9), the script says so and the agent goes back to
+   step 4. The agent walks **every** row — old elements and new — and fills in
+   only the result and the evidence. It never writes element text. Then
+   `delivery.py validate <change>` rejects the change if a row's text or
+   fingerprint was altered, a row is missing, or an evidence kind is unknown.
+7. **Verify.** When any row's evidence is `review` or `dry run`, a **fresh
+   session** that did not build the change — ideally another model — re-checks
+   those rows against the deliverables and adds `verified by <model>,
+   <harness>` to each, or turns it to `fail`. The builder does not grade its
+   own homework where no test can.
+8. **Record.** `deliverables` gets the files actually changed, `status`
    becomes `implemented`, the delivery section gets the PR link, the model and
    the harness. A log entry `## [YYYY-MM-DD] implement | <change-id> <title>`.
    The requirement pages are not edited.
-8. **Deliver.** One PR with the deliverables and the change at
-   `implemented`. The human merges; the agent never merges its own PR. On
-   merge, a GitHub Action refreshes the `delivery` fields on `main`. If the
-   PR is closed unmerged, the change becomes `abandoned`.
+9. **Deliver.** One PR with the deliverables and the change at
+   `implemented`. The human merges; branch protection on `main` requires a
+   human review, so the agent **cannot** merge its own PR. On merge, a GitHub
+   Action runs the `test` evidence of the change's rows and refreshes the
+   `delivery` fields on `main`. If the PR is closed unmerged, the change
+   becomes `abandoned`.
+
+**Every step can be resumed.** The change's status, its branch and its check
+table tell any new session where a run stands: `proposed` → step 4;
+`approved` without a branch → step 5; `approved` with a branch and no PR →
+step 5 or 6 (rows still empty?); a PR open → step 9. A run that dies costs a
+restart, not the work.
 
 ## Deliverables are generic
 
@@ -141,7 +179,9 @@ its check table. The rows are the **elements** of the requirement:
 | Constraint, decision | the constraint or decision statement |
 
 Each row stores the element **word for word** (readable, works without git)
-and a **normalised fingerprint** computed by the script, never by the LLM:
+and a **normalised fingerprint**. Both are written by the script
+(`delivery.py rows`), never by the LLM — agents skim and paraphrase, so the
+one step that must be exact is mechanical. The fingerprint rule:
 formatting removed, links replaced by their display text, whitespace
 collapsed, requirement IDs masked. The rule is versioned (`fp1`). A typo fix,
 a renamed link or a renumbered ID does not change the fingerprint; a change
@@ -153,7 +193,12 @@ once, not re-checked).
 
 Evidence kinds: `test <path::name>` · `command <cmd>` · `dry run` ·
 `review` · `judged by <human>, <date>`. A reviewer can see at a glance how
-strong each "pass" is.
+strong each "pass" is. `review` and `dry run` rows carry `verified by <model>,
+<harness>` from the verify step (step 7).
+
+Only `test` evidence is executed automatically, by the Action through a fixed
+test runner. `command` evidence is never executed by CI: it would run commands
+an agent wrote into a wiki page.
 
 ### Links
 
@@ -176,6 +221,7 @@ current elements:
 | implemented | its latest `implemented` change's fingerprints match its current elements, all rows pass |
 | partial | as implemented, but some rows are `deferred` |
 | outdated | at least one element is new, changed or removed since that change (with counts) |
+| failing | a `test` evidence of its latest change failed on the Action's last run |
 | to remove | the requirement is deprecated, and its implementation is not yet removed |
 | removed | deprecated, and a `remove` change (or a `verify` change with all rows `moved` or "kept on purpose") closed it |
 
@@ -196,6 +242,13 @@ outdated").
 - `files <item>` — what was changed because of it (union of `deliverables`).
 - `why <path>` — which changes list this file ("no change" is an honest
   answer).
+- `rows <item...>` — writes the check-table skeleton for a change: one row
+  per element, word for word, with its fingerprint. Re-run in step 6 to
+  detect elements that changed since the plan.
+- `validate <change>` — rejects a change whose rows were altered, are
+  missing, or name an unknown evidence kind.
+- `test <change>` — runs the `test` evidence of a change's rows (used by the
+  Action).
 - `refresh` — writes the `delivery` field into every requirement page.
 
 ### The generated delivery field
@@ -204,8 +257,10 @@ outdated").
 delivery: outdated   # generated by delivery.py — do not edit
 ```
 
-- Written **only on `main`**, by a GitHub Action after every merge (one bot
-  commit `trace | refresh delivery state` if anything changed). Branches never
+- Written **only on `main`**, by a GitHub Action after every merge. The same
+  Action first runs the `test` evidence of the merged change's rows, then
+  refreshes (one bot commit `trace | refresh delivery state` if anything
+  changed). Branches never
   write it, so parallel branches cannot conflict over it.
 - Without git or CI, `delivery.py refresh` is run by inspect or by
   `dashboard.sh` on the host.
@@ -239,6 +294,24 @@ delivery: outdated   # generated by delivery.py — do not edit
 | Change set to `abandoned` | Commit to `main` |
 | Delivery field refresh | Bot commit to `main` by the Action |
 | Deprecating a requirement + removing its implementation | **One PR** — the human decides both with one merge |
+
+### Mechanical guardrails
+
+The weakest points of a loop run by agents are the steps that rely on the
+agent's discipline. Stage 0 turns them into mechanisms:
+
+| Guardrail | Replaces | How |
+|---|---|---|
+| Rows written by the script | the agent quoting elements word for word | `delivery.py rows` + `validate` |
+| Decision rules | judgement on "ready", "in scope", "change in substance" | the rules in steps 2, 3 and 5 |
+| Test evidence on merge | a "pass" that is only a claim | the Action runs `test` rows; failures → `failing` |
+| Independent verifier | the builder grading its own `review` rows | step 7, a fresh session, ideally another model |
+| Trailer hook | remembering `Change:` | a `commit-msg` git hook on `implement/*` branches — harness-neutral |
+| Merge gate | "the agent never merges its own PR" as a rule | branch protection on `main`: a human review is required |
+| Small changes + summary | a long plan approved without being read | one story or use case per change; the plan opens with a summary |
+
+Harness hooks (stage 1) come on top: they warn earlier, but every guardrail
+above works without them.
 
 ## The 24 scenarios
 
@@ -301,10 +374,12 @@ the spec-first ratio.
 Someone edits the hide-list code by hand; FR-011 is unchanged. Stage 0, with
 git: `status` flags FR-011 **touched outside the loop** (a deliverable of
 CHG-b changed in a commit without a `Change:` trailer). The flag says
-"possibly affected", not "broken". The human runs a verify change (re-check)
-or records a code-first change (19). Stage 1: a hook warns at the moment of
-the edit, and the Action runs the tests named as evidence — a broken behaviour
-turns the row to failing. Without git, stage 0 sees nothing.
+"possibly affected", not "broken". If the hand edit reaches `main` by a merge,
+the Action runs the `test` evidence of FR-011's latest change, and a broken
+behaviour turns FR-011 to **failing** — for the share of rows that have test
+evidence. The human runs a verify change (re-check) or records a code-first
+change (19). Stage 1: a hook warns at the moment of the edit. Without git,
+stage 0 sees nothing.
 
 ### 7. A merged change is reverted
 
@@ -325,8 +400,9 @@ rolls up ("3/5 implemented").
 
 ### 9. The requirement is edited while its change is approved but not merged
 
-Step 6 re-reads the items before checking: if an element's fingerprint
-differs from the plan, the agent stops and amends the plan (back to step 4).
+Step 6 re-runs `delivery.py rows` before checking: if an element's
+fingerprint differs from the plan, the script says so and the agent amends the
+plan (back to step 4).
 If the edit lands on `main` after the PR is opened, the merge brings a check
 table that no longer matches → FR-011 is **outdated** right after merge, the
 correct state. Nothing is wrong in a stored field, because branches never
@@ -382,12 +458,18 @@ all product commits; code-first changes count as negative (git only).
 
 ### 16. The AI claims "pass" wrongly
 
-Every row names its kind of evidence: a `test` row can be re-run by anyone, a
-`judged` row needs a human's name and is kept only if the human merges the
-PR. The PR shows the check table. Every later change re-walks all rows of the
-requirement — a second look. Stage 1: the Action re-runs test evidence on
-every merge, so a false "pass" backed by a test turns failing. A `review` or
-`dry run` row stays a claim; the evidence kind says so.
+Four layers, all in stage 0:
+- **Test rows are observed, not claimed.** The Action runs them on merge; a
+  false "pass" backed by a test turns the requirement to failing.
+- **Review and dry-run rows get a second pair of eyes.** The verify step
+  (step 7) is a fresh session, ideally another model, that did not build the
+  change.
+- **Judged rows need a human's name** and are kept only if the human merges
+  the PR, which shows the whole check table.
+- **Every later change re-walks all rows** of the requirement.
+
+What remains: a `review` row verified by a second model is still a judgement,
+not an observation — the evidence kind says so.
 
 ### 17. Notation change without behaviour change
 
@@ -435,13 +517,15 @@ outdated like any other element.
 The change is `approved` on `main`; the branch holds partial work; FR-011
 shows **planned**. When the agent next starts the loop (or inspect runs), it
 finds an approved change with a branch and no PR and asks: resume, or
-abandon (branch deleted, change `abandoned`)? Without git, the before-copies
+abandon (branch deleted, change `abandoned`)? Resuming uses the resume rule
+under The loop: rows still empty means step 6 has not run. Without git, the before-copies
 are still there and the agent offers to restore them.
 
 ### 23. A different model or harness re-runs a check
 
-The delivery section records model and harness. A re-check by another model
-is a verify change with its own rows. If it disagrees (`fail` where the first
+The delivery section records model and harness, and each verified row says
+which model verified it (step 7). A re-check by another model is a verify
+change with its own rows. If it disagrees (`fail` where the first
 said `pass`), the row needs the human. Test and command evidence is
 model-independent; review and dry-run evidence is not, and the evidence kind
 makes that visible.
@@ -456,9 +540,12 @@ makes that visible.
 
 **Stage 0 — built by hand, then used:**
 - the change type, template, folder, `kind`/`implements`/`deliverables`;
-- `delivery.py` (status, diff, files, why, refresh) with the `fp1` rule;
-- the generated `delivery` field and the GitHub Action that refreshes it on
-  `main`;
+- `delivery.py` (status, diff, files, why, rows, validate, test, refresh)
+  with the `fp1` rule;
+- the generated `delivery` field and the GitHub Action that runs `test`
+  evidence and refreshes the field on `main`;
+- the mechanical guardrails: the `commit-msg` hook, branch protection on
+  `main`, the decision rules, the verify step;
 - `_system/workflows/implement.md` and `.claude/skills/implement/`;
 - capture and clarify warn when they edit an implemented requirement;
 - a delivery report in the report workflow;
@@ -467,10 +554,12 @@ makes that visible.
   fields. `CLAUDE.md`: type table, commit-policy rows.
 
 **Stage 1:**
-- harness hooks: session-start summary; warning after editing an implemented
-  requirement; warning after editing a deliverable outside an open change;
-- the Action runs tests named as evidence (`verifies:` markers, from draft C)
-  → failing rows;
+- harness hooks, first in this list: session-start summary; warning after
+  editing an implemented requirement; warning after editing a deliverable
+  outside an open change;
+- the Action runs the **whole** test suite on every merge, not only the
+  merged change's rows, so code changed outside the loop turns failing too
+  (`verifies:` markers in test files, from draft C, map tests to elements);
 - block-ID anchors on elements (draft C), replacing word-for-word matching for
   splits, merges and rewording;
 - `delivery.py orphans` and the spec-first ratio.
@@ -481,8 +570,9 @@ people reading in Obsidian ask for it.
 ## Not in stage 0
 
 - A separate plan skill (FR-008) and building-block-aware placement.
-- Running tests from the trace; CI beyond the refresh Action.
-- Anchors, orphan reports, the spec-first ratio, hooks.
+- Running the whole test suite on every merge; executing `command` evidence
+  in CI (never, for safety).
+- Anchors, orphan reports, the spec-first ratio, harness hooks.
 - Parallel implement runs on overlapping files.
 - Automatic re-implementation of outdated requirements.
 - Regenerating deliverables from the spec (draft D) — maybe one experiment
@@ -496,7 +586,8 @@ people reading in Obsidian ask for it.
    *change*, *element*, *delivery state*, *verify change*; Issues for what the
    closing grill leaves open.
 2. **Build stage 0 by hand**, in one PR: ADRs, template, workflow, skill,
-   script, Action, `CLAUDE.md`, capture/clarify warning lines.
+   script, Action, `commit-msg` hook, `CLAUDE.md`, capture/clarify warning
+   lines. Branch protection on `main` is set by a human in GitHub's settings.
 3. **Back-fill:** a `retro` change for the stage-0 build itself; a `retro`
    change for FR-011 (deliverables from ADR-0033). Remove the ad-hoc notes on
    FR-011 and FR-010. Draft C found that FR-011's test checks nav and footer,
@@ -516,8 +607,11 @@ people reading in Obsidian ask for it.
   a date-slug (`CHG-2026-10-16-arc42-schema`, never collides)?
 - **Plan commit at approval.** Worth one extra commit per run on `main`
   (visibility), or should the change live only in the PR?
-- **Bot commits on `main`.** Does branch protection allow the Action to
-  push? Is one bot commit per merge acceptable noise?
+- **Bot commits vs. branch protection.** Branch protection must require a
+  human review for PRs and still let the Action push its refresh commit. Is
+  one bot commit per merge acceptable noise?
+- **When to verify.** A fresh verifier session for every `review` / `dry run`
+  row (proposed), or only above a threshold? Must it be another model?
 - **Partial deliveries.** Allow `deferred` rows in stage 0, or require a
   story split instead?
 - **`kind` values.** Are build / verify / remove / retro / code-first the
@@ -534,13 +628,13 @@ people reading in Obsidian ask for it.
 | New content types | 1 (change) |
 | New fields | 3 on the change (`kind`, `implements`, `deliverables`); 1 generated field on requirement templates (`delivery`) |
 | ADRs | 2: change type + loop; ADR-0018 amendment for derived fields |
-| Other files | template, workflow, skill, `delivery.py`, one Action, dashboard panel/badge |
+| Other files | template, workflow, skill, `delivery.py`, one Action, one `commit-msg` hook, dashboard panel/badge |
 | 1 step added | outdated with delta; build change re-checks all |
 | 2 split | verify change, proposed by clarify at the moment of the split |
 | 3 dropped | to remove → remove change, shared files via `why`; one PR with the deprecation |
 | 4 refactor/split | change implements the decision; regression re-walk; state unchanged |
 | 5 no git | trace works; delivery by before-copies + chat diff |
-| 6 code outside loop | flag "touched outside the loop" (git); behaviour only in stage 1 |
+| 6 code outside loop | flag "touched outside the loop" (git); test rows of the latest change run on merge; the whole suite in stage 1 |
 | 7 revert | change falls back to approved → planned; code-only revert flagged |
 | 8 partial | `deferred` rows → partial; features roll up |
 | 9 edited mid-flight | re-read before check; outdated after merge if missed |
@@ -550,15 +644,15 @@ people reading in Obsidian ask for it.
 | 13 re-parent/renumber | no effect / link rewrite; IDs masked in fingerprints |
 | 14 export | nothing Systems42-specific in product files |
 | 15 orphans | `why` answers honestly; orphan list in stage 1 |
-| 16 wrong pass | evidence kinds, PR review, re-walk; stage 1 re-runs tests |
+| 16 wrong pass | test rows run on merge; independent verifier for review rows; judged rows named; re-walk |
 | 17 notation change | verify change; costly but honest |
 | 18 schema migration | mechanical re-fingerprint from the stored text, one PR |
 | 19 code-first | code-first change, counted negative |
 | 20 harvest | arrives without a change; retro if captured |
 | 21 one-off | `one-off` rows, not re-walked |
-| 22 crashed run | approved change without PR → resume or abandon |
+| 22 crashed run | every step resumable from status + branch + rows |
 | 23 other model | model + harness recorded; disagreement goes to the human |
 | 24 non-file | typed deliverable entries |
 | Works without git | yes for the trace; delivery and some flags are weaker |
-| Effort for stage 0 | about 3 days with AI help: the script and the Action are the new parts compared with draft B |
-| Biggest weakness | Behaviour is not watched in stage 0: a "pass" is a recorded claim until stage 1 runs tests. Word-for-word elements make splits and notation changes cost a verify change until anchors arrive. |
+| Effort for stage 0 | about 3–4 days with AI help: the script (now with rows, validate and test), the Action and the hook are the new parts compared with draft B |
+| Biggest weakness | Most of what Systems42 delivers is prose, so most rows are `review` evidence: a second model's judgement, not an observation. Only the test share of rows is watched in stage 0, and only the merged change's tests run. Word-for-word elements make splits and notation changes cost a verify change until anchors arrive. |
