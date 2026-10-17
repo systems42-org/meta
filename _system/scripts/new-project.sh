@@ -7,6 +7,7 @@
 #   _system/scripts/new-project.sh new     <target-dir> --name "<System>" [--tagline "<one line>"] [--no-git]
 #   _system/scripts/new-project.sh sync    <target-dir>
 #   _system/scripts/new-project.sh harvest <target-dir> [--out <patch-file>]
+#   _system/scripts/new-project.sh migrate-decisions <target-dir>
 #
 # `new`  copies the PRODUCT paths (schema, templates, anchors, workflows,
 #        skills, dashboard, docs) into an empty <target-dir>, resets the
@@ -22,6 +23,11 @@
 #        their folder here) and its own decision records (a method decision
 #        among them gets re-recorded here as a DR under the next free number).
 #        It writes nothing but the patch.
+# `migrate-decisions` upgrades a project spawned before decisions became wiki
+#        content: its own ADRs in _system/adr/ become wiki/decisions/DR-NNN
+#        (same number), the inherited Systems42 ADRs are dropped, links and the
+#        index follow, _system/adr/ goes. Uncommitted, for review. `sync`
+#        refuses a project that still has _system/adr/.
 #
 # Run it from the project you want to copy FROM: every Systems42 instance
 # carries this script, so a customised wiki can spawn another in its image.
@@ -223,6 +229,10 @@ cmd_sync() {
   [ -f "$target/_system/wiki.yaml" ] || die "sync: $target is not a Systems42 project (no _system/wiki.yaml)"
   target="$(cd "$target" && pwd)"
   [ "$target" != "$SRC_ROOT" ] || die "sync: target is this project"
+  if [ -d "$target/_system/adr" ]; then
+    die "sync: $target still keeps decisions in _system/adr/, which the synced dashboard no longer reads.
+Migrate them first:  $0 migrate-decisions \"$target\"   (then review, commit, and sync again)"
+  fi
 
   echo "Syncing product files from $SRC_ROOT into $target"
   copy_product "$target" mirror
@@ -323,10 +333,23 @@ cmd_harvest() {  # harvest <target-dir> [--out <patch-file>]
   echo "  $0 sync \"$target\"   # so the project matches again"
 }
 
+cmd_migrate_decisions() {  # migrate-decisions <target-dir>
+  local target="${1:-}"
+  [ -n "$target" ] || die "migrate-decisions: missing <target-dir>"
+  [ -f "$target/_system/wiki.yaml" ] || die "migrate-decisions: $target is not a Systems42 project (no _system/wiki.yaml)"
+  target="$(cd "$target" && pwd)"
+  [ "$target" != "$SRC_ROOT" ] || die "migrate-decisions: target is this project"
+  command -v python3 >/dev/null || die "migrate-decisions: python3 is required"
+  python3 "$HERE/migrate-decisions.py" "$target"
+  echo
+  echo "Review with: git -C \"$target\" status   — then commit there and run sync."
+}
+
 case "${1:-}" in
   new)     shift; cmd_new "$@" ;;
   sync)    shift; cmd_sync "$@" ;;
   harvest) shift; cmd_harvest "$@" ;;
+  migrate-decisions) shift; cmd_migrate_decisions "$@" ;;
   -h|--help|"") usage ;;
-  *) die "unknown command: $1 (expected new|sync|harvest)" ;;
+  *) die "unknown command: $1 (expected new|sync|harvest|migrate-decisions)" ;;
 esac

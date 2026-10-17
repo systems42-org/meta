@@ -137,6 +137,36 @@ ls "$SRC_ROOT"/harvest-foo-shop-[0-9]*.patch >/dev/null 2>&1; check $? "default 
 rm -f "$SRC_ROOT"/harvest-foo-shop-*.patch
 grep -q '^harvest-\*\.patch$' "$SRC_ROOT/.gitignore"; check $? ".gitignore keeps harvest patches out of git"
 
+echo "== legacy project: decisions still in _system/adr/"
+LEGACY="$TMP/legacy"
+"$SCRIPT" new "$LEGACY" --name "Legacy" --no-git >/dev/null 2>&1 || { echo "new (legacy) failed"; exit 1; }
+mkdir -p "$LEGACY/_system/adr"
+printf '# ADR-NNNN: <Title>\n' > "$LEGACY/_system/adr/0000-template.md"
+printf '# ADR-0001: Record architecture decisions\n\n- **Status:** accepted\n- **Date:** 2026-05-23\n\n## Context\nx\n\n## Decision\ny\n\n## Consequences\nz\n' \
+  > "$LEGACY/_system/adr/0001-record-architecture-decisions.md"
+printf '# ADR-0004: Use **Postgres** for orders\n\n- **Status:** accepted\n- **Date:** 2026-09-01\n\n## Context\nOrders need storage; supersedes nothing, see ADR-0001.\n\n## Decision\nWe use Postgres.\n\n## Consequences\nOps must run it.\n\n## Alternatives considered\n1. SQLite\n' \
+  > "$LEGACY/_system/adr/0004-use-postgres-for-orders.md"
+printf -- '---\nid: CON-001\ntitle: x\n---\nSee [[0004-use-postgres-for-orders|ADR-0004]] and [[0001-record-architecture-decisions|ADR-0001]].\n' \
+  > "$LEGACY/wiki/constraints/CON-001-x.md"
+printf '# Index\n\n## Constraints\n\n## Issues\n\n## Sources\n\n## Architecture Decisions (ADR)\n\n- [0000-template](adr/0000-template.md) — ADR-0000, the Nygard template\n- [0004-use-postgres-for-orders](adr/0004-use-postgres-for-orders.md) — ADR-0004, Use Postgres\n' \
+  > "$LEGACY/_system/index.md"
+! "$SCRIPT" sync "$LEGACY" >"$TMP/legacy-sync.out" 2>&1; check $? "sync refuses a project that still has _system/adr/"
+grep -q 'migrate-decisions' "$TMP/legacy-sync.out"; check $? "the refusal names the migrate-decisions command"
+[ -d "$LEGACY/_system/adr" ]; check $? "the refused sync left _system/adr/ alone"
+"$SCRIPT" migrate-decisions "$LEGACY" >"$TMP/migrate.out" 2>&1; check $? "migrate-decisions succeeds"
+dr="$LEGACY/wiki/decisions/DR-004-use-postgres-for-orders.md"
+[ -f "$dr" ]; check $? "the project's own ADR-0004 became DR-004"
+grep -q '^aliases: \[ADR-0004\]' "$dr" && grep -q '^kind: undefined' "$dr"; check $? "DR-004 keeps its former ID as an alias, kind left for the project"
+grep -q '^## Considered Options' "$dr" && grep -q 'SQLite' "$dr" && grep -q '^### Consequences' "$dr"; check $? "DR-004 has the MADR sections, options from 'Alternatives considered'"
+grep -q '^title: "Use Postgres for orders"' "$dr"; check $? "DR-004 title is plain text"
+[ -z "$(ls "$LEGACY/wiki/decisions" | grep -v -e '^DR-004-' -e '^\.gitkeep$')" ]; check $? "inherited ADR-0000..0003 were not migrated"
+[ ! -e "$LEGACY/_system/adr" ]; check $? "_system/adr/ removed"
+grep -q '\[\[DR-004-use-postgres-for-orders|DR-004\]\]' "$LEGACY/wiki/constraints/CON-001-x.md"; check $? "wiki links to the ADR now point at DR-004"
+! grep -q '\[\[0001-' "$LEGACY/wiki/constraints/CON-001-x.md"; check $? "links to inherited ADRs became plain text"
+grep -q '^## Decisions' "$LEGACY/_system/index.md" && grep -q 'DR-004-use-postgres-for-orders.md' "$LEGACY/_system/index.md"; check $? "index lists DR-004 under Decisions"
+! grep -q 'Architecture Decisions' "$LEGACY/_system/index.md"; check $? "index lost its ADR section"
+"$SCRIPT" sync "$LEGACY" >/dev/null 2>&1; check $? "sync succeeds after the migration"
+
 echo "== harvest refuses a non-project directory"
 mkdir -p "$TMP/not-a-project"
 ! "$SCRIPT" harvest "$TMP/not-a-project" >/dev/null 2>&1; check $? "harvest refuses a directory without _system/wiki.yaml"

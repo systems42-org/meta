@@ -13,6 +13,12 @@ Unreleased changes sit at the top until the next Starter Kit release.
 ## [Unreleased]
 
 ### Added
+- `new-project.sh migrate-decisions` / `make migrate-decisions TARGET=<dir>`:
+  moves an older project's own ADRs from `_system/adr/` to
+  `wiki/decisions/DR-NNN` (same number, `aliases: [ADR-NNNN]`, MADR sections),
+  drops the inherited ADR-0001 to 0003, rewrites links and the index, and
+  removes `_system/adr/`, uncommitted for review. `sync` refuses a project
+  that still has `_system/adr/` and names the command. (DR-034)
 - Decision records as a content type: `wiki/decisions/`, IDs `DR-NNN`,
   template `_templates/decision-record.md`, shape per the new `[[MADR]]` anchor
   (`_system/anchors/madr.md`). Fields `kind` (architecture | business |

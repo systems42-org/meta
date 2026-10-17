@@ -58,7 +58,12 @@ If it is unclear, ask. Don't guess from the presence of a directory.
 ## `sync` — refresh method files in an existing project
 
 1. **Confirm the target** was created from this repository (it has
-   `_system/wiki.yaml`). The script refuses anything else.
+   `_system/wiki.yaml`). The script refuses anything else. It also refuses a
+   project that still has `_system/adr/` (spawned before decisions became
+   wiki pages): run `_system/scripts/new-project.sh migrate-decisions
+   <target-dir>` (or `make migrate-decisions TARGET=<dir>`) first, have the
+   user set each new record's `kind`, review and commit in the target, then
+   sync.
 2. **Warn once** that `sync` overwrites `CLAUDE.md`, `_templates/`,
    `_system/anchors/`, `_system/workflows/`, `_system/scripts/`,
    `_system/apps/`, `README.md`, `Makefile`, `dashboard.sh`, `.gitignore` and

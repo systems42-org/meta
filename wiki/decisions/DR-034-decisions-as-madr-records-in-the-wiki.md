@@ -97,6 +97,10 @@ repository every decision is a decision about Systems42, and a fourth kind
    decision; where a rule depended on a citation, the rule is now stated in
    place. Code and script comments, and `CHANGELOG.md`, may cite `DR-NNN` as
    plain text for Systems42 developers.
+   A project spawned earlier still has `_system/adr/`; `sync` refuses it
+   until `new-project.sh migrate-decisions` has moved its own ADRs to
+   `wiki/decisions/` with their numbers and dropped the inherited 0001-0003
+   (human, 2026-10-17, after review).
 5. **Dashboard:** decisions are section C7 *Decisions* in Commons, filterable by
    kind; the Architecture area's A6 is gone.
 

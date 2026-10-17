@@ -178,6 +178,13 @@ files only; it never touches the project's pages (decision records
 included), sources, or identity. Treat method files in a spawned project as read-only: fix at the
 source, then sync.
 
+A project spawned before decisions became wiki pages still keeps them in
+`_system/adr/`, which the current dashboard no longer reads, so sync refuses
+it. Run `make migrate-decisions TARGET=../foo-shop` once: the project's own
+ADRs become `wiki/decisions/DR-NNN` with the same number (the inherited
+ADR-0001 to 0003 are dropped, links and the index follow). Set each record's
+`kind`, review and commit in the project, then sync.
+
 **Bringing method changes back.** Sometimes the method has to grow inside a
 project, because only real content shows what a new type or template should
 look like. Do that work in the project in its own commits, message prefixed
