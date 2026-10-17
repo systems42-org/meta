@@ -41,7 +41,7 @@ both reviews: a record qualifies as an ADR only if it is **cross-cutting**,
 consequences** — Nygard's "hard to change" criterion plus an explicit
 options comparison.
 
-1. **[[CON-005-ubiquitous-language-is-english|CON-005]] (ubiquitous language is English)** — a **standing policy
+1. **ADR-0005 (ubiquitous language is English)**, now [[CON-005-ubiquitous-language-is-english|CON-005]] — a **standing policy
    rule** ("every requirement page is written in English"), not a decision
    record. Reversal cost is near zero for this starter vault (the wiki
    pages can be re-issued in another language before real sources arrive);

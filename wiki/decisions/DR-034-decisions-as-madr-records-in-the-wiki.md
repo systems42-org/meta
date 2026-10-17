@@ -73,11 +73,11 @@ repository every decision is a decision about Systems42, and a fourth kind
 2. **Migration 1:1 by number:** ADR-NNNN becomes DR-NNN with `aliases:
    [ADR-NNNN]`, so the append-only log and old commit messages still resolve.
    Records that are not decisions leave gaps; numbers are never reused, and new
-   decisions start at DR-034. [[CON-005-ubiquitous-language-is-english|CON-005]] became
+   decisions start at DR-034. ADR-0005 became
    [[CON-005-ubiquitous-language-is-english|CON-005]]; ADR-0010, 0017, 0029 and
    0030 became `CHANGELOG.md` entries; ADR-0015 lives on in the
    [[story-mapping]] anchor; ADR-0020 described a predecessor project, not
-   Systems42, and was dropped (git history keeps it). [[DR-026-context-diagram-captured-as-drawn|DR-026]] also came from
+   Systems42, and was dropped (git history keeps it). ADR-0026 also came from
    that project but shaped Systems42's context-diagram projection (`tier:`,
    short labels, the flow table), so it stays as
    [[DR-026-context-diagram-captured-as-drawn|DR-026]]. [[DR-001-record-architecture-decisions|DR-001]] is

@@ -58,10 +58,6 @@ Unreleased changes sit at the top until the next Starter Kit release.
   (ADR-0017); the rename of the ingest loop to **capture** and of the audit
   loop to **inspect**, storage names such as `raw/ingested/` unchanged
   (ADR-0029, ADR-0030).
-- `make new` takes over only DR-001 to DR-003 (plus the template) into a
-  new project; its own decisions start at DR-004, `make sync` never touches
-  ADRs, and the help page, READMEs, skill and log entry say so (DR-031
-  amendment).
 - Dashboard term network (DR-023 amendment): nodes are card-coloured boxes
   with a thick type-coloured frame, styled from the theme tokens in both
   themes; neighbour labels show ID plus a clipped title with the full title on
