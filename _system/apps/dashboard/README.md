@@ -172,9 +172,11 @@ guide explaining the system's name and mark. It exists only while `about:` in
 `_system/wiki.yaml` names a markdown file under `docs/`
 (`about: docs/brand/README.md`); then the hero mark becomes a link to it and a
 text link appears under the tagline. `about_label:` sets the link text and page
-title (default "About <system_name>"). Relative image and link URLs in the page
-are served from its folder (`/about/files/…`); anything outside `docs/` is
-refused with 404. `docs/` is mounted read-only at `/docs` (`DOCS_DIR`).
+title (default "About <system_name>"). Relative image and link URLs in the page,
+`../` included, are resolved against its folder and served as
+`/about/files/<path under docs/>`. Paths are resolved before they are checked,
+so neither `..` nor a symlink reaches a file outside `docs/` (404). `docs/` is
+mounted read-only at `/docs` (`DOCS_DIR`).
 
 ## Diagrams (mermaid)
 

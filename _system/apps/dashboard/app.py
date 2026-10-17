@@ -20,13 +20,13 @@ import zlib
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import quote, unquote, urlsplit
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 import markdown as md
 import yaml
 from flask import (Flask, abort, g, has_request_context, redirect,
-                   render_template, request, send_from_directory, url_for)
+                   render_template, request, send_file, url_for)
 from markupsafe import escape
 
 import catalog  # the section catalog (ADR-0033)
@@ -216,7 +216,7 @@ def wiki_config() -> dict:
 
 
 # Project documentation (`docs/`), mounted read-only. Only `/about` reads it:
-# the page `about:` in wiki.yaml names, plus the images beside that page.
+# the page `about:` in wiki.yaml names, plus the files that page links to.
 _env_docs = os.environ.get("DOCS_DIR")
 DOCS_DIR = Path(_env_docs) if _env_docs else Path(__file__).resolve().parents[3] / "docs"
 
@@ -229,11 +229,17 @@ def about_doc(value) -> Path | None:
     rel = str(value or "").strip().lstrip("/")
     if not rel.startswith("docs/") or not rel.endswith(".md"):
         return None
+    return docs_file(rel[len("docs/"):])
+
+
+def docs_file(rel: str) -> Path | None:
+    """`rel` (relative to docs/) as a file inside docs/, or None.
+
+    Resolved before the check, so neither `..` nor a symlink pointing out of
+    docs/ gets past it."""
     root = DOCS_DIR.resolve()
-    path = (root / rel[len("docs/"):]).resolve()
-    if root not in path.parents or not path.is_file():
-        return None
-    return path
+    path = (root / rel).resolve()
+    return path if root in path.parents and path.is_file() else None
 
 
 @app.context_processor
@@ -3112,9 +3118,25 @@ def _about_path() -> Path | None:
     return about_doc(data.get("about")) if isinstance(data, dict) else None
 
 
-# Relative src/href in the rendered page → /about/files/…, so the images
-# beside the about page load; absolute URLs, anchors and mailto stay as they are.
+# Relative src/href in the rendered page → /about/files/<path under docs/>, so
+# the images the about page links to load; absolute URLs, anchors and mailto
+# stay as they are.
 _REL_URL = re.compile(r'(\s(?:src|href)=")(?![a-z][a-z0-9+.-]*:|/|#)([^"]+)"')
+
+
+def _about_url(page: Path, url: str) -> str:
+    """`url`, relative to `page`, as an /about/files/ route. It is resolved
+    against the page's folder here, not left to the browser: `../shared.svg`
+    would otherwise become `/about/files/../shared.svg`, which the browser
+    turns into `/about/shared.svg`. A URL leading out of docs/ is left as is."""
+    target = re.split(r"[?#]", url, maxsplit=1)[0]
+    if not target:
+        return url
+    root = DOCS_DIR.resolve()
+    path = (page.parent / unquote(target)).resolve()
+    if root not in path.parents:
+        return url
+    return f"/about/files/{quote(path.relative_to(root).as_posix())}{url[len(target):]}"
 
 
 @app.route("/about")
@@ -3125,18 +3147,20 @@ def about_view():
     if path is None:
         abort(404)
     html = md.markdown(path.read_text(encoding="utf-8"), extensions=["extra", "sane_lists"])
-    html = _REL_URL.sub(lambda m: f'{m.group(1)}/about/files/{m.group(2)}"', html)
+    html = _REL_URL.sub(lambda m: f'{m.group(1)}{_about_url(path, m.group(2))}"', html)
     title = wiki_config()["about_label"]
     return render_template("about.html", html=html, title=title)
 
 
 @app.route("/about/files/<path:name>")
 def about_file(name):
-    """Files beside the about page (images, SVGs) — that folder only."""
-    path = _about_path()
+    """Files the about page links to (images, SVGs) — inside docs/ only."""
+    if _about_path() is None:
+        abort(404)
+    path = docs_file(name)
     if path is None:
         abort(404)
-    return send_from_directory(path.parent, name)
+    return send_file(path)
 
 
 if __name__ == "__main__":

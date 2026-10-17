@@ -14,9 +14,10 @@ Unreleased changes sit at the top until the next Starter Kit release.
 ### Added
 - Dashboard: an optional `/about` page. `about:` in `_system/wiki.yaml` names a
   markdown page under `docs/` (e.g. a brand guide); the hero mark and a text
-  link under the tagline lead there, and the images beside the page are served
-  with it. `about_label:` sets the link text. `docs/` is mounted read-only;
-  paths outside it are refused. Harvested from isaqb-atrium.
+  link under the tagline lead there, and the files it links to under `docs/`
+  (`../` included) are served with it. `about_label:` sets the link text.
+  `docs/` is mounted read-only; paths leading out of it, by `..` or by symlink,
+  are refused. Harvested from isaqb-atrium.
 - `new-project.sh harvest` / `make harvest TARGET=<dir>`: the way back from a
   spawned project. Diffs the product paths into a git-applicable patch here,
   lists the project's new `wiki/` folders and its own ADRs with the next free

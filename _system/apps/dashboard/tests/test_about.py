@@ -1,5 +1,6 @@
 """The /about page: `about:` in wiki.yaml names a page under docs/; the hero
-mark and a text link lead there, files beside it are served. No pytest.
+mark and a text link lead there, the files it links to under docs/ are served.
+No pytest.
 
 Run from the dashboard dir:
     .venv/bin/python tests/test_about.py
@@ -14,9 +15,13 @@ _tmp = Path(tempfile.mkdtemp())
 _docs = _tmp / "docs"
 (_docs / "brand" / "svg").mkdir(parents=True)
 (_docs / "brand" / "README.md").write_text(
-    "# Brand\n\n![mark](svg/mark.svg)\n\n[site](https://example.org) [top](#brand)\n", encoding="utf-8")
+    "# Brand\n\n![mark](svg/mark.svg) ![shared](../shared.svg) ![out](../../secret.md)\n\n"
+    "[site](https://example.org) [top](#brand)\n", encoding="utf-8")
 (_docs / "brand" / "svg" / "mark.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg"/>', encoding="utf-8")
+(_docs / "shared.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg"/>', encoding="utf-8")
 (_tmp / "secret.md").write_text("# outside docs\n", encoding="utf-8")
+# a symlink inside docs/ that points out of it
+(_docs / "brand" / "leak.md").symlink_to(_tmp / "secret.md")
 _cfg = _tmp / "wiki.yaml"
 os.environ["WIKI_DIR"] = str(_tmp / "wiki")
 os.environ["ADR_DIR"] = str(_tmp / "adr")
@@ -52,9 +57,19 @@ def test_about_renders_page_with_rewritten_relative_urls():
     r = client.get("/about")
     body = r.get_data(as_text=True)
     assert r.status_code == 200 and "<h1" in body and "Brand" in body
-    assert 'src="/about/files/svg/mark.svg"' in body
+    assert 'src="/about/files/brand/svg/mark.svg"' in body
     assert 'href="https://example.org"' in body and 'href="#brand"' in body
-    assert client.get("/about/files/svg/mark.svg").status_code == 200
+    assert client.get("/about/files/brand/svg/mark.svg").status_code == 200
+
+
+def test_parent_relative_urls_are_resolved_against_the_page():
+    """`../shared.svg` left to the browser would become /about/shared.svg (404);
+    it is resolved here instead. A URL leading out of docs/ is not rewritten."""
+    configure("about: docs/brand/README.md\n")
+    body = client.get("/about").get_data(as_text=True)
+    assert 'src="/about/files/shared.svg"' in body, body
+    assert client.get("/about/files/shared.svg").status_code == 200
+    assert 'src="../../secret.md"' in body, body
 
 
 def test_label_override():
@@ -69,11 +84,23 @@ def test_paths_outside_docs_are_refused():
         assert 'href="/about"' not in client.get("/").get_data(as_text=True), bad
     configure("about: docs/brand/README.md\n")
     assert client.get("/about/files/../../secret.md").status_code == 404
+    assert client.get("/about/files/../secret.md").status_code == 404
+
+
+def test_symlinks_out_of_docs_are_refused():
+    """send_from_directory stops `..` but follows symlinks; the resolved path
+    must still lie inside docs/."""
+    configure("about: docs/brand/README.md\n")
+    assert client.get("/about/files/brand/leak.md").status_code == 404
+    configure("about: docs/brand/leak.md\n")
+    assert client.get("/about").status_code == 404
 
 
 if __name__ == "__main__":
     test_no_about_key_means_no_link_and_404()
     test_about_renders_page_with_rewritten_relative_urls()
+    test_parent_relative_urls_are_resolved_against_the_page()
     test_label_override()
     test_paths_outside_docs_are_refused()
+    test_symlinks_out_of_docs_are_refused()
     print("ok")
