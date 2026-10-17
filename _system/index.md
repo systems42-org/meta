@@ -23,6 +23,8 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [GLO-017](../wiki/glossary/GLO-017-report-brief.md) — Report brief: an information need described by purpose, audience and content. draft.
 - [GLO-019](../wiki/glossary/GLO-019-metric-definition.md) — Metric definition: what one figure means and how it is computed; calculation rule and worked example mandatory. draft.
 
+- [GLO-020](../wiki/glossary/GLO-020-clarify.md) — Clarify: the human-driven third loop; pick an Issue, discuss with the AI, update the spec or its rules. draft.
+
 ## Goals
 
 - [GOAL-001](../wiki/goals/GOAL-001-systems42-vision.md) — Systems42 Vision (stereotype: vision). Faster product delivery with AI via spec-driven development, for IT management + analysts/REs/architects.
@@ -57,6 +59,7 @@ every capture (`_system/workflows/capture.md`, step 7).
 
 - [ACT-001](../wiki/activity-models/ACT-001-capture.md) — Capture raw input into the spec: normalise → file & cross-link, or → questions/Issues. draft.
 - [ACT-002](../wiki/activity-models/ACT-002-inspect.md) — Inspect the spec against its guardrails: automatic or on request → check → findings become Issues. draft.
+- [ACT-003](../wiki/activity-models/ACT-003-clarify.md) — Clarify open Issues and update the spec: dashboard → human picks and discusses an Issue → AI updates the spec. draft.
 
 ## Use cases
 
@@ -89,6 +92,7 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [FR-025](../wiki/functional-requirements/FR-025-write-requirements-as-ears-sentences.md) — Write requirements as EARS sentences (story, Should; parent FR-023).
 - [FR-026](../wiki/functional-requirements/FR-026-write-requirements-in-prose-with-acceptance-criteria.md) — Write requirements in prose with acceptance criteria (story, Could; parent FR-023).
 - [FR-027](../wiki/functional-requirements/FR-027-specify-an-information-need-as-report-brief-and-metric-definitions.md) — Specify an information need as report brief and metric definitions (story, Could; parent FR-023).
+- [FR-028](../wiki/functional-requirements/FR-028-clarify-open-issues-with-the-ai.md) — Clarify open Issues with the AI (feature, Should).
 
 ## Quality requirements
 
@@ -112,7 +116,7 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [ISS-005](../wiki/issues/ISS-005-req42-assets-and-teams-excluded-without-rationale.md) — Why are req42 sections 09 Assets and 10 Teams out of scope? open, major, gap.
 - [ISS-006](../wiki/issues/ISS-006-separate-product-from-project-content.md) — How are product files separated from project content? resolved 2026-10-10 by ADR-0031 (export script over an allow-list), major, risk.
 - [ISS-007](../wiki/issues/ISS-007-pass-thresholds-for-model-and-harness-independence.md) — How many models and harnesses must pass QR-001/QR-002? open, minor, question.
-- [ISS-008](../wiki/issues/ISS-008-clarify-loop-is-referenced-but-undefined.md) — The Clarify loop is referenced by Capture and Inspect but nowhere defined. open, major, gap.
+- [ISS-008](../wiki/issues/ISS-008-clarify-loop-is-referenced-but-undefined.md) — The Clarify loop is referenced by Capture and Inspect but nowhere defined. resolved 2026-10-16 (option 3; GLO-020, ACT-003, FR-028), major, gap.
 - [ISS-009](../wiki/issues/ISS-009-inspect-vocabulary-collides-with-constraint-type.md) — Inspect's "rules/guardrails/constraints" collides with the Constraint content type. open, minor, ambiguity.
 - [ISS-017](../wiki/issues/ISS-017-id-allocation-across-parallel-branches.md) — How are IDs allocated when pages are created on parallel branches? open, major, gap; "no IDs for requirements" recorded as an idea (2026-10-12 meeting); option 7 block-scoped IDs (FR-020); second collision 2026-10-13 recorded.
 - [ISS-018](../wiki/issues/ISS-018-several-adrs-are-requirements-in-disguise.md) — Several ADRs are requirements or conventions in disguise, and the ADR rule is too soft. in-progress (closes with FR-009), major, gap.
@@ -130,6 +134,7 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [SRC-007](../raw/sources/SRC-007-team-meeting-2026-10-12.md) — Team meeting decisions, 2026-10-12. Origin: `raw/ingested/entscheidungen-meeting-12-10-2026.md`.
 - [SRC-008](../raw/sources/SRC-008-backlog-structuring-requirements.md) — Backlog structuring requirements. Origin: `raw/ingested/backlog-requirements.md`.
 - [SRC-009](../raw/sources/SRC-009-additional-requirement-types.md) — Additional requirement types. Origin: `raw/ingested/requirement-types.md`.
+- [SRC-010](../raw/sources/SRC-010-clarify-loop-definition.md) — Clarify, the third loop. Origin: `raw/ingested/Clarify - the third loop.md`.
 
 ## Architecture Decisions (ADR)
 

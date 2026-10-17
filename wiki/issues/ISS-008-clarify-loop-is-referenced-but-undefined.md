@@ -2,16 +2,16 @@
 id: ISS-008
 type: issue
 title: The Clarify loop is referenced by Capture and Inspect but nowhere defined
-status: open
+status: resolved
 created: 2026-10-06
-updated: 2026-10-06
-sources: ["[[raw/sources/SRC-005-capture-loop-definition]]", "[[raw/sources/SRC-006-inspect-loop-definition]]"]
-related: ["[[GLO-003-capture]]", "[[ACT-001-capture]]", "[[GLO-004-inspect]]", "[[ACT-002-inspect]]"]
+updated: 2026-10-16
+sources: ["[[raw/sources/SRC-005-capture-loop-definition]]", "[[raw/sources/SRC-006-inspect-loop-definition]]", "[[SRC-010-clarify-loop-definition]]"]
+related: ["[[GLO-003-capture]]", "[[ACT-001-capture]]", "[[GLO-004-inspect]]", "[[ACT-002-inspect]]", "[[GLO-020-clarify]]", "[[ACT-003-clarify]]", "[[FR-028-clarify-open-issues-with-the-ai]]"]
 tags: [issue]
 severity: major
 kind: gap
 raised-by: agent
-resolved: null
+resolved: 2026-10-16
 ---
 
 # The Clarify loop is referenced by Capture and Inspect but nowhere defined
@@ -27,4 +27,4 @@ resolved: null
 2. Clarify is not a loop but the Issue backlog itself; "cf. clarify" just points at where questions land. Implies no new workflow, only a glossary term.
 3. Clarify is both: the backlog *and* the human-driven loop that drains it.
 
-**Resolution.** <open>
+**Resolution.** Option 3, decided 2026-10-16 while capturing [[SRC-010-clarify-loop-definition]]: Clarify is the human-driven third loop ([[GLO-020-clarify]], [[ACT-003-clarify]], product feature [[FR-028-clarify-open-issues-with-the-ai]]); the Issue list is its input. Parked: a wiki-side `_system/workflows/clarify.md` (the grilling round of Capture step 6 is the nearest instance) needs a PR.

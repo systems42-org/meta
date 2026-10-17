@@ -155,3 +155,11 @@ greppable: `grep '^## \[' _system/log.md | tail -5`.
 - Updated: FR-003 (sibling FR-023), FR-004 (AC: the choice is a whole schema), FR-019 (AC for Reporting on the data schema; its open point on a reporting approach answered), GLO-011 (axis = hierarchy half of a schema), ISS-019 (SRC-009 evidence, stays open), ISS-003 (option 5: ISO/IEC/IEEE 29148).
 - Issues raised: ISS-020 (metric definition vs glossary term; the human chose to leave it open).
 - Parked schema follow-up, noted on FR-023: per-schema templates, rationale field, EARS and Cockburn use-case anchors, `CLAUDE.md` type table, by PR when built (with FR-003's ADR-0012 supersession).
+
+## [2026-10-16] capture | Clarify — the third loop
+- Source: SRC-010 (`raw/Clarify - the third loop.md` → `raw/ingested/`). Grilled with `grill-requirements` (2 questions, one at a time) before writing; no separate closing round, as nothing was left unanswered.
+- Decisions (human): Clarify is the third loop, the Issue list its input (ISS-008 option 3); a feature FR is added (priority Should is the agent's default, not confirmed).
+- Created: GLO-020, ACT-003, FR-028.
+- Updated: GLO-003, GLO-004, ACT-001, ACT-002 (Clarify links replace "not yet captured" notes), ISS-008 (resolved).
+- Issues raised: none.
+- Parked: wiki-side `_system/workflows/clarify.md` and any `CLAUDE.md` mention of the third loop, by PR; ADR-0029/0030 still describe Clarify as an open Issue (historical).

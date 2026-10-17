@@ -4,9 +4,9 @@ type: activity-model
 title: Inspect the spec against its guardrails
 status: draft
 created: 2026-10-06
-updated: 2026-10-06
+updated: 2026-10-16
 sources: ["[[raw/sources/SRC-006-inspect-loop-definition]]"]
-related: ["[[GLO-004-inspect]]", "[[ACT-001-capture]]", "[[ISS-009-inspect-vocabulary-collides-with-constraint-type]]", "[[ISS-008-clarify-loop-is-referenced-but-undefined]]"]
+related: ["[[GLO-004-inspect]]", "[[ACT-001-capture]]", "[[ISS-009-inspect-vocabulary-collides-with-constraint-type]]", "[[GLO-020-clarify]]", "[[ACT-003-clarify]]", "[[ISS-008-clarify-loop-is-referenced-but-undefined]]"]
 tags: [activity-model]
 actors: []           # "Human" and "AI" — no [[STK-...]] pages exist yet; same open question as ACT-001
 trigger: Automatic (after a capture, or at fixed intervals) or an explicit human request
@@ -21,7 +21,7 @@ trigger: Automatic (after a capture, or at fixed intervals) or an explicit human
 
 **Flow.**
 1. AI — checks the content of the spec against the predefined rules / guardrails (see [[ISS-009-inspect-vocabulary-collides-with-constraint-type]] for what "constraints" means here).
-2. AI — adds every finding to the list of Issues, to be clarified by a human (→ Clarify).
+2. AI — adds every finding to the list of Issues, to be clarified by a human (→ [[ACT-003-clarify|Clarify]]).
 
 **Outcome.** The spec is unchanged; the list of Issues holds one entry per finding, each waiting for a human decision.
 
