@@ -2,12 +2,12 @@
 # file's directory (`dashboard`), which collides with any other vault that
 # keeps its dashboard at the same path — bringing this one up would then
 # recreate (and thereby destroy) the other vault's container.
-name: tsu-demo
+name: systems42
 
 services:
   dashboard:
     build: .
-    container_name: tsu-demo-dashboard
+    container_name: systems42-dashboard
     environment:
       # timezone for the "last refreshed" footer
       TZ: "${TZ:-UTC}"
