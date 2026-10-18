@@ -4,9 +4,9 @@ type: stakeholder
 title: Workshop facilitator
 status: draft
 created: 2026-10-13
-updated: 2026-10-13
+updated: 2026-10-18
 sources: ["[[SRC-007-team-meeting-2026-10-12]]"]
-related: ["[[DR-033-dashboard-three-areas-two-levels-hide-list]]", "[[STK-001-business-analysts]]", "[[STK-002-requirements-engineers]]", "[[FR-010-requirements-dashboard]]"]
+related: ["[[DR-033-dashboard-three-areas-two-levels-hide-list]]", "[[STK-001-business-analysts]]", "[[STK-002-requirements-engineers]]", "[[FR-010-requirements-dashboard]]", "[[QR-004-current-browser-support]]"]
 tags: [stakeholder]
 aliases: ["facilitator"]
 role: Runs a requirements workshop with the Systems42 dashboard

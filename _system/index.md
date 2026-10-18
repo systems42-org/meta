@@ -99,6 +99,7 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [QR-001](../wiki/quality-requirements/QR-001-model-independence.md) — Model independence (portability; frontier + local LLMs). testable: false.
 - [QR-002](../wiki/quality-requirements/QR-002-harness-independence.md) — Harness independence (compatibility; Claude Code, Copilot, Codex, AGY, OpenCode). testable: false.
 - [QR-003](../wiki/quality-requirements/QR-003-sub-index-navigability.md) — Sub-index navigability (maintainability; ≤ 2 reads from root, ≤ ~100 entries per sub-index). testable: true.
+- [QR-004](../wiki/quality-requirements/QR-004-current-browser-support.md) — Current browser support (portability, Must; latest two majors of Firefox, Chrome, Edge, Safari desktop + iOS Safari, Android Chrome; dashboard stays up while a page is open, stops ≤ 30 s after the last closes). testable: true.
 
 ## Constraints
 
@@ -168,3 +169,4 @@ Former ADRs keep their number (ADR-NNNN → DR-NNN, see DR-034); gaps are record
 - [SRC-008](../raw/sources/SRC-008-backlog-structuring-requirements.md) — Backlog structuring requirements. Origin: `raw/ingested/backlog-requirements.md`.
 - [SRC-009](../raw/sources/SRC-009-additional-requirement-types.md) — Additional requirement types. Origin: `raw/ingested/requirement-types.md`.
 - [SRC-010](../raw/sources/SRC-010-clarify-loop-definition.md) — Clarify, the third loop. Origin: `raw/ingested/Clarify - the third loop.md`.
+- [SRC-011](../raw/sources/SRC-011-dashboard-firefox-shutdown.md) — Dashboard shut down in Firefox although the page was open. Origin: `raw/ingested/dashboard-firefox-shutdown.md`.

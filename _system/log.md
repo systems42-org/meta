@@ -179,3 +179,11 @@ greppable: `grep '^## \[' _system/log.md | tail -5`.
 - Re-filed instead of migrated: ADR-0005 → CON-005; ADR-0010, 0017, 0029, 0030 → `CHANGELOG.md`; ADR-0015 → `story-mapping` anchor; ADR-0020 dropped (predecessor project). ADR-0026 was first classed as foreign too, but the dashboard implements its schema (`tier:`, short labels, flow table), so it stays as DR-026.
 - Updated: `CLAUDE.md` (type table, Decisions convention, field rule, commit policy, index rule), templates, anchors, workflows, skills, `docs/GETTING-STARTED.md`, READMEs, `new-project.sh` + test, dashboard (C7 Decisions at `/decisions`, A6 removed, `/adrs` redirects), CHANGELOG, index (Decisions section), GLO-005, FR-001, FR-009, STK-002, ISS-005, ISS-018 (resolved); ADR links across `wiki/` rewritten to DR links.
 - Open for an inspect run (human): requirement fragments inside DR-025/DR-032 and similar; the sections diagram SVG on `/help` still draws A6.
+
+## [2026-10-18] capture | Dashboard shut down in Firefox although the page was open
+- Source: SRC-011 (`raw/dashboard-firefox-shutdown.md` → `raw/ingested/`). Grilled with `grill-requirements` (5 questions, one at a time) before writing; no separate closing round, as nothing was left unanswered.
+- Decisions (human): desktop and mobile browsers (Firefox, Chrome, Edge, Safari; iOS Safari, Android Chrome); "current" = latest two stable major versions; measure = pages usable, dashboard stays up while a page is open (incl. Back/Forward, reload, 5 min background), stops ≤ 30 s after the last page closes; verified by a manual check before each release for now; priority Must for all.
+- Created: QR-004.
+- Updated: FR-010, STK-009 (related links).
+- Issues raised: none.
+- Agent's choice, not confirmed: ISO 25010 attribute portability (adaptability). The bug fix itself is on branch `dashboard-bfcache-heartbeat` (code, not wiki).

@@ -4,9 +4,9 @@ type: functional-requirement
 title: Requirements dashboard
 status: draft
 created: 2026-10-13
-updated: 2026-10-13
+updated: 2026-10-18
 sources: ["[[SRC-007-team-meeting-2026-10-12]]"]
-related: ["[[GLO-002-starter-kit]]", "[[DR-033-dashboard-three-areas-two-levels-hide-list]]", "[[STK-001-business-analysts]]", "[[STK-007-subject-matter-experts]]", "[[STK-009-workshop-facilitator]]"]
+related: ["[[GLO-002-starter-kit]]", "[[DR-033-dashboard-three-areas-two-levels-hide-list]]", "[[STK-001-business-analysts]]", "[[STK-007-subject-matter-experts]]", "[[STK-009-workshop-facilitator]]", "[[QR-004-current-browser-support]]"]
 tags: [functional-requirement]
 stereotype: feature
 parent: []
