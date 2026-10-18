@@ -14,7 +14,6 @@ from pathlib import Path
 
 _FIXTURE = Path(__file__).resolve().parent / "fixtures" / "wiki"
 os.environ["WIKI_DIR"] = str(_FIXTURE)
-os.environ["ADR_DIR"] = str(_FIXTURE.parent / "adr")
 os.environ["DASHBOARD_CONFIG"] = str(_FIXTURE.parent / "dashboard-absent.yaml")
 os.environ["DASH_STARTUP_GRACE"] = "3600"
 os.environ["DASH_HEARTBEAT_GRACE"] = "3600"
@@ -79,7 +78,7 @@ def test_goal_epic_diagram_string():
     assert "FR-001" in dia and "/functional-requirements/" in dia
     # enabler epics (goal: []) stay reachable under the Platform node, whose
     # label must be English — it was the last German string in the dashboard,
-    # rendered as a labelled mermaid box on /req42/backlog (ADR-0005).
+    # rendered as a labelled mermaid box on /req42/backlog (CON-005).
     assert "ENABLER" in dia and "FR-006" in dia
     assert 'ENABLER["Platform / Enabler"]' in dia, dia
     # two levels only — no story IDs leak into the overview map

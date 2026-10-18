@@ -25,7 +25,7 @@
   {# One persistent topbar on every page: brand (omitted on the home page,
      where the hero already carries mark and name — showing both stacked was
      a duplicate), a short nav, search, and this tab's own nickname. The nav
-     holds the five sections a workshop keeps returning to (ADR-0032); the
+     holds the five sections a workshop keeps returning to (DR-032); the
      rest of req42's reading order is one click away on the home tiles. Breadcrumbs moved into <main>
      (same capture-the-block pattern, one level down) so the nav keeps the top
      row to itself; index.html defines no crumbs block, so the row is absent
@@ -89,7 +89,7 @@
     </div>
     <div class="foot-sub">
       Data last refreshed: {{ refreshed_at }} · wiki read-only · Karpathy LLM-wiki ·
-      {% for href, label in footer_areas %}<a href="{{ href }}">{{ label }}</a> · {% endfor %}<a href="/glossary">Glossary</a> · <a href="/adrs">ADRs</a> · <a href="/help">Help</a> ·
+      {% for href, label in footer_areas %}<a href="{{ href }}">{{ label }}</a> · {% endfor %}<a href="/glossary">Glossary</a> · <a href="/decisions">Decisions</a> · <a href="/help">Help</a> ·
       <span class="stack-badge" title="Built with Python + Flask">
         <svg class="stack-icon" viewBox="0 0 24 24" width="13" height="13" fill="none"
              stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
@@ -112,7 +112,7 @@
   // "disconnect all" to know when everyone is gone, and for the server to
   // tell each tab its own fun nickname and whether it's currently "Yoda"
   // (the facilitator — whoever connected first and is still here; see
-  // `_facilitator_client_id` in app.py). See app.py / ADR-0022.
+  // `_facilitator_client_id` in app.py). See app.py / DR-022.
   (function () {
     var HEARTBEAT_MS = 20000;   // < heartbeat grace period (90s); even a throttled
                                 // background tab (~1 ping/min) stays alive

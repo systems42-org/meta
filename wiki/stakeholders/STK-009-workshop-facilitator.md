@@ -6,7 +6,7 @@ status: draft
 created: 2026-10-13
 updated: 2026-10-13
 sources: ["[[SRC-007-team-meeting-2026-10-12]]"]
-related: ["[[0033-dashboard-three-areas-two-levels-hide-list]]", "[[STK-001-business-analysts]]", "[[STK-002-requirements-engineers]]", "[[FR-010-requirements-dashboard]]"]
+related: ["[[DR-033-dashboard-three-areas-two-levels-hide-list]]", "[[STK-001-business-analysts]]", "[[STK-002-requirements-engineers]]", "[[FR-010-requirements-dashboard]]"]
 tags: [stakeholder]
 aliases: ["facilitator"]
 role: Runs a requirements workshop with the Systems42 dashboard
@@ -27,7 +27,7 @@ often the same person as a [[STK-001-business-analysts|business analyst]], a
 (human, 2026-10-13, during the capture of
 [[SRC-007-team-meeting-2026-10-12|SRC-007]]). The dashboard already
 distinguishes this role: only the facilitator may open the Configure dialog
-([[0033-dashboard-three-areas-two-levels-hide-list|ADR-0033]]).
+([[DR-033-dashboard-three-areas-two-levels-hide-list|DR-033]]).
 
 **Goals.**
 - Show the group only what the workshop needs, so discussion stays on topic.

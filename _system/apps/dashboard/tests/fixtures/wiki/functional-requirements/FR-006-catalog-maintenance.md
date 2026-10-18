@@ -22,7 +22,7 @@ goal: []
 ## Epic: Short description
 
 Platform-level upkeep of the book catalog (data quality, deduplication), with
-no direct member-facing goal — an explicit Enabler (ADR-0018).
+no direct member-facing goal — an explicit Enabler (DR-018).
 
 **PROBLEM / GOAL**
 

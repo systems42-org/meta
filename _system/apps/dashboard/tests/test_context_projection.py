@@ -6,7 +6,7 @@ design ("Museums and private owners who lend artwork"). With the fourteen
 interfaces of CTX-001 that produced 28 labelled arrows carrying whole clauses
 around a single box — the diagram rendered, and nobody could read it.
 
-The rules that replaced it (ADR-0026):
+The rules that replaced it (DR-026):
   * a neighbour with flows in BOTH directions draws ONE `<-->` line, not two;
   * the line carries ONE short label, deduplicated, in the order the flows are
     written — the per-direction detail moves to build_context_flows();
@@ -36,10 +36,8 @@ _tmp = Path(tempfile.mkdtemp())
 _wiki = _tmp / "wiki"
 for _f in WIKI_FOLDERS:
     (_wiki / _f).mkdir(parents=True)
-(_tmp / "adr").mkdir()
 (_tmp / "wiki.yaml").write_text("system_name: System X\n", encoding="utf-8")
 os.environ["WIKI_DIR"] = str(_wiki)
-os.environ["ADR_DIR"] = str(_tmp / "adr")
 os.environ["WIKI_CONFIG"] = str(_tmp / "wiki.yaml")
 os.environ["DASHBOARD_CONFIG"] = str(_tmp / "dashboard.yaml")
 os.environ["DASH_STARTUP_GRACE"] = "3600"

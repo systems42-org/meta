@@ -11,7 +11,7 @@ import tempfile
 from pathlib import Path
 
 _tmp = Path(tempfile.mkdtemp())
-(_tmp / "wiki").mkdir(); (_tmp / "adr").mkdir(); (_tmp / "sources").mkdir()
+(_tmp / "wiki").mkdir(); (_tmp / "sources").mkdir()
 _docs = _tmp / "docs"
 (_docs / "brand" / "svg").mkdir(parents=True)
 (_docs / "brand" / "README.md").write_text(
@@ -24,7 +24,6 @@ _docs = _tmp / "docs"
 (_docs / "brand" / "leak.md").symlink_to(_tmp / "secret.md")
 _cfg = _tmp / "wiki.yaml"
 os.environ["WIKI_DIR"] = str(_tmp / "wiki")
-os.environ["ADR_DIR"] = str(_tmp / "adr")
 os.environ["RAW_SOURCES_DIR"] = str(_tmp / "sources")
 os.environ["DOCS_DIR"] = str(_docs)
 os.environ["WIKI_CONFIG"] = str(_cfg)

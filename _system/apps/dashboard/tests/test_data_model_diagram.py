@@ -1,11 +1,11 @@
 """The data-model class diagram — a projection, like every other diagram here.
 
-Two carriers feed it, and the split is the decision worth guarding (ADR-0027):
+Two carriers feed it, and the split is the decision worth guarding (DR-027):
 
   * a `DM-` page is the carrier of record. It holds identity, attributes and a
     `relationships:` list in frontmatter, which is where the edges come from —
     body prose is for humans, frontmatter is for the projection, exactly as
-    `flows:` works for the context diagram (ADR-0026).
+    `flows:` works for the context diagram (DR-026).
   * a glossary term marked `stereotype: entity` (or `value-object`) appears as a
     STUB class: named, empty, annotated `<<term>>`. It costs one line during a
     workshop and makes an unmodelled entity visible as work outstanding instead
@@ -32,10 +32,8 @@ _tmp = Path(tempfile.mkdtemp())
 _wiki = _tmp / "wiki"
 for _f in WIKI_FOLDERS:
     (_wiki / _f).mkdir(parents=True)
-(_tmp / "adr").mkdir()
 (_tmp / "wiki.yaml").write_text("system_name: System X\n", encoding="utf-8")
 os.environ["WIKI_DIR"] = str(_wiki)
-os.environ["ADR_DIR"] = str(_tmp / "adr")
 os.environ["WIKI_CONFIG"] = str(_tmp / "wiki.yaml")
 os.environ["DASHBOARD_CONFIG"] = str(_tmp / "dashboard.yaml")
 os.environ["DASH_STARTUP_GRACE"] = "3600"
@@ -91,7 +89,7 @@ _dm("002", "Lot", "Catalog", attributes=["id", "lot-number"])
 _dm("004", "Asset", "Catalog", attributes=["id"])
 # a second bounded context, so the filter has something to exclude
 _dm("003", "Payment", "Billing", attributes=["amount"])
-# a sum-type variant: `parent:` alone must draw the inheritance (ADR-0019)
+# a sum-type variant: `parent:` alone must draw the inheritance (DR-019)
 _dm("005", "Sold Artwork", "Catalog", stereotype="entity",
     parent=['"[[DM-001-artwork]]"'])
 

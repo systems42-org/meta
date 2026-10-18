@@ -1,7 +1,7 @@
 # Workflow: Relationship inspection  (the graph / link linter)
 
 Keep the **edge graph** complete and reciprocal, so the wiki navigates both ways and
-every projection (context diagram, coverage matrices, story map — ADR-0018) rests on
+every projection (context diagram, coverage matrices, story map) rests on
 real edges. This is the structural counterpart to `inspect.md`, which checks page
 *content*; this one checks whether the right *edges between* pages exist. Run it
 periodically, after a batch capture, or on request.
@@ -19,13 +19,13 @@ judgment call (same stance as `inspect.md`).
 2. **Asymmetric `related:` (high — auto-fix).** A lists B in `related:` but B omits A.
    Repair reciprocity — but **only** for the symmetric relation `related:`. Never touch
    the *directional* fields (`parent:`, `sources:`, `goal:`): their reverse side is a
-   projection (Children, the source's `ingested-pages:`, Goal-coverage — ADR-0018), not a
+   projection (Children, the source's `ingested-pages:`, Goal-coverage), not a
    back-link.
 3. **Entity ⇄ import-format / boundary-owner (medium — candidate).** A data entity marked
    *configuration* (loaded from a file — body says "loaded via CSV/file", or a
    `raw/drafts/*-format-proposal.md` shares its slug) should link the boundary node that
    owns its format: `FR-006` for config bootstrap, the relevant `EIF-` for an external
-   feed (ADR-0021) — and that node should list the entities it governs. Suggest; let the
+   feed — and that node should list the entities it governs. Suggest; let the
    human confirm. Also flag a **raw-path string** (e.g. `` `raw/drafts/…-format-vorschlag.md` ``)
    used where a wikilink to a boundary owner belongs.
 4. **Unlinked mentions (low–medium — candidate).** Prose names a *defined* glossary term

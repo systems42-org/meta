@@ -6,7 +6,7 @@ status: draft
 created: 2026-10-13
 updated: 2026-10-13
 sources: ["[[SRC-007-team-meeting-2026-10-12]]"]
-related: ["[[0033-dashboard-three-areas-two-levels-hide-list]]", "[[STK-009-workshop-facilitator]]"]
+related: ["[[DR-033-dashboard-three-areas-two-levels-hide-list]]", "[[STK-009-workshop-facilitator]]"]
 tags: [functional-requirement, implemented]
 stereotype: story
 parent: ["[[FR-010-requirements-dashboard]]"]
@@ -37,7 +37,7 @@ use**.
 - **Parent:** [[FR-010-requirements-dashboard|FR-010]].
 
 > [!done] Implemented
-> By [[0033-dashboard-three-areas-two-levels-hide-list|ADR-0033]]: a hide list
+> By [[DR-033-dashboard-three-areas-two-levels-hide-list|DR-033]]: a hide list
 > in `_system/dashboard.yaml`, written from the facilitator-only Configure
 > dialog. Recorded so the backlog reflects it.
 

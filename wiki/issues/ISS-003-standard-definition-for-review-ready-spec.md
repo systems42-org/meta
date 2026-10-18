@@ -26,7 +26,7 @@ rather than invented. Which standard is not decided.
 defined); future glossary terms for *consistency* and *traceability*.
 
 **Context / evidence.** Candidates named by the human: BABOK, IREB (CPRE), and
-[[req42]]/arc42 — the latter is already the wiki's umbrella anchor (ADR-0007).
+[[req42]]/arc42 — the latter is already the wiki's umbrella anchor ([[DR-007-req42-as-umbrella-anchor|DR-007]]).
 
 **Options.**
 1. req42/arc42 — consistent with the umbrella anchor; may be less formal on quality criteria.

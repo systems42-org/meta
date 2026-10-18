@@ -2,16 +2,16 @@
 id: ISS-018
 type: issue
 title: Several ADRs are requirements or conventions in disguise, and the ADR rule is too soft
-status: in-progress
+status: resolved
 created: 2026-10-09
-updated: 2026-10-13
+updated: 2026-10-17
 sources: ["[[SRC-007-team-meeting-2026-10-12]]"]
-related: ["[[0001-record-architecture-decisions]]", "[[0005-ubiquitous-language-english]]", "[[0010-stakeholder-aliases-field]]", "[[0015-backlog-naming-convention]]", "[[0017-functional-requirement-lane-field]]", "[[0029-rename-ingest-loop-to-capture]]", "[[0030-rename-audit-loop-to-inspect]]", "[[CON-001-human-decides-agent-proposes]]", "[[FR-009-decision-records]]", "[[GLO-005-decision-record]]", "[[0004-semantic-anchors]]"]
+related: ["[[DR-001-record-architecture-decisions]]", "[[CON-005-ubiquitous-language-is-english]]", "[[DR-034-decisions-as-madr-records-in-the-wiki]]", "[[CON-001-human-decides-agent-proposes]]", "[[FR-009-decision-records]]", "[[GLO-005-decision-record]]", "[[DR-004-semantic-anchors]]"]
 tags: [issue]
 severity: major
 kind: gap
 raised-by: agent
-resolved: null
+resolved: 2026-10-17
 ---
 
 # Several ADRs are requirements or conventions in disguise, and the ADR rule is too soft
@@ -28,7 +28,7 @@ question is twofold: what to do with the six records, and how to harden the
 rule that let them in.
 
 **Affects.** The ADR log's credibility as a decision record
-([[0001-record-architecture-decisions|ADR-0001]]); the CLAUDE.md convention
+([[DR-001-record-architecture-decisions|DR-001]]); the CLAUDE.md convention
 "Never invent fields not in the template without recording an ADR", which
 mechanically produces field-addition ADRs; and the wiki's own
 self-modelling, since this vault is the product's reference instance
@@ -41,7 +41,7 @@ both reviews: a record qualifies as an ADR only if it is **cross-cutting**,
 consequences** — Nygard's "hard to change" criterion plus an explicit
 options comparison.
 
-1. **ADR-0005 (ubiquitous language is English)** — a **standing policy
+1. **ADR-0005 (ubiquitous language is English)**, now [[CON-005-ubiquitous-language-is-english|CON-005]] — a **standing policy
    rule** ("every requirement page is written in English"), not a decision
    record. Reversal cost is near zero for this starter vault (the wiki
    pages can be re-issued in another language before real sources arrive);
@@ -92,12 +92,12 @@ options comparison.
 **Context / evidence.**
 
 - The root cause both reviews identified independently: **two gating rules
-  admit non-architectural change.** (a) ADR-0001 mandates a record for
+  admit non-architectural change.** (a) [[DR-001-record-architecture-decisions|DR-001]] mandates a record for
   "every *structural* decision" — but "structural" has stretched to cover
   any template, naming or workflow edit. (b) CLAUDE.md: *"Never invent
   fields not in the template without recording an ADR"* — which
   mechanically converts every template-field addition into an ADR (0010,
-  0017). ADR-0002/0004/0011 add that new types, anchors and method layers
+  0017). [[DR-002-content-type-taxonomy|DR-002]]/0004/0011 add that new types, anchors and method layers
   are "ADR-worthy", pulling further borderline content in.
 - Secondary cause: the repo has **no lighter channel** for changelog-style
   records, so amendments, renames and field additions accumulate in the
@@ -118,7 +118,7 @@ options comparison.
    leave the files as history. Cheap, but the ADR log keeps diluting as the
    pattern continues.
 2. **Harden the rule, redirect the flow (recommended by both reviews)** —
-   amend ADR-0001 to state the three-part test explicitly (cross-cutting,
+   amend [[DR-001-record-architecture-decisions|DR-001]] to state the three-part test explicitly (cross-cutting,
    hard to reverse, alternatives weighed), and replace CLAUDE.md's
    "never invent fields without an ADR" with a lighter requirement:
    template-field and naming changes are recorded in a schema changelog
@@ -137,7 +137,7 @@ three tests (cross-cutting, expensive to reverse, choice among
 alternatives with consequences); anything else — field additions, naming
 conventions, renames, per-project settings — is recorded in a lightweight
 schema changelog or in the schema layer itself. The six affected ADRs stay
-as historical records but are annotated, and ADR-0001 is amended (or
+as historical records but are annotated, and [[DR-001-record-architecture-decisions|DR-001]] is amended (or
 superseded) with the narrowed definition so future captures file
 correctly.
 
@@ -151,10 +151,28 @@ correctly.
 - The ADR rule is hardened **in the same change that ships FR-009**, not
   before (human, 2026-10-13) — recorded as an acceptance criterion there. The
   wording of the rule (option 2 above) is settled then.
-- Candidate for that review, beyond the six: [[0004-semantic-anchors|ADR-0004]].
+- Candidate for that review, beyond the six: [[DR-004-semantic-anchors|DR-004]].
   The meeting confirmed the semantic anchor library (SMART, PAM, …) and "the
   LLM already knows these terms, they need not be re-explained" as
   requirements; both already exist, so they were not captured as new pages but
   move out of the ADR when it is reviewed.
 
-**Resolution.** <open — closes when FR-009 ships>
+**Resolution (2026-10-17).** Resolved with [[FR-009-decision-records|FR-009]]
+in one change, as decided in a grilling session with the human and recorded in
+[[DR-034-decisions-as-madr-records-in-the-wiki|DR-034]]:
+- Decisions are a wiki content type, `wiki/decisions/`, `DR-NNN`, in the
+  [[MADR]] shape; `_system/adr/` is gone. ADR-NNNN kept its number as DR-NNN
+  (`aliases: [ADR-NNNN]`).
+- The six records this Issue named were re-filed: ADR-0005 →
+  [[CON-005-ubiquitous-language-is-english|CON-005]] (a constraint, not
+  `wiki.yaml`); ADR-0010, 0017, 0029, 0030 → `CHANGELOG.md` entries; ADR-0015
+  → the [[story-mapping]] anchor, where the convention already lived. ADR-0020
+  described a predecessor project and was dropped. ADR-0001 is superseded by
+  DR-034. ADR-0004 stays a decision ([[DR-004-semantic-anchors|DR-004]]).
+- The rule is hardened as option 2 proposed: the three tests, standing rules as
+  requirements, field additions and renames as changelog entries, and "ask when
+  unsure" — in `CLAUDE.md` (**Decisions**) and the [[MADR]] checklist.
+- Left for an inspect run (human, 2026-10-17): requirement fragments inside
+  valid decisions, e.g. [[DR-025-dashboard-req42-home-and-visual-identity|DR-025]]
+  and [[DR-032-dashboard-short-nav-and-command-k-search|DR-032]], which are half
+  UI requirements.

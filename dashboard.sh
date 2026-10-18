@@ -10,7 +10,7 @@
 #   ./dashboard.sh local    run Flask directly (no Docker) at http://localhost:8000
 #
 # The dashboard stops itself a few seconds after you close its browser tab/window
-# (ADR-0022), so it won't linger as an orphan. `down` stays available to remove a
+# (DR-022), so it won't linger as an orphan. `down` stays available to remove a
 # stopped container or stop a still-running one manually. `local` is a fallback
 # for machines where Docker will not start (e.g. a workshop laptop).
 #
@@ -23,7 +23,6 @@ LOCAL_URL="http://localhost:8000"
 
 # Absolute paths to the mounted layers, consumed by compose.yaml.
 export WIKI_DIR="$ROOT/wiki"
-export ADR_DIR="$ROOT/_system/adr"
 export SOURCES_DIR="$ROOT/raw/sources"
 export DOCS_DIR="$ROOT/docs"
 export CONFIG_FILE="$ROOT/_system/wiki.yaml"
@@ -51,7 +50,7 @@ LAN_IP="$(lan_ip 2>/dev/null || true)"
 
 # Open a URL in the default browser (a normal tab is fine — the server stops
 # itself when the tab/window is closed, so nothing needs to close the window
-# programmatically). See ADR-0022. Shared by every mode below.
+# programmatically). See DR-022. Shared by every mode below.
 open_browser_at() {
   local url="$1"
   if command -v open >/dev/null 2>&1; then open "$url"
@@ -114,7 +113,7 @@ case "$cmd" in
       python3 -m venv .venv
       .venv/bin/pip install -q --disable-pip-version-check -r requirements.txt
     fi
-    export WIKI_DIR ADR_DIR SOURCES_DIR DOCS_DIR CONFIG_FILE DASHBOARD_CONFIG
+    export WIKI_DIR SOURCES_DIR DOCS_DIR CONFIG_FILE DASHBOARD_CONFIG
     export WIKI_CONFIG="$CONFIG_FILE"
     export RAW_SOURCES_DIR="$SOURCES_DIR"
     export DASH_PUBLIC_URL="${DASH_PUBLIC_URL:-http://${LAN_IP:-localhost}:8000}"

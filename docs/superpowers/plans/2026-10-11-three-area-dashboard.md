@@ -14,11 +14,11 @@
 
 - All work on a new branch `three-area-dashboard` cut from `new-project-script-and-skill`.
 - Dashboard dir is `_system/apps/dashboard/`; tests run as `.venv/bin/python tests/test_x.py` from that dir (no pytest, no runner). The whole suite: `for t in tests/test_*.py; do .venv/bin/python "$t" || echo "FAILED: $t"; done` — must print no `FAILED:` before any commit.
-- Flat identity (ADR-0025): no `linear-gradient`/`radial-gradient` in `style.css`, no emoji in templates or `app.py`, one radius token, hairline borders. `tests/test_design_tokens.py` enforces this; every new template class needs a CSS rule.
+- Flat identity (DR-025): no `linear-gradient`/`radial-gradient` in `style.css`, no emoji in templates or `app.py`, one radius token, hairline borders. `tests/test_design_tokens.py` enforces this; every new template class needs a CSS rule.
 - Every colour token exists in both `:root` and `:root[data-theme="light"]`.
 - Plurals only via the `noun`/`plural` macros from `_macros.html` (never an inline ternary).
 - The dashboard writes exactly one file: `_system/dashboard.yaml`. `wiki/`, `_system/adr/`, `raw/sources/`, `wiki.yaml` stay read-only.
-- Nav stays `Goals · Stakeholders · Backlog · Quality · Issues` with ⌘K / Ctrl K search (ADR-0032). Brand omitted in the topbar on `/`.
+- Nav stays `Goals · Stakeholders · Backlog · Quality · Issues` with ⌘K / Ctrl K search (DR-032). Brand omitted in the topbar on `/`.
 - Existing section routes keep working unchanged: `/goals /stakeholders /glossary /issues /req42/backlog /req42/models /req42/quality /req42/constraints /req42/scope /adrs`.
 - Footer title: `Live view · {system_name} wiki dashboard`; sub-line says `wiki read-only`.
 - Commit after every task with the attribution line `Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>`.
@@ -186,14 +186,14 @@ Expected: `ModuleNotFoundError: No module named 'catalog'`
 `systems42-sections-en-v2.svg` (R = req42, A = arc42, C = common). One place
 for every label, folder, route and colour the dashboard needs to lay out the
 home page, the area pages, breadcrumbs and the area colour bar — replacing the
-former REQ42_BLOCKS list and the tile list that used to restate it (ADR-0033).
+former REQ42_BLOCKS list and the tile list that used to restate it (DR-033).
 
 Colours mean *place*, never action: "req" blue = requirements (problem
 space), "arc" green = architecture (solution space), "org" red = organisation
 and project. A section drawn with a blend in the diagram lists two colours.
 
 `scope`: "in" = captured in wiki folders · "out" = deliberately not captured
-(no route) · "planned" = arc42, no wiki folders yet (ADR-0033 follow-on).
+(no route) · "planned" = arc42, no wiki folders yet (DR-033 follow-on).
 """
 from __future__ import annotations
 
@@ -218,7 +218,7 @@ SECTIONS: list[dict] = [
     {"id": "R3", "area": "requirements", "title": "Functional Requirements",
      "folders": ["functional-requirements"], "href": "/req42/backlog", "slug": "backlog",
      "scope": "in", "colors": ["req"],
-     "note": "One type, stereotype epic|feature|story; hierarchy via parent: (ADR-0012)."},
+     "note": "One type, stereotype epic|feature|story; hierarchy via parent: (DR-012)."},
     {"id": "R4", "area": "requirements", "title": "Supporting Models",
      "folders": ["use-cases", "activity-models", "data-models"], "href": "/req42/models",
      "slug": "models", "scope": "in", "colors": ["req"], "note": ""},
@@ -344,7 +344,7 @@ Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>"
 Delete the `REQ42_BLOCKS = [...]` list and `REQ42_BY_SLUG = {...}`. In their place:
 
 ```python
-import catalog  # the section catalog (ADR-0033); add to the import block at the top
+import catalog  # the section catalog (DR-033); add to the import block at the top
 
 # Compatibility: the /req42/<slug> views and their templates use `block.num`;
 # the catalog calls that `id`. Alias once here rather than touching every
@@ -558,7 +558,7 @@ Expected: `AttributeError: module 'app' has no attribute 'dashboard_config'`
 - [ ] **Step 3: Implement config reading and writing** (place after `wiki_config()`)
 
 ```python
-# Dashboard settings — the ONE file the dashboard writes (ADR-0033). A hide
+# Dashboard settings — the ONE file the dashboard writes (DR-033). A hide
 # list of area keys / section IDs; everything is visible by default. Read per
 # call like wiki.yaml (the Configure dialog and hand edits both land on the
 # next request); written in place because under Docker it is a bind-mounted
@@ -822,7 +822,7 @@ Run: `.venv/bin/python tests/test_area_chrome.py` → fails on the first assert.
 
 In `:root` (dark), after `--layer-rest-ink`:
 ```css
-  /* area colours (ADR-0033): place, not action — req blue, arc green, org red */
+  /* area colours (DR-033): place, not action — req blue, arc green, org red */
   --area-req: #7fb3f0;
   --area-arc: #7fd4a0;
   --area-org: #f09a9a;
@@ -837,9 +837,9 @@ In `:root[data-theme="light"]`, same position:
 - [ ] **Step 5: Add the bar rules** (after the `.crumbs span` rule)
 
 ```css
-/* Area colour bar (ADR-0033): a 3px line under the topbar on area and section
+/* Area colour bar (DR-033): a 3px line under the topbar on area and section
    pages saying which cabinet you are in. Two-colour for shared cabinets —
-   two solid halves, not a gradient (ADR-0025). */
+   two solid halves, not a gradient (DR-025). */
 .area-bar { height: 3px; background: var(--line); }
 .area-bar-req { background: var(--area-req); }
 .area-bar-arc { background: var(--area-arc); }
@@ -1273,7 +1273,7 @@ CSS (next to the tile rules):
 @app.route("/commons", defaults={"area_key": "commons"})
 def area_view(area_key):
     """One cabinet of the Systems42 sections diagram: its visible sections as
-    tiles (ADR-0033). Reachable by URL even when the area is hidden — hiding
+    tiles (DR-033). Reachable by URL even when the area is hidden — hiding
     removes tiles and links, never pages."""
     area = catalog.AREA_BY_KEY.get(area_key) or abort(404)
     tiles = build_section_tiles(area_key)
@@ -1328,7 +1328,7 @@ Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>"
 
 ```python
 ORDER = ["area-tile-requirements", "valley", "area-tile-architecture", "area-tile-commons"]
-NAV = ["Goals", "Stakeholders", "Backlog", "Quality", "Issues"]   # ADR-0032
+NAV = ["Goals", "Stakeholders", "Backlog", "Quality", "Issues"]   # DR-032
 
 
 def _home():
@@ -1445,7 +1445,7 @@ def build_area_tile(area: dict) -> dict:
 
 def build_valley() -> dict:
     """What the agent did: the vault's state, what moved last, what is open.
-    Sits between the two peaks on the home page (ADR-0033)."""
+    Sits between the two peaks on the home page (DR-033)."""
     issues = load_folder("issues")
     open_issues = sorted((i for i in issues if i.status not in CLOSED_STATUSES),
                          key=lambda i: ({"blocker": 0, "major": 1, "minor": 2}
@@ -1544,7 +1544,7 @@ Note: section links inside an `<a>` tile are *not* anchors (an `<a>` may not nes
 - [ ] **Step 5: CSS**
 
 ```css
-/* Home: two peaks, the valley between them, Commons as the ground (ADR-0033) */
+/* Home: two peaks, the valley between them, Commons as the ground (DR-033) */
 .home-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1.2fr); gap: var(--space-4); }
 .area-tile { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line);
   border-top-width: 3px; border-radius: var(--radius); padding: var(--space-4); color: inherit; text-decoration: none; }
@@ -1607,7 +1607,7 @@ Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>"
 - [ ] **Step 1: Write `tests/test_menu.py`**
 
 ```python
-"""Hamburger menu and footer contract (ADR-0033). No pytest.
+"""Hamburger menu and footer contract (DR-033). No pytest.
 
 Run from the dashboard dir:
     .venv/bin/python tests/test_menu.py
@@ -1744,7 +1744,7 @@ Menu behaviour script (inline, after the theme script): close on Escape and on o
 - [ ] **Step 4: `static/settings.js`**
 
 ```js
-// Configure dialog: the hide list behind _system/dashboard.yaml (ADR-0033).
+// Configure dialog: the hide list behind _system/dashboard.yaml (DR-033).
 // Everyone can look; only the facilitator (the tab base.html's ping marked
 // data-facilitator="1") can save. Posts the same client_id the heartbeat uses.
 (function () {
@@ -1816,7 +1816,7 @@ Menu behaviour script (inline, after the theme script): close on Escape and on o
 - [ ] **Step 5: CSS** (next to the topbar rules)
 
 ```css
-/* Hamburger menu (ADR-0033): collects the chrome controls the footer used to hold */
+/* Hamburger menu (DR-033): collects the chrome controls the footer used to hold */
 .menu { position: relative; }
 .menu-btn { list-style: none; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
   width: 2rem; height: 2rem; border-radius: 6px; color: var(--ink-soft); }
@@ -1994,7 +1994,7 @@ HELP_PATH = Path(__file__).resolve().parent / "help.md"
 @app.route("/help")
 def help_view():
     """Dashboard help, rendered from help.md: how to read the page, and the
-    Systems42 model in brief with the sections diagram (ADR-0033)."""
+    Systems42 model in brief with the sections diagram (DR-033)."""
     try:
         text = HELP_PATH.read_text(encoding="utf-8")
     except OSError:
@@ -2093,7 +2093,7 @@ Environment: add `DASHBOARD_CONFIG: "/config/dashboard.yaml"`.
 Volumes: add
 ```yaml
       # Dashboard settings — the ONE read-write mount: the Configure dialog
-      # rewrites this file in place (ADR-0033).
+      # rewrites this file in place (DR-033).
       - "${DASHBOARD_CONFIG:-../../dashboard.yaml}:/config/dashboard.yaml"
 ```
 Also update the README's compose line in the file-list (`compose.yaml  service def, mounts …`) to mention the rw settings mount.
@@ -2117,25 +2117,25 @@ Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>"
 
 ---
 
-### Task 11: Records: ADR-0033, index, log, changelog, docs
+### Task 11: Records: DR-033, index, log, changelog, docs
 
 **Files:**
 - Create: `_system/adr/0033-dashboard-three-areas-two-levels-hide-list.md`
 - Modify: `_system/index.md` (ADR section), `_system/log.md` (append), `CHANGELOG.md`, `_system/apps/dashboard/README.md` (home/area/menu/config/help), `docs/GETTING-STARTED.md` (menu, Configure, `_system/dashboard.yaml`), `tests/test_adr_metadata.py` only if it pins the ADR count.
 
-- [ ] **Step 1: Write the ADR** (same shape as ADR-0032)
+- [ ] **Step 1: Write the ADR** (same shape as DR-032)
 
 ```markdown
-# ADR-0033: The dashboard follows the Systems42 sections diagram — three areas, two levels, a hide list the dashboard itself writes
+# DR-033: The dashboard follows the Systems42 sections diagram — three areas, two levels, a hide list the dashboard itself writes
 
-- **Status:** accepted; amends points 1 and 9 of [[0025-dashboard-req42-home-and-visual-identity|ADR-0025]] and the "read-only" statement of [[0022-dashboard-self-shutdown-lifecycle|ADR-0022]]; leaves [[0032-dashboard-short-nav-and-command-k-search|ADR-0032]] intact
+- **Status:** accepted; amends points 1 and 9 of DR-025 and the "read-only" statement of DR-022; leaves DR-032 intact
 - **Date:** 2026-10-11
 
 ## Context
 
 Systems42 covers requirements (req42), architecture (arc42) and a Common layer
 of sections both use. The dashboard showed only the req42 side, as eleven home
-tiles in req42 block order (ADR-0025), and told a different story from the
+tiles in req42 block order (DR-025), and told a different story from the
 published sections diagram, which moves Stakeholders, Scope, Quality,
 Constraints, Domain Terms and Risks into a Common cabinet (R1–R6, A1–A6,
 C1–C6). Small projects also need to reduce what the dashboard shows, and the
@@ -2168,7 +2168,7 @@ footer had accumulated four controls.
 
 - The dashboard is no longer strictly read-only: it writes `dashboard.yaml`,
   via a read-write bind mount of that one file. Everything else stays `:ro`.
-- Nav (ADR-0032) keeps Stakeholders, Quality and Issues on top although they
+- Nav (DR-032) keeps Stakeholders, Quality and Issues on top although they
   now belong to Commons — the nav is about frequency, not ownership.
 - Out-of-scope req42 sections (R2, R5, R6) still render as inactive tiles; a
   project hides them with `hidden: [R2, R5, R6]`.
@@ -2182,11 +2182,11 @@ footer had accumulated four controls.
 - [ ] **Step 2: Index, log, changelog, docs**
 
 `_system/index.md`, ADR section, append:
-`- [0033-dashboard-three-areas-two-levels-hide-list](adr/0033-dashboard-three-areas-two-levels-hide-list.md) — ADR-0033, dashboard follows the Systems42 sections diagram: three areas (Requirements · Architecture · Commons), two-level home with the valley, hide-list settings in \`_system/dashboard.yaml\` written by the dashboard, hamburger menu, /help, area colours; amends ADR-0025, ADR-0022`
+`- [0033-dashboard-three-areas-two-levels-hide-list](adr/0033-dashboard-three-areas-two-levels-hide-list.md) — DR-033, dashboard follows the Systems42 sections diagram: three areas (Requirements · Architecture · Commons), two-level home with the valley, hide-list settings in \`_system/dashboard.yaml\` written by the dashboard, hamburger menu, /help, area colours; amends DR-025, DR-022`
 
 `_system/log.md`, append:
 ```
-## [2026-10-11] dashboard | three-area restructure (ADR-0033)
+## [2026-10-11] dashboard | three-area restructure (DR-033)
 - Home: Requirements / valley / Architecture, Commons below; area pages /req42 /arc42 /commons; section routes unchanged.
 - Settings: `_system/dashboard.yaml` hide list, Configure dialog (facilitator only); menu replaces footer buttons; /help.
 - Spec `docs/superpowers/specs/2026-10-11-three-area-dashboard-design.md`, plan `docs/superpowers/plans/2026-10-11-three-area-dashboard.md`.
@@ -2204,13 +2204,13 @@ footer had accumulated four controls.
 cd _system/apps/dashboard && for t in tests/test_*.py; do .venv/bin/python "$t" || echo "FAILED: $t"; done
 cd ../../.. && _system/scripts/test-new-project.sh
 ```
-Expected: no `FAILED:`, script all green. If `test_adr_metadata.py` validates every ADR's header, it now covers ADR-0033 too.
+Expected: no `FAILED:`, script all green. If `test_adr_metadata.py` validates every ADR's header, it now covers DR-033 too.
 
 - [ ] **Step 4: Commit**
 
 ```bash
 git add _system/adr/0033-dashboard-three-areas-two-levels-hide-list.md _system/index.md _system/log.md CHANGELOG.md _system/apps/dashboard/README.md docs/GETTING-STARTED.md
-git commit -m "ADR-0033: dashboard follows the Systems42 sections diagram; index, log, changelog, docs
+git commit -m "DR-033: dashboard follows the Systems42 sections diagram; index, log, changelog, docs
 
 Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>"
 ```

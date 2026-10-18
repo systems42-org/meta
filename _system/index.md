@@ -67,15 +67,15 @@ every capture (`_system/workflows/capture.md`, step 7).
 
 - [FR-001](../wiki/functional-requirements/FR-001-order-objectives-by-importance.md) — Order objectives by importance (story, Should).
 - [FR-002](../wiki/functional-requirements/FR-002-multi-format-source-capture.md) — Multi-format source capture (feature, Must; text Must, graphics/slides Should, audio Could).
-- [FR-003](../wiki/functional-requirements/FR-003-configurable-requirements-hierarchy.md) — Configurable requirements hierarchy (feature, Must; 2–4 levels, default Epic → Feature → Story, vocabulary per project; supersedes ADR-0012's fixed stereotype once built).
+- [FR-003](../wiki/functional-requirements/FR-003-configurable-requirements-hierarchy.md) — Configurable requirements hierarchy (feature, Must; 2–4 levels, default Epic → Feature → Story, vocabulary per project; supersedes [[DR-012-functional-requirement-stereotypes|DR-012]]'s fixed stereotype once built).
 - [FR-004](../wiki/functional-requirements/FR-004-choose-the-hierarchy-vocabulary-per-project.md) — Choose the hierarchy vocabulary per project (story, Must; parent FR-003).
 - [FR-005](../wiki/functional-requirements/FR-005-link-a-requirement-to-a-building-block.md) — Link a requirement to a building block (story, Must; parents FR-003 and FR-006).
 - [FR-006](../wiki/functional-requirements/FR-006-architecture-documentation-arc42.md) — Architecture documentation (arc42): content types and schema (feature, Must).
 - [FR-007](../wiki/functional-requirements/FR-007-record-the-level-1-building-block-view.md) — Record the level-1 building block view (story, Must; parent FR-006).
 - [FR-008](../wiki/functional-requirements/FR-008-use-architecture-information-in-code-generation-and-planning.md) — Use architecture information in code generation and planning (story, Could; parent FR-006).
-- [FR-009](../wiki/functional-requirements/FR-009-decision-records.md) — Decision records: one type, kind architecture/business/undefined, in Commons; hardens the ADR rule (feature, Should).
+- [FR-009](../wiki/functional-requirements/FR-009-decision-records.md) — Decision records: one type, kind architecture/business/undefined, in Commons; hardens the ADR rule (feature, Should; **built** 2026-10-17, DR-034).
 - [FR-010](../wiki/functional-requirements/FR-010-requirements-dashboard.md) — Requirements dashboard (feature, Must; grouping parent; Must confirmed).
-- [FR-011](../wiki/functional-requirements/FR-011-configure-what-the-dashboard-shows.md) — Configure what the dashboard shows (story, Should; **implemented** by ADR-0033).
+- [FR-011](../wiki/functional-requirements/FR-011-configure-what-the-dashboard-shows.md) — Configure what the dashboard shows (story, Should; **implemented** by [[DR-033-dashboard-three-areas-two-levels-hide-list|DR-033]]).
 - [FR-012](../wiki/functional-requirements/FR-012-visualise-the-requirements-hierarchy.md) — Visualise the requirements hierarchy (story, Should; parent FR-010).
 - [FR-013](../wiki/functional-requirements/FR-013-hide-cross-references-and-metadata.md) — Hide cross-references and metadata, setting stored in the browser (story, Should; parent FR-010).
 - [FR-014](../wiki/functional-requirements/FR-014-capture-a-meeting-transcript.md) — Capture a meeting transcript (story, Should; parent FR-002).
@@ -106,6 +106,39 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [CON-002](../wiki/constraints/CON-002-open-source.md) — Systems42 is open source; consulting/training as business-model context (economic).
 - [CON-003](../wiki/constraints/CON-003-systems42-is-built-with-systems42.md) — Systems42 is built with Systems42; product is a by-product (organizational).
 - [CON-004](../wiki/constraints/CON-004-architecture-documented-with-arc42.md) — Architecture is documented with the full arc42 template (technical).
+- [CON-005](../wiki/constraints/CON-005-ubiquitous-language-is-english.md) — The ubiquitous language of this wiki is English; a per-project choice (organizational; formerly ADR-0005).
+
+## Decisions
+
+Former ADRs keep their number (ADR-NNNN → DR-NNN, see DR-034); gaps are records re-filed as a requirement or a changelog entry.
+
+- [DR-001](../wiki/decisions/DR-001-record-architecture-decisions.md) — Record every structural decision as an ADR in `_system/adr/`, using the Nygard format (deprecated; superseded by DR-034).
+- [DR-002](../wiki/decisions/DR-002-content-type-taxonomy.md) — The typed wiki content types (glossary term, stakeholder, data model, activity model, use case, user story, feature, quality requirement, constraint, issue, plus source), drawing on DDD, arc42, ISO 25010 and ATAM.
+- [DR-003](../wiki/decisions/DR-003-issues-as-meta-type.md) — Issue as a first-class content type that cross-cuts all others, raised instead of silently resolving contradictions.
+- [DR-004](../wiki/decisions/DR-004-semantic-anchors.md) — Reusable methodological standards (SMART, PAM, user-story-format, INVEST, MoSCoW) kept as semantic anchors in `_system/anchors/`, cited by alias.
+- [DR-006](../wiki/decisions/DR-006-provenance-records-location.md) — Slim provenance records live in `raw/sources/`, separate from human-curated originals and from the log's narrative.
+- [DR-007](../wiki/decisions/DR-007-req42-as-umbrella-anchor.md) — Req42 is the umbrella anchor and methodological reference for the wiki's content types.
+- [DR-008](../wiki/decisions/DR-008-raw-inbox-ingested-archive.md) — `raw/`'s top level is an inbox for new sources; ingested originals move to `raw/ingested/`.
+- [DR-009](../wiki/decisions/DR-009-context-and-external-interface-types.md) — Introduces the Context (scope) and External interface content types for system boundary and real external systems.
+- [DR-011](../wiki/decisions/DR-011-method-and-reference-layer.md) — Separates reusable method/reference knowledge from domain knowledge, split between anchors and `docs/`.
+- [DR-012](../wiki/decisions/DR-012-functional-requirement-stereotypes.md) — Merges feature and user story into one Functional requirement type with stereotype `epic | feature | story`.
+- [DR-013](../wiki/decisions/DR-013-data-flows-as-edges-context-diagram-as-projection.md) — The context diagram is projected from typed data-flow edges rather than stored directly.
+- [DR-014](../wiki/decisions/DR-014-context-diagram-actor-roles-and-shapes.md) — The context diagram distinguishes human actors from systems/organizations by shape and collapses duplicate context-level roles.
+- [DR-016](../wiki/decisions/DR-016-goals-content-type.md) — Introduces the Goal content type for req42 section 01 (vision and objectives).
+- [DR-018](../wiki/decisions/DR-018-projections-from-typed-edges.md) — Diagrams and cross-cutting matrices are generated as projections of typed edges rather than hand-maintained.
+- [DR-019](../wiki/decisions/DR-019-data-model-product-and-sum-types.md) — Data-model stereotypes distinguish product types (all fields present) from sum types (one-of variants).
+- [DR-021](../wiki/decisions/DR-021-file-format-specs-at-boundary-owner.md) — A data flow's file-format spec lives with whichever content type owns that boundary, not as a separate content type.
+- [DR-022](../wiki/decisions/DR-022-dashboard-self-shutdown-lifecycle.md) — The dashboard shuts itself down when its browser tab closes (heartbeat + pagehide beacon) instead of running as a persistent background service.
+- [DR-023](../wiki/decisions/DR-023-glossary-term-network-force-graph.md) — The dashboard renders the glossary as an interactive client-side force-directed graph for viewers without Obsidian.
+- [DR-024](../wiki/decisions/DR-024-graphical-brand-requirements.md) — Routes graphical/brand requirements to existing content types (Constraint, Functional requirement, Quality requirement, Issue) plus `raw/` for assets, rather than inventing a new type.
+- [DR-025](../wiki/decisions/DR-025-dashboard-req42-home-and-visual-identity.md) — The dashboard's home page follows req42's reading order with a persistent nav, a flat vendored-font identity, maturity bars, issue flags, a QR join code and provenance chips.
+- [DR-026](../wiki/decisions/DR-026-context-diagram-captured-as-drawn.md) — The workshop context diagram is captured as drawn (one `EIF` per box, `tier:` field), superseding DR-013's "systems only" admission rule for that context; the projection draws one labelled line per neighbour with short labels and a flow table beneath.
+- [DR-027](../wiki/decisions/DR-027-data-model-projected-from-two-carriers.md) — The data-model class diagram is projected from `relationships:` frontmatter on `DM-` pages, plus glossary terms marked `stereotype: entity|value-object` as `<<term>>` stubs that a `DM-` page supersedes; filtered by bounded context and focusable on one entity.
+- [DR-028](../wiki/decisions/DR-028-systems42-built-with-itself.md) — Systems42 is built with itself in this repository (dogfooding); product and project content share the repo for now, to be separated later (ISS-006).
+- [DR-031](../wiki/decisions/DR-031-product-export-via-allow-list-script.md) — Product and project content separated by `_system/scripts/new-project.sh` over an explicit allow-list (`new` / `sync`), driven by the `new-project` skill; resolves ISS-006 with its option 3.
+- [DR-032](../wiki/decisions/DR-032-dashboard-short-nav-and-command-k-search.md) — Amends [[DR-025-dashboard-req42-home-and-visual-identity|DR-025]]: five-entry nav (Goals · Stakeholders · Backlog · Quality · Issues), brand shown once on the home page, ⌘K/Ctrl K focuses search; Scope, Glossary, ADRs, req42 via tiles and footer.
+- [DR-033](../wiki/decisions/DR-033-dashboard-three-areas-two-levels-hide-list.md) — Dashboard follows the Systems42 sections diagram: three areas (Requirements · Architecture · Commons), two-level home with the valley, hide-list settings in `_system/dashboard.yaml` written by the dashboard, hamburger menu, /help, area colours; amends [[DR-025-dashboard-req42-home-and-visual-identity|DR-025]], [[DR-022-dashboard-self-shutdown-lifecycle|DR-022]].
+- [DR-034](../wiki/decisions/DR-034-decisions-as-madr-records-in-the-wiki.md) — Decisions are MADR records in `wiki/decisions/`; only cross-cutting, hard-to-reverse choices among named alternatives qualify; decisions do not ship to new projects. draft.
 
 ## Issues
 
@@ -114,12 +147,12 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [ISS-003](../wiki/issues/ISS-003-standard-definition-for-review-ready-spec.md) — Which standard defines "review-ready", "contradiction-free" and "traceable"? open, minor, question; ISO/IEC/IEEE 29148 added as option 5.
 - [ISS-004](../wiki/issues/ISS-004-term-asset-is-ambiguous.md) — The term "asset" is ambiguous. open, minor, ambiguity.
 - [ISS-005](../wiki/issues/ISS-005-req42-assets-and-teams-excluded-without-rationale.md) — Why are req42 sections 09 Assets and 10 Teams out of scope? open, major, gap.
-- [ISS-006](../wiki/issues/ISS-006-separate-product-from-project-content.md) — How are product files separated from project content? resolved 2026-10-10 by ADR-0031 (export script over an allow-list), major, risk.
+- [ISS-006](../wiki/issues/ISS-006-separate-product-from-project-content.md) — How are product files separated from project content? resolved 2026-10-10 by [[DR-031-product-export-via-allow-list-script|DR-031]] (export script over an allow-list), major, risk.
 - [ISS-007](../wiki/issues/ISS-007-pass-thresholds-for-model-and-harness-independence.md) — How many models and harnesses must pass QR-001/QR-002? open, minor, question.
 - [ISS-008](../wiki/issues/ISS-008-clarify-loop-is-referenced-but-undefined.md) — The Clarify loop is referenced by Capture and Inspect but nowhere defined. resolved 2026-10-16 (option 3; GLO-020, ACT-003, FR-028), major, gap.
 - [ISS-009](../wiki/issues/ISS-009-inspect-vocabulary-collides-with-constraint-type.md) — Inspect's "rules/guardrails/constraints" collides with the Constraint content type. open, minor, ambiguity.
 - [ISS-017](../wiki/issues/ISS-017-id-allocation-across-parallel-branches.md) — How are IDs allocated when pages are created on parallel branches? open, major, gap; "no IDs for requirements" recorded as an idea (2026-10-12 meeting); option 7 block-scoped IDs (FR-020); second collision 2026-10-13 recorded.
-- [ISS-018](../wiki/issues/ISS-018-several-adrs-are-requirements-in-disguise.md) — Several ADRs are requirements or conventions in disguise, and the ADR rule is too soft. in-progress (closes with FR-009), major, gap.
+- [ISS-018](../wiki/issues/ISS-018-several-adrs-are-requirements-in-disguise.md) — Several ADRs are requirements or conventions in disguise, and the ADR rule is too soft. resolved 2026-10-17 by DR-034 (FR-009 built), major, gap.
 - [ISS-019](../wiki/issues/ISS-019-use-cases-folder-redundant.md) — Are separate use-case and activity-model types redundant? Incl. the meaning of "Activity" levels. open, major, question (for the human with Hruschka/Starke); SRC-009 evidence recorded.
 - [ISS-020](../wiki/issues/ISS-020-metric-definition-versus-glossary-term.md) — How does a metric definition relate to a glossary term of the same name? open, minor, question.
 
@@ -135,40 +168,3 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [SRC-008](../raw/sources/SRC-008-backlog-structuring-requirements.md) — Backlog structuring requirements. Origin: `raw/ingested/backlog-requirements.md`.
 - [SRC-009](../raw/sources/SRC-009-additional-requirement-types.md) — Additional requirement types. Origin: `raw/ingested/requirement-types.md`.
 - [SRC-010](../raw/sources/SRC-010-clarify-loop-definition.md) — Clarify, the third loop. Origin: `raw/ingested/Clarify - the third loop.md`.
-
-## Architecture Decisions (ADR)
-
-- [0000-template](adr/0000-template.md) — ADR-0000, the Nygard template
-- [0001-record-architecture-decisions](adr/0001-record-architecture-decisions.md) — ADR-0001, record every structural decision as an ADR in `_system/adr/`, using the Nygard format
-- [0002-content-type-taxonomy](adr/0002-content-type-taxonomy.md) — ADR-0002, the typed wiki content types (glossary term, stakeholder, data model, activity model, use case, user story, feature, quality requirement, constraint, issue, plus source), drawing on DDD, arc42, ISO 25010 and ATAM
-- [0003-issues-as-meta-type](adr/0003-issues-as-meta-type.md) — ADR-0003, Issue as a first-class content type that cross-cuts all others, raised instead of silently resolving contradictions
-- [0004-semantic-anchors](adr/0004-semantic-anchors.md) — ADR-0004, reusable methodological standards (SMART, PAM, user-story-format, INVEST, MoSCoW) kept as semantic anchors in `_system/anchors/`, cited by alias
-- [0005-ubiquitous-language-english](adr/0005-ubiquitous-language-english.md) — ADR-0005, the ubiquitous language of this wiki is English
-- [0006-provenance-records-location](adr/0006-provenance-records-location.md) — ADR-0006, slim provenance records live in `raw/sources/`, separate from human-curated originals and from the log's narrative
-- [0007-req42-as-umbrella-anchor](adr/0007-req42-as-umbrella-anchor.md) — ADR-0007, req42 is the umbrella anchor and methodological reference for the wiki's content types
-- [0008-raw-inbox-ingested-archive](adr/0008-raw-inbox-ingested-archive.md) — ADR-0008, `raw/`'s top level is an inbox for new sources; ingested originals move to `raw/ingested/`
-- [0009-context-and-external-interface-types](adr/0009-context-and-external-interface-types.md) — ADR-0009, introduces the Context (scope) and External interface content types for system boundary and real external systems
-- [0010-stakeholder-aliases-field](adr/0010-stakeholder-aliases-field.md) — ADR-0010, adds an optional `aliases:` field to the stakeholder template for alternate names
-- [0011-method-and-reference-layer](adr/0011-method-and-reference-layer.md) — ADR-0011, separates reusable method/reference knowledge from domain knowledge, split between anchors and `docs/`
-- [0012-functional-requirement-stereotypes](adr/0012-functional-requirement-stereotypes.md) — ADR-0012, merges feature and user story into one Functional requirement type with stereotype `epic | feature | story`
-- [0013-data-flows-as-edges-context-diagram-as-projection](adr/0013-data-flows-as-edges-context-diagram-as-projection.md) — ADR-0013, the context diagram is projected from typed data-flow edges rather than stored directly
-- [0014-context-diagram-actor-roles-and-shapes](adr/0014-context-diagram-actor-roles-and-shapes.md) — ADR-0014, the context diagram distinguishes human actors from systems/organizations by shape and collapses duplicate context-level roles
-- [0015-backlog-naming-convention](adr/0015-backlog-naming-convention.md) — ADR-0015, backlog naming convention: epics and features are named as nouns, stories and use cases as verb phrases
-- [0016-goals-content-type](adr/0016-goals-content-type.md) — ADR-0016, introduces the Goal content type for req42 section 01 (vision and objectives)
-- [0017-functional-requirement-lane-field](adr/0017-functional-requirement-lane-field.md) — ADR-0017, adds a `lane:` field to functional requirements for story-map swimlanes when the backlog spans multiple surfaces
-- [0018-projections-from-typed-edges](adr/0018-projections-from-typed-edges.md) — ADR-0018, diagrams and cross-cutting matrices are generated as projections of typed edges rather than hand-maintained
-- [0019-data-model-product-and-sum-types](adr/0019-data-model-product-and-sum-types.md) — ADR-0019, data-model stereotypes distinguish product types (all fields present) from sum types (one-of variants)
-- [0020-master-data-as-configuration](adr/0020-master-data-as-configuration.md) — ADR-0020, master data is loaded by file import, with runtime CRUD limited to specific owners and no soft-delete
-- [0021-file-format-specs-at-boundary-owner](adr/0021-file-format-specs-at-boundary-owner.md) — ADR-0021, a data flow's file-format spec lives with whichever content type owns that boundary, not as a separate content type
-- [0022-dashboard-self-shutdown-lifecycle](adr/0022-dashboard-self-shutdown-lifecycle.md) — ADR-0022, the dashboard shuts itself down when its browser tab closes (heartbeat + pagehide beacon) instead of running as a persistent background service
-- [0023-glossary-term-network-force-graph](adr/0023-glossary-term-network-force-graph.md) — ADR-0023, the dashboard renders the glossary as an interactive client-side force-directed graph for viewers without Obsidian
-- [0024-graphical-brand-requirements](adr/0024-graphical-brand-requirements.md) — ADR-0024, routes graphical/brand requirements to existing content types (Constraint, Functional requirement, Quality requirement, Issue) plus `raw/` for assets, rather than inventing a new type
-- [0025-dashboard-req42-home-and-visual-identity](adr/0025-dashboard-req42-home-and-visual-identity.md) — ADR-0025, the dashboard's home page follows req42's reading order with a persistent nav, a flat vendored-font identity, maturity bars, issue flags, a QR join code and provenance chips
-- [0026-context-diagram-captured-as-drawn](adr/0026-context-diagram-captured-as-drawn.md) — ADR-0026, the workshop context diagram is captured as drawn (one `EIF` per box, `tier:` field), superseding ADR-0013's "systems only" admission rule; the projection draws one labelled line per neighbour with `short_title:`/`label:` short labels and a flow table beneath
-- [0027-data-model-projected-from-two-carriers](adr/0027-data-model-projected-from-two-carriers.md) — ADR-0027, the data-model class diagram is projected from `relationships:` frontmatter on `DM-` pages, plus glossary terms marked `stereotype: entity|value-object` as `<<term>>` stubs that a `DM-` page supersedes; filtered by bounded context and focusable on one entity
-- [0028-systems42-built-with-itself](adr/0028-systems42-built-with-itself.md) — ADR-0028, Systems42 is built with itself in this repository (dogfooding); product and project content share the repo for now, to be separated later (ISS-006)
-- [0029-rename-ingest-loop-to-capture](adr/0029-rename-ingest-loop-to-capture.md) — ADR-0029, renames the ingest workflow to capture to match Systems42's own loop vocabulary; storage names (`raw/ingested/`, `ingested-pages:`) kept unchanged for now
-- [0030-rename-audit-loop-to-inspect](adr/0030-rename-audit-loop-to-inspect.md) — ADR-0030, renames the audit workflow to inspect to match Systems42's second loop; `concept-cluster-audit.py` kept unchanged for now
-- [0031-product-export-via-allow-list-script](adr/0031-product-export-via-allow-list-script.md) — ADR-0031, product and project content separated by `_system/scripts/new-project.sh` over an explicit allow-list (`new` / `sync`), driven by the `new-project` skill; resolves ISS-006 with its option 3
-- [0032-dashboard-short-nav-and-command-k-search](adr/0032-dashboard-short-nav-and-command-k-search.md) — ADR-0032, amends ADR-0025: five-entry nav (Goals · Stakeholders · Backlog · Quality · Issues), brand shown once on the home page, ⌘K/Ctrl K focuses search; Scope, Glossary, ADRs, req42 via tiles and footer
-- [0033-dashboard-three-areas-two-levels-hide-list](adr/0033-dashboard-three-areas-two-levels-hide-list.md) — ADR-0033, dashboard follows the Systems42 sections diagram: three areas (Requirements · Architecture · Commons), two-level home with the valley, hide-list settings in `_system/dashboard.yaml` written by the dashboard, hamburger menu, /help, area colours; amends ADR-0025, ADR-0022

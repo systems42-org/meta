@@ -13,7 +13,7 @@ role: Requirements Engineer
 influence: high
 interest: high
 provides: ["curation decisions on raw/ sources", "answers during grilling sessions"]
-receives: ["the full wiki/ — every typed page, Issues, ADRs"]
+receives: ["the full wiki/ — every typed page, Issues, decision records"]
 nature: person
 context_role:
 ---

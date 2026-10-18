@@ -119,7 +119,7 @@ Ask for what you need, e.g.:
 ├── raw/                ← you drop sources here (AI never edits these)
 │   └── examples/       ← optional worked examples to seed a workshop
 ├── _templates/         ← page structures the AI follows when filing
-├── _system/            ← workflows, ADRs, anchors, index.md & log.md (bookkeeping)
+├── _system/            ← workflows, anchors, index.md & log.md (bookkeeping)
 │   ├── wiki.yaml       ← project identity (system name, tagline) read by the dashboard
 │   ├── dashboard.yaml  ← dashboard settings (hide list)
 │   ├── scripts/        ← new-project.sh (spawn / refresh another wiki) and friends
@@ -165,18 +165,25 @@ make new TARGET=../foo-shop NAME="Foo Shop" TAGLINE="Buy foo, fast."
 (or tell the agent: *"start a new project"*). The new folder gets every method
 file — `CLAUDE.md`, templates, anchors, workflows, skills, dashboard, this guide
 — and an empty `wiki/` and `raw/`, with its own name in `wiki.yaml` and an
-initial git commit. Of the ADRs it takes over only **ADR-0001 to ADR-0003**
-(how decisions are recorded, the content-type taxonomy, issues as a meta type)
-plus the template; its own decisions start at ADR-0004. ADR numbers cited in
-`CLAUDE.md` and the templates refer to the meta repository. Open it in Obsidian and Claude
+initial git commit. It inherits no decision records: decisions are content, so
+`wiki/decisions/` starts empty and the project's own decisions start at
+`DR-001`. The method files state their rules themselves; the reasons behind
+them stay with the vault you spawned from. Open it in Obsidian and Claude
 Code and run the bootstrap workflow there. The vault you spawned it from is
 untouched.
 
 When you later fix a template or workflow in the original, push the fix into
 the spawned project with `make sync TARGET=../foo-shop`. Sync refreshes method
-files only; it never touches the project's pages, sources, identity, or
-ADRs. Treat method files in a spawned project as read-only: fix at the
-source, then sync (ADR-0031).
+files only; it never touches the project's pages (decision records
+included), sources, or identity. Treat method files in a spawned project as read-only: fix at the
+source, then sync.
+
+A project spawned before decisions became wiki pages still keeps them in
+`_system/adr/`, which the current dashboard no longer reads, so sync refuses
+it. Run `make migrate-decisions TARGET=../foo-shop` once: the project's own
+ADRs become `wiki/decisions/DR-NNN` with the same number (the inherited
+ADR-0001 to 0003 are dropped, links and the index follow). Set each record's
+`kind`, review and commit in the project, then sync.
 
 **Bringing method changes back.** Sometimes the method has to grow inside a
 project, because only real content shows what a new type or template should
@@ -190,9 +197,9 @@ make harvest TARGET=../foo-shop
 run in the original. It writes `harvest-foo-shop-<date>.patch` there with
 every difference on the method paths, lists the project's new `wiki/` folders
 (a new content type needs its folder here, or the next `make new` lacks it)
-and the project's own ADRs with the next free ADR number here. Review the
-patch, `git apply --3way` it, add the folders, re-record the method decisions
-as ADRs here with their project origin, open a PR, and after the merge
+and the project's decision records with the next free `DR-` number here.
+Review the patch, `git apply --3way` it, add the folders, re-record any method
+decision as a decision record here with its project origin, open a PR, and after the merge
 `make sync` the project so both sides match again. Project pages never travel
 this way; lessons that are not files go into the original's `raw/` inbox as a
 source.

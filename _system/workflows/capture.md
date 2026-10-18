@@ -1,7 +1,7 @@
 # Workflow: Capture
 
 Turn one raw source into typed, interlinked wiki knowledge. This workflow was
-called **ingest** until ADR-0029; "capture" is the Systems42 name for the same
+called **ingest** until 2026-10; "capture" is the Systems42 name for the same
 loop (see [[GLO-003-capture]] and [[ACT-001-capture]]).
 
 ## The loop in one breath
@@ -30,15 +30,15 @@ stress-tests the *material* against the wiki before you write anything.
 survive the writing. The first gates starting a capture; the second gates filing
 an Issue.
 
-**Language:** The ubiquitous language is English
-([[0005-ubiquitous-language-english|ADR-0005]]). You may grill and ask in any
+**Language:** The ubiquitous language is English (see the **Language**
+convention in `CLAUDE.md`). You may grill and ask in any
 language, but every page you write below is captured **in English.**
 
 ## Steps
 
 1. **Capture provenance.** Confirm the human's source file is in the `raw/` **inbox**
    (top level). Create a **slim** `SRC-NNN` provenance record from `_templates/source.md`
-   — only frontmatter plus a one-line summary — in **`raw/sources/`** (ADR-0006). Compute
+   — only frontmatter plus a one-line summary — in **`raw/sources/`**. Compute
    a body sha256 for drift detection (`shasum -a 256 <file>`); record it in frontmatter.
    Keep narrative out of the record; that belongs in `_system/log.md` (step 8).
 2. **Normalise to clean markdown.** If the input is not already clean, uniform
@@ -83,16 +83,15 @@ language, but every page you write below is captured **in English.**
    own. A grilled answer is the human deciding; an ungrilled one is you
    guessing.
 7. **Update index.** Add/adjust entries in `_system/index.md` under the right type heading.
-   If the session produced an ADR, also add its one-line entry to the
-   **Architecture Decisions (ADR)** section (link via filename, displayed as `ADR-NNNN`).
+   A decision record the session produced goes under **Decisions** like any other type.
 8. **Append to `_system/log.md`.** `## [YYYY-MM-DD] capture | <source title>` followed by a
    terse list of pages created/updated and issues raised.
-9. **Archive the source (ADR-0008).** Move the captured original from the `raw/` inbox
+9. **Archive the source.** Move the captured original from the `raw/` inbox
    to **`raw/ingested/`** and update the `SRC-NNN` `origin:` to its new path. This keeps
    the inbox to *un-captured* sources only; the file's content (and thus its sha256) is
    unchanged, so drift detection still resolves it via `origin:`. Sources with no file
    (e.g. a verbal interview) skip this. The folder keeps its historical name
-   `ingested/` on purpose (ADR-0029).
+   `ingested/` on purpose.
 
 ## Quality bar
 A single capture commonly touches 8–15 pages. If it touched only the source record,

@@ -9,7 +9,7 @@ Served as static files so the dashboard renders diagrams **offline** (no CDN at 
   `<script>` in `templates/_mermaid.html`.
 - **License:** MIT (© mermaid contributors).
 - **Source:** `https://cdn.jsdelivr.net/npm/mermaid@11.15.0/dist/mermaid.min.js`
-- **Used by:** the live-projected system-context diagram (ADR-0013, ISS-010) on the
+- **Used by:** the live-projected system-context diagram (DR-013, ISS-010) on the
   context detail page and `/req42/scope`, plus any ` ```mermaid ` block in a page body.
 
 To update: re-download the same `dist/mermaid.min.js` for the desired pinned version and
@@ -23,7 +23,7 @@ bump the version above.
 - **License:** MIT (© The Cytoscape Consortium / fcose contributors).
 - **Source:** `cdnjs.cloudflare.com/ajax/libs/cytoscape/3.30.3/cytoscape.min.js`;
   `unpkg.com/{layout-base@2.0.1,cose-base@2.2.0,cytoscape-fcose@2.2.0}`.
-- **Used by:** the glossary term-network force-graph (ADR-0023) on `/graph/glossary`.
+- **Used by:** the glossary term-network force-graph (DR-023) on `/graph/glossary`.
   Load order matters: cytoscape → layout-base → cose-base → cytoscape-fcose. If the
   fcose plugin is absent, the page falls back to cytoscape's built-in `cose` layout.
 
@@ -37,7 +37,7 @@ bump the version above.
 - **License:** MIT (© Tim Dwyer / Monash IALab; cytoscape-cola: The Cytoscape Consortium).
 - **Source:** `unpkg.com/webcola@3.4.0/WebCola/cola.min.js`;
   `unpkg.com/cytoscape-cola@2.5.1/cytoscape-cola.js`.
-- **Used by:** the glossary term-network graph (ADR-0023 cola amendment) as the **default**
+- **Used by:** the glossary term-network graph (DR-023 cola amendment) as the **default**
   layout — constraint-based with `avoidOverlap: true` (hard non-overlap on label-sized
   boxes), with fcose kept as an A/B toggle. Load order: cytoscape → cola → (bridge)
   → cytoscape-cola. **Name bridge:** webcola sets `window.cola` but cytoscape-cola's UMD

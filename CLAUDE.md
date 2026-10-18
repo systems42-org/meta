@@ -11,10 +11,10 @@ You own the `wiki/` layer entirely. The human owns `raw/`. You write; they curat
 
 1. **`raw/`** — immutable sources: interview notes, transcripts, specs, emails,
    tickets, diagrams. You read these; you never edit them. Source of truth. Layout
-   (ADR-0008): `raw/`'s **top level is the inbox** for *new, not-yet-captured*
+   `raw/`'s **top level is the inbox** for *new, not-yet-captured*
    sources; once a source is captured its original is archived under
    **`raw/ingested/`**; the provenance records *you* author live in **`raw/sources/`**
-   (Source type, ADR-0006). All three hold human-owned originals or agent provenance —
+   (Source type). All three hold human-owned originals or agent provenance —
    never silently edit a source file.
 2. **`wiki/`** — the structured, interlinked requirements knowledge you generate
    and maintain. Every page is a typed content unit (see below).
@@ -24,33 +24,35 @@ You own the `wiki/` layer entirely. The human owns `raw/`. You write; they curat
 ## Content types
 
 Each lives in its own `wiki/<folder>/`, one file per unit, frontmatter per the
-matching `_templates/` file. Never invent fields not in the template without
-recording an ADR. The thirteen types:
+matching `_templates/` file. Never invent fields not in the template without a
+`CHANGELOG.md` entry, and a decision record if the field changes a type's meaning
+or a projection built on it (see *Decisions* below). The fourteen types:
 
 | Type | Folder | Purpose |
 |------|--------|---------|
 | Glossary term | `wiki/glossary/` | Ubiquitous language. One canonical meaning per term, per bounded context. |
-| Goal | `wiki/goals/` | req42 section 01 "Business Goals". One type, `stereotype: vision \| objective`; Vision = the overarching narrative, Objective = a [[PAM]] sub-goal with `beneficiary`/`metric`/`baseline`/`target`/`horizon`; hierarchy via `parent:`. ADR-0016. |
+| Goal | `wiki/goals/` | req42 section 01 "Business Goals". One type, `stereotype: vision \| objective`; Vision = the overarching narrative, Objective = a [[PAM]] sub-goal with `beneficiary`/`metric`/`baseline`/`target`/`horizon`; hierarchy via `parent:`. |
 | Stakeholder | `wiki/stakeholders/` | Simplified persona: goals, concerns, influence/interest. |
-| Context (scope) | `wiki/context/` | System boundary: context diagram (projected from edges, not stored — ADR-0013), in/out-of-scope (explicit non-goals), user roles ([[STK-...]]), external interfaces. req42 section 03; see ADR-0009. |
-| External interface | `wiki/external-interfaces/` | Real external **systems** only, one neighbour per node: `partner` + a `flows:` list (data/direction/format/trigger). Human-actor channels live as `provides:`/`receives:` on the [[STK-...]] stakeholder, not as EIF (ADR-0013). Referenced by the context node. |
+| Context (scope) | `wiki/context/` | System boundary: context diagram (projected from edges, never stored), in/out-of-scope (explicit non-goals), user roles ([[STK-...]]), external interfaces. req42 section 03. |
+| External interface | `wiki/external-interfaces/` | Real external **systems** only, one neighbour per node: `partner` + a `flows:` list (data/direction/format/trigger). Human-actor channels live as `provides:`/`receives:` on the [[STK-...]] stakeholder, not as EIF. Referenced by the context node. |
 | Data model | `wiki/data-models/` | Entities, attributes, relationships, source-of-truth, bounded context. |
 | Activity model | `wiki/activity-models/` | Actor-driven process/workflow: trigger → steps → outcome. |
 | Use case | `wiki/use-cases/` | Actor goal: preconditions, main flow, alternates, postconditions. |
-| Functional requirement | `wiki/functional-requirements/` | req42 Product Backlog item; one type, `stereotype: epic \| feature \| story`. Epic→Feature→Story hierarchy via `parent:` wikilinks (graph-capable), projected as a [[story-mapping\|story map]]; carries `order` + `priority` ([[MoSCoW]]) + `release`. Stories use [[user-story-format]] + [[acceptance-criteria]] + [[INVEST]]. ADR-0012. |
+| Functional requirement | `wiki/functional-requirements/` | req42 Product Backlog item; one type, `stereotype: epic \| feature \| story`. Epic→Feature→Story hierarchy via `parent:` wikilinks (graph-capable), projected as a [[story-mapping\|story map]]; carries `order` + `priority` ([[MoSCoW]]) + `release`. Stories use [[user-story-format]] + [[acceptance-criteria]] + [[INVEST]]. |
 | Quality requirement | `wiki/quality-requirements/` | ISO 25010 attribute + ATAM-style scenario (stimulus/response/measure). |
 | Constraint | `wiki/constraints/` | Technical/organizational/legal limit on the solution space. |
+| Decision record | `wiki/decisions/` | A choice among named alternatives that is cross-cutting and expensive to reverse; `kind: architecture \| business \| undefined`, shape per [[MADR]]. Not a home for standing rules (see *Decisions* below). |
 | Issue (meta) | `wiki/issues/` | Open question / contradiction / gap. Cross-cuts every other type. |
-| Source | `raw/sources/` | Slim provenance record (frontmatter + one summary line) for a captured source; see ADR-0006. |
+| Source | `raw/sources/` | Slim provenance record (frontmatter + one summary line) for a captured source. |
 
 ## Semantic anchors
 
 `_system/anchors/` holds reusable methodological standards — goal frames
 ([[SMART]], [[PAM]]), the [[user-story-format]], story quality ([[INVEST]]),
-prioritization ([[MoSCoW]]). They are method, not domain knowledge: authored,
+prioritization ([[MoSCoW]]), decision records ([[MADR]]). They are method, not domain knowledge: authored,
 stable, never captured. The umbrella anchor is **[[req42]]** — the requirements
 framework whose sections the content types above implement (fuller reference
-in `docs/req42/`, ADR-0007); the other anchors are standards applied within its
+in `docs/req42/`); the other anchors are standards applied within its
 sections. req42's chapters are called **req42 sections**, never "building blocks" —
 that term is reserved for arc42 ([[GLO-008-req42-section]], [[GLO-006-building-block]]). Cite them by alias from templates and instances rather than
 restating their definitions. When you apply a standard, you may note it inline
@@ -64,13 +66,14 @@ never block or silently rewrite. The human decides.
 ## Conventions
 
 - **Language**: The ubiquitous language of this wiki is **English**
-  ([[0005-ubiquitous-language-english|ADR-0005]]). Every requirement page —
-  glossary, stakeholders, data/activity models, use cases, stories, features,
-  quality requirements, constraints, issues — is written in English. You may
+  — a per-project choice, recorded as a Constraint. Every requirement page —
+  glossary, goals, stakeholders, data/activity models, use cases, stories,
+  features, quality requirements, constraints, decision records, issues — is
+  written in English. You may
   converse and ask clarifying questions in **any language** the human prefers,
   but all captured requirement content stays EN. `_system/` machinery and
   `_system/anchors/` (method, not domain) are English too.
-- **Grill before capture** (formerly "ingest", ADR-0029): Every capture is gated by a grilling pass. Before writing
+- **Grill before capture** (formerly "ingest"): Every capture is gated by a grilling pass. Before writing
   any page from a new source you **must** activate the `grill-requirements` skill
   to stress-test the material first. A second, different grill closes the capture:
   the `grilling` skill, aimed at the **human**, to answer the questions the
@@ -90,6 +93,18 @@ never block or silently rewrite. The human decides.
 - **Contradictions are not silently resolved.** When a new source conflicts with
   an existing page, raise an Issue (`ISS-NNN`), link both sides, and present the
   options to the human. Never pick a side on your own.
+- **Decisions.** Record a choice as a decision record (`wiki/decisions/`,
+  `DR-NNN`, follows [[MADR]]) only when it passes **all three** tests:
+  (1) **cross-cutting** — it shapes more than one requirement, content type or
+  component; (2) **expensive to reverse** — changing course later costs real
+  migration or rework; (3) **a real choice** — genuine alternatives were weighed,
+  and the record names them and their consequences. A standing rule or wanted
+  capability is a **requirement** (FR, QR, CON), even when it was arrived at by
+  deciding. Field additions, renames and naming conventions are **changelog**
+  entries (`CHANGELOG.md`). A change that alters a content type's *meaning* or a
+  projection built on it needs a decision record. When unsure, ask the human;
+  never file a borderline case as a decision by default. Consult the existing
+  decision records before changing a convention.
 - **Issues are first-class, but ask before you file.** Any time you encounter an
   open question, ambiguity, missing stakeholder, untestable quality requirement,
   or orphaned reference, put it to the human first (`grilling`); an Issue is
@@ -112,7 +127,7 @@ capture or inspect run, with a message naming it, so `git revert` stays clean; t
 | Resolving an Issue (`resolved`, `wontfix`) | Commit to `main`; PR only if it also promotes content to `accepted` or changes the schema |
 | Promoting a page to `accepted`, or demoting to `deprecated` | **PR** — only the human promotes; you never merge your own promotion |
 | Substantive edit to an `accepted` page | Set it back to `review` and commit to `main`, or open a PR |
-| `CLAUDE.md`, `_templates/`, `_system/` (workflows, anchors, ADRs) | **PR** |
+| `CLAUDE.md`, `_templates/`, `_system/` (workflows, anchors, scripts, apps) | **PR** |
 | `raw/` | Outside this policy — human-owned |
 
 Review of `draft` content happens in the grilling passes and by status promotion,
@@ -129,9 +144,8 @@ bootstrap hands off, proceed with `capture.md` as normal.
 ## Files you maintain
 
 - **`_system/index.md`** — content catalog, grouped by type, one line each. Update
-  on every capture. It also carries an **Architecture Decisions (ADR)** section: every
-  ADR you write under `_system/adr/` gets one line here (link via filename, displayed
-  as `ADR-NNNN`).
+  on every capture. Decision records are listed under **Decisions** like any other
+  type.
 - **`_system/log.md`** — append-only. Every capture / inspect / report appends one
   entry with the prefix `## [YYYY-MM-DD] <op> | <subject>` so it stays greppable.
 

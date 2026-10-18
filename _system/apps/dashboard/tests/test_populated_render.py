@@ -29,7 +29,6 @@ os.environ["WIKI_DIR"] = str(_FIXTURE)
 # own (absent) settings file: the project's _system/dashboard.yaml may hide
 # sections the Configure dialog was last used on, which is not this test's business
 os.environ["DASHBOARD_CONFIG"] = str(_FIXTURE.parent / "dashboard-absent.yaml")
-os.environ["ADR_DIR"] = str(_FIXTURE.parent / "adr")
 os.environ["DASH_STARTUP_GRACE"] = "3600"
 os.environ["DASH_HEARTBEAT_GRACE"] = "3600"
 
@@ -39,9 +38,9 @@ import app  # noqa: E402
 
 # Same non-parametrized routes as test_empty_vault.py's GET_ROUTES.
 # /leaving is deliberately NOT exercised: it arms the self-shutdown watchdog,
-# which would SIGTERM this test process. Its behaviour is covered by ADR-0022.
+# which would SIGTERM this test process. Its behaviour is covered by DR-022.
 GET_ROUTES = [
-    "/", "/glossary", "/graph/glossary", "/issues", "/stakeholders", "/adrs",
+    "/", "/glossary", "/graph/glossary", "/issues", "/stakeholders", "/decisions",
     "/search", "/goals", "/data-model", "/req42", "/req42/backlog",
     "/req42/scope", "/req42/models", "/req42/quality", "/req42/constraints",
     "/arc42", "/commons", "/help",

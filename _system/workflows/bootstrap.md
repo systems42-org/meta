@@ -23,9 +23,9 @@ Grilling resumes as normal from the first real `capture.md` run onward.
    `_system/apps/dashboard/static/` when the group has its own.)
 2. **Confirm the ubiquitous language.** Ask whether the group will work in
    English. If they want to capture requirements in their own domain language
-   instead, write an ADR that supersedes
-   [[0005-ubiquitous-language-english|ADR-0005]] and say so explicitly in
-   `_system/index.md`'s ADR section. Otherwise proceed — English stays default.
+   instead, record their language as a Constraint (`CON-NNN`, organizational)
+   and change the **Language** convention in `CLAUDE.md` to match. Otherwise
+   proceed — English stays default.
 3. **Capture the vision as `GOAL-001`.** Use `_templates/goal.md` with
    `stereotype: vision`, following the Geoffrey Moore frame: *for [target group]
    who [need], [system] is a [category] that [key benefit]*. This is the one

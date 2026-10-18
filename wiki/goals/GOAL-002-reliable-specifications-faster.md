@@ -38,7 +38,7 @@ tile_claim:
 ## Impact
 
 - **Addressed stakeholders:** see `beneficiary:`.
-- **Served by:** projected from the **FR backlinks** (ADR-0018) — none yet.
+- **Served by:** projected from the **FR backlinks** ([[DR-018-projections-from-typed-edges|DR-018]]) — none yet.
 
 > [!note] Open points
 > - "Review-ready" means: **no open contradictions and fully traceable** (human

@@ -14,7 +14,7 @@ import catalog  # noqa: E402
 WIKI_FOLDERS = [
     "glossary", "goals", "stakeholders", "context", "external-interfaces",
     "data-models", "activity-models", "use-cases", "functional-requirements",
-    "quality-requirements", "constraints", "issues",
+    "quality-requirements", "constraints", "issues", "decisions",
 ]
 
 
@@ -28,8 +28,8 @@ def test_three_areas_in_diagram_order():
 def test_eighteen_sections_with_diagram_ids():
     ids = [s["id"] for s in catalog.SECTIONS]
     assert ids == ["R1", "R2", "R3", "R4", "R5", "R6",
-                   "A1", "A2", "A3", "A4", "A5", "A6",
-                   "C1", "C2", "C3", "C4", "C5", "C6"], ids
+                   "A1", "A2", "A3", "A4", "A5",
+                   "C1", "C2", "C3", "C4", "C5", "C6", "C7"], ids
     assert len(set(ids)) == 18
     for s in catalog.SECTIONS:
         assert s["area"] in catalog.AREA_BY_KEY, s["id"]
@@ -86,7 +86,7 @@ def test_lookups():
     assert catalog.area_for_path("/graph/glossary")["key"] == "commons"
     assert catalog.area_for_path("/data-model")["key"] == "requirements"
     assert catalog.area_for_path("/") is None
-    assert catalog.area_for_path("/adrs") is None
+    assert catalog.area_for_path("/decisions")["key"] == "commons"
     assert catalog.area_for_path("/help") is None
 
 

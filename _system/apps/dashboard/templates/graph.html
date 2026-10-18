@@ -5,7 +5,7 @@
 {% block content %}
 <h1 class="page-h1">Term network <span class="count-pill">{{ n_glo }} terms</span></h1>
 <p class="lead">The ubiquitous language as a network, projected from the <code>related:</code> edges
-(ADR-0023). By default only glossary terms are shown — bring in neighbouring types layer
+(DR-023). By default only glossary terms are shown — bring in neighbouring types layer
 by layer. Drag a node freely; on release, <em>cola</em> nudges only its direct neighbours
 aside and leaves everything else where it is. Tap a node to highlight its neighbours; tap
 again to open its page. The frame colour is the type; hover a clipped title to read it
@@ -181,7 +181,7 @@ overlaps, <em>fcose</em> is spring-based); clicking the active layout re-tidies 
     clearFocus(false); applyInitial(); runLayout(false);
   });
 
-  // --- layout buttons (ADR-0023 amendment: cola vs fcose) --------------------
+  // --- layout buttons (DR-023 amendment: cola vs fcose) --------------------
   // Switching engines lays out fresh; clicking the ALREADY-active engine re-tidies from
   // the current positions — the "re-arrange" action that resolves overlaps you created
   // by dragging, without reshuffling the whole net.

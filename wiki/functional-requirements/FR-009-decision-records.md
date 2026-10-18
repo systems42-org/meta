@@ -4,9 +4,9 @@ type: functional-requirement
 title: Decision records
 status: draft
 created: 2026-10-13
-updated: 2026-10-13
+updated: 2026-10-17
 sources: ["[[SRC-007-team-meeting-2026-10-12]]"]
-related: ["[[GLO-005-decision-record]]", "[[ISS-018-several-adrs-are-requirements-in-disguise]]", "[[0001-record-architecture-decisions]]", "[[0033-dashboard-three-areas-two-levels-hide-list]]", "[[STK-003-product-owners]]", "[[STK-004-software-system-architects]]", "[[FR-006-architecture-documentation-arc42]]"]
+related: ["[[GLO-005-decision-record]]", "[[ISS-018-several-adrs-are-requirements-in-disguise]]", "[[DR-001-record-architecture-decisions]]", "[[DR-033-dashboard-three-areas-two-levels-hide-list]]", "[[STK-003-product-owners]]", "[[STK-004-software-system-architects]]", "[[FR-006-architecture-documentation-arc42]]", "[[DR-034-decisions-as-madr-records-in-the-wiki]]", "[[CON-005-ubiquitous-language-is-english]]"]
 tags: [functional-requirement]
 stereotype: feature
 parent: []
@@ -43,10 +43,10 @@ that would not pass the hardened ADR rule.
   unclear cases).
 - Shown as a section of the dashboard's **Commons** area (C7), replacing the
   Architecture area's A6 *Architecture Decisions*
-  ([[0033-dashboard-three-areas-two-levels-hide-list|ADR-0033]]).
+  ([[DR-033-dashboard-three-areas-two-levels-hide-list|DR-033]]).
 - Review of the existing ADRs: those that are really requirements are turned
   into requirements.
-- Hardening of the ADR rule ([[0001-record-architecture-decisions|ADR-0001]]).
+- Hardening of the ADR rule ([[DR-001-record-architecture-decisions|DR-001]]).
 
 · out: IDs for requirements (discussed separately, see
 [[ISS-017-id-allocation-across-parallel-branches|ISS-017]]); decisions may keep IDs.
@@ -62,7 +62,7 @@ that would not pass the hardened ADR rule.
   been moved to their proper home
   ([[ISS-018-several-adrs-are-requirements-in-disguise|ISS-018]]).
 - Given the feature ships, then the rule for what counts as an architecture
-  decision is hardened (ADR-0001 amended; the "never invent fields without an
+  decision is hardened ([[DR-001-record-architecture-decisions|DR-001]] amended; the "never invent fields without an
   ADR" rule in `CLAUDE.md` replaced) in the same change.
 
 ## Hierarchy
@@ -74,4 +74,13 @@ that would not pass the hardened ADR rule.
 >   the minutes; human confirmed 2026-10-13).
 > - The minutes say "Commons/System"; the area keeps its name **Commons**
 >   (human, 2026-10-13).
-> - Changes ADR-0033's catalog and the schema — delivered by PR.
+> - Changes [[DR-033-dashboard-three-areas-two-levels-hide-list|DR-033]]'s catalog and the schema — delivered by PR.
+> - **Built 2026-10-17** ([[DR-034-decisions-as-madr-records-in-the-wiki|DR-034]]): `wiki/decisions/` with the [[MADR]]
+>   template, Commons section C7 at `/decisions` filterable by kind, A6 removed,
+>   every ADR reviewed and re-filed
+>   ([[ISS-018-several-adrs-are-requirements-in-disguise|ISS-018]] resolved),
+>   the rule hardened in `CLAUDE.md`. Design decisions from the grilling: one
+>   register (Systems42's schema decisions are decisions about the specified
+>   system); `DR-NNN` with ADR numbers kept 1:1; full MADR with optional
+>   `decision-makers` (names), `consulted`, `informed`; decisions do not ship
+>   to new projects.

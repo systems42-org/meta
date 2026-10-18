@@ -45,6 +45,7 @@ No parent yet — no epic/feature for goal management exists in the backlog.
 >   wanted [[GOAL-007-faster-product-delivery-with-ai|GOAL-007]] as "goal no. 1"
 >   without renumbering IDs (2026-10-07). Requirement on Systems42 itself — this
 >   vault builds Systems42.
-> - Implementing it adds a field to the goal template → needs an ADR (template
->   change, "never invent fields without an ADR").
+> - Implementing it adds a field to the goal template → a `CHANGELOG.md` entry;
+>   a decision record only if it changes the goal type's meaning or a projection
+>   (the **Decisions** convention in `CLAUDE.md`).
 > - `priority: Should` confirmed by the human (2026-10-07).

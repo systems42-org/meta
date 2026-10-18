@@ -17,7 +17,7 @@
 - **Language:** English everywhere — UI strings, code comments, workflows, templates, ADRs, docs. No German survives except inside `docs/req42/req42-framework-DE.md`, which is a cited external reference document and stays as-is.
 - **No Aquarius domain content.** After every task, `grep -riE 'aquarius|kinderschwimm|schwimm|wettkampf|verein|figur|kader|drsl' $DST --include='*.md' --include='*.py' --include='*.html'` must return hits only in `docs/superpowers/` (spec/plan) and `README.md` (provenance note).
 - **Tests are plain-assert scripts, not pytest.** They live in `_system/apps/dashboard/tests/`, are run as `python tests/<name>.py` from the dashboard directory, and `sys.path.insert` their parent to import `app`. Match this style exactly; do not introduce pytest.
-- **The dashboard self-terminates** (ADR-0022). Any test that imports `app` MUST set `DASH_STARTUP_GRACE=3600` and `DASH_HEARTBEAT_GRACE=3600` in `os.environ` **before** `import app`, or the watchdog thread will SIGTERM the test process after 90 seconds.
+- **The dashboard self-terminates** (DR-022). Any test that imports `app` MUST set `DASH_STARTUP_GRACE=3600` and `DASH_HEARTBEAT_GRACE=3600` in `os.environ` **before** `import app`, or the watchdog thread will SIGTERM the test process after 90 seconds.
 - **`WIKI_DIR` and `ADR_DIR` are read at import time** as module-level constants in `app.py`. Tests must set them in `os.environ` before `import app`.
 - **Commit after every task** with the trailer:
   ```
@@ -178,7 +178,7 @@ _tmp = Path(tempfile.mkdtemp())
 os.environ["WIKI_DIR"] = str(_tmp / "wiki")
 os.environ["ADR_DIR"] = str(_tmp / "adr")
 os.environ["WIKI_CONFIG"] = str(_tmp / "wiki.yaml")
-# the dashboard SIGTERMs itself without a browser heartbeat (ADR-0022)
+# the dashboard SIGTERMs itself without a browser heartbeat (DR-022)
 os.environ["DASH_STARTUP_GRACE"] = "3600"
 os.environ["DASH_HEARTBEAT_GRACE"] = "3600"
 
@@ -468,7 +468,7 @@ for _f in WIKI_FOLDERS:
 os.environ["WIKI_DIR"] = str(_wiki)
 os.environ["ADR_DIR"] = str(_tmp / "adr")
 os.environ["WIKI_CONFIG"] = str(_tmp / "wiki.yaml")
-# without a browser heartbeat the watchdog SIGTERMs this process (ADR-0022)
+# without a browser heartbeat the watchdog SIGTERMs this process (DR-022)
 os.environ["DASH_STARTUP_GRACE"] = "3600"
 os.environ["DASH_HEARTBEAT_GRACE"] = "3600"
 
@@ -477,7 +477,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # import app.py
 import app  # noqa: E402
 
 # /leaving is deliberately NOT exercised: it arms the self-shutdown watchdog,
-# which would SIGTERM this test process. Its behaviour is covered by ADR-0022.
+# which would SIGTERM this test process. Its behaviour is covered by DR-022.
 GET_ROUTES = [
     "/", "/glossary", "/graph/glossary", "/issues", "/stakeholders", "/adrs",
     "/search", "/goals", "/data-model", "/req42", "/req42/backlog",
@@ -818,7 +818,7 @@ Translate the four German `note:` fields:
 
 | Block | New `note:` |
 |---|---|
-| 04 | `One type, stereotype epic\|feature\|story; hierarchy via parent: (ADR-0012).` |
+| 04 | `One type, stereotype epic\|feature\|story; hierarchy via parent: (DR-012).` |
 | 09 | `Project resources — deliberately not captured.` |
 | 10 | `Organisation / team setup — deliberately not captured.` |
 | 11 | `Release planning — deliberately not captured.` |
@@ -860,7 +860,7 @@ Also translate `f"{req42_in_scope} von 12 Blöcken"` → `f"{req42_in_scope} of 
 
 - [ ] **Step 5: Translate the German comments and docstrings**
 
-Every German comment and docstring in `app.py` — including the lifecycle block (`_HEARTBEAT_GRACE`, `_STARTUP_GRACE`, `_LEAVE_GRACE`, `_shutdown`, `_watchdog`, `heartbeat_ping`, `heartbeat_leaving`) and the `# Watchdog beim Import starten…` comment — becomes English. Preserve the meaning precisely; these comments explain ADR-0022's shutdown semantics and are the only place that reasoning lives in code.
+Every German comment and docstring in `app.py` — including the lifecycle block (`_HEARTBEAT_GRACE`, `_STARTUP_GRACE`, `_LEAVE_GRACE`, `_shutdown`, `_watchdog`, `heartbeat_ping`, `heartbeat_leaving`) and the `# Watchdog beim Import starten…` comment — becomes English. Preserve the meaning precisely; these comments explain DR-022's shutdown semantics and are the only place that reasoning lives in code.
 
 Leave the regex character classes containing umlauts (`[A-Za-zÄÖÜäöü]`) **unchanged** — they are a superset that still matches English labels, and narrowing them risks breaking body parsing.
 
@@ -918,7 +918,7 @@ Work file by file. Recurring items and their agreed English:
 | `Älteste` | `Oldest` |
 | `Annahme` | `Assumption` |
 | `Offen` | `Open` |
-| `Systemkontext · live projiziert aus …` | `System context · projected live from interfaces & data flows (ADR-0013)` |
+| `Systemkontext · live projiziert aus …` | `System context · projected live from interfaces & data flows (DR-013)` |
 
 Rewrite the multi-sentence `lead` paragraphs in `data_model.html`, `graph.html`, `backlog.html`, `adrs.html`, `goals.html` and `req42.html` as natural English prose rather than word-by-word translation — they explain the projections and are read aloud during the workshop.
 
@@ -926,7 +926,7 @@ Rewrite the multi-sentence `lead` paragraphs in `data_model.html`, `graph.html`,
 
 - [ ] **Step 2: Translate the JavaScript comments in `base.html`**
 
-The lifecycle comments (`Lebenszyklus: ein leichter Heartbeat …`, `„settle"-Ping gegen ein spät eintreffendes /leaving`, `echtem Schließen stoppt der Server …`) become English. They document ADR-0022's client half.
+The lifecycle comments (`Lebenszyklus: ein leichter Heartbeat …`, `„settle"-Ping gegen ein spät eintreffendes /leaving`, `echtem Schließen stoppt der Server …`) become English. They document DR-022's client half.
 
 - [ ] **Step 3: Verify**
 
@@ -957,7 +957,7 @@ git commit -m "i18n(dashboard): translate the templates to English"
 
 ---
 
-### Task 8: Translate the schema prose and rewrite ADR-0005
+### Task 8: Translate the schema prose and rewrite CON-005
 
 **Files:**
 - Modify: `$DST/CLAUDE.md`, `$DST/_templates/goal.md`, `$DST/_templates/source.md`, `$DST/_system/workflows/ingest.md`, `$DST/_system/workflows/audit.md`, `$DST/_system/anchors/req42.md`, `$DST/.claude/skills/grill-requirements/SKILL.md`
@@ -967,18 +967,18 @@ git commit -m "i18n(dashboard): translate the templates to English"
 - Consumes: nothing.
 - Produces: the ADR filename `0005-ubiquitous-language-english.md`, referenced by `CLAUDE.md`, `ingest.md`, `goal.md`, the grill skill and Task 9's `index.md`. All must cite the new name.
 
-- [ ] **Step 1: Rewrite ADR-0005**
+- [ ] **Step 1: Rewrite CON-005**
 
 ```bash
 cd "$DST"
 git mv _system/adr/0005-fachsprache-deutsch.md _system/adr/0005-ubiquitous-language-english.md
 ```
 
-Rewrite its content in the Nygard shape used by the other ADRs (`# ADR-0005: …`, `- **Status:** accepted`, `- **Date:** 2026-09-06`, `## Context`, `## Decision`, `## Consequences`). The decision: **the ubiquitous language of this wiki is English** — every requirement page is captured in English; the agent may converse in any language. Add a `## Note` saying this is a per-project choice: a team whose domain language is not English should re-decide it in a superseding ADR on day one, since the glossary is worthless if it is not in the words the domain experts actually use.
+Rewrite its content in the Nygard shape used by the other ADRs (`# CON-005: …`, `- **Status:** accepted`, `- **Date:** 2026-09-06`, `## Context`, `## Decision`, `## Consequences`). The decision: **the ubiquitous language of this wiki is English** — every requirement page is captured in English; the agent may converse in any language. Add a `## Note` saying this is a per-project choice: a team whose domain language is not English should re-decide it in a superseding ADR on day one, since the glossary is worthless if it is not in the words the domain experts actually use.
 
 - [ ] **Step 2: Translate `CLAUDE.md`**
 
-Two German passages: the `Conventions → Language` bullet (rewrite to state English, citing ADR-0005 by its new filename) and the German fragments in the content-type table rows for Goal, Context and Functional requirement (`req42 Block 01 „Zielsetzung"`, `Dach-Narrativ`, `PAM-Teilziel`, `Abgrenzung`, …). Also replace the literal `Die Fachsprache für Aquarius ist Deutsch` sentence and any `Aquarius` mention.
+Two German passages: the `Conventions → Language` bullet (rewrite to state English, citing CON-005 by its new filename) and the German fragments in the content-type table rows for Goal, Context and Functional requirement (`req42 Block 01 „Zielsetzung"`, `Dach-Narrativ`, `PAM-Teilziel`, `Abgrenzung`, …). Also replace the literal `Die Fachsprache für Aquarius ist Deutsch` sentence and any `Aquarius` mention.
 
 - [ ] **Step 3: Translate `_templates/goal.md`**
 
@@ -996,10 +996,10 @@ Remove the reference to `[[GOAL-001-aquarius]]` — replace with "omit it for a 
 - [ ] **Step 4: Translate the remaining files**
 
 - `_templates/source.md` — its single German line.
-- `_system/workflows/ingest.md` — the `**Language:**` clause under the grill gate: state English, cite ADR-0005's new filename.
-- `_system/workflows/audit.md` — the German `Kontext-Kanten & Projektion` check. English title: `Context edges & projection`. Preserve the substance: the edges (`EIF.flows`, `STK.provides`/`receives`) are the single source of truth (ADR-0013); check that every flow names an existing partner/role, that flows are mutually consistent, and that `build_context_diagram()` renders valid mermaid; there is no drift by construction, so this is a consistency check, not a redraw loop. Drop the `(vgl. ISS-011)` cross-reference — that issue does not exist here.
+- `_system/workflows/ingest.md` — the `**Language:**` clause under the grill gate: state English, cite CON-005's new filename.
+- `_system/workflows/audit.md` — the German `Kontext-Kanten & Projektion` check. English title: `Context edges & projection`. Preserve the substance: the edges (`EIF.flows`, `STK.provides`/`receives`) are the single source of truth (DR-013); check that every flow names an existing partner/role, that flows are mutually consistent, and that `build_context_diagram()` renders valid mermaid; there is no drift by construction, so this is a consistency check, not a redraw loop. Drop the `(vgl. ISS-011)` cross-reference — that issue does not exist here.
 - `_system/anchors/req42.md` — its single German line.
-- `.claude/skills/grill-requirements/SKILL.md` — the `**Language (ADR-0005):**` paragraph.
+- `.claude/skills/grill-requirements/SKILL.md` — the `**Language (CON-005):**` paragraph.
 
 - [ ] **Step 5: Verify**
 
@@ -1018,7 +1018,7 @@ Expected: no output.
 
 ```bash
 git add -A
-git commit -m "i18n(schema): translate CLAUDE.md, templates and workflows; English ubiquitous language (ADR-0005)"
+git commit -m "i18n(schema): translate CLAUDE.md, templates and workflows; English ubiquitous language (CON-005)"
 ```
 
 ---
@@ -1030,7 +1030,7 @@ git commit -m "i18n(schema): translate CLAUDE.md, templates and workflows; Engli
 - Modify: `$DST/_system/README.md`, `$DST/docs/GETTING-STARTED.md`
 
 **Interfaces:**
-- Consumes: ADR-0005's new filename from Task 8 (the ADR section of `index.md` lists it).
+- Consumes: CON-005's new filename from Task 8 (the ADR section of `index.md` lists it).
 - Produces: `index.md` section headings that `ingest.md` step 6 writes into — the heading names must match the content types in `CLAUDE.md` exactly.
 
 - [ ] **Step 1: Write the empty `_system/index.md`**
@@ -1123,7 +1123,7 @@ git commit -m "docs: empty index/log scaffolds, repo README, updated getting-sta
 
 - [ ] **Step 1: Write `_system/workflows/bootstrap.md`**
 
-The first-30-minutes procedure, in the same voice and shape as `ingest.md` (numbered steps, a "Quality bar" section at the end). Steps: (1) name the system and write `_system/wiki.yaml`; (2) confirm the ubiquitous language, superseding ADR-0005 if the group's domain language is not English; (3) capture `GOAL-001` as the vision using `_templates/goal.md` and the Moore frame; (4) capture the first glossary terms — the words the group has already argued about; (5) capture the first stakeholder; (6) update `_system/index.md` and append to `_system/log.md`; (7) hand off to `ingest.md` for the first real source. Note that bootstrap is **not** grill-gated — the grill gate applies to ingesting sources, and gating the very first page would stall a cold start.
+The first-30-minutes procedure, in the same voice and shape as `ingest.md` (numbered steps, a "Quality bar" section at the end). Steps: (1) name the system and write `_system/wiki.yaml`; (2) confirm the ubiquitous language, superseding CON-005 if the group's domain language is not English; (3) capture `GOAL-001` as the vision using `_templates/goal.md` and the Moore frame; (4) capture the first glossary terms — the words the group has already argued about; (5) capture the first stakeholder; (6) update `_system/index.md` and append to `_system/log.md`; (7) hand off to `ingest.md` for the first real source. Note that bootstrap is **not** grill-gated — the grill gate applies to ingesting sources, and gating the very first page would stall a cold start.
 
 Add a line to `CLAUDE.md`'s "Files you maintain" or workflow pointer section referencing `bootstrap.md` as the cold-start procedure.
 
@@ -1233,9 +1233,9 @@ Preserve the Nygard structure (`## Context`, `## Decision`, `## Consequences`) a
 
 Across all 24 ADRs, replace Kinderschwimmliga examples with neutral placeholders — `Entity A`, `System X`, `Role R`, `GLO-001`, `DM-002`. Do **not** substitute another fictional domain: a second worked example competes for attention with the domain the workshop is actually modelling.
 
-`ADR-0020` (19 domain hits) and `ADR-0021` (11) are the heaviest; `ADR-0014` (6) and `ADR-0019` (7) next.
+`ADR-0020` (19 domain hits) and `DR-021` (11) are the heaviest; `DR-014` (6) and `DR-019` (7) next.
 
-- [ ] **Step 3: Rewrite ADR-0024 (graphical brand)**
+- [ ] **Step 3: Rewrite DR-024 (graphical brand)**
 
 Strip the Aquarius brand specifics (logo files, colour choices, the header artwork removed in Task 1). Keep the principle: the dashboard carries a project identity, it comes from `wiki.yaml`, and the req42 logo is the one fixed mark.
 

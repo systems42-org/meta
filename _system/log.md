@@ -171,3 +171,11 @@ greppable: `grep '^## \[' _system/log.md | tail -5`.
 - Dropped (outdated in atrium): "building block" wording reverted by meta's "req42 section" rename, and the older capture-skill report.
 - Deferred: the `grilling` skill is not on the product allow-list (`.agents/skills/`) and not discoverable under `.claude/skills/`; atrium worked around it with a symlink (atrium dee71e4).
 - Gap noted: project overrides of method files (language convention, branding) have no home that survives `sync`.
+
+## [2026-10-17] schema | FR-009 decision records; ISS-018 resolved
+- Grilled with `grill-requirements` (7 questions, one at a time) before building; decisions recorded in DR-034.
+- Decided (human): one register for all decisions, `wiki/decisions/`, `DR-NNN`; ADR-NNNN kept its number as DR-NNN with `aliases: [ADR-NNNN]`; full MADR shape with optional `decision-makers` (names), `consulted`, `informed`; decisions do not ship to spawned projects; shipped Markdown cites no decision and states its rules in place, code comments may cite DR-NNN; the three-test rule worded as in `CLAUDE.md` § Decisions.
+- Created: `_system/anchors/madr.md`, `_templates/decision-record.md`, DR-001 … DR-033 (26 migrated records; DR-001 deprecated), DR-034, CON-005.
+- Re-filed instead of migrated: ADR-0005 → CON-005; ADR-0010, 0017, 0029, 0030 → `CHANGELOG.md`; ADR-0015 → `story-mapping` anchor; ADR-0020 dropped (predecessor project). ADR-0026 was first classed as foreign too, but the dashboard implements its schema (`tier:`, short labels, flow table), so it stays as DR-026.
+- Updated: `CLAUDE.md` (type table, Decisions convention, field rule, commit policy, index rule), templates, anchors, workflows, skills, `docs/GETTING-STARTED.md`, READMEs, `new-project.sh` + test, dashboard (C7 Decisions at `/decisions`, A6 removed, `/adrs` redirects), CHANGELOG, index (Decisions section), GLO-005, FR-001, FR-009, STK-002, ISS-005, ISS-018 (resolved); ADR links across `wiki/` rewritten to DR links.
+- Open for an inspect run (human): requirement fragments inside DR-025/DR-032 and similar; the sections diagram SVG on `/help` still draws A6.

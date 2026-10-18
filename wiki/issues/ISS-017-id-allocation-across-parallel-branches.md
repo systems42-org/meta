@@ -6,7 +6,7 @@ status: open
 created: 2026-10-09
 updated: 2026-10-13
 sources: ["[[SRC-007-team-meeting-2026-10-12]]", "[[SRC-008-backlog-structuring-requirements]]"]
-related: ["[[GLO-003-capture]]", "[[GLO-004-inspect]]", "[[ISS-008-clarify-loop-is-referenced-but-undefined]]", "[[ISS-009-inspect-vocabulary-collides-with-constraint-type]]", "[[0029-rename-ingest-loop-to-capture]]", "[[0030-rename-audit-loop-to-inspect]]", "[[CON-003-systems42-is-built-with-systems42]]", "[[FR-003-configurable-requirements-hierarchy]]", "[[FR-009-decision-records]]", "[[FR-020-block-scoped-requirement-ids]]", "[[FR-021-move-a-requirement-to-another-building-block]]", "[[FR-022-hierarchical-sub-indexes]]"]
+related: ["[[GLO-003-capture]]", "[[GLO-004-inspect]]", "[[ISS-008-clarify-loop-is-referenced-but-undefined]]", "[[ISS-009-inspect-vocabulary-collides-with-constraint-type]]", "[[CON-003-systems42-is-built-with-systems42]]", "[[FR-003-configurable-requirements-hierarchy]]", "[[FR-009-decision-records]]", "[[FR-020-block-scoped-requirement-ids]]", "[[FR-021-move-a-requirement-to-another-building-block]]", "[[FR-022-hierarchical-sub-indexes]]"]
 tags: [issue]
 severity: major
 kind: gap
@@ -29,15 +29,15 @@ wikilinks and `_system/index.md`. Concretely, the pages renumbered in the
 PR #2 merge: [[GLO-003-capture|GLO-003]], [[GLO-004-inspect|GLO-004]],
 [[ISS-008-clarify-loop-is-referenced-but-undefined|ISS-008]],
 [[ISS-009-inspect-vocabulary-collides-with-constraint-type|ISS-009]],
-SRC-005, SRC-006, [[0029-rename-ingest-loop-to-capture|ADR-0029]],
-[[0030-rename-audit-loop-to-inspect|ADR-0030]]. Also
+SRC-005, SRC-006, ADR-0029,
+ADR-0030. Also
 [[CON-003-systems42-is-built-with-systems42|CON-003]]: dogfooding in a shared
 repo makes parallel branches the normal case.
 
 **Context / evidence.**
 - 2026-10-09, merging `main` into PR #2 (`create-skill-for-capture-and-ingest-inspect`):
   `pg-bootstrap` (PR #6) and PR #2 both started from an empty wiki and both
-  numbered from 001. GLO-001/002, ISS-001/002, SRC-001/002 and ADR-0028 meant
+  numbered from 001. GLO-001/002, ISS-001/002, SRC-001/002 and [[DR-028-systems42-built-with-itself|DR-028]] meant
   different things on each side. Git reported only text conflicts in
   `_system/index.md` and `_system/log.md`. The human decided to keep `main`'s
   IDs and renumber PR #2's pages; see the `merge` entry of that date in
@@ -45,7 +45,7 @@ repo makes parallel branches the normal case.
 - **The ID space also holds ghosts.** ADRs inherited from an earlier project
   still reference ISS-009 to ISS-016 (e.g. `ISS-009-worklist-stub-strategy` in
   ADR-0015/0017/0018, `ISS-010-context-diagram-projection-audit-loop` in
-  ADR-0013/0018/0026, ISS-016 in ADR-0020), and the dashboard code cites
+  [[DR-013-data-flows-as-edges-context-diagram-as-projection|DR-013]]/0018/0026, ISS-016 in ADR-0020), and the dashboard code cites
   ISS-010. None of these pages exist here. The renumbering assigned ISS-009 to
   a new page, so ISS-009 now means two things depending on where it is read.
   This issue took ISS-017 to stay clear of all referenced numbers.

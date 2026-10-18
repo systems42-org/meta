@@ -8,14 +8,14 @@ updated: {{date}}
 sources: []
 related: []
 tags: [stakeholder]
-aliases: []          # alternative names / user-category labels, e.g. "Backoffice" (ADR-0010)
+aliases: []          # alternative names / user-category labels, e.g. "Backoffice"
 role: <job title or system role>
 influence: medium    # high | medium | low  (power to shape the system)
 interest: medium     # high | medium | low  (stake in the outcome)
-provides: []         # data this role supplies INTO the system — inbound context edges (ADR-0013)
-receives: []         # data this role gets FROM the system — outbound context edges (ADR-0013)
-nature: person       # person | organization — context-diagram shape: person→actor symbol, organization→box (ADR-0014)
-context_role:        # context-diagram label / merge key; empty→title, shared value→merged node, 'none'→hidden (ADR-0014)
+provides: []         # data this role supplies INTO the system — inbound context edges
+receives: []         # data this role gets FROM the system — outbound context edges
+nature: person       # person | organization — context-diagram shape: person→actor symbol, organization→box
+context_role:        # context-diagram label / merge key; empty→title, shared value→merged node, 'none'→hidden
 ---
 
 # {{title}}
