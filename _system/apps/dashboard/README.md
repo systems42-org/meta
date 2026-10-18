@@ -21,6 +21,12 @@ The Docker path needs no local Python install — everything runs in the
 container. `local` is the escape hatch for machines where Docker will not
 start: it builds a `.venv/` here on first run (~20 s) and serves the same app.
 
+Every vault runs its own Compose project, `systems42-<folder>-<hash>` (the
+vault folder's name plus a short hash of its path), so starting or stopping
+one vault's dashboard never touches another's container. `DASH_PROJECT=<name>`
+overrides the name. The host port is the one thing vaults share: to run two at
+once, start the second with `DASH_PORT=8081 ./dashboard.sh`.
+
 The `wiki/` folder is bind-mounted read-only at `/wiki`, so the dashboard always
 reflects the current state of the vault; just refresh the browser after editing.
 (The only read-write mount is the dashboard's own settings file; see Configure.)

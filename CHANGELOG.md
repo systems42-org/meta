@@ -56,12 +56,16 @@ Unreleased changes sit at the top until the next Starter Kit release.
   writes. (DR-033)
 
 ### Changed
-- Dashboard: the leftover `tsu`/`etsu` names are now `systems42`. Compose
-  project `systems42` (before: `tsu-demo`), container `systems42-dashboard`,
-  browser keys `systems42-theme` and `systems42-client-id`, class
-  `systems42-disconnected`, hook `SYSTEMS42_RERENDER_MERMAID`. A container
-  started under the old name has to be removed once
-  (`docker compose -p tsu-demo down`), and the saved theme choice resets.
+- Dashboard: each vault runs its own Compose project,
+  `systems42-<folder>-<hash>` (before: the fixed `tsu-demo`, shared by every
+  spawned project, so bringing one vault's dashboard up recreated another's
+  container). No fixed `container_name` any more; `DASH_PROJECT` overrides the
+  project name, `DASH_PORT` the host port (default 8080), so two dashboards can
+  run side by side. A container left over under the old name has to be removed
+  once: `docker compose -p tsu-demo down`.
+- Dashboard: the remaining `etsu` names are now `systems42`: browser keys
+  `systems42-theme` and `systems42-client-id` (the saved theme choice resets
+  once), class `systems42-disconnected`, hook `SYSTEMS42_RERENDER_MERMAID`.
 - A spawned project inherits no decision records (before: ADR-0001 to 0003);
   `wiki/decisions/` starts empty, `make sync` and `make harvest` no longer
   handle `_system/adr/`, and harvest lists the project's decision records
