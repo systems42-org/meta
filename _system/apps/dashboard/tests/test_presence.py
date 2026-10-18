@@ -207,6 +207,19 @@ def test_disconnect_all_accepts_the_facilitator():
     app._shutting_down = False
 
 
+def test_a_page_restored_from_the_bfcache_pings_again():
+    # Regression (Firefox): Back/Forward restores a page from the bfcache
+    # without reloading it, so base.html's load-time ping never runs — while
+    # the page just left has already sent /leaving. The server then dropped
+    # the only tab after the ~5s leave grace and shut down with the page
+    # still open. A `pageshow` with `persisted` must ping straight away.
+    base = (Path(app.__file__).parent / "templates" / "base.html").read_text(encoding="utf-8")
+    i = base.find('addEventListener("pageshow"')
+    assert i != -1, "base.html has no pageshow handler"
+    handler = base[i:base.find("});", i)]
+    assert "persisted" in handler and "ping()" in handler, handler
+
+
 if __name__ == "__main__":
     test_ping_without_a_body_does_not_500()
     test_presence_count_reflects_distinct_clients()
@@ -222,4 +235,5 @@ if __name__ == "__main__":
     test_presence_list_shows_the_facilitator_as_yoda()
     test_disconnect_all_rejects_a_non_facilitator()
     test_disconnect_all_accepts_the_facilitator()
+    test_a_page_restored_from_the_bfcache_pings_again()
     print("all presence/disconnect-all tests passed")

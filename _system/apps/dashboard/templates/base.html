@@ -198,6 +198,17 @@
           [JSON.stringify({ client_id: CLIENT_ID })], { type: "application/json" }));
       }
     });
+    // Back/forward into a page kept in the back-forward cache (Firefox does
+    // this readily) restores it as-is: no reload, so the load-time ping above
+    // never runs, while the page just left has already sent /leaving. Without
+    // pinging here, the next heartbeat is up to 20s away and the server drops
+    // this tab after the ~5s leave grace — shutting down with the page open.
+    window.addEventListener("pageshow", function (e) {
+      if (!e.persisted) { return; }
+      ping();
+      setTimeout(ping, 2500);
+      updatePresence();
+    });
 
     // Footer "N connected" badge — a live-feeling nicety, not the shutdown
     // trip wire (that's the heartbeat above). Shown to every viewer.
