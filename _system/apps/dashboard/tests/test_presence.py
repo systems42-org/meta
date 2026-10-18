@@ -213,6 +213,7 @@ def test_a_page_restored_from_the_bfcache_pings_again():
     # the page just left has already sent /leaving. The server then dropped
     # the only tab after the ~5s leave grace and shut down with the page
     # still open. A `pageshow` with `persisted` must ping straight away.
+    # Required by QR-004 (current browser support).
     base = (Path(app.__file__).parent / "templates" / "base.html").read_text(encoding="utf-8")
     i = base.find('addEventListener("pageshow"')
     assert i != -1, "base.html has no pageshow handler"

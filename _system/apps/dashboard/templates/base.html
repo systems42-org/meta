@@ -203,6 +203,7 @@
     // never runs, while the page just left has already sent /leaving. Without
     // pinging here, the next heartbeat is up to 20s away and the server drops
     // this tab after the ~5s leave grace — shutting down with the page open.
+    // Required by QR-004 (current browser support).
     window.addEventListener("pageshow", function (e) {
       if (!e.persisted) { return; }
       ping();
