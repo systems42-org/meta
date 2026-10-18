@@ -35,6 +35,7 @@ for _f in WIKI_FOLDERS:
 (_tmp / "wiki.yaml").write_text("system_name: System X\n", encoding="utf-8")
 os.environ["WIKI_DIR"] = str(_wiki)
 os.environ["WIKI_CONFIG"] = str(_tmp / "wiki.yaml")
+os.environ["DASHBOARD_CONFIG"] = str(_tmp / "dashboard.yaml")
 os.environ["DASH_STARTUP_GRACE"] = "3600"
 os.environ["DASH_HEARTBEAT_GRACE"] = "3600"
 
@@ -98,6 +99,8 @@ _glo("001", "Provenance", "Catalog", stereotype="entity")
 _glo("002", "Artwork", "Catalog", stereotype="entity")
 # not marked at all -> not in the data model
 _glo("003", "Tour", "Catalog")
+# a German title: the ASCII identifier must not swallow the umlaut
+_glo("004", "Durchführungsart", "Catalog", stereotype="value-object")
 
 
 def _diagram(**kw):
@@ -129,6 +132,26 @@ def test_a_marked_glossary_term_becomes_an_empty_stub_class():
     d = _diagram()
     assert "class Provenance" in d, d
     assert "<<term>>" in d, "a stub must be annotated so the room can see it is unmodelled"
+
+
+def test_an_umlaut_survives_as_label_and_is_transliterated_in_the_identifier():
+    """Splitting on [^A-Za-z0-9] treated "ü" as a word boundary, so the box read
+    "DurchfHrungsart". The identifier now uses the conventional ASCII spelling
+    and the box carries the real title as a mermaid class label."""
+    d = _diagram()
+    assert 'class Durchfuehrungsart["Durchführungsart"]' in d, d
+    assert "DurchfHrungsart" not in d, d
+
+
+def test_a_multi_word_title_is_labelled_with_its_wording():
+    """`SoldArtwork` is the identifier; the wall should read "Sold Artwork"."""
+    assert 'class SoldArtwork["Sold Artwork"]' in _diagram(), _diagram()
+
+
+def test_an_ascii_single_word_title_needs_no_label():
+    d = _diagram()
+    assert "class Artwork {" in d, d
+    assert 'Artwork["Artwork"]' not in d, "a label that repeats the identifier is noise"
 
 
 def test_an_unmarked_glossary_term_stays_out_of_the_model():

@@ -3,7 +3,8 @@ FROM python:3.12-slim
 ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
     WIKI_DIR=/wiki \
-    RAW_SOURCES_DIR=/sources
+    RAW_SOURCES_DIR=/sources \
+    DOCS_DIR=/docs
 
 WORKDIR /app
 

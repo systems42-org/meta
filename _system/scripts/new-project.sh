@@ -153,6 +153,8 @@ write_wiki_yaml() {  # write_wiki_yaml <target> <name> <tagline>
 # The dashboard reads this file live; edit it and refresh the browser.
 system_name: "$name"  # the system whose requirements this vault holds
 tagline: "$tagline"  # one line, shown under the name in the dashboard hero
+# about: docs/<folder>/README.md  # optional: a page under docs/ shown at /about (hero mark + link)
+# about_label: ""                  # optional: link text and page title; empty → "About <system_name>"
 EOF
 }
 

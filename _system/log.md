@@ -164,6 +164,14 @@ greppable: `grep '^## \[' _system/log.md | tail -5`.
 - Issues raised: none.
 - Parked: wiki-side `_system/workflows/clarify.md` and any `CLAUDE.md` mention of the third loop, by PR; ADR-0029/0030 still describe Clarify as an open Issue (historical).
 
+## [2026-10-17] harvest | isaqb-atrium
+- Patch: `new-project.sh harvest` against a fresh clone of systems42-org/isaqb-atrium @ df84163 (50 files, 68 hunks), sorted hunk by hunk with the human.
+- Taken (human): the data-model umlaut fix (atrium 6afd089: transliterated identifiers, title as mermaid class label, 3 tests) and the generic `/about` page (atrium 0911c81: `about:`/`about_label:` in `wiki.yaml`, `docs/` mounted read-only, `test_about.py`). The `index.html` and `style.css` hunks were split by hand to keep the Systems42 mark; added the commented `about:` keys to `new-project.sh` and `_system/wiki.yaml`, the dashboard README section and a CHANGELOG entry.
+- Left in atrium (project-specific): brand marks, favicon and `docs/atrium-brand/`, compose project rename, README, its German-titles Language convention (atrium ADR-0005/0006) in `CLAUDE.md`, capture workflow, skills and templates, `raw/` hidden in Obsidian. No atrium ADR is a method decision to re-record.
+- Dropped (outdated in atrium): "building block" wording reverted by meta's "req42 section" rename, and the older capture-skill report.
+- Deferred: the `grilling` skill is not on the product allow-list (`.agents/skills/`) and not discoverable under `.claude/skills/`; atrium worked around it with a symlink (atrium dee71e4).
+- Gap noted: project overrides of method files (language convention, branding) have no home that survives `sync`.
+
 ## [2026-10-17] schema | FR-009 decision records; ISS-018 resolved
 - Grilled with `grill-requirements` (7 questions, one at a time) before building; decisions recorded in DR-034.
 - Decided (human): one register for all decisions, `wiki/decisions/`, `DR-NNN`; ADR-NNNN kept its number as DR-NNN with `aliases: [ADR-NNNN]`; full MADR shape with optional `decision-makers` (names), `consulted`, `informed`; decisions do not ship to spawned projects; shipped Markdown cites no decision and states its rules in place, code comments may cite DR-NNN; the three-test rule worded as in `CLAUDE.md` § Decisions.

@@ -15,17 +15,18 @@ import signal
 import socket
 import threading
 import time
+import unicodedata
 import zlib
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import quote, unquote, urlsplit
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 import markdown as md
 import yaml
 from flask import (Flask, abort, g, has_request_context, redirect,
-                   render_template, request, url_for)
+                   render_template, request, send_file, url_for)
 from markupsafe import escape
 
 import catalog  # the section catalog (DR-033)
@@ -197,11 +198,43 @@ def wiki_config() -> dict:
     if not isinstance(data, dict):
         data = {}
     name = str(data.get("system_name") or "").strip()
+    about = about_doc(data.get("about"))
     return {
         "system_name": name or DEFAULT_SYSTEM_NAME,
         "system_name_set": bool(name),
         "tagline": str(data.get("tagline") or "").strip(),
+        # /about exists only while `about:` names a readable file under docs/
+        "about_href": "/about" if about else "",
+        "about_label": str(data.get("about_label") or "").strip()
+                       or f"About {name or DEFAULT_SYSTEM_NAME}",
     }
+
+
+# Project documentation (`docs/`), mounted read-only. Only `/about` reads it:
+# the page `about:` in wiki.yaml names, plus the files that page links to.
+_env_docs = os.environ.get("DOCS_DIR")
+DOCS_DIR = Path(_env_docs) if _env_docs else Path(__file__).resolve().parents[3] / "docs"
+
+
+def about_doc(value) -> Path | None:
+    """The markdown file `about:` names (`docs/...`, vault-relative), or None.
+
+    Anything outside docs/, missing, or not markdown yields None, so a wrong
+    entry hides the About link instead of breaking the home page."""
+    rel = str(value or "").strip().lstrip("/")
+    if not rel.startswith("docs/") or not rel.endswith(".md"):
+        return None
+    return docs_file(rel[len("docs/"):])
+
+
+def docs_file(rel: str) -> Path | None:
+    """`rel` (relative to docs/) as a file inside docs/, or None.
+
+    Resolved before the check, so neither `..` nor a symlink pointing out of
+    docs/ gets past it."""
+    root = DOCS_DIR.resolve()
+    path = (root / rel).resolve()
+    return path if root in path.parents and path.is_file() else None
 
 
 @app.context_processor
@@ -1992,13 +2025,30 @@ _DM_ARROWS = {
 }
 
 
+# German umlauts and ß have a conventional ASCII spelling; every other accent
+# is dropped via NFKD below (é→e). Without this, the ASCII split treated "ü" as
+# a word boundary and the glossary term "Durchführungsart" was drawn as
+# "DurchfHrungsart" — legal mermaid, nonsense on a wall (atrium, 2026-10-14).
+_DM_TRANSLIT = str.maketrans({
+    "ä": "ae", "ö": "oe", "ü": "ue", "ß": "ss",
+    "Ä": "Ae", "Ö": "Oe", "Ü": "Ue", "ẞ": "Ss",
+})
+
+
+def _dm_ascii(label: str) -> str:
+    """`label` with umlauts transliterated and remaining diacritics stripped."""
+    s = label.translate(_DM_TRANSLIT)
+    s = unicodedata.normalize("NFKD", s)
+    return "".join(c for c in s if not unicodedata.combining(c))
+
+
 def _dm_class_name(label: str, taken: set) -> str:
     """A mermaid-safe class name that still reads like the entity. Collisions
     are resolved rather than silently merged — two entities sharing a sanitised
     name would otherwise become one box."""
     # Capitalise each word BEFORE stripping separators, or "Piece for sale"
     # becomes "Pieceforsale" — legal mermaid, unreadable on a wall.
-    words = re.split(r"[^A-Za-z0-9]+", _clean_label(label))
+    words = re.split(r"[^A-Za-z0-9]+", _dm_ascii(_clean_label(label)))
     base = "".join(w[:1].upper() + w[1:] for w in words if w) or "Entity"
     if base[0].isdigit():
         base = "E" + base
@@ -2131,6 +2181,14 @@ def build_data_model_full_diagram(context: str | None = None,
     taken: set[str] = set()
     name_of = {n["key"]: _dm_class_name(n["label"], taken) for n in nodes}
 
+    def _decl(n) -> str:
+        # The identifier is ASCII; the box shows the page's real title via a
+        # mermaid class label (`class Id["Title"]`) whenever the two differ, so
+        # "Durchführungsart" is drawn as written, not as "Durchfuehrungsart".
+        ident = name_of[n["key"]]
+        label = _clean_label(n["label"]).replace('"', "'")
+        return f'{ident}["{label}"]' if label != ident else ident
+
     lines = ["classDiagram"]
     for n in nodes:
         body = []
@@ -2140,11 +2198,11 @@ def build_data_model_full_diagram(context: str | None = None,
             body.append(f"    <<{n['stereotype']}>>")
         body += [f"    +{a}" for a in n["attributes"]]
         if body:
-            lines.append(f"  class {name_of[n['key']]} {{")
+            lines.append(f"  class {_decl(n)} {{")
             lines += ["  " + b for b in body]
             lines.append("  }")
         else:
-            lines.append(f"  class {name_of[n['key']]}")
+            lines.append(f"  class {_decl(n)}")
 
     for e in edges:
         if e["source"] not in keep or e["target"] not in keep:
@@ -3005,6 +3063,59 @@ def help_view():
            f'alt="Systems42 sections: req42, arc42 and Common" width="660" height="608"></figure>')
     html = md.markdown(text.replace("{{DIAGRAM}}", img), extensions=["extra", "sane_lists"])
     return render_template("help.html", html=html)
+
+
+def _about_path() -> Path | None:
+    try:
+        data = yaml.safe_load(CONFIG_PATH.read_text(encoding="utf-8")) or {}
+    except (OSError, yaml.YAMLError):
+        data = {}
+    return about_doc(data.get("about")) if isinstance(data, dict) else None
+
+
+# Relative src/href in the rendered page → /about/files/<path under docs/>, so
+# the images the about page links to load; absolute URLs, anchors and mailto
+# stay as they are.
+_REL_URL = re.compile(r'(\s(?:src|href)=")(?![a-z][a-z0-9+.-]*:|/|#)([^"]+)"')
+
+
+def _about_url(page: Path, url: str) -> str:
+    """`url`, relative to `page`, as an /about/files/ route. It is resolved
+    against the page's folder here, not left to the browser: `../shared.svg`
+    would otherwise become `/about/files/../shared.svg`, which the browser
+    turns into `/about/shared.svg`. A URL leading out of docs/ is left as is."""
+    target = re.split(r"[?#]", url, maxsplit=1)[0]
+    if not target:
+        return url
+    root = DOCS_DIR.resolve()
+    path = (page.parent / unquote(target)).resolve()
+    if root not in path.parents:
+        return url
+    return f"/about/files/{quote(path.relative_to(root).as_posix())}{url[len(target):]}"
+
+
+@app.route("/about")
+def about_view():
+    """The project's own About page (`about:` in wiki.yaml), e.g. the brand
+    guide explaining the system's name and mark. 404 while none is set."""
+    path = _about_path()
+    if path is None:
+        abort(404)
+    html = md.markdown(path.read_text(encoding="utf-8"), extensions=["extra", "sane_lists"])
+    html = _REL_URL.sub(lambda m: f'{m.group(1)}{_about_url(path, m.group(2))}"', html)
+    title = wiki_config()["about_label"]
+    return render_template("about.html", html=html, title=title)
+
+
+@app.route("/about/files/<path:name>")
+def about_file(name):
+    """Files the about page links to (images, SVGs) — inside docs/ only."""
+    if _about_path() is None:
+        abort(404)
+    path = docs_file(name)
+    if path is None:
+        abort(404)
+    return send_file(path)
 
 
 if __name__ == "__main__":
