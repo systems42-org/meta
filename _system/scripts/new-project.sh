@@ -41,7 +41,7 @@ SRC_ROOT="$(cd "$HERE/../.." && pwd)"
 # Single files, copied as-is.
 PRODUCT_FILES=(CLAUDE.md README.md CHANGELOG.md Makefile dashboard.sh .gitignore _system/README.md)
 # Directories owned entirely by the product: mirrored, stale files removed on sync.
-PRODUCT_DIRS_MIRROR=(_templates _system/anchors _system/workflows _system/scripts _system/apps raw/examples)
+PRODUCT_DIRS_MIRROR=(_templates _system/anchors _system/metamodel _system/workflows _system/scripts _system/apps raw/examples)
 # Directories the product ships but a project may add to: merged, nothing removed.
 # .obsidian carries the vault settings the guide relies on (excluded files, themes);
 # workspace.json is gitignored and never travels.

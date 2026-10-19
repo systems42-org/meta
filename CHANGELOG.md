@@ -24,6 +24,15 @@ Unreleased changes sit at the top until the next Starter Kit release.
   corrected to the one-type model. (Harvested from isaqb-atrium.)
 
 ### Added
+- `_system/metamodel/`: the wiki's metamodel made explicit (DR-035). A
+  framework-agnostic meta-meta language (`meta-metamodel.md`: type, relation,
+  framework, projection, anchor, altitude-scale, rule) and its instances as one
+  markdown page each with machine-readable frontmatter: 14 types, 12 relations,
+  3 frameworks (req42 / arc42 / commons, 18 sections), 6 projections, an
+  altitude scale that records the open use-case ↔ epic question, 3 rules.
+  `_system/scripts/metamodel-lint.py` diffs it against `_templates/`, the wiki
+  folders, the anchors and the dashboard catalog; shipped as a product path.
+  (Harvested from isaqb-atrium.)
 - `new-project.sh migrate-decisions` / `make migrate-decisions TARGET=<dir>`:
   moves an older project's own ADRs from `_system/adr/` to
   `wiki/decisions/DR-NNN` (same number, `aliases: [ADR-NNNN]`, MADR sections),

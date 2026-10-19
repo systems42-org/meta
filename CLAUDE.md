@@ -18,8 +18,11 @@ You own the `wiki/` layer entirely. The human owns `raw/`. You write; they curat
    never silently edit a source file.
 2. **`wiki/`** — the structured, interlinked requirements knowledge you generate
    and maintain. Every page is a typed content unit (see below).
-3. **schema** — this file + `_templates/` + `_system/anchors/`. Co-evolved with the
-   human over time.
+3. **schema** — this file + `_templates/` + `_system/anchors/` + **`_system/metamodel/`**
+   (the explicit metamodel: one page per type, relation, framework block and
+   projection, with machine-readable frontmatter; `_system/scripts/metamodel-lint.py`
+   checks templates and the dashboard catalog against it). Co-evolved
+   with the human over time.
 
 ## Content types
 
