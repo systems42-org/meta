@@ -12,6 +12,17 @@ Unreleased changes sit at the top until the next Starter Kit release.
 
 ## [Unreleased]
 
+### Changed
+- req42 block 04 is now named **Functional Requirements** everywhere (the 2026
+  edition of req42 renamed it from "Product Backlog"; "backlog" is reserved for
+  a ranked projection over the hierarchy, never stored). Touches `CLAUDE.md`,
+  the FR template (`release:` default `unscheduled`), anchors, workflows, the
+  `requirements-wiki` skill, docs and the dashboard: nav label "Functional
+  Reqs", route `/req42/functional-requirements` with a 301 from `/req42/backlog`,
+  page and breadcrumb titles, Python and CSS identifiers, tests. Stale type
+  lists in `capture.md` and the skill (user story / feature as separate types)
+  corrected to the one-type model. (Harvested from isaqb-atrium.)
+
 ### Added
 - `new-project.sh migrate-decisions` / `make migrate-decisions TARGET=<dir>`:
   moves an older project's own ADRs from `_system/adr/` to

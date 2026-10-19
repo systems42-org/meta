@@ -102,7 +102,7 @@ def test_breadcrumbs_carry_the_area():
     (_wiki / "stakeholders" / "STK-001-shop-owner.md").write_text(STK, encoding="utf-8")
     try:
         for path, area in (("/stakeholders", "Commons"), ("/goals", "Requirements"),
-                           ("/req42/backlog", "Requirements"), ("/req42/quality", "Commons"),
+                           ("/req42/functional-requirements", "Requirements"), ("/req42/quality", "Commons"),
                            ("/glossary", "Commons"), ("/issues", "Commons"),
                            ("/page/stakeholders/STK-001-shop-owner", "Commons")):
             _, body = _get(path)

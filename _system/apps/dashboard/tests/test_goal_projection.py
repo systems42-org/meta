@@ -4,7 +4,7 @@ The regression this guards: `load_goals()` used to read a module constant
 `GOAL_VALUE_CHAIN = ["GOAL-002".."GOAL-005"]`, inherited from the demo vault it
 was extracted from. That capped every vault at four objectives, at exactly those
 IDs. A fifth objective — and any epic whose only `goal:` pointed at it — vanished
-from `/goals`, the goal tree, the Vision tile, the backlog map and the coverage
+from `/goals`, the goal tree, the Vision tile, the goal/epic map and the coverage
 matrix, while the req42 tile on the same screen still counted them. No error
 anywhere: the page simply rendered fewer goals than the vault holds.
 
@@ -163,13 +163,13 @@ def test_goals_page_renders_all_objectives_and_the_late_epic():
     assert "FR-001" in body, "the GOAL-006 epic is missing from the coverage matrix"
 
 
-def test_home_and_backlog_agree_with_the_vault():
+def test_home_and_fr_page_agree_with_the_vault():
     client = app.app.test_client()
     home = client.get("/req42").get_data(as_text=True)
     for gid in ALL_OBJECTIVES:
         assert gid in home, f"{gid} missing from the home Vision tile"
-    backlog = client.get("/req42/backlog").get_data(as_text=True)
-    assert "GOAL-006" in backlog, "GOAL-006 missing from the backlog goal map"
+    fr_page = client.get("/req42/functional-requirements").get_data(as_text=True)
+    assert "GOAL-006" in fr_page, "GOAL-006 missing from the functional-requirements goal map"
 
 
 def test_the_vision_is_chosen_by_stereotype_not_by_id():
@@ -250,7 +250,7 @@ if __name__ == "__main__":
     test_every_objective_page_is_projected()
     test_coverage_reaches_the_fifth_objective()
     test_goals_page_renders_all_objectives_and_the_late_epic()
-    test_home_and_backlog_agree_with_the_vault()
+    test_home_and_fr_page_agree_with_the_vault()
     test_the_vision_is_chosen_by_stereotype_not_by_id()
     test_a_vision_without_objectives_gets_the_objectives_empty_state()
     test_the_goal_type_is_labelled_in_search()

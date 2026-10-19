@@ -37,7 +37,7 @@ import app  # noqa: E402
 # which would SIGTERM this test process. Its behaviour is covered by DR-022.
 GET_ROUTES = [
     "/", "/glossary", "/graph/glossary", "/issues", "/stakeholders", "/decisions",
-    "/search", "/goals", "/data-model", "/req42", "/req42/backlog",
+    "/search", "/goals", "/data-model", "/req42", "/req42/functional-requirements",
     "/req42/scope", "/req42/models", "/req42/quality", "/req42/constraints",
     "/arc42", "/commons", "/help",
     "/join",
@@ -79,7 +79,7 @@ def test_data_model_diagrams_are_none_when_no_entities():
 
 
 # routes whose empty state must tell the reader what to do next
-CTA_ROUTES = ["/", "/glossary", "/stakeholders", "/goals", "/req42/backlog",
+CTA_ROUTES = ["/", "/glossary", "/stakeholders", "/goals", "/req42/functional-requirements",
               "/data-model", "/issues"]
 
 

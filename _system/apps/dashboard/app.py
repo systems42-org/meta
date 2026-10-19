@@ -259,7 +259,7 @@ def inject_area():
 # Nav entries tagged with the section each one opens, so a hidden section
 # leaves the nav (spec section 4). Order is the nav order.
 _NAV_ENTRIES = [("R1", "/goals", "Goals"), ("C4", "/stakeholders", "Stakeholders"),
-                ("R3", "/req42/backlog", "Backlog"), ("C1", "/req42/quality", "Quality"),
+                ("R3", "/req42/functional-requirements", "Functional Reqs"), ("C1", "/req42/quality", "Quality"),
                 ("C6", "/issues", "Issues")]
 
 
@@ -1336,12 +1336,12 @@ def build_vision_tile(data: dict, titles: dict[str, str]) -> dict:
     }
 
 
-# --- product backlog (req42 block 04: Epic→Feature→Story hierarchy) ---------
+# --- functional requirements (req42 block 04: Epic→Feature→Story hierarchy) ---
 #
 # One content type `functional-requirement` with stereotype epic|feature|story
-# (DR-012). The hierarchy edge is the `parent:` wikilink field; build_backlog
+# (DR-012). The hierarchy edge is the `parent:` wikilink field; build_fr_hierarchy
 # is a pure projection over those edges — the single source for both the home
-# tile and the /req42/backlog page (cf. load_goals / _mermaid_goal_tree).
+# tile and the /req42/functional-requirements page (cf. load_goals / _mermaid_goal_tree).
 
 def _fr_stem_from_ref(ref: object) -> str:
     """From '[[FR-009-foo]]' / 'FR-009-foo' / a bare stem, return the page stem
@@ -1356,7 +1356,7 @@ def _fr_stereotype(p: "Page") -> str:
 
 
 def _fr_sort_key(p: "Page"):
-    """Backlog order: numeric `order:` field, then id as a stable tiebreak."""
+    """Hierarchy order: numeric `order:` field, then id as a stable tiebreak."""
     try:
         order = int(p.meta.get("order"))
     except (TypeError, ValueError):
@@ -1373,7 +1373,7 @@ def _fr_node(p: "Page") -> dict:
     }
 
 
-def build_backlog() -> dict:
+def build_fr_hierarchy() -> dict:
     """Project the Epic→Feature→Story hierarchy from each FR's `parent:` field.
 
     Returns:
@@ -1388,7 +1388,7 @@ def build_backlog() -> dict:
                        known FR (normally empty; surfaced for visibility).
     """
     # A deprecated item has been retired — split, superseded or withdrawn — so it
-    # is not part of the live backlog and must not be counted, drawn, or listed as
+    # is not part of the live hierarchy and must not be counted, drawn, or listed as
     # an orphan. Same rule as the context projection applies to a deprecated
     # interface. A live child of a retired parent correctly becomes an orphan.
     pages = [p for p in load_folder("functional-requirements")
@@ -1396,7 +1396,7 @@ def build_backlog() -> dict:
     by_stem = {p.stem: p for p in pages}
 
     def parent_stem(p: "Page") -> str | None:
-        # The backlog is a tree: we take the first parent only. A page with
+        # The hierarchy is a tree: we take the first parent only. A page with
         # multiple parents is placed under its first; multi-parent graphs are
         # out of scope for this view.
         for ref in (p.meta.get("parent") or []):
@@ -1460,15 +1460,15 @@ def build_backlog() -> dict:
     }
 
 
-def _mermaid_goal_epic_tree(goals: dict, backlog: dict) -> str | None:
-    """Compact top-of-backlog map: each Objective links down to the Epics that
+def _mermaid_goal_epic_tree(goals: dict, hierarchy: dict) -> str | None:
+    """Compact top-of-hierarchy map: each Objective links down to the Epics that
     contribute to it (FR `goal:` coverage, DR-018). Enabler epics (`goal: []`)
     hang under a shared `Platform / Enabler` node so they stay visible. Two
-    levels only — it must stay readable as the backlog grows, which is exactly
+    levels only — it must stay readable as the hierarchy grows, which is exactly
     why the old full Epic→Feature→Story tree was split out to the epic pages.
     Goal nodes jump to their card on /goals; epic nodes open their epic page.
     Returns None when there are no epics."""
-    epics = backlog.get("epics") or []
+    epics = hierarchy.get("epics") or []
     if not epics:
         return None
     epic_by_id = {e["id"]: e for e in epics}
@@ -1517,7 +1517,7 @@ def _mermaid_goal_epic_tree(goals: dict, backlog: dict) -> str | None:
 
 def _mermaid_fr_subtree(node: dict | None) -> str | None:
     """One FR's own breakdown as a focused mermaid, drawn on its FR page so the
-    backlog overview can stay compact. Handles both an epic root (→ its Features
+    hierarchy overview can stay compact. Handles both an epic root (→ its Features
     → their Stories, plus stories hung straight off the epic) and a feature root
     (→ its Stories). Descendant nodes click through to their own FR page.
     Returns None when the node is a leaf (a story, or an un-broken-down FR)."""
@@ -1555,11 +1555,11 @@ def _mermaid_fr_subtree(node: dict | None) -> str | None:
     return "\n".join(lines)
 
 
-def _backlog_node(backlog: dict, stem: str) -> tuple[dict | None, str | None]:
-    """Locate the built hierarchy node for a stem within build_backlog()'s tree.
+def _fr_hierarchy_node(hierarchy: dict, stem: str) -> tuple[dict | None, str | None]:
+    """Locate the built hierarchy node for a stem within build_fr_hierarchy()'s tree.
     Returns (node, kind) with kind ∈ {epic, feature, story}; (None, None) if the
-    stem is not an FR in the backlog (e.g. an orphan or unknown page)."""
-    for e in backlog["epics"]:
+    stem is not an FR in the hierarchy (e.g. an orphan or unknown page)."""
+    for e in hierarchy["epics"]:
         if e["stem"] == stem:
             return e, "epic"
         for f in e["features"]:
@@ -1633,7 +1633,7 @@ def _tile_rows_by_relations(pages):
 
 def build_section_tile(section: dict) -> dict:
     """The tile payload for one catalog section, keyed by section ID. Vision
-    (R1), Backlog (R3), Supporting Models (R4), Scope (C3), Domain Terms (C5)
+    (R1), Functional Requirements (R3), Supporting Models (R4), Scope (C3), Domain Terms (C5)
     and Issues (C6) keep their special bodies; everything else is a count plus
     a relation-ranked preview."""
     sid = section["id"]
@@ -1654,14 +1654,14 @@ def build_section_tile(section: dict) -> dict:
         t.update({"key": "r1", "id": "R1", "eyebrow": "R1 · Vision & Goals",
                   "label": "Vision & Goals", "scope": "in", "colors": section["colors"]})
     elif sid == "R3":
-        backlog = build_backlog()
-        t.update({"count": backlog["total_epics"], "unit": "epic",
+        hierarchy = build_fr_hierarchy()
+        t.update({"count": hierarchy["total_epics"], "unit": "epic",
                   # counted nouns, not a pre-built string: the template runs
                   # each through `plural`, so one feature reads "1 feature".
-                  "sub_units": [{"n": backlog["total_features"], "one": "feature", "many": None},
-                                {"n": backlog["total_stories"], "one": "story", "many": "stories"}],
+                  "sub_units": [{"n": hierarchy["total_features"], "one": "feature", "many": None},
+                                {"n": hierarchy["total_stories"], "one": "story", "many": "stories"}],
                   "epic_rows": [{"id": e["id"], "title": e["title"], "n_features": e["n_features"],
-                                 "n_stories": e["n_stories"]} for e in backlog["epics"]]})
+                                 "n_stories": e["n_stories"]} for e in hierarchy["epics"]]})
     elif sid == "R4":
         # `relations` there is a page count per model type, not a link count
         t.update({"unit": "model page",
@@ -2488,29 +2488,35 @@ def area_view(area_key):
                            maturity=maturity(p.status for p in pages), needs_mermaid=False)
 
 
-@app.route("/req42/backlog")
-def backlog_view():
-    """req42 block 04 — Product Backlog as the Epic→Feature→Story hierarchy.
-    A dedicated rich view for the `backlog` slug (the other /req42/<slug> blocks
+@app.route("/req42/functional-requirements")
+def functional_requirements_view():
+    """req42 block 04 — Functional Requirements as the Epic→Feature→Story hierarchy.
+    A dedicated rich view for the `functional-requirements` slug (the other /req42/<slug> blocks
     use the generic list). Flask matches this static rule ahead of the dynamic
-    /req42/<slug>. Doubles as the home `backlog` tile's click-target."""
-    backlog = build_backlog()
-    diagram = _mermaid_goal_epic_tree(load_goals(), backlog)
-    block = REQ42_BY_SLUG.get("backlog")
+    /req42/<slug>. Doubles as the home `functional-requirements` tile's click-target."""
+    hierarchy = build_fr_hierarchy()
+    diagram = _mermaid_goal_epic_tree(load_goals(), hierarchy)
+    block = REQ42_BY_SLUG.get("functional-requirements")
     return render_template(
-        "backlog.html", backlog=backlog, diagram=diagram,
+        "functional-requirements.html", hierarchy=hierarchy, diagram=diagram,
         block=block, needs_mermaid=bool(diagram),
     )
 
+
+@app.route("/req42/backlog")
+def backlog_redirect():
+    """The block's pre-2026 name. Permanent redirect so old links and
+    bookmarks keep working; the block itself is /req42/functional-requirements."""
+    return redirect("/req42/functional-requirements", code=301)
 
 @app.route("/functional-requirements/<stem>")
 def fr_view(stem):
     """Rich detail page for one functional requirement of any stereotype
     (epic/feature/story), mirroring the wiki/functional-requirements/ folder.
     Shows the FR's full text plus — for non-leaf FRs — its own Feature→Story
-    breakdown (mermaid + cards). Every FR node in the backlog diagrams clicks
+    breakdown (mermaid + cards). Every FR node in the hierarchy diagrams clicks
     here, so the whole hierarchy lives under one sprechenden path with a
-    'Product Backlog' breadcrumb (instead of the generic /page 'Search' crumb).
+    'Functional Requirements' breadcrumb (instead of the generic /page 'Search' crumb).
     404 if `stem` is not an FR page."""
     path = WIKI_DIR / "functional-requirements" / f"{stem}.md"
     page = _parse(path, "functional-requirements") if path.is_file() else None
@@ -2520,8 +2526,8 @@ def fr_view(stem):
     body = re.sub(r"^\s*#\s+.*(?:\n|$)", "", page.body, count=1)  # drop leading "# Title"
     body_html = render_markdown(body, titles)
 
-    backlog = build_backlog()
-    node, kind = _backlog_node(backlog, stem)
+    hierarchy = build_fr_hierarchy()
+    node, kind = _fr_hierarchy_node(hierarchy, stem)
     fr = {
         "id": page.id, "title": page.title, "stem": stem,
         "stereotype": kind or _fr_stereotype(page) or "story",

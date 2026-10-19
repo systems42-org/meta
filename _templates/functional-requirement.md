@@ -8,10 +8,10 @@ updated: {{date}}
 sources: []
 related: []           # [[UC-...]], [[QR-...]], [[CON-...]], [[GLO-...]], [[STK-...]]
 tags: [functional-requirement]
-stereotype: story     # epic | feature | story  (req42 Product Backlog level)
+stereotype: story     # epic | feature | story  (req42 block 04 "Functional Requirements" level)
 parent: []            # [[FR-...]] coarser item(s): story→feature→epic. Multiple allowed ⇒ graph, not just tree.
 priority: Should      # Must | Should | Could | Won't  ([[MoSCoW]])
-release: backlog      # release/milestone tag — story-map swim-lane
+release: unscheduled  # release/milestone tag — story-map swim-lane; `unscheduled` = not yet planned
 lane: backbone        # backbone | platform | display  (story-map lane; default backbone)
 order:                # integer: narrative order WITHIN the lane (left→right within backbone; sequence within platform/display)
 goal: []              # [[GOAL-...]] one or more goals this item serves; [] = explicit Enabler (e.g. the platform lane). Projection source for the Goal-Coverage matrix.

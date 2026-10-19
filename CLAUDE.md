@@ -38,7 +38,7 @@ or a projection built on it (see *Decisions* below). The fourteen types:
 | Data model | `wiki/data-models/` | Entities, attributes, relationships, source-of-truth, bounded context. |
 | Activity model | `wiki/activity-models/` | Actor-driven process/workflow: trigger → steps → outcome. |
 | Use case | `wiki/use-cases/` | Actor goal: preconditions, main flow, alternates, postconditions. |
-| Functional requirement | `wiki/functional-requirements/` | req42 Product Backlog item; one type, `stereotype: epic \| feature \| story`. Epic→Feature→Story hierarchy via `parent:` wikilinks (graph-capable), projected as a [[story-mapping\|story map]]; carries `order` + `priority` ([[MoSCoW]]) + `release`. Stories use [[user-story-format]] + [[acceptance-criteria]] + [[INVEST]]. |
+| Functional requirement | `wiki/functional-requirements/` | req42 block 04 "Functional Requirements" item (a *backlog* is a ranked projection over it, never stored); one type, `stereotype: epic \| feature \| story`. Epic→Feature→Story hierarchy via `parent:` wikilinks (graph-capable), projected as a [[story-mapping\|story map]]; carries `order` + `priority` ([[MoSCoW]]) + `release`. Stories use [[user-story-format]] + [[acceptance-criteria]] + [[INVEST]]. |
 | Quality requirement | `wiki/quality-requirements/` | ISO 25010 attribute + ATAM-style scenario (stimulus/response/measure). |
 | Constraint | `wiki/constraints/` | Technical/organizational/legal limit on the solution space. |
 | Decision record | `wiki/decisions/` | A choice among named alternatives that is cross-cutting and expensive to reverse; `kind: architecture \| business \| undefined`, shape per [[MADR]]. Not a home for standing rules (see *Decisions* below). |
@@ -60,7 +60,7 @@ restating their definitions. When you apply a standard, you may note it inline
 
 **Enforcement is advisory.** During capture and inspect, check instances against the
 relevant anchor's checklist and raise an `ISS-NNN` for misfits (non-SMART goals,
-stories failing [[INVEST]], a backlog that is mostly `Must`). Flag and propose —
+stories failing [[INVEST]], a hierarchy that is mostly `Must`). Flag and propose —
 never block or silently rewrite. The human decides.
 
 ## Conventions

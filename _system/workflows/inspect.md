@@ -26,7 +26,7 @@ realises loop step 2. Run after a capture, periodically, or on request.
 - **Anchor conformance** — check instances against `_system/anchors/` checklists:
   goals not following [[SMART]]/[[PAM]], stories failing [[INVEST]] or the
   [[user-story-format]], priorities misusing [[MoSCoW]] (e.g. a mostly-`Must`
-  backlog). Raise an Issue per misfit with the proposed fix; advisory, never auto-rewrite.
+  hierarchy of functional requirements). Raise an Issue per misfit with the proposed fix; advisory, never auto-rewrite.
 - **Untestable quality requirements** — any `QR-NNN` with `testable: false` or no
   quantified measure → Issue.
 - **Unsourced claims** — assertions with empty `sources:` and no `> [!assumption]`.

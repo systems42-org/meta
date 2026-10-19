@@ -51,7 +51,7 @@ network at runtime) and rendered inline as SVG so it follows the theme.
 
 Every page carries the same topbar: the vault name (back to the home page;
 omitted on the home page itself, where the hero already shows mark and name),
-a five-entry nav (Goals · Stakeholders · Backlog · Quality · Issues) with the
+a five-entry nav (Goals · Stakeholders · Functional Reqs · Quality · Issues) with the
 current section marked, a search box and the ≡ menu. Pressing <kbd>⌘K</kbd>
 (<kbd>Ctrl K</kbd> elsewhere) anywhere focuses the search box; submitting it
 lands on `/search`, the full-text view. The nav is about frequency, not
@@ -100,7 +100,7 @@ wiki folders), `out` (deliberately not captured, an inactive tile) or `planned`
 |----|------|------------|-------|
 | **R1** Vision & Goals | Requirements | the vision claim line and the objectives with covering-epic counts | `/goals` |
 | **R2** Resources & Staff | Requirements | out of scope, inactive tile | — |
-| **R3** Functional Requirements | Requirements | epic/feature/story counts and a per-epic breakdown | `/req42/backlog` |
+| **R3** Functional Requirements | Requirements | epic/feature/story counts and a per-epic breakdown | `/req42/functional-requirements` |
 | **R4** Supporting Models | Requirements | use-case, activity-model and data-model page counts | `/req42/models` |
 | **R5** Team Structure | Requirements | out of scope, inactive tile | — |
 | **R6** Roadmap | Requirements | out of scope, inactive tile | — |
@@ -188,7 +188,7 @@ nodes, hidden, or shaped (person vs. organization) via their `context_role` /
 (`/page/context/…`) and on the req42 Scope page (`/req42/scope`).
 
 The **goal tree** (vision → objectives) and the **goal/epic map** on
-`/req42/backlog` are projections in the same style, built from the goal pages'
+`/req42/functional-requirements` are projections in the same style, built from the goal pages'
 `stereotype:`/`parent:` fields and each FR's `goal:` field (DR-016, DR-018).
 
 mermaid.js is **vendored for offline use** at `static/vendor/mermaid.min.js` (no
@@ -221,7 +221,7 @@ _system/apps/dashboard/
   templates/         base, index, _empty (shared empty state), _macros (plural()),
                      _maturity (maturity bar/legend), _mermaid (loader),
                      _provenance (sources chips), glossary, graph, stakeholders,
-                     issues, decisions, search, detail, goals, backlog, fr, data_model,
+                     issues, decisions, search, detail, goals, functional_requirements, fr, data_model,
                      req42_block, _tile (section tile), area (area pages), help, join, who
   static/style.css   dashboard styling
   static/glossary-graph.js   the cytoscape term network
@@ -256,7 +256,7 @@ status, so without it a test failing in the middle scrolls past and the shell
 still exits 0.
 
 They cover the empty vault (every route must render on day one), a populated
-fixture vault, the backlog and goal projections, the glossary graphs, the
+fixture vault, the functional-requirements hierarchy and goal projections, the glossary graphs, the
 context diagram projection (one line per neighbour, short labels, `tier:` bands,
 and deprecated interfaces drawn nowhere), the data-model class diagram (DM pages
 plus marked glossary terms as `<<term>>` stubs, context and focus filters),

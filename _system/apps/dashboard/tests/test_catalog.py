@@ -61,7 +61,7 @@ def test_out_of_scope_sections_have_no_folders_or_route():
 def test_routes_are_unchanged():
     by_id = catalog.SECTION_BY_ID
     assert by_id["R1"]["href"] == "/goals"
-    assert by_id["R3"]["href"] == "/req42/backlog" and by_id["R3"]["slug"] == "backlog"
+    assert by_id["R3"]["href"] == "/req42/functional-requirements" and by_id["R3"]["slug"] == "functional-requirements"
     assert by_id["R4"]["href"] == "/req42/models" and by_id["R4"]["slug"] == "models"
     assert by_id["C1"]["href"] == "/req42/quality" and by_id["C1"]["slug"] == "quality"
     assert by_id["C2"]["href"] == "/req42/constraints" and by_id["C2"]["slug"] == "constraints"
@@ -69,14 +69,14 @@ def test_routes_are_unchanged():
     assert by_id["C4"]["href"] == "/stakeholders"
     assert by_id["C5"]["href"] == "/glossary"
     assert by_id["C6"]["href"] == "/issues"
-    assert set(catalog.SECTION_BY_SLUG) == {"backlog", "models", "quality", "constraints", "scope"}
+    assert set(catalog.SECTION_BY_SLUG) == {"functional-requirements", "models", "quality", "constraints", "scope"}
 
 
 def test_lookups():
     assert catalog.section_for_folder("stakeholders")["id"] == "C4"
     assert catalog.area_for_folder("external-interfaces")["key"] == "commons"
     assert catalog.area_for_folder("nope") is None
-    assert catalog.area_for_path("/req42/backlog")["key"] == "requirements"
+    assert catalog.area_for_path("/req42/functional-requirements")["key"] == "requirements"
     assert catalog.area_for_path("/req42/quality")["key"] == "commons"
     assert catalog.area_for_path("/req42")["key"] == "requirements"
     assert catalog.area_for_path("/arc42")["key"] == "architecture"

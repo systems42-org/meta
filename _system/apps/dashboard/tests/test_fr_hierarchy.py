@@ -1,9 +1,9 @@
-"""Plain-assert test for build_backlog() — no pytest dependency.
+"""Plain-assert test for build_fr_hierarchy() — no pytest dependency.
 
 Run from the dashboard dir inside a venv that has the app's requirements:
     python3 -m venv .venv
     .venv/bin/pip install -q -r requirements.txt
-    .venv/bin/python tests/test_backlog.py
+    .venv/bin/python tests/test_fr_hierarchy.py
 
 WIKI_DIR points at tests/fixtures/wiki, a small neutral vault, so the suite is
 independent of whatever content this starter is filled with.
@@ -23,8 +23,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # import app.py
 import app  # noqa: E402
 
 
-def test_build_backlog_counts_and_shape():
-    bl = app.build_backlog()
+def test_build_fr_hierarchy_counts_and_shape():
+    bl = app.build_fr_hierarchy()
 
     # --- internal-consistency invariants (hold for any valid vault) ---
     assert bl["total_epics"] == len(bl["epics"]), \
@@ -63,12 +63,12 @@ def test_build_backlog_counts_and_shape():
     assert fr006["n_stories"] == 0, fr006["n_stories"]
     assert fr006["features"] == [], fr006["features"]
 
-    print("OK build_backlog:", bl["total_epics"], "epics",
+    print("OK build_fr_hierarchy:", bl["total_epics"], "epics",
           bl["total_features"], "features", bl["total_stories"], "stories")
 
 
 def test_goal_epic_diagram_string():
-    bl = app.build_backlog()
+    bl = app.build_fr_hierarchy()
     dia = app._mermaid_goal_epic_tree(app.load_goals(), bl)
     assert dia is not None
     assert dia.startswith("graph TD"), dia[:40]
@@ -78,7 +78,7 @@ def test_goal_epic_diagram_string():
     assert "FR-001" in dia and "/functional-requirements/" in dia
     # enabler epics (goal: []) stay reachable under the Platform node, whose
     # label must be English — it was the last German string in the dashboard,
-    # rendered as a labelled mermaid box on /req42/backlog (CON-005).
+    # rendered as a labelled mermaid box on /req42/functional-requirements (CON-005).
     assert "ENABLER" in dia and "FR-006" in dia
     assert 'ENABLER["Platform / Enabler"]' in dia, dia
     # two levels only — no story IDs leak into the overview map
@@ -87,7 +87,7 @@ def test_goal_epic_diagram_string():
 
 
 def test_fr_subtree_diagram_string():
-    bl = app.build_backlog()
+    bl = app.build_fr_hierarchy()
     # epic root: features + a nested story, all clicking to their own FR page
     fr001 = next(e for e in bl["epics"] if e["id"] == "FR-001")
     dia = app._mermaid_fr_subtree(fr001)
@@ -121,17 +121,17 @@ def test_fr_ancestors():
 def test_fr_route_redirect_and_404():
     app.app.config["TESTING"] = True
     client = app.app.test_client()
-    bl = app.build_backlog()
+    bl = app.build_fr_hierarchy()
     epic_stem = next(e["stem"] for e in bl["epics"] if e["id"] == "FR-001")
     story_stem = next(
         s["stem"] for e in bl["epics"] for f in e["features"] for s in f["stories"]
     )
 
-    # epic page: full text + breakdown + Product-Backlog breadcrumb (not "Search")
+    # epic page: full text + breakdown + Functional-Requirements breadcrumb (not "Search")
     resp = client.get(f"/functional-requirements/{epic_stem}")
     assert resp.status_code == 200, resp.status_code
     body = resp.get_data(as_text=True)
-    assert "Product Backlog" in body and "Breakdown" in body
+    assert "Functional Requirements" in body and "Breakdown" in body
     assert "FR-002" in body                       # a child feature listed
 
     # story page: a leaf still resolves (full text, no breakdown diagram)
@@ -167,11 +167,21 @@ def test_body_wikilinks_become_hyperlinks():
     print("OK wikilinks -> hyperlinks")
 
 
+def test_old_backlog_route_redirects():
+    """/req42/backlog was the block's pre-2026 name: a permanent
+    redirect keeps old links alive; the real page answers 200 under its new name."""
+    client = app.app.test_client()
+    r = client.get("/req42/backlog")
+    assert r.status_code == 301 and r.headers["Location"].endswith("/req42/functional-requirements"), r.status_code
+    assert client.get("/req42/functional-requirements").status_code == 200
+
+
 if __name__ == "__main__":
-    test_build_backlog_counts_and_shape()
+    test_build_fr_hierarchy_counts_and_shape()
     test_goal_epic_diagram_string()
     test_fr_subtree_diagram_string()
     test_fr_ancestors()
     test_fr_route_redirect_and_404()
     test_body_wikilinks_become_hyperlinks()
+    test_old_backlog_route_redirects()
     print("ALL PASSED")

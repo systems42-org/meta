@@ -2,14 +2,14 @@
 type: anchor
 title: Story Mapping
 aliases: [story-mapping, story-map, user-story-map]
-tags: [anchor, technique, backlog]
-applies-to: [product backlog (req42 section 04), epics, features, user-stories]
+tags: [anchor, technique, functional-requirements]
+applies-to: [functional requirements (req42 section 04), epics, features, user-stories]
 ---
 
 # Story Mapping
 
-A technique (Jeff Patton) for arranging the Product Backlog as a **2-D map** instead of
-a flat, context-free list — so you can explain the whole system, find gaps, and slice
+A technique (Jeff Patton) for arranging the functional requirements (req42 block 04) as a **2-D map**
+instead of a flat, context-free backlog list — so you can explain the whole system, find gaps, and slice
 releases. It is the way req42 recommends *maintaining* the functional-requirements
 hierarchy (Hruschka cites Patton).
 
@@ -26,7 +26,7 @@ hierarchy (Hruschka cites Patton).
 
 **In this vault.** A story map is a **projection / report over the Epic → Feature →
 Story tree**, not a separate content type. The tree gives membership; the map adds two
-things, so the backlog nodes must carry them: **sibling order** (backbone narrative
+things, so the FR nodes must carry them: **sibling order** (backbone narrative
 order) and **priority / release** ([[MoSCoW]] + a release tag). With those, the map is
 fully derivable — render it as a report; don't store it as data.
 
@@ -56,7 +56,7 @@ examples: `docs/methods/story-mapping.md`.
       `[[ISS-...]]`.
 - [ ] Naming grammar — epics/features noun phrases, stories/use-cases verb+object (convention A)?
 
-A backlog that is a flat list with no backbone → suggest mapping it; raise an `ISS-NNN`
+A set of functional requirements that is a flat list with no backbone → suggest mapping it; raise an `ISS-NNN`
 if scope-completeness is in doubt.
 
 > Cite as `[[story-mapping]]`. Distilled from Jeff Patton, *"The New Backlog is a Map"*

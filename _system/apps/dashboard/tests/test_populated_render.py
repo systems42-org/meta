@@ -41,7 +41,7 @@ import app  # noqa: E402
 # which would SIGTERM this test process. Its behaviour is covered by DR-022.
 GET_ROUTES = [
     "/", "/glossary", "/graph/glossary", "/issues", "/stakeholders", "/decisions",
-    "/search", "/goals", "/data-model", "/req42", "/req42/backlog",
+    "/search", "/goals", "/data-model", "/req42", "/req42/functional-requirements",
     "/req42/scope", "/req42/models", "/req42/quality", "/req42/constraints",
     "/arc42", "/commons", "/help",
 ]
@@ -106,7 +106,7 @@ def test_area_pages_list_every_section_title_nonempty():
 
 
 def test_req42_block_leads_are_populated():
-    # /req42/backlog is served by backlog.html (its own lead), but scope,
+    # /req42/functional-requirements is served by functional-requirements.html (its own lead), but scope,
     # models, quality and constraints all go through req42_block.html —
     # exactly the template whose lead paragraph broke in Task 6
     # ("{{ block.en }} — req42-Baustein {{ num }}." rendered with a leading

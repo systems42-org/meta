@@ -2,7 +2,7 @@
 {% from "_provenance.html" import provenance_chips %}
 {% from "_macros.html" import plural %}
 {% block title %}{{ fr.id }} · {{ fr.title }}{% endblock %}
-{% block crumbs %}<nav class="crumbs"><a href="/">Home</a> <span>/</span> {% if current_area %}<a href="{{ current_area.href }}">{{ current_area.label }}</a> <span>/</span> {% endif %}<a href="/req42/backlog">Product Backlog</a>{% for a in ancestors %} <span>/</span> <a href="/functional-requirements/{{ a.stem }}">{{ a.id }}</a>{% endfor %} <span>/</span> {{ fr.id }}</nav>{% endblock %}
+{% block crumbs %}<nav class="crumbs"><a href="/">Home</a> <span>/</span> {% if current_area %}<a href="{{ current_area.href }}">{{ current_area.label }}</a> <span>/</span> {% endif %}<a href="/req42/functional-requirements">Functional Requirements</a>{% for a in ancestors %} <span>/</span> <a href="/functional-requirements/{{ a.stem }}">{{ a.id }}</a>{% endfor %} <span>/</span> {{ fr.id }}</nav>{% endblock %}
 {% block content %}
 
 <div class="detail-head">
@@ -12,7 +12,7 @@
   {% if fr.priority %}<span class="badge badge-prio">{{ fr.priority }}</span>{% endif %}
   {% if fr.release %}<span class="badge">{{ fr.release }}</span>{% endif %}
   {% if fr.stereotype in ('epic', 'feature') and (fr.n_stories or fr.n_features) %}
-  <span class="backlog-counter">{{ plural(fr.n_stories, 'story', 'stories') }}{% if fr.stereotype == 'epic' %} · {{ plural(fr.n_features, 'feature') }}{% endif %}</span>
+  <span class="fr-counter">{{ plural(fr.n_stories, 'story', 'stories') }}{% if fr.stereotype == 'epic' %} · {{ plural(fr.n_features, 'feature') }}{% endif %}</span>
   {% endif %}
 </div>
 {% if sources is not none %}{{ provenance_chips(sources) }}{% endif %}
@@ -32,17 +32,17 @@
 
   {% if fr.features or fr.direct_stories %}
   {# epic: feature blocks, each with its stories, plus any epic-direct stories #}
-  <div class="backlog-features">
+  <div class="fr-features">
     {% for f in fr.features %}
-    <div class="backlog-feature">
-      <div class="backlog-feature-head">
+    <div class="fr-feature">
+      <div class="fr-feature-head">
         <code class="ml-id">{{ f.id }}</code>
         <a href="/functional-requirements/{{ f.stem }}">{{ f.title }}</a>
         <span class="stereo stereo-feature">Feature</span>
         {% if f.priority %}<span class="badge badge-prio">{{ f.priority }}</span>{% endif %}
       </div>
       {% if f.stories %}
-      <ul class="backlog-stories">
+      <ul class="fr-stories">
         {% for s in f.stories %}
         <li>
           <code class="ml-id">{{ s.id }}</code>
@@ -52,15 +52,15 @@
         {% endfor %}
       </ul>
       {% else %}
-      <p class="backlog-empty">no stories yet</p>
+      <p class="fr-empty">no stories yet</p>
       {% endif %}
     </div>
     {% endfor %}
 
     {% if fr.direct_stories %}
-    <div class="backlog-feature">
-      <div class="backlog-feature-head"><span class="stereo stereo-feature">Direct on epic</span></div>
-      <ul class="backlog-stories">
+    <div class="fr-feature">
+      <div class="fr-feature-head"><span class="stereo stereo-feature">Direct on epic</span></div>
+      <ul class="fr-stories">
         {% for s in fr.direct_stories %}
         <li>
           <code class="ml-id">{{ s.id }}</code>
@@ -75,7 +75,7 @@
 
   {% elif fr.stories %}
   {# feature: a flat list of its stories #}
-  <ul class="backlog-stories">
+  <ul class="fr-stories">
     {% for s in fr.stories %}
     <li>
       <code class="ml-id">{{ s.id }}</code>
