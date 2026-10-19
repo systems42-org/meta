@@ -28,7 +28,7 @@ ROOT = Path(__file__).resolve().parent.parent
 def test_loader_reads_every_construct():
     mm = metamodel.load()
     assert mm["present"]
-    assert len(mm["types"]) == 14, [t["name"] for t in mm["types"]]
+    assert len(mm["types"]) == 15, [t["name"] for t in mm["types"]]
     assert mm["relations"] and mm["projections"] and mm["rules"] and mm["altitude"]
     assert [f["name"] for f in mm["frameworks"]] == ["req42", "commons", "arc42"]
     # types come in block order: goals (R1) first, the blockless source last

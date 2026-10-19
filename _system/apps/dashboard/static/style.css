@@ -72,6 +72,7 @@
   --layer-iss-ink: #ff8a9e;
   --layer-src-ink: #8291ad;
   --layer-dr-ink: #a3b1f5;
+  --layer-bb-ink: #7fb8ff;
   /* area colours (DR-033): place, not action — req green (req42), arc blue (arc42), org red */
   --area-req: #7fd4a0;
   --area-arc: #7fb3f0;
@@ -130,6 +131,7 @@
   --layer-iss-ink: #c22c46;
   --layer-src-ink: #6a7792;
   --layer-dr-ink: #3d4f9e;
+  --layer-bb-ink: #1f5fa8;
   --area-req: #1f7a46;
   --area-arc: #1d5fb0;
   --area-org: #b03a3a;
@@ -963,12 +965,14 @@ html.etsu-disconnected {
 .layer-STK  { border-color: var(--layer-stk-ink); color: var(--layer-stk-ink); }
 .layer-EIF  { border-color: var(--layer-eif-ink); color: var(--layer-eif-ink); }
 .layer-GOAL { border-color: var(--layer-goal-ink); color: var(--layer-goal-ink); }
+.layer-BB   { border-color: var(--layer-bb-ink); color: var(--layer-bb-ink); }
 .layer-REST { border-color: var(--layer-rest-ink); color: var(--layer-rest-ink); }
 .layer-btn.on { color: var(--card); background: var(--ink-soft); border-color: var(--ink-soft); }
 .layer-DM.on   { background: var(--layer-dm-ink); }
 .layer-STK.on  { background: var(--layer-stk-ink); }
 .layer-EIF.on  { background: var(--layer-eif-ink); }
 .layer-GOAL.on { background: var(--layer-goal-ink); }
+.layer-BB.on   { background: var(--layer-bb-ink); }
 .layer-REST.on { background: var(--layer-rest-ink); }
 .layer-btn.on .layer-n { background: rgba(0,0,0,.22); color: inherit; }
 .layer-reset { margin-left: auto; }
@@ -989,6 +993,16 @@ html.etsu-disconnected {
 }
 
 /* --- detail-page relations panel (Links to / Linked from) --- */
+/* arc42 traceability (drivers, shaped by, used by, addressed by): the relations
+   panel's look, with an architecture-blue rule so it reads as the bridge. */
+.detail-trace { border-left: 3px solid var(--layer-bb-ink); padding-left: var(--space-3); }
+
+/* A2 building-block levels: nested lists, one indent per level */
+.bb-levels { margin: var(--space-4) 0; }
+.bb-tree { list-style: none; margin: 0; padding-left: var(--space-4); }
+.bb-levels > .bb-tree { padding-left: 0; }
+.bb-tree li { margin: var(--space-1) 0; }
+
 .detail-relations {
   margin-top: 1.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;
 }
@@ -1017,7 +1031,7 @@ html.etsu-disconnected {
 .lg-dot { width: 16px; height: 16px; border-radius: 4px; border: 3px solid transparent; background: var(--card); flex: none; }
 .lg-GLO { border-color: var(--layer-glo-ink); } .lg-DM { border-color: var(--layer-dm-ink); }
 .lg-STK { border-color: var(--layer-stk-ink); } .lg-EIF { border-color: var(--layer-eif-ink); }
-.lg-GOAL { border-color: var(--layer-goal-ink); } .lg-REST { border-color: var(--layer-rest-ink); }
+.lg-BB { border-color: var(--layer-bb-ink); } .lg-GOAL { border-color: var(--layer-goal-ink); } .lg-REST { border-color: var(--layer-rest-ink); }
 .lg-state-agreed { border-color: var(--layer-glo-ink); }
 .lg-state-draft { border-color: var(--layer-glo-ink); border-style: dashed; }
 .lg-state-deprecated { border-color: var(--layer-glo-ink); border-style: dotted; opacity: .6; }
@@ -1249,3 +1263,4 @@ html.etsu-disconnected {
 .mm-dot-ctx { border-color: var(--layer-ctx-ink); } .mm-dot-iss { border-color: var(--layer-iss-ink); }
 .mm-dot-src { border-color: var(--layer-src-ink); border-style: dashed; }
 .mm-dot-dr { border-color: var(--layer-dr-ink); }
+.mm-dot-bb { border-color: var(--layer-bb-ink); }

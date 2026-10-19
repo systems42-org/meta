@@ -24,6 +24,16 @@ Unreleased changes sit at the top until the next Starter Kit release.
   corrected to the one-type model. (Harvested from isaqb-atrium.)
 
 ### Added
+- arc42 Building Block View (A2): content type **building block** (`BB`,
+  `wiki/building-blocks/`, `_templates/building-block.md`) — one page per block,
+  levels via `parent:`, dependencies via `uses:`, `decisions:`, `location`;
+  `/arc42/building-blocks` with the level tree and the level-1 white box; block
+  pages with their projected white box. New `arc42` anchor. (DR-036; from isaqb-atrium)
+- `drivers:` on decision records and building blocks: the goals, use cases, FRs,
+  QRs and constraints they rest on; requirement pages show the inverse as
+  **Addressed by**. Metamodel relations `drivers`, `uses`, `shaped-by`;
+  projections `bb-tree`, `whitebox`, `addressed-by`. Building blocks are a
+  layer in the glossary term network.
 - `_system/metamodel/`: the wiki's metamodel made explicit (DR-035). A
   framework-agnostic meta-meta language (`meta-metamodel.md`: type, relation,
   framework, projection, anchor, altitude-scale, rule) and its instances as one

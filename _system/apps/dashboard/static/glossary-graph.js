@@ -30,7 +30,8 @@ window.AQ_GLOSSARY_GRAPH = (function () {
       accent: token('--accent', '#3ea6ff'), font: token('--font-text', 'sans-serif'),
       GLO: token('--layer-glo-ink', '#5fa3e8'), DM: token('--layer-dm-ink', '#8fd8c4'),
       STK: token('--layer-stk-ink', '#e6b667'), EIF: token('--layer-eif-ink', '#b39ad6'),
-      GOAL: token('--layer-goal-ink', '#e0c068'), REST: token('--layer-rest-ink', '#aab4c9')
+      GOAL: token('--layer-goal-ink', '#e0c068'), BB: token('--layer-bb-ink', '#7fb8ff'),
+      REST: token('--layer-rest-ink', '#aab4c9')
     };
   }
 
@@ -84,6 +85,7 @@ window.AQ_GLOSSARY_GRAPH = (function () {
       { selector: 'node[type="STK"]',  style: frame(t.STK, 3) },
       { selector: 'node[type="EIF"]',  style: frame(t.EIF, 3) },
       { selector: 'node[type="GOAL"]', style: frame(t.GOAL, 3) },
+      { selector: 'node[type="BB"]',   style: frame(t.BB, 3) },
       { selector: 'node[rest]',        style: frame(t.REST, 3) },
       { selector: 'edge', style: { 'width': 1.8, 'line-color': t.dim, 'curve-style': 'bezier', 'opacity': 0.9 }},
       { selector: 'edge[?cross]', style: { 'line-style': 'dashed', 'line-dash-pattern': [6, 4] }},

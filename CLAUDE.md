@@ -29,7 +29,7 @@ You own the `wiki/` layer entirely. The human owns `raw/`. You write; they curat
 Each lives in its own `wiki/<folder>/`, one file per unit, frontmatter per the
 matching `_templates/` file. Never invent fields not in the template without a
 `CHANGELOG.md` entry, and a decision record if the field changes a type's meaning
-or a projection built on it (see *Decisions* below). The fourteen types:
+or a projection built on it (see *Decisions* below). The fifteen types:
 
 | Type | Folder | Purpose |
 |------|--------|---------|
@@ -44,7 +44,8 @@ or a projection built on it (see *Decisions* below). The fourteen types:
 | Functional requirement | `wiki/functional-requirements/` | req42 block 04 "Functional Requirements" item (a *backlog* is a ranked projection over it, never stored); one type, `stereotype: epic \| feature \| story`. Epic→Feature→Story hierarchy via `parent:` wikilinks (graph-capable), projected as a [[story-mapping\|story map]]; carries `order` + `priority` ([[MoSCoW]]) + `release`. Stories use [[user-story-format]] + [[acceptance-criteria]] + [[INVEST]]. |
 | Quality requirement | `wiki/quality-requirements/` | ISO 25010 attribute + ATAM-style scenario (stimulus/response/measure). |
 | Constraint | `wiki/constraints/` | Technical/organizational/legal limit on the solution space. |
-| Decision record | `wiki/decisions/` | A choice among named alternatives that is cross-cutting and expensive to reverse; `kind: architecture \| business \| undefined`, shape per [[MADR]]. Not a home for standing rules (see *Decisions* below). |
+| Building block | `wiki/building-blocks/` | arc42 section 5 (A2): one page per block as a black box; levels via `parent:` (empty or [[CTX-...]] = level 1), `uses:` dependencies, `drivers:` (the requirements it answers), `decisions:`. The white box is projected from the children, never drawn. |
+| Decision record | `wiki/decisions/` | A choice among named alternatives that is cross-cutting and expensive to reverse; `kind: architecture \| business \| undefined`, shape per [[MADR]]; `drivers:` links the requirements it rests on. Not a home for standing rules (see *Decisions* below). |
 | Issue (meta) | `wiki/issues/` | Open question / contradiction / gap. Cross-cuts every other type. |
 | Source | `raw/sources/` | Slim provenance record (frontmatter + one summary line) for a captured source. |
 
@@ -57,7 +58,7 @@ stable, never captured. The umbrella anchor is **[[req42]]** — the requirement
 framework whose sections the content types above implement (fuller reference
 in `docs/req42/`); the other anchors are standards applied within its
 sections. req42's chapters are called **req42 sections**, never "building blocks" —
-that term is reserved for arc42 ([[GLO-008-req42-section]], [[GLO-006-building-block]]). Cite them by alias from templates and instances rather than
+that term is reserved for arc42. Cite them by alias from templates and instances rather than
 restating their definitions. When you apply a standard, you may note it inline
 (`> follows [[PAM]]`).
 

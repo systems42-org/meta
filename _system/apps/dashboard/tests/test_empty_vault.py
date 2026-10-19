@@ -37,7 +37,7 @@ import app  # noqa: E402
 # which would SIGTERM this test process. Its behaviour is covered by DR-022.
 GET_ROUTES = [
     "/", "/glossary", "/graph/glossary", "/issues", "/stakeholders", "/decisions",
-    "/search", "/goals", "/data-model", "/req42", "/req42/functional-requirements",
+    "/search", "/goals", "/data-model", "/req42", "/req42/functional-requirements", "/arc42/building-blocks",
     "/req42/scope", "/req42/models", "/req42/quality", "/req42/constraints",
     "/arc42", "/commons", "/help", "/metamodel",
     "/join",

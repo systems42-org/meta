@@ -195,3 +195,9 @@ greppable: `grep '^## \[' _system/log.md | tail -5`.
 - 3604e68: dashboard `/metamodel` page, help section, `METAMODEL_DIR` mount; links decision records instead of `/adrs`.
 - Left in the project: atrium brand, README, compose name, its ADR-0004/0005/0006 (WordPress source, German content and titles), the vendored `grilling` skill, `.obsidian` settings.
 - Next: after the merge, `make sync TARGET=../isaqb-atrium` (the project still has `_system/adr/`, so run `migrate-decisions` first).
+
+## [2026-10-19] harvest | isaqb-atrium: arc42 building blocks and decision drivers
+- Built in isaqb-atrium (its DR-009, plan in `docs/superpowers/plans/`), cherry-picked here: building-block type (A2), relations drivers / uses / shaped-by, projections bb-tree / whitebox / addressed-by, `arc42` anchor, templates, dashboard (A2 view, white box, Drivers / Shaped by / Used by / Addressed by, drivers on `/decisions`, glossary layer), `Page.id` falls back to the file name.
+- Re-recorded as DR-036. Docs: CLAUDE.md type table (15 types), capture.md, help, requirements-wiki skill, CHANGELOG.
+- CLAUDE.md no longer links meta's own GLO-006/GLO-008: shipped, those IDs mean other terms in a project.
+- Left in the project: atrium's language rules, its DR numbering and content.

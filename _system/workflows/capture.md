@@ -85,6 +85,10 @@ language, but every page you write below is captured **in English.**
    guessing.
 7. **Update index.** Add/adjust entries in `_system/index.md` under the right type heading.
    A decision record the session produced goes under **Decisions** like any other type.
+   When a source gives the *reason* for a decision or a building block, fill its
+   `drivers:` with the goals, use cases, FRs, QRs or constraints named — linked,
+   not restated. Building blocks follow [[arc42]] section 5: one page per block,
+   `parent:` for the level, `uses:` for dependencies.
 8. **Append to `_system/log.md`.** `## [YYYY-MM-DD] capture | <source title>` followed by a
    terse list of pages created/updated and issues raised.
 9. **Archive the source.** Move the captured original from the `raw/` inbox

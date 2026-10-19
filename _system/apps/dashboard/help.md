@@ -63,6 +63,16 @@ each construct's definition, its fields and a live example page from this wiki.
 It is also where the granularity scale and its open question (use cases versus
 epics) are shown.
 
+## From requirements to architecture
+
+Decision records and building blocks name the requirements they rest on in
+`drivers:`. A building block page lists them under **Drivers**, together with
+the decisions that shaped it and the blocks that use it; a goal, use case,
+functional or quality requirement or constraint shows under **Addressed by**
+which decisions and blocks answer it. **[Building Block View](/arc42/building-blocks)**
+shows the levels; a block with parts shows its white box, drawn live from the
+parts and their `uses:`.
+
 ## Spawned from Systems42
 
 A project wiki is created from the Systems42 meta repository with `make new`

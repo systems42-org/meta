@@ -141,6 +141,7 @@ Former ADRs keep their number (ADR-NNNN → DR-NNN, see DR-034); gaps are record
 - [DR-033](../wiki/decisions/DR-033-dashboard-three-areas-two-levels-hide-list.md) — Dashboard follows the Systems42 sections diagram: three areas (Requirements · Architecture · Commons), two-level home with the valley, hide-list settings in `_system/dashboard.yaml` written by the dashboard, hamburger menu, /help, area colours; amends [[DR-025-dashboard-req42-home-and-visual-identity|DR-025]], [[DR-022-dashboard-self-shutdown-lifecycle|DR-022]].
 - [DR-034](../wiki/decisions/DR-034-decisions-as-madr-records-in-the-wiki.md) — Decisions are MADR records in `wiki/decisions/`; only cross-cutting, hard-to-reverse choices among named alternatives qualify; decisions do not ship to new projects. draft.
 - [DR-035](../wiki/decisions/DR-035-explicit-metamodel.md) — The metamodel is explicit: one page per type, relation, framework section and projection in `_system/metamodel/`, enforced by `metamodel-lint.py`; harvested from isaqb-atrium. draft.
+- [DR-036](../wiki/decisions/DR-036-arc42-building-blocks-and-drivers.md) — arc42 enters the metamodel with building blocks (A2) and a typed `drivers:` link from decisions and blocks to requirements; harvested from isaqb-atrium. draft.
 
 ## Issues
 
