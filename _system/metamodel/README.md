@@ -33,9 +33,12 @@ block list — the meta-meta level does not change.
   template (field sets must match exactly), every relation against the types it
   names, every framework block against the wiki folders, every projection against
   the fields it reads. Run from the repo root: `python3 _system/scripts/metamodel-lint.py`.
-- **Dashboard** (follow-up, DR-035 consequence): `catalog.py` and the
-  prefix/folder/label dictionaries in `app.py` are to be derived from `frameworks/`
-  and `types/`; today they are still hand-maintained and the lint compares them.
+- **Dashboard**: `/metamodel` (≡ menu → Metamodel) renders this folder — the
+  types as a network grouped by block, the relations as arrows, and tables with
+  each construct's definition, fields and a live example page. Follow-up
+  (DR-035 consequence): `catalog.py` and the prefix/folder/label dictionaries
+  in `app.py` are to be derived from `frameworks/` and `types/`; today they are
+  still hand-maintained and the lint compares them.
 
 ## Conventions
 - Filenames carry a construct prefix (`type-`, `rel-`, `fw-`, `proj-`, `rule-`) so

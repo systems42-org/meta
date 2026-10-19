@@ -33,6 +33,14 @@ Unreleased changes sit at the top until the next Starter Kit release.
   `_system/scripts/metamodel-lint.py` diffs it against `_templates/`, the wiki
   folders, the anchors and the dashboard catalog; shipped as a product path.
   (Harvested from isaqb-atrium.)
+- Dashboard `/metamodel` (menu, footer, `/help`): the metamodel explained — the
+  types as a cytoscape network grouped by section with the relations as
+  labelled arrows, and tables for types (definition, fields, a live example page
+  from the vault), relations, projections, the granularity scale with its open
+  use-case ↔ epic question, rules and the meta-meta language. Read live from
+  `_system/metamodel/` (`metamodel.py`); mounted into the container. Colour
+  tokens for the types the term network has none for. (Harvested from
+  isaqb-atrium.)
 - `new-project.sh migrate-decisions` / `make migrate-decisions TARGET=<dir>`:
   moves an older project's own ADRs from `_system/adr/` to
   `wiki/decisions/DR-NNN` (same number, `aliases: [ADR-NNNN]`, MADR sections),

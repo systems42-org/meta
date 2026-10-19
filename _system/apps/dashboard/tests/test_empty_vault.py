@@ -39,7 +39,7 @@ GET_ROUTES = [
     "/", "/glossary", "/graph/glossary", "/issues", "/stakeholders", "/decisions",
     "/search", "/goals", "/data-model", "/req42", "/req42/functional-requirements",
     "/req42/scope", "/req42/models", "/req42/quality", "/req42/constraints",
-    "/arc42", "/commons", "/help",
+    "/arc42", "/commons", "/help", "/metamodel",
     "/join",
 ]
 NOT_FOUND_ROUTES = [

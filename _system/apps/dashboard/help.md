@@ -52,6 +52,17 @@ Risks & Assumptions and Decisions. Architecture and business decisions share
 one list there, filterable by kind; the diagram still draws architecture
 decisions as A6.
 
+## The metamodel
+
+Which kinds of pages the wiki holds, which frontmatter fields link them, and
+which views are only ever projected from them is declared in
+`_system/metamodel/`, one page per type, relation, framework section,
+projection and rule. **[Metamodel](/metamodel)** shows it: the types as a
+network grouped by section, with the relations as arrows, and tables with
+each construct's definition, its fields and a live example page from this wiki.
+It is also where the granularity scale and its open question (use cases versus
+epics) are shown.
+
 ## Spawned from Systems42
 
 A project wiki is created from the Systems42 meta repository with `make new`

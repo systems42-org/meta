@@ -26,6 +26,8 @@ services:
       # Project docs (docs/) — only the page `about:` in wiki.yaml names, and the
       # files beside it, are served (/about). Read-only.
       - "${DOCS_DIR:-../../../docs}:/docs:ro"
+      # The explicit metamodel (_system/metamodel/) — the /metamodel help page reads it.
+      - "${METAMODEL_DIR:-../../metamodel}:/metamodel:ro"
       # Project identity (_system/wiki.yaml), read-only like the rest.
       - "${CONFIG_FILE:-../../wiki.yaml}:/config/wiki.yaml:ro"
       # Dashboard settings — the ONE read-write mount: the Configure dialog

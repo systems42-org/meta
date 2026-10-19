@@ -187,3 +187,11 @@ greppable: `grep '^## \[' _system/log.md | tail -5`.
 - Updated: FR-010, STK-009 (related links).
 - Issues raised: none.
 - Agent's choice, not confirmed: ISO 25010 attribute portability (adaptability). The bug fix itself is on branch `dashboard-bfcache-heartbeat` (code, not wiki).
+
+## [2026-10-19] harvest | isaqb-atrium: explicit metamodel, /metamodel page, block 04 rename
+- Taken from isaqb-atrium (spawned from meta @ 2cd459e) by cherry-picking its method commits onto main, not via the harvest patch: main had moved on (decision records, C7, A6 removed), and the patch would have reverted that. `_system/metamodel/` was outside meta's allow-list, so the patch could not carry it anyway.
+- 2c81046 (its ADR-0007): req42 block 04 "Functional Requirements" — a rename, so a CHANGELOG entry, no DR.
+- 4680011 + 0986b78 (its ADR-0008): `_system/metamodel/`, `metamodel-lint.py`, allow-list entry → DR-035. Adapted: decision-record type, `amends` / `superseded-by` relations, C7 Decisions, A6 dropped, ADR cites → DR numbers; lint now also requires a type page per template.
+- 3604e68: dashboard `/metamodel` page, help section, `METAMODEL_DIR` mount; links decision records instead of `/adrs`.
+- Left in the project: atrium brand, README, compose name, its ADR-0004/0005/0006 (WordPress source, German content and titles), the vendored `grilling` skill, `.obsidian` settings.
+- Next: after the merge, `make sync TARGET=../isaqb-atrium` (the project still has `_system/adr/`, so run `migrate-decisions` first).

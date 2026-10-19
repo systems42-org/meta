@@ -176,6 +176,22 @@ title (default "About <system_name>"). Relative image and link URLs in the page,
 so neither `..` nor a symlink reaches a file outside `docs/` (404). `docs/` is
 mounted read-only at `/docs` (`DOCS_DIR`).
 
+## Metamodel page
+
+`/metamodel` (≡ menu, footer, linked from `/help`) explains the wiki's
+metamodel (DR-035) from `_system/metamodel/`, read live by `metamodel.py`:
+the content types as a cytoscape network grouped by section with every
+declared relation as a labelled arrow (`static/metamodel-graph.js`, same
+visual language as the term network), then tables — types with definition,
+fields, stereotypes and a live example page of the vault; relations with
+direction, cardinality and whether the reverse side is stored; projections
+with the fields they read and the route that renders them; the granularity
+scale with its open assignments; the rules; and the meta-meta language
+(constructs, universal fields, lifecycles). Metamodel wikilinks resolve to
+in-page anchors, decision-record links to `/decisions`, method anchors to
+chips. The folder is mounted read-only at `/metamodel` in the container
+(`METAMODEL_DIR`).
+
 ## Diagrams (mermaid)
 
 The **system-context diagram** is not stored — it is *projected live* from the
@@ -217,14 +233,16 @@ status-strip source count already reads.
 _system/apps/dashboard/
   app.py             Flask app + wiki parser + all diagram projections
   catalog.py         the three areas and eighteen sections (labels, folders, routes, colours)
+  metamodel.py       reader for _system/metamodel/ (the /metamodel page, ADR-0008)
   help.md            source of the /help page
   templates/         base, index, _empty (shared empty state), _macros (plural()),
                      _maturity (maturity bar/legend), _mermaid (loader),
                      _provenance (sources chips), glossary, graph, stakeholders,
                      issues, decisions, search, detail, goals, functional_requirements, fr, data_model,
-                     req42_block, _tile (section tile), area (area pages), help, join, who
+                     req42_block, _tile (section tile), area (area pages), help, metamodel, join, who
   static/style.css   dashboard styling
   static/glossary-graph.js   the cytoscape term network
+  static/metamodel-graph.js  the cytoscape metamodel network on /metamodel
   static/settings.js   the Configure dialog
   static/systems42-sections.svg   the sections diagram shown on /help
   static/systems42-logo.svg, systems42-favicon.png   the Systems42 mark
@@ -273,6 +291,11 @@ its in-place write), `test_areas.py`, `test_area_chrome.py` (breadcrumbs,
 colour bar), `test_menu.py`, `test_help.py` and `test_home_layout.py`.
 `test_config_isolation.py` keeps every script that imports `app` on its own
 `DASHBOARD_CONFIG`, so a project's hide list never reaches the tests.
+The metamodel is pinned twice: `test_metamodel_lint.py` runs
+`_system/scripts/metamodel-lint.py` (templates, folders, anchors and the
+catalog must agree with `_system/metamodel/`), and `test_metamodel_page.py`
+checks the `/metamodel` page (loader, graph as a pure projection, every type a
+row with an anchor and a colour token, wikilink resolution, live examples).
 
 ## Obsidian
 
