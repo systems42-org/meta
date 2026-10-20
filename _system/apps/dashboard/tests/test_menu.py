@@ -64,7 +64,7 @@ def test_settings_dialog_and_script_are_wired():
     assert 'id="settings-form"' in body and 'id="settings-save"' in body
     assert "settings.js" in body
     js = (ROOT / "static" / "settings.js").read_text(encoding="utf-8")
-    assert '"/settings"' in js and "etsu-client-id" in js and "dataset.facilitator" in js
+    assert '"/settings"' in js and "systems42-client-id" in js and "dataset.facilitator" in js
     base = (ROOT / "templates" / "base.html").read_text(encoding="utf-8")
     assert "dataset.facilitator" in base
 
