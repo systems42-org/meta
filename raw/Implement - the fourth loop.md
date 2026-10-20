@@ -34,7 +34,8 @@ results of the acceptance check. There is no new content type.
 Implement is triggered by a human who wants one or more requirements built.
 
 1. **Pick.** The human names the requirements — by default **one story or one
-   use case per run**, so that the plan stays readable.
+   use-case slice per run** (a part of a use case, e.g. the main flow plus one
+   extension), so that the plan stays readable.
 2. **Ready?** The requirement has acceptance criteria (or steps), and no open
    Issue affects it. If not, the agent says why and sends it to clarify. It
    never implements around an open question.
@@ -48,7 +49,8 @@ Implement is triggered by a human who wants one or more requirements built.
 6. **Check.** The agent walks every acceptance criterion and notes for each:
    pass or fail, and the evidence (a test, a command, a review).
 7. **Mark.** In the same PR the agent sets `delivery: implemented` on the
-   requirement page and appends a log entry
+   requirement page — or `partial`, if only a slice of a use case was built —
+   and appends a log entry
    `## [YYYY-MM-DD] implement | FR-012 <title>`.
 8. **Deliver.** One PR. Its description holds the approved plan and the check
    results. The human merges; branch protection on `main` requires a human
@@ -59,11 +61,16 @@ Implement is triggered by a human who wants one or more requirements built.
 ### The field
 
 ```yaml
-delivery: implemented   # (absent) | implemented | outdated | removed
+delivery: implemented   # (absent) | partial | implemented | outdated | removed
 ```
 
 - **(absent)** — no record. Honest wording: not "not implemented", because
   much was built before the loop existed.
+- **partial** — some slices of a use case are built, not all. Which ones is
+  not written on the page (that would itself change the page); the trailers
+  say it: `Implements: UC-005 (slice: main flow)`. "Partial" describes the
+  state of the requirement, not an activity, so it stays true when nobody is
+  working on it.
 - **implemented** — set by the implementing PR.
 - **outdated** — set by the drift check (below): the requirement changed
   after it was implemented.
@@ -88,8 +95,8 @@ unbuilt; a `draft` one can be built (everything is draft for now, CON-003).
 ### The drift check
 
 A small script, `_system/scripts/delivery.py`, run by inspect: for every page
-with `delivery: implemented`, it diffs the page against the commit that set
-the field, ignoring the `delivery` line itself. If anything else changed, it
+with `delivery: implemented` or `partial`, it diffs the page against the
+commit that last set the field, ignoring the `delivery` line itself. If anything else changed, it
 sets `delivery: outdated` and reports the diff. Later a GitHub Action can run
 it on every merge; v1 does not need that.
 
@@ -114,7 +121,11 @@ then looks at the diff and, if there is no functional change, sets
 - **A criterion is added** to an implemented story: the drift check sets it
   outdated; the diff is exactly the new criterion; the next run builds it and
   sets `implemented` again.
-- **A use case is split** with no change in behaviour: in the split commit
+- **A use case is built slice by slice:** the first run sets `partial`, each
+  further run names its slice in the trailer, the last one sets
+  `implemented`. `git log --grep "Implements: UC-005"` lists the slices built
+  so far.
+- **A requirement is split** with no change in behaviour: in the split commit
   the agent sets `delivery: implemented` on both pages and says "no
   functional change"; the human sees it in the diff.
 - **Two requirements are merged:** the remaining one keeps `implemented` if
@@ -135,7 +146,7 @@ then looks at the diff and, if there is no functional change, sets
 ## Kept from the full design, because they are cheap
 
 - The plan is approved before anything is built.
-- One story or use case per run, and a plan that opens with a summary.
+- One story or use-case slice per run, and a plan that opens with a summary.
 - Branch protection: the agent cannot merge its own PR.
 - Capture and clarify warn when they edit an implemented requirement.
 
@@ -147,8 +158,9 @@ shows the need:
 - working without git;
 - a change record per run in the vault (plan and evidence visible in
   Obsidian and the dashboard, not only in GitHub);
-- tracking per acceptance criterion (partial delivery, snapshots,
-  fingerprints) instead of per page;
+- tracking per acceptance criterion (snapshots, fingerprints) instead of per
+  page — v1 knows that a use case is `partial`, but not which criteria are
+  built, except from the trailers;
 - detecting code changed outside the loop, running tests on merge, an
   independent verifier;
 - a GitHub Action that keeps the field current on every merge.
@@ -157,8 +169,10 @@ shows the need:
 
 1. **Capture this source** (grill-gated). Expected: a feature "Implement
    requirements" with a few stories (loop, delivery field, drift check,
-   warnings in capture and clarify); glossary terms *implement* and
-   *delivery*; Issues for what the closing grill leaves open.
+   warnings in capture and clarify); glossary terms *implement*, *delivery*
+   and *use-case slice* (Jacobson's sense, Use-Case 2.0 — not the release
+   slice of the story-mapping anchor); Issues for what the closing grill
+   leaves open.
 2. **Build v1 by hand**, in one PR: the `delivery` field in the requirement
    templates, `_system/workflows/implement.md`,
    `.claude/skills/implement/`, `delivery.py`, the warning lines in capture
@@ -178,7 +192,8 @@ shows the need:
 - **Which types get the field?** Stories and use cases only, or also
   quality requirements and constraints? Do features and epics show a roll-up
   of their children instead of their own field?
-- **Field values.** Are absent / implemented / outdated / removed enough?
+- **Field values.** Are absent / partial / implemented / outdated / removed
+  enough? May stories be `partial` too, or only use cases?
 - **Decision record or changelog?** The new field is a `CHANGELOG.md` entry.
   Does it change a type's meaning enough to need a decision record too?
 - **Typo drift.** Should the agent reset "no functional change" on its own
