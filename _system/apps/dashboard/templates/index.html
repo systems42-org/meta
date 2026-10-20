@@ -5,11 +5,14 @@
 {% block content %}
 <header class="hero">
   <div class="hero-row">
+    {% if about_href %}<a class="hero-mark-link" href="{{ about_href }}" title="{{ about_label }}">{% endif %}
     <img class="hero-mark" src="{{ url_for('static', filename='systems42-logo.svg') }}"
          alt="{{ system_name }}">
+    {% if about_href %}</a>{% endif %}
     <div class="hero-text">
       <h1 class="hero-title">{{ system_name }}</h1>
       {% if tagline %}<p class="lead">{{ tagline }}</p>{% endif %}
+      {% if about_href %}<p class="hero-about"><a href="{{ about_href }}">{{ about_label }} →</a></p>{% endif %}
     </div>
     <a class="hero-join" href="/join" title="Show a big code to project">
       <span class="hero-qr" aria-hidden="true">{{ join_qr | safe }}</span>
@@ -43,7 +46,7 @@
   {% endif %}
   </a>
   <ul class="area-sections">
-    {# a section with a page of its own links there; one without (R2, A1-A6) links to its tile on the area page #}
+    {# a section with a page of its own links there; one without (R2, A1-A5) links to its tile on the area page #}
     {% for s in a.sections %}<li class="area-section{% if s.scope != 'in' %} is-out{% endif %}"><a class="area-section-link" href="{{ s.href or (a.href ~ '#tile-' ~ s.id|lower) }}"><code class="ml-id">{{ s.id }}</code> {{ s.title }}</a></li>{% endfor %}
   </ul>
   <a class="tile-cta" href="{{ a.href }}">Open {{ a.label }} →</a>
@@ -79,7 +82,7 @@
       </ul>
       {% else %}<p class="empty-state empty-state-tight">No open issues.</p>{% endif %}
     </div>
-    <p class="valley-foot"><a href="/adrs">{{ plural(valley.adr_count, 'method decision') }} (ADRs)</a> · <a href="/help">Help</a></p>
+    <p class="valley-foot"><a href="/decisions">{{ plural(valley.decision_count, 'decision') }}</a> · <a href="/help">Help</a></p>
   </div>
   {% if areas.architecture %}{{ area_tile(areas.architecture) }}{% endif %}
   {% if areas.commons %}{{ area_tile(areas.commons, wide=True) }}{% endif %}

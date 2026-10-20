@@ -6,7 +6,7 @@
 
 Systems42 covers requirements (req42), architecture (arc42) and a shared layer of
 sections used by both, the Commons. The dashboard today shows only the req42 side:
-a home page with eleven tiles in req42 block order (ADR-0025, amended by ADR-0032).
+a home page with eleven tiles in req42 block order (DR-025, amended by DR-032).
 It has no place for architecture, and it tells a different story from the published
 Systems42 sections diagram (`systems42-sections-en-v2.svg`), which moves Stakeholders,
 Scope, Quality, Constraints, Domain Terms and Risks out of req42 into a Common cabinet
@@ -31,7 +31,7 @@ dashboard rewrite.
 
 Unchanged from the 2026-09-07 spec: workshop participants, product owners, analysts,
 requirements engineers and now architects; projector plus own devices; calm,
-document-like, flat identity (ADR-0025). The two-peaks structure is borrowed from the
+document-like, flat identity (DR-025). The two-peaks structure is borrowed from the
 Twin Peaks model (requirements peak, architecture peak, the agent working in the valley
 between them); the dashboard adopts the *structure*, not the mountain illustration.
 
@@ -40,7 +40,7 @@ between them); the dashboard adopts the *structure*, not the mountain illustrati
 ### 1. Information model: three areas, eighteen sections, one catalog
 
 One catalog in `app.py` replaces `REQ42_BLOCKS` and the tile list in `index()`, so the
-block metadata lives in exactly one place (closing the duplication noted in ADR-0025's
+block metadata lives in exactly one place (closing the duplication noted in DR-025's
 consequences). Each **area** has a key, label, subtitle, route and colour token; each
 **section** has an ID from the diagram, label, wiki folders, route, scope flag and note.
 
@@ -68,7 +68,7 @@ Rules:
 ### 2. Pages
 
 **Home `/`.** Hero unchanged (mark, name, tagline, join code; brand omitted in the
-topbar per ADR-0032). Then the three-part layout:
+topbar per DR-032). Then the three-part layout:
 
 ```
 ┌──────────────────────┐ ┌──────────────┐ ┌──────────────────────┐
@@ -117,8 +117,8 @@ repository today.
 
 ### 3. Navigation chrome
 
-- **Top nav** keeps ADR-0032's five entries (Goals · Stakeholders · Backlog · Quality ·
-  Issues) and ⌘K search. Nav is about frequency of use, not cabinet ownership; ADR-0032
+- **Top nav** keeps DR-032's five entries (Goals · Stakeholders · Backlog · Quality ·
+  Issues) and ⌘K search. Nav is about frequency of use, not cabinet ownership; DR-032
   is not amended.
 - **Hamburger menu**, right end of the topbar on every page (home included): Configure ·
   Theme (light/dark) · Who's here · Help · Reload · Disconnect all. "Disconnect all"
@@ -175,7 +175,7 @@ contrast-checked (≥ 4.5:1 for text on panel background, ≥ 3:1 for the hairli
   heading band; the 3 px bar under the topbar. Shared Commons sections C3, C4, C6 get a
   two-colour hairline (blue + green, or red + green for C6 as drawn), no gradient fill.
 - The existing interaction accent is untouched: area colour means *place*, accent
-  means *action*. No gradients, no fills — ADR-0025's flat identity stands.
+  means *action*. No gradients, no fills — DR-025's flat identity stands.
 
 ### 6. Testing
 
@@ -201,10 +201,10 @@ venv as today (there is no `make test` target):
 
 ### 7. Records
 
-- **ADR-0033** "The dashboard follows the Systems42 sections diagram: three areas, two
-  levels, a hide-list configuration written by the dashboard". Amends ADR-0025 point 1
-  (home order) and point 9 (status strip → valley); amends ADR-0022's "read-only"
-  statement to "writes only its own settings file"; leaves ADR-0032 intact.
+- **DR-033** "The dashboard follows the Systems42 sections diagram: three areas, two
+  levels, a hide-list configuration written by the dashboard". Amends DR-025 point 1
+  (home order) and point 9 (status strip → valley); amends DR-022's "read-only"
+  statement to "writes only its own settings file"; leaves DR-032 intact.
 - `_system/index.md` ADR line, `_system/log.md` entry, `CHANGELOG.md` entry.
 - Help page and `docs/GETTING-STARTED.md` mention the menu, Configure and
   `_system/dashboard.yaml`.

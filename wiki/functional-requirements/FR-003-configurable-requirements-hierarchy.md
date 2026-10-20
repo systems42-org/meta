@@ -6,7 +6,7 @@ status: draft
 created: 2026-10-13
 updated: 2026-10-15
 sources: ["[[SRC-007-team-meeting-2026-10-12]]", "[[SRC-008-backlog-structuring-requirements]]", "[[SRC-009-additional-requirement-types]]"]
-related: ["[[0012-functional-requirement-stereotypes]]", "[[FR-006-architecture-documentation-arc42]]", "[[STK-002-requirements-engineers]]", "[[STK-003-product-owners]]", "[[ISS-017-id-allocation-across-parallel-branches]]", "[[CON-004-architecture-documented-with-arc42]]", "[[GLO-011-backlog-axis]]", "[[ISS-019-use-cases-folder-redundant]]", "[[FR-020-block-scoped-requirement-ids]]", "[[FR-022-hierarchical-sub-indexes]]", "[[FR-023-requirements-schemas]]", "[[GLO-015-requirements-schema]]"]
+related: ["[[DR-012-functional-requirement-stereotypes]]", "[[FR-006-architecture-documentation-arc42]]", "[[STK-002-requirements-engineers]]", "[[STK-003-product-owners]]", "[[ISS-017-id-allocation-across-parallel-branches]]", "[[CON-004-architecture-documented-with-arc42]]", "[[GLO-011-backlog-axis]]", "[[ISS-019-use-cases-folder-redundant]]", "[[FR-020-block-scoped-requirement-ids]]", "[[FR-022-hierarchical-sub-indexes]]", "[[FR-023-requirements-schemas]]", "[[GLO-015-requirements-schema]]"]
 tags: [functional-requirement]
 stereotype: feature
 parent: []
@@ -29,7 +29,7 @@ team's own terms and every level can be tied to the architecture**.
 **PROBLEM / GOAL**
 
 Today the backlog has one fixed hierarchy, `epic | feature | story`
-([[0012-functional-requirement-stereotypes|ADR-0012]]). Teams decompose
+([[DR-012-functional-requirement-stereotypes|DR-012]]). Teams decompose
 requirements differently: Epic → Feature → Story (agile, Jira-style),
 Use Case → Activity → Subactivity, Bounded Context → …, or terms of their own
 (e.g. for iSAQB curriculum requirements). Forcing one vocabulary costs adoption
@@ -70,14 +70,14 @@ levels later. · out: an arc42 building block as a decomposition axis of its own
 > - Decided at the team meeting of 2026-10-12, priority Must confirmed by the
 >   human during capture (2026-10-13).
 > - Implementing it supersedes the fixed stereotype of
->   [[0012-functional-requirement-stereotypes|ADR-0012]] and changes the
+>   [[DR-012-functional-requirement-stereotypes|DR-012]] and changes the
 >   functional-requirement template — a schema change, delivered by PR.
 > - Refined by [[SRC-008-backlog-structuring-requirements|SRC-008]] (2026-10-13):
 >   presets, 2–4 levels, rejected business-process layer, one scope building
 >   block per use case ([[FR-005-link-a-requirement-to-a-building-block|FR-005]]).
 > - Schema follow-ups, after [[ISS-017-id-allocation-across-parallel-branches|ISS-017]]
 >   and [[ISS-019-use-cases-folder-redundant|ISS-019]] are decided (human,
->   2026-10-13): supersede ADR-0012; goal levels in the use-case template;
+>   2026-10-13): supersede [[DR-012-functional-requirement-stereotypes|DR-012]]; goal levels in the use-case template;
 >   `aliases:` on FR/UC templates; ID and index rules in `CLAUDE.md`; the req42
 >   mapping table. The wording change "building blocks" → [[GLO-008-req42-section|req42 sections]]
 >   was done on 2026-10-13 in its own PR.

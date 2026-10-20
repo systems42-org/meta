@@ -22,11 +22,10 @@ _tmp = Path(tempfile.mkdtemp())
 _wiki = _tmp / "wiki"
 for _f in WIKI_FOLDERS:
     (_wiki / _f).mkdir(parents=True)
-(_tmp / "adr").mkdir()
 os.environ["WIKI_DIR"] = str(_wiki)
-os.environ["ADR_DIR"] = str(_tmp / "adr")
 os.environ["WIKI_CONFIG"] = str(_tmp / "wiki.yaml")
-# without a browser heartbeat the watchdog SIGTERMs this process (ADR-0022)
+os.environ["DASHBOARD_CONFIG"] = str(_tmp / "dashboard.yaml")
+# without a browser heartbeat the watchdog SIGTERMs this process (DR-022)
 os.environ["DASH_STARTUP_GRACE"] = "3600"
 os.environ["DASH_HEARTBEAT_GRACE"] = "3600"
 
@@ -35,9 +34,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # import app.py
 import app  # noqa: E402
 
 # /leaving is deliberately NOT exercised: it arms the self-shutdown watchdog,
-# which would SIGTERM this test process. Its behaviour is covered by ADR-0022.
+# which would SIGTERM this test process. Its behaviour is covered by DR-022.
 GET_ROUTES = [
-    "/", "/glossary", "/graph/glossary", "/issues", "/stakeholders", "/adrs",
+    "/", "/glossary", "/graph/glossary", "/issues", "/stakeholders", "/decisions",
     "/search", "/goals", "/data-model", "/req42", "/req42/backlog",
     "/req42/scope", "/req42/models", "/req42/quality", "/req42/constraints",
     "/arc42", "/commons", "/help",

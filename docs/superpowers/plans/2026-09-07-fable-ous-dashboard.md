@@ -633,7 +633,7 @@ def test_vault_status_strip():
 
 `Page` dataclass: add `mtime: float = 0.0` as the last field; in `_parse` pass `mtime=mtime`. Next to `ADR_DIR`:
 ```python
-# Provenance records (raw/sources/, Source type, ADR-0006). Read-only mount at
+# Provenance records (raw/sources/, Source type, DR-006). Read-only mount at
 # /sources in Docker; repo fallback for local runs. Only ever read.
 _env_src = os.environ.get("RAW_SOURCES_DIR")
 SOURCES_DIR = Path(_env_src) if _env_src else Path(__file__).resolve().parents[3] / "raw" / "sources"
@@ -1261,7 +1261,7 @@ In `detail.html` and `fr.html`, import it and render `{% if sources is not none 
 
 ---
 
-### Task 9: Words instead of glyphs, README, ADR-0025
+### Task 9: Words instead of glyphs, README, DR-025
 
 **Files:**
 - Modify: `templates/index.html`, `templates/backlog.html`, `templates/fr.html`, `templates/req42_block.html`, `templates/glossary.html`, `templates/stakeholders.html`, `static/style.css`, `README.md`
@@ -1293,9 +1293,9 @@ def test_adr_0025_is_indexed():
 ```
 Import in the touched templates (`{% from "_macros.html" import plural %}`) and use: backlog rows `{{ plural(e.n_stories, 'story', 'stories') }} · {{ plural(e.n_features, 'feature') }}` (index.html, backlog.html); `fr.html` `.backlog-counter` the same; `req42_block.html` header `<th class="c-rel">Links</th>`; glossary/stakeholder tiles `{{ plural(r.relations, 'link') }}`; glossary/stakeholders tables keep the `rel-pill` number under the header "Links" (rename `RELATIONS` header). Delete `.ml-rel` CSS. Remove `title="S = Stories, F = Features (below)"` and similar tooltips that explained glyphs.
 
-- [ ] **Step 4: ADR + index + README.** `_system/adr/0025-dashboard-req42-home-and-visual-identity.md` in the Nygard shape of ADR-0023 (`# ADR-0025: …`, `- **Status:** accepted`, `- **Date:** 2026-09-07`, Context / Decision / Consequences). Context: the critique (home page mirrored folders, generic look, no nav, glyph abbreviations, bugs). Decision: home tiles in req42 reading order with block numbers; persistent nav; flat identity with vendored OFL fonts (Bricolage Grotesque, JetBrains Mono) and no emoji; maturity bars; open-issue flags; QR join with `DASH_PUBLIC_URL`; provenance chips + `/source/`; "clients" wording; `nl2br` replaced by prose unwrapping. Consequences: ~250 KB more static assets; `segno` dependency; the `raw/sources` read-only mount; the search tile's inline preview was dropped in favour of the nav search. Add the index line after the ADR-0024 line in `_system/index.md`: `- [0025-dashboard-req42-home-and-visual-identity](adr/0025-dashboard-req42-home-and-visual-identity.md) — ADR-0025, the dashboard's home page follows req42's reading order with a persistent nav, a flat vendored-font identity, maturity bars, issue flags, a QR join code and provenance chips`. README: final pass so every section matches (run, tiles, navigation, join code, provenance, tests, layout listing new templates/files).
+- [ ] **Step 4: ADR + index + README.** `_system/adr/0025-dashboard-req42-home-and-visual-identity.md` in the Nygard shape of DR-023 (`# DR-025: …`, `- **Status:** accepted`, `- **Date:** 2026-09-07`, Context / Decision / Consequences). Context: the critique (home page mirrored folders, generic look, no nav, glyph abbreviations, bugs). Decision: home tiles in req42 reading order with block numbers; persistent nav; flat identity with vendored OFL fonts (Bricolage Grotesque, JetBrains Mono) and no emoji; maturity bars; open-issue flags; QR join with `DASH_PUBLIC_URL`; provenance chips + `/source/`; "clients" wording; `nl2br` replaced by prose unwrapping. Consequences: ~250 KB more static assets; `segno` dependency; the `raw/sources` read-only mount; the search tile's inline preview was dropped in favour of the nav search. Add the index line after the DR-024 line in `_system/index.md`: `- [0025-dashboard-req42-home-and-visual-identity](adr/0025-dashboard-req42-home-and-visual-identity.md) — DR-025, the dashboard's home page follows req42's reading order with a persistent nav, a flat vendored-font identity, maturity bars, issue flags, a QR join code and provenance chips`. README: final pass so every section matches (run, tiles, navigation, join code, provenance, tests, layout listing new templates/files).
 
-- [ ] **Step 5: Run suite, commit** `"dashboard: words instead of glyphs; ADR-0025; README"`.
+- [ ] **Step 5: Run suite, commit** `"dashboard: words instead of glyphs; DR-025; README"`.
 
 ---
 

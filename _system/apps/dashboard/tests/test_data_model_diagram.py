@@ -1,11 +1,11 @@
 """The data-model class diagram — a projection, like every other diagram here.
 
-Two carriers feed it, and the split is the decision worth guarding (ADR-0027):
+Two carriers feed it, and the split is the decision worth guarding (DR-027):
 
   * a `DM-` page is the carrier of record. It holds identity, attributes and a
     `relationships:` list in frontmatter, which is where the edges come from —
     body prose is for humans, frontmatter is for the projection, exactly as
-    `flows:` works for the context diagram (ADR-0026).
+    `flows:` works for the context diagram (DR-026).
   * a glossary term marked `stereotype: entity` (or `value-object`) appears as a
     STUB class: named, empty, annotated `<<term>>`. It costs one line during a
     workshop and makes an unmodelled entity visible as work outstanding instead
@@ -32,11 +32,10 @@ _tmp = Path(tempfile.mkdtemp())
 _wiki = _tmp / "wiki"
 for _f in WIKI_FOLDERS:
     (_wiki / _f).mkdir(parents=True)
-(_tmp / "adr").mkdir()
 (_tmp / "wiki.yaml").write_text("system_name: System X\n", encoding="utf-8")
 os.environ["WIKI_DIR"] = str(_wiki)
-os.environ["ADR_DIR"] = str(_tmp / "adr")
 os.environ["WIKI_CONFIG"] = str(_tmp / "wiki.yaml")
+os.environ["DASHBOARD_CONFIG"] = str(_tmp / "dashboard.yaml")
 os.environ["DASH_STARTUP_GRACE"] = "3600"
 os.environ["DASH_HEARTBEAT_GRACE"] = "3600"
 
@@ -90,7 +89,7 @@ _dm("002", "Lot", "Catalog", attributes=["id", "lot-number"])
 _dm("004", "Asset", "Catalog", attributes=["id"])
 # a second bounded context, so the filter has something to exclude
 _dm("003", "Payment", "Billing", attributes=["amount"])
-# a sum-type variant: `parent:` alone must draw the inheritance (ADR-0019)
+# a sum-type variant: `parent:` alone must draw the inheritance (DR-019)
 _dm("005", "Sold Artwork", "Catalog", stereotype="entity",
     parent=['"[[DM-001-artwork]]"'])
 
@@ -100,6 +99,8 @@ _glo("001", "Provenance", "Catalog", stereotype="entity")
 _glo("002", "Artwork", "Catalog", stereotype="entity")
 # not marked at all -> not in the data model
 _glo("003", "Tour", "Catalog")
+# a German title: the ASCII identifier must not swallow the umlaut
+_glo("004", "Durchführungsart", "Catalog", stereotype="value-object")
 
 
 def _diagram(**kw):
@@ -131,6 +132,26 @@ def test_a_marked_glossary_term_becomes_an_empty_stub_class():
     d = _diagram()
     assert "class Provenance" in d, d
     assert "<<term>>" in d, "a stub must be annotated so the room can see it is unmodelled"
+
+
+def test_an_umlaut_survives_as_label_and_is_transliterated_in_the_identifier():
+    """Splitting on [^A-Za-z0-9] treated "ü" as a word boundary, so the box read
+    "DurchfHrungsart". The identifier now uses the conventional ASCII spelling
+    and the box carries the real title as a mermaid class label."""
+    d = _diagram()
+    assert 'class Durchfuehrungsart["Durchführungsart"]' in d, d
+    assert "DurchfHrungsart" not in d, d
+
+
+def test_a_multi_word_title_is_labelled_with_its_wording():
+    """`SoldArtwork` is the identifier; the wall should read "Sold Artwork"."""
+    assert 'class SoldArtwork["Sold Artwork"]' in _diagram(), _diagram()
+
+
+def test_an_ascii_single_word_title_needs_no_label():
+    d = _diagram()
+    assert "class Artwork {" in d, d
+    assert 'Artwork["Artwork"]' not in d, "a label that repeats the identifier is noise"
 
 
 def test_an_unmarked_glossary_term_stays_out_of_the_model():

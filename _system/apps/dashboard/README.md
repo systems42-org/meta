@@ -1,6 +1,6 @@
 # Requirements-Wiki Dashboard
 
-A dashboard over the `wiki/` layer (plus the ADRs in `_system/adr/`), read-only
+A dashboard over the `wiki/` layer, read-only
 as far as the wiki goes. It parses the markdown pages live on each request —
 nothing in the wiki is ever written back; the one file it writes is its own
 settings file (see Configure) — and renders them as tiles.
@@ -21,6 +21,12 @@ The Docker path needs no local Python install — everything runs in the
 container. `local` is the escape hatch for machines where Docker will not
 start: it builds a `.venv/` here on first run (~20 s) and serves the same app.
 
+Every vault runs its own Compose project, `systems42-<folder>-<hash>` (the
+vault folder's name plus a short hash of its path), so starting or stopping
+one vault's dashboard never touches another's container. `DASH_PROJECT=<name>`
+overrides the name. The host port is the one thing vaults share: to run two at
+once, start the second with `DASH_PORT=8081 ./dashboard.sh`.
+
 The `wiki/` folder is bind-mounted read-only at `/wiki`, so the dashboard always
 reflects the current state of the vault; just refresh the browser after editing.
 (The only read-write mount is the dashboard's own settings file; see Configure.)
@@ -28,7 +34,7 @@ Every page footer shows the data-refresh timestamp (page load time, `%Y-%m-%d`,
 in `TZ` if set, else the host's local zone).
 
 The dashboard shuts itself down a few seconds after the last browser tab is
-closed (ADR-0022), so it never lingers as an orphan process or container. The
+closed (DR-022), so it never lingers as an orphan process or container. The
 footer shows a live client count; the ≡ menu opens the "Who's here?" page (a fun
 nickname per tab, no real names). Whoever connects first is "Yoda" — listed
 and counted like everyone else, but marked as facilitator and the only
@@ -55,12 +61,12 @@ a five-entry nav (Goals · Stakeholders · Backlog · Quality · Issues) with th
 current section marked, a search box and the ≡ menu. Pressing <kbd>⌘K</kbd>
 (<kbd>Ctrl K</kbd> elsewhere) anywhere focuses the search box; submitting it
 lands on `/search`, the full-text view. The nav is about frequency, not
-ownership (ADR-0032, ADR-0033): Stakeholders, Quality and Issues sit on top
+ownership (DR-032, DR-033): Stakeholders, Quality and Issues sit on top
 although they belong to Commons. Breadcrumbs under the bar read
 `Home › Area › …`, with the area level for pages that belong to an area.
 
 A 3 px bar under the topbar carries the area colour (green Requirements, blue
-Architecture, red organisation) on pages of an area; home, ADRs, help and
+Architecture, red organisation) on pages of an area; home, help and
 search have none. The ≡ menu holds Configure · Theme · Who's here · Help ·
 Reload · Disconnect all. The footer is text and links only: "Live view ·
 {system} wiki dashboard" and "wiki read-only".
@@ -68,12 +74,12 @@ Reload · Disconnect all. The footer is text and links only: "Live view ·
 ## Visual identity
 
 Flat panels with hairline borders and one border radius — no gradients, no
-glow, no drop-shadow hover lift, no emoji anywhere (ADR-0025). Text, headings
+glow, no drop-shadow hover lift, no emoji anywhere (DR-025). Text, headings
 and numbers use the vendored variable font **Bricolage Grotesque**; IDs, code
 and eyebrows use vendored **JetBrains Mono** — both offline (OFL-licensed
 woff2 under `static/vendor/fonts/`, see that folder's README), replacing
 system fonts. A maturity bar (draft → review → accepted → deprecated) sits
-under every tile count and list-page heading; ADR and issue statuses map onto
+under every tile count and list-page heading; issue statuses map onto
 the same four steps. Counts are always spelled out in words ("3 stories · 1
 feature", "4 links"), never bare letters or glyphs, via the single `plural()`
 macro in `templates/_macros.html`.
@@ -81,11 +87,11 @@ macro in `templates/_macros.html`.
 ## Home, areas and tiles
 
 The section structure follows the Systems42 sections diagram and lives in one
-place, `catalog.py`: three areas, eighteen sections (ADR-0033).
+place, `catalog.py`: three areas, eighteen sections (DR-033).
 
 The home page (`/`) opens with the vault name and its tagline. Below it come two
 peaks, **Requirements** and **Architecture**, and between them the *valley*:
-vault status, latest changes, open issues and links to the method ADRs and to
+vault status, latest changes, open issues and links to the decisions and to
 Help. **Commons** runs full-width underneath. Each peak links to its area page.
 
 The area pages `/req42`, `/arc42` and `/commons` show one tile per section,
@@ -109,18 +115,19 @@ wiki folders), `out` (deliberately not captured, an inactive tile) or `planned`
 | **A3** Deployment View | Architecture | planned | — |
 | **A4** Runtime View | Architecture | planned | — |
 | **A5** Crosscutting Concepts | Architecture | planned | — |
-| **A6** Architecture Decisions | Architecture | planned; the wiki's own method ADRs at `/adrs` are not A6 (ISS-018) | — |
 | **C1** Quality Requirements | Commons | scenario count and list | `/req42/quality` |
 | **C2** Constraints | Commons | constraint count and list | `/req42/constraints` |
 | **C3** Scope & Context | Commons | external interfaces; system boundary and context diagram | `/req42/scope` |
 | **C4** Stakeholders | Commons | persona count and list; profile, influence, interest | `/stakeholders` |
 | **C5** Domain Terms | Commons | term count and a per-term relation list; term network at `/graph/glossary` | `/glossary` |
 | **C6** Risks & Assumptions | Commons | open issues, most severe first; filterable All / Open / Closed | `/issues` |
+| **C7** Decisions | Commons | decision records (`wiki/decisions/`, MADR); filterable by kind architecture / business / undefined, expands the full text of a row | `/decisions` |
 
-Method ADRs are reached from the valley and `/adrs` (filterable by status,
-expands the full text of a row). In a project spawned with `make new` that
-list holds ADR-0001..0003 and the project's own decisions from 0004 on; the
-help page explains the takeover. Section routes are unchanged from before the
+The sections diagram on `/help` still draws A6 Architecture Decisions; the
+dashboard shows them as C7, together with business decisions (FR-009, DR-034).
+`/adrs` and `/page/adr/<stem>` redirect to `/decisions` and to the decision
+record that kept the ADR's number. A project spawned with `make new` starts
+with an empty list. Section routes are unchanged from before the
 restructure; `/req42` changed meaning from reading-order overview to the
 Requirements area page.
 
@@ -134,11 +141,8 @@ links. An issue counts as **closed** when its status is `resolved` or `wontfix`.
 "Latest changes" and "last change" read the files' modification times, so a
 freshly regenerated vault shows up on the next page refresh. The status strip's
 source count comes from `raw/sources/` (`RAW_SOURCES_DIR`, mounted read-only at
-`/sources` in Docker); it is the only folder outside `wiki/` and `_system/adr/`
+`/sources` in Docker); it is the only folder outside `wiki/`
 the dashboard reads.
-ADRs use the Nygard format (`# ADR-NNNN:` heading, `- **Status:**`,
-`- **Date:**` — no frontmatter); `0000-template.md` is skipped, and the status
-filter buttons are derived from the statuses actually present.
 
 ## Configure
 
@@ -165,20 +169,33 @@ the file are replaced by the standard header on the next Configure save.
 explains how to read the dashboard and the area model; it is linked from the
 ≡ menu and the valley on the home page.
 
+## About page
+
+`/about` shows one page of the project's own documentation, for example a brand
+guide explaining the system's name and mark. It exists only while `about:` in
+`_system/wiki.yaml` names a markdown file under `docs/`
+(`about: docs/brand/README.md`); then the hero mark becomes a link to it and a
+text link appears under the tagline. `about_label:` sets the link text and page
+title (default "About <system_name>"). Relative image and link URLs in the page,
+`../` included, are resolved against its folder and served as
+`/about/files/<path under docs/>`. Paths are resolved before they are checked,
+so neither `..` nor a symlink reaches a file outside `docs/` (404). `docs/` is
+mounted read-only at `/docs` (`DOCS_DIR`).
+
 ## Diagrams (mermaid)
 
 The **system-context diagram** is not stored — it is *projected live* from the
-wiki edges (ADR-0013): `build_context_diagram()` reads each external interface's
+wiki edges (DR-013): `build_context_diagram()` reads each external interface's
 `flows:` and each stakeholder's `provides:`/`receives:` and emits a mermaid
 flowchart (centre = the system, blue box; systems and organizations = light-grey
 boxes; human roles = actor symbol 👤). Stakeholders are merged into shared
 nodes, hidden, or shaped (person vs. organization) via their `context_role` /
-`nature` frontmatter (ADR-0014). It is embedded on the context detail page
+`nature` frontmatter (DR-014). It is embedded on the context detail page
 (`/page/context/…`) and on the req42 Scope page (`/req42/scope`).
 
 The **goal tree** (vision → objectives) and the **goal/epic map** on
 `/req42/backlog` are projections in the same style, built from the goal pages'
-`stereotype:`/`parent:` fields and each FR's `goal:` field (ADR-0016, ADR-0018).
+`stereotype:`/`parent:` fields and each FR's `goal:` field (DR-016, DR-018).
 
 mermaid.js is **vendored for offline use** at `static/vendor/mermaid.min.js` (no
 CDN at runtime; see that folder's README for versions and licenses) and loaded
@@ -204,13 +221,13 @@ status-strip source count already reads.
 
 ```
 _system/apps/dashboard/
-  app.py             Flask app + wiki/ADR parser + all diagram projections
+  app.py             Flask app + wiki parser + all diagram projections
   catalog.py         the three areas and eighteen sections (labels, folders, routes, colours)
   help.md            source of the /help page
   templates/         base, index, _empty (shared empty state), _macros (plural()),
                      _maturity (maturity bar/legend), _mermaid (loader),
                      _provenance (sources chips), glossary, graph, stakeholders,
-                     issues, adrs, search, detail, goals, backlog, fr, data_model,
+                     issues, decisions, search, detail, goals, backlog, fr, data_model,
                      req42_block, _tile (section tile), area (area pages), help, join, who
   static/style.css   dashboard styling
   static/glossary-graph.js   the cytoscape term network
@@ -220,8 +237,8 @@ _system/apps/dashboard/
   static/vendor/     vendored mermaid + cytoscape + fonts (offline, no CDN)
   tests/             plain-assert test scripts (no pytest) + a fixture vault
   Dockerfile         python:3.12-slim + gunicorn
-  compose.yaml       service def, mounts ${WIKI_DIR}:/wiki:ro, ${ADR_DIR}:/adr:ro,
-                     ${SOURCES_DIR}:/sources:ro, and the one read-write settings
+  compose.yaml       service def, mounts ${WIKI_DIR}:/wiki:ro,
+                     ${SOURCES_DIR}:/sources:ro, ${DOCS_DIR}:/docs:ro, and the one read-write settings
                      mount ${DASHBOARD_CONFIG}:/config/dashboard.yaml
 ```
 
@@ -249,17 +266,19 @@ fixture vault, the backlog and goal projections, the glossary graphs, the
 context diagram projection (one line per neighbour, short labels, `tier:` bands,
 and deprecated interfaces drawn nowhere), the data-model class diagram (DM pages
 plus marked glossary terms as `<<term>>` stubs, context and focus filters),
-`wiki_config()`, the ADR metadata in
-`_system/adr/`, presence and the "Yoda" facilitator, the light/dark theme
+`wiki_config()`, the `/about` page and its path guard, the decision records in
+`wiki/decisions/` and the old ADR redirects, presence and the "Yoda" facilitator, the light/dark theme
 contract, the `/reload` control (server-side caches cleared, `static_url`
 versioning), the copy contract (client wording with correct plurals, no glyph
-abbreviations, ADR-0025 is indexed), and two contracts that would otherwise
+abbreviations, DR-025 is indexed), and two contracts that would otherwise
 drift in silence — `_templates/` against `app.py`'s parser, and the skills the
 workflows name against the ones vendored under `.agents/skills/`. The
 three-area restructure is pinned by `test_catalog.py` (every wiki folder
 belongs to exactly one section), `test_dashboard_config.py` (the hide list and
 its in-place write), `test_areas.py`, `test_area_chrome.py` (breadcrumbs,
 colour bar), `test_menu.py`, `test_help.py` and `test_home_layout.py`.
+`test_config_isolation.py` keeps every script that imports `app` on its own
+`DASHBOARD_CONFIG`, so a project's hide list never reaches the tests.
 
 ## Obsidian
 

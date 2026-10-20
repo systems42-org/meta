@@ -30,14 +30,14 @@ The 12 drawers fall into three groups: **Clean Start** (01 Business Goals · 09 
 ## The 12 sections → where they live here
 
 req42's own section names are German in origin (Hruschka & Meuten); this vault names
-them in English throughout, per its ubiquitous-language decision (ADR-0005).
+them in English throughout, per its ubiquitous-language decision.
 
 | # | req42 section | Home in this vault |
 |---|-------------|--------------------|
-| 01 | Business Goals | `wiki/goals/` — one type, `stereotype: vision\|objective`; the vision is the roof, objectives hang under it via `parent:`; framed via [[PAM]] (req42's primary notation), promoted to [[SMART]] once a horizon is set (ADR-0016) |
+| 01 | Business Goals | `wiki/goals/` — one type, `stereotype: vision\|objective`; the vision is the roof, objectives hang under it via `parent:`; framed via [[PAM]] (req42's primary notation), promoted to [[SMART]] once a horizon is set |
 | 02 | Stakeholders | `wiki/stakeholders/` |
-| 03 | Scope | `wiki/context/` (boundary, in/out-of-scope) + `wiki/external-interfaces/` (neighbours); ADR-0009 |
-| 04 | Product Backlog | `wiki/functional-requirements/` — one type, `stereotype: epic\|feature\|story`; **Epic → Feature → Story** via `parent:` links, projected as a [[story-mapping\|story map]]; [[user-story-format]], [[acceptance-criteria]], [[INVEST]], [[MoSCoW]] (ADR-0012) |
+| 03 | Scope | `wiki/context/` (boundary, in/out-of-scope) + `wiki/external-interfaces/` (neighbours) |
+| 04 | Product Backlog | `wiki/functional-requirements/` — one type, `stereotype: epic\|feature\|story`; **Epic → Feature → Story** via `parent:` links, projected as a [[story-mapping\|story map]]; [[user-story-format]], [[acceptance-criteria]], [[INVEST]], [[MoSCoW]] |
 | 05 | Supporting Models | `wiki/use-cases/`, `wiki/activity-models/`, `wiki/data-models/` |
 | 06 | Quality Requirements | `wiki/quality-requirements/` (ISO 25010 + ATAM) |
 | 07 | Constraints | `wiki/constraints/` (arc42 categories) |
@@ -48,7 +48,7 @@ them in English throughout, per its ubiquitous-language decision (ADR-0005).
 | 12 | Risks & Assumptions | `wiki/issues/` (`kind: risk`) + `> [!assumption]` flags |
 
 Sections 01–08 and 12 are modelled here; 09–11 are project-management concerns we
-deliberately don't capture. Section 03 gained types in ADR-0009.
+deliberately don't capture. Section 03 has two types, Context and External interface.
 
 ## Checklist (audit / grill — coverage lens)
 - [ ] Goals are explicit and framed ([[PAM]]/[[SMART]]) — no silent work without goals.
@@ -62,5 +62,5 @@ A systematically empty block (e.g. no quality requirements at all) → raise an 
 > Cite as `[[req42]]`. Adapted under CC BY-SA 4.0 from the req42 framework
 > (Hruschka & Meuten); the explanatory framing above is distilled from **Dr. Peter
 > Hruschka's req42 chapter** (© author; the original is not shipped with this
-> starter — see ADR-0011 on the method layer). See `docs/req42/` for
+> starter; see `_system/anchors/README.md` on the method layer). See `docs/req42/` for
 > the full attributed reference.

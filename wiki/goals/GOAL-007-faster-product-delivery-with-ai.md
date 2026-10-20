@@ -40,7 +40,7 @@ the objective lists. IDs carry no rank; a machine-readable order is requested in
 ## Impact
 
 - **Addressed stakeholders:** see `beneficiary:`.
-- **Served by:** projected from the **FR backlinks** (ADR-0018) — none yet.
+- **Served by:** projected from the **FR backlinks** ([[DR-018-projections-from-typed-edges|DR-018]]) — none yet.
 
 > [!note] Open points
 > - No baseline, target or horizon yet — [[ISS-002-goal-baselines-missing|ISS-002]].

@@ -1,6 +1,6 @@
 """Plain-assert test for build_glossary_ego_graph() — no pytest dependency.
 
-The per-term ego snippet on a glossary detail page (ADR-0023): a 1-hop slice of
+The per-term ego snippet on a glossary detail page (DR-023): a 1-hop slice of
 build_glossary_graph() around one focal term. Run like the sibling test:
     .venv/bin/python tests/test_glossary_ego_graph.py
 
@@ -13,7 +13,7 @@ from pathlib import Path
 
 _FIXTURE = Path(__file__).resolve().parent / "fixtures" / "wiki"
 os.environ["WIKI_DIR"] = str(_FIXTURE)
-os.environ["ADR_DIR"] = str(_FIXTURE.parent / "adr")
+os.environ["DASHBOARD_CONFIG"] = str(_FIXTURE.parent / "dashboard-absent.yaml")
 os.environ["DASH_STARTUP_GRACE"] = "3600"
 os.environ["DASH_HEARTBEAT_GRACE"] = "3600"
 

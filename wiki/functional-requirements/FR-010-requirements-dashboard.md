@@ -4,9 +4,9 @@ type: functional-requirement
 title: Requirements dashboard
 status: draft
 created: 2026-10-13
-updated: 2026-10-13
+updated: 2026-10-18
 sources: ["[[SRC-007-team-meeting-2026-10-12]]"]
-related: ["[[GLO-002-starter-kit]]", "[[0033-dashboard-three-areas-two-levels-hide-list]]", "[[STK-001-business-analysts]]", "[[STK-007-subject-matter-experts]]", "[[STK-009-workshop-facilitator]]"]
+related: ["[[GLO-002-starter-kit]]", "[[DR-033-dashboard-three-areas-two-levels-hide-list]]", "[[STK-001-business-analysts]]", "[[STK-007-subject-matter-experts]]", "[[STK-009-workshop-facilitator]]", "[[QR-004-current-browser-support]]"]
 tags: [functional-requirement]
 stereotype: feature
 parent: []
@@ -28,7 +28,7 @@ discuss requirements without knowing the vault's file structure**.
 **PROBLEM / GOAL**
 
 The dashboard is part of the shipped [[GLO-002-starter-kit|Starter Kit]] and
-exists (ADR-0022 to ADR-0033). This feature groups the dashboard requirements
+exists ([[DR-022-dashboard-self-shutdown-lifecycle|DR-022]] to [[DR-033-dashboard-three-areas-two-levels-hide-list|DR-033]]). This feature groups the dashboard requirements
 from the meeting of 2026-10-12 so they have a parent.
 
 **Success metric(s).** A reviewer finds a given requirement and its context

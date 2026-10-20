@@ -9,9 +9,8 @@ import tempfile
 from pathlib import Path
 
 _tmp = Path(tempfile.mkdtemp())
-(_tmp / "wiki").mkdir(); (_tmp / "adr").mkdir(); (_tmp / "sources").mkdir()
+(_tmp / "wiki").mkdir(); (_tmp / "sources").mkdir()
 os.environ["WIKI_DIR"] = str(_tmp / "wiki")
-os.environ["ADR_DIR"] = str(_tmp / "adr")
 os.environ["RAW_SOURCES_DIR"] = str(_tmp / "sources")
 os.environ["WIKI_CONFIG"] = str(_tmp / "wiki.yaml")
 os.environ["DASHBOARD_CONFIG"] = str(_tmp / "dashboard.yaml")

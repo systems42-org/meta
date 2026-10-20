@@ -22,11 +22,9 @@ _tmp = Path(tempfile.mkdtemp())
 _wiki = _tmp / "wiki"
 for _f in WIKI_FOLDERS:
     (_wiki / _f).mkdir(parents=True)
-(_tmp / "adr").mkdir()
 (_tmp / "sources").mkdir()
 _cfg = _tmp / "dashboard.yaml"
 os.environ["WIKI_DIR"] = str(_wiki)
-os.environ["ADR_DIR"] = str(_tmp / "adr")
 os.environ["RAW_SOURCES_DIR"] = str(_tmp / "sources")
 os.environ["WIKI_CONFIG"] = str(_tmp / "wiki.yaml")
 os.environ["DASHBOARD_CONFIG"] = str(_cfg)
@@ -62,7 +60,7 @@ def test_missing_file_hides_nothing():
     cfg = app.dashboard_config()
     assert cfg == {"hidden": [], "unknown": []}, cfg
     assert [a["key"] for a in app.visible_areas()] == ["requirements", "architecture", "commons"]
-    assert len(app.visible_sections("commons")) == 6
+    assert len(app.visible_sections("commons")) == 7
 
 
 def test_malformed_file_hides_nothing():
@@ -85,7 +83,7 @@ def test_hide_list_is_validated_normalised_and_ordered():
     assert not app.is_hidden("C1")
     assert [a["key"] for a in app.visible_areas()] == ["requirements", "commons"]
     assert [s["id"] for s in app.visible_sections("requirements")] == ["R1", "R3", "R4", "R5", "R6"]
-    assert [s["id"] for s in app.visible_sections("commons")] == ["C1", "C2", "C3", "C4", "C5"]
+    assert [s["id"] for s in app.visible_sections("commons")] == ["C1", "C2", "C3", "C4", "C5", "C7"]
 
 
 def test_write_is_in_place_and_round_trips():
@@ -106,7 +104,7 @@ def test_get_settings_lists_catalog_and_hidden():
     assert r.status_code == 200
     data = r.get_json()
     assert [a["key"] for a in data["areas"]] == ["requirements", "architecture", "commons"]
-    assert [s["id"] for s in data["areas"][2]["sections"]] == ["C1", "C2", "C3", "C4", "C5", "C6"]
+    assert [s["id"] for s in data["areas"][2]["sections"]] == ["C1", "C2", "C3", "C4", "C5", "C6", "C7"]
     assert data["hidden"] == ["R2"]
     # the dialog colours itself from the catalog: every area and section carries its colours
     assert data["areas"][0]["colors"] == ["req"] and data["areas"][2]["colors"] == ["req", "arc"]

@@ -83,9 +83,9 @@ content units, and uses req42's recommended standards as semantic anchors. It do
 
 | req42 section | This vault |
 |----------------------|------------|
-| 01 Business Goals (Visionen & Ziele) | `wiki/goals/`, framed via `[[PAM]]` / `[[SMART]]` (ADR-0016) |
+| 01 Business Goals (Visionen & Ziele) | `wiki/goals/`, framed via `[[PAM]]` / `[[SMART]]` |
 | 02 Stakeholder | `wiki/stakeholders/` |
-| 03 Scope (Scope & Abgrenzung) | `wiki/context/` + `wiki/external-interfaces/` (ADR-0009) |
+| 03 Scope (Scope & Abgrenzung) | `wiki/context/` + `wiki/external-interfaces/` |
 | 04 Product Backlog | `wiki/functional-requirements/` — one type, `stereotype: epic\|feature\|story`; hierarchy via `parent:`, story-mapped + `[[user-story-format]]`, `[[acceptance-criteria]]`, `[[INVEST]]`, `[[MoSCoW]]` |
 | 05 Supporting Models (Modelle zur Unterstützung) | `wiki/use-cases/`, `wiki/activity-models/`, `wiki/data-models/` |
 | 06 Quality Requirements (Qualitätsanforderungen) | `wiki/quality-requirements/` (ISO 25010 + ATAM) |

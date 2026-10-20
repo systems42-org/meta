@@ -1,7 +1,7 @@
 # Workflow: Inspect  (the "lint" / health-check pass)
 
 Keep the wiki consistent, current, and complete. This workflow was called **audit**
-until ADR-0030; "inspect" is the Systems42 name for the same loop (see
+until 2026-10; "inspect" is the Systems42 name for the same loop (see
 [[GLO-004-inspect]] and [[ACT-002-inspect]]).
 
 ## The loop in one breath
@@ -31,13 +31,13 @@ realises loop step 2. Run after a capture, periodically, or on request.
   quantified measure → Issue.
 - **Unsourced claims** — assertions with empty `sources:` and no `> [!assumption]`.
 - **Source drift** — recompute sha256 for each `SRC-NNN` against the file at its
-  `origin:` path (archived sources live in `raw/ingested/`, ADR-0008); mismatch means
+  `origin:` path (archived sources live in `raw/ingested/`); mismatch means
   the raw file changed after capture → re-capture. A missing file at `origin:` is itself
   an Issue.
 - **Coverage gaps** — features with no stories/use-cases; stakeholders with no
   linked use-cases; use-cases with no acceptance path.
 - **Context edges & projection** — the edges the context diagram is projected from
-  (`EIF.flows`, `STK.provides`/`receives`) are the single source of truth (ADR-0013).
+  (`EIF.flows`, `STK.provides`/`receives`) are the single source of truth.
   Check: every flow names an existing partner/role, the flows are mutually
   consistent, and `build_context_diagram()` renders valid mermaid. There is no
   drift by construction (a pure projection, nothing persisted) — so this is a

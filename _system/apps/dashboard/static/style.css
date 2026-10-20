@@ -55,13 +55,13 @@
   --tint-ink: #cfe2ff;         /* text on blue-tinted surfaces */
   --bz-glo: #8fb6e8;
   --bz-dm: #8fd8c4;
-  --layer-glo-ink: #5fa3e8;    /* term-network frames + legend (ADR-0023): one per type */
+  --layer-glo-ink: #5fa3e8;    /* term-network frames + legend (DR-023): one per type */
   --layer-dm-ink: #8fd8c4;
   --layer-stk-ink: #e6b667;
   --layer-eif-ink: #b39ad6;
   --layer-goal-ink: #e0c068;
   --layer-rest-ink: #aab4c9;
-  /* area colours (ADR-0033): place, not action — req green (req42), arc blue (arc42), org red */
+  /* area colours (DR-033): place, not action — req green (req42), arc blue (arc42), org red */
   --area-req: #7fd4a0;
   --area-arc: #7fb3f0;
   --area-org: #f09a9a;
@@ -157,7 +157,7 @@ h2 { letter-spacing: -.01em; }
 .mainnav a:hover { color: var(--ink); background: var(--chip-bg); }
 .mainnav a[aria-current="page"] { color: var(--ink); background: var(--chip-bg); font-weight: 600; }
 
-/* Hamburger menu (ADR-0033): collects the chrome controls the footer used to hold */
+/* Hamburger menu (DR-033): collects the chrome controls the footer used to hold */
 .menu { position: relative; }
 .menu-btn { list-style: none; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
   width: 2rem; height: 2rem; border-radius: 6px; color: var(--ink-soft); }
@@ -231,9 +231,9 @@ h2 { letter-spacing: -.01em; }
 .crumbs a { color: var(--accent); text-decoration: none; }
 .crumbs span { color: var(--ink-dim); margin: 0 var(--space-1); }
 
-/* Area colour bar (ADR-0033): a 3px line under the topbar on area and section
+/* Area colour bar (DR-033): a 3px line under the topbar on area and section
    pages saying which cabinet you are in. Two-colour for shared cabinets —
-   two solid halves, not a gradient (ADR-0025). */
+   two solid halves, not a gradient (DR-025). */
 .area-bar { height: 3px; background: var(--line); }
 .area-bar-req { background: var(--area-req); }
 .area-bar-arc { background: var(--area-arc); }
@@ -441,7 +441,7 @@ a.wl:hover { border-bottom-style: solid; border-bottom-color: var(--accent); }
   display: inline-flex; align-items: center; gap: .4rem; transition: all .12s ease; }
 .fbtn:hover { border-color: var(--accent); color: var(--ink); }
 /* a link styled like a filter button, parked at the right end of the bar
-   (glossary → term network, ADR-0023 §5) */
+   (glossary → term network, DR-023 §5) */
 .fbtn-link { margin-left: auto; text-decoration: none; color: var(--accent); }
 .fbtn-link:hover { color: var(--accent); text-decoration: underline; }
 .fbtn.active { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
@@ -503,7 +503,7 @@ a.wl:hover { border-bottom-style: solid; border-bottom-color: var(--accent); }
 .detail-pane code { background: var(--card-2); padding: .1rem .35rem; border-radius: 5px; }
 .detail-pane .wl { color: var(--accent); border-bottom: 1px dotted rgba(62,166,255,.5); }
 
-/* ---- projected system-context diagram (ADR-0013, ISS-010) ---- */
+/* ---- projected system-context diagram (DR-013, ISS-010) ---- */
 .ctx-diagram { margin: 0 0 1.6rem; padding: 1rem 1.1rem 1.2rem; background: var(--card);
   border: 1px solid var(--line); border-radius: var(--radius);
   overflow-x: auto; }
@@ -513,7 +513,7 @@ a.wl:hover { border-bottom-style: solid; border-bottom-color: var(--accent); }
 .ctx-diagram pre.mermaid svg { max-width: 100%; height: auto; }
 
 /* The diagram carries one labelled line per neighbour; this table carries the
-   detail that used to crowd the arrows (ADR-0026). */
+   detail that used to crowd the arrows (DR-026). */
 .ctx-diagram > figcaption.ctx-legend { margin: .7rem 0 0; font-weight: 500; text-transform: none;
   letter-spacing: 0; }
 .ctx-flows { margin: 0 0 1.6rem; }
@@ -733,7 +733,7 @@ pre.mermaid:not([data-processed]) { color: transparent; min-height: 2rem; }
 /* The whole page desaturates the instant a session ends — a glance from
    across the room reads "this one's dead" without having to read the
    banner text. The banner still carries the reason. */
-html.etsu-disconnected {
+html.systems42-disconnected {
   filter: grayscale(1) brightness(.92);
   transition: filter .8s ease;
 }
@@ -745,7 +745,7 @@ html.etsu-disconnected {
 
 /* Diagram filters: bounded context, and focus on one entity. A whole model is
    unreadable on a projector past a dozen classes — the context diagram learned
-   that the hard way (ADR-0026) — so narrowing is a control, not a preference. */
+   that the hard way (DR-026) — so narrowing is a control, not a preference. */
 .dm-filters { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem;
   margin: 0 0 1rem; }
 .dm-filter-label { margin-right: .2rem; color: var(--ink-dim); font-size: .75rem;
@@ -920,7 +920,7 @@ html.etsu-disconnected {
 
 .badge-prio { color: var(--accent); border-color: rgba(62,166,255,.35); }
 
-/* --- glossary term-network force-graph (ADR-0023) --- */
+/* --- glossary term-network force-graph (DR-023) --- */
 .graph-canvas {
   height: 72vh; min-height: 480px; width: 100%;
   background: var(--graph-bg);
@@ -938,7 +938,7 @@ html.etsu-disconnected {
   font-size: .72rem; background: var(--chip-bg); color: var(--ink-soft);
   border-radius: 999px; padding: 0 .4rem;
 }
-/* each layer button carries its type colour (button = legend, ADR-0023) */
+/* each layer button carries its type colour (button = legend, DR-023) */
 .layer-DM   { border-color: var(--layer-dm-ink); color: var(--layer-dm-ink); }
 .layer-STK  { border-color: var(--layer-stk-ink); color: var(--layer-stk-ink); }
 .layer-EIF  { border-color: var(--layer-eif-ink); color: var(--layer-eif-ink); }
@@ -953,7 +953,7 @@ html.etsu-disconnected {
 .layer-btn.on .layer-n { background: rgba(0,0,0,.22); color: inherit; }
 .layer-reset { margin-left: auto; }
 
-/* --- per-term ego snippet on a glossary detail page (ADR-0023) --- */
+/* --- per-term ego snippet on a glossary detail page (DR-023) --- */
 .glo-ego { margin: 0 0 1.5rem; }
 .glo-ego figcaption {
   display: flex; align-items: baseline; justify-content: space-between; gap: .75rem;
@@ -1024,6 +1024,14 @@ html.etsu-disconnected {
   display: block; flex: none; width: 5.2rem; height: 5.2rem; margin: 0;
   border-radius: var(--radius);
 }
+/* `about:` in wiki.yaml makes the mark a link to /about, plus a text link
+   under the tagline — few people think to click a logo. */
+.hero-mark-link { display: block; flex: none; border-radius: var(--radius); }
+.hero-mark-link:hover .hero-mark, .hero-mark-link:focus-visible .hero-mark { opacity: .85; }
+.hero-about { margin: var(--space-1) 0 0; font-size: var(--step--1); }
+.hero-about a, .about-prose a { color: var(--accent); }
+.about-prose img { max-width: 100%; height: auto; }
+.about-prose table img { max-height: 5rem; }
 @media (max-width: 640px) { .hero-row { flex-direction: column; align-items: flex-start; gap: var(--space-3); } }
 
 /* scan-to-join: the hero's QR link, and the /join page it opens onto */
@@ -1055,7 +1063,7 @@ html.etsu-disconnected {
 .eyebrow-arc { color: var(--area-arc); }
 .eyebrow-org { color: var(--area-org); }
 
-/* Home: two peaks, the valley between them, Commons as the ground (ADR-0033) */
+/* Home: two peaks, the valley between them, Commons as the ground (DR-033) */
 .home-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1.2fr); gap: var(--space-4); }
 .area-tile { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line);
   border-top-width: 3px; border-radius: var(--radius); padding: var(--space-4); }

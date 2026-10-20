@@ -1,11 +1,11 @@
 # Thin wrapper around dashboard.sh so day-to-day commands read as
 # `make dev` / `make down` instead of `./dashboard.sh up` / `./dashboard.sh down`.
 # All the actual logic (Docker vs. local fallback, the facilitator link,
-# ADR-0022's lifecycle) lives in dashboard.sh — this just names the targets.
+# the dashboard's self-shutdown lifecycle) lives in dashboard.sh — this just names the targets.
 
 .DEFAULT_GOAL := help
 
-.PHONY: help dev down rebuild logs local new sync harvest
+.PHONY: help dev down rebuild logs local new sync harvest migrate-decisions
 
 help:
 	@echo "make dev      build + start the dashboard (Docker), opens your browser"
@@ -14,11 +14,13 @@ help:
 	@echo "make logs     follow the dashboard's container logs"
 	@echo "make local    run Flask directly, no Docker (workshop-laptop fallback)"
 	@echo "make new TARGET=../foo NAME=\"Foo Shop\" [TAGLINE=\"...\"]"
-	@echo "              create a fresh wiki beside this one: method files, no content (ADR-0031)"
+	@echo "              create a fresh wiki beside this one: method files, no content"
 	@echo "make sync TARGET=../foo"
 	@echo "              refresh the method files in a wiki created with 'make new'"
 	@echo "make harvest TARGET=../foo [OUT=file.patch]"
 	@echo "              bring method changes made in that wiki back here as a patch to review"
+	@echo "make migrate-decisions TARGET=../foo"
+	@echo "              move an older wiki's _system/adr/ into wiki/decisions/ (needed before sync)"
 
 # `new` / `sync` wrap _system/scripts/new-project.sh; see that file's header and
 # the new-project skill. TARGET is a directory, NAME the system whose
@@ -50,3 +52,7 @@ logs:
 
 local:
 	./dashboard.sh local
+
+migrate-decisions:
+	@test -n "$(TARGET)" || { echo "usage: make migrate-decisions TARGET=<dir>"; exit 2; }
+	./_system/scripts/new-project.sh migrate-decisions "$(TARGET)"

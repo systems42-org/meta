@@ -1,7 +1,7 @@
 ---
 id: FR-NNN
 type: functional-requirement
-title: <Name>         # epic/feature: noun phrase w/ clear outcome; story: verb + object (naming convention A, ADR-0015)
+title: <Name>         # epic/feature: noun phrase w/ clear outcome; story: verb + object (naming convention A)
 status: draft         # draft | review | accepted | deprecated
 created: {{date}}
 updated: {{date}}
@@ -12,9 +12,9 @@ stereotype: story     # epic | feature | story  (req42 Product Backlog level)
 parent: []            # [[FR-...]] coarser item(s): story→feature→epic. Multiple allowed ⇒ graph, not just tree.
 priority: Should      # Must | Should | Could | Won't  ([[MoSCoW]])
 release: backlog      # release/milestone tag — story-map swim-lane
-lane: backbone        # backbone | platform | display  (story-map lane; default backbone; ADR-0017)
+lane: backbone        # backbone | platform | display  (story-map lane; default backbone)
 order:                # integer: narrative order WITHIN the lane (left→right within backbone; sequence within platform/display)
-goal: []              # [[GOAL-...]] one or more goals this item serves; [] = explicit Enabler (e.g. the platform lane). Projection source for the Goal-Coverage matrix (ADR-0018).
+goal: []              # [[GOAL-...]] one or more goals this item serves; [] = explicit Enabler (e.g. the platform lane). Projection source for the Goal-Coverage matrix.
 ---
 
 # {{title}}
@@ -23,10 +23,10 @@ goal: []              # [[GOAL-...]] one or more goals this item serves; [] = ex
      Story first (the punchy formulation), then the body, then Hierarchy, Open points,
      and finally History at the very end. The Epic→Feature→Story hierarchy is wikilinks
      (`parent`), and a story map is just a projection over it ([[story-mapping]]) — hence
-     order + priority + release. Title grammar (convention A, ADR-0015): epic/feature =
+     order + priority + release. Title grammar (convention A): epic/feature =
      noun phrase naming an outcome (e.g. "Season Preparation"); story = verb + object
-     (active goal, e.g. "Cancel Entity"). Title language: see ADR-0005 for this
-     wiki's ubiquitous-language decision. -->
+     (active goal, e.g. "Cancel Entity"). Title language: the wiki's ubiquitous
+     language (the Language convention in CLAUDE.md). -->
 
 ## Story
 <!-- HEADING is stereotype-specific: for `stereotype: epic` rename it to

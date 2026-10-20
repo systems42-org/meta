@@ -36,10 +36,10 @@ As a [[STK-002-requirements-engineers|requirements engineer]] I want **to pick a
 - **Parent:** none (sibling of [[FR-016-spec-inspection|FR-016]]).
 - **Children:** none yet.
 
-## Acceptance criteria
-
-- The Issue list is shown with the spec, and any open Issue can be chosen.
-- After a discussion, the AI updates the spec — or the rules — only when the human asks.
+**Acceptance criteria.** > follows [[acceptance-criteria]]
+- Given open Issues, when I open the dashboard, then the Issue list is shown with the spec and I can choose any open Issue.
+- Given a discussed Issue, when I ask the AI to update the spec or its rules, then it makes exactly that change.
+- Given a discussed Issue, when I have not asked for an update, then the spec is unchanged.
 
 > [!note] Open points
 > - Created at the human's request in the grilling round (2026-10-16); priority Should is the recommended default, not yet confirmed.

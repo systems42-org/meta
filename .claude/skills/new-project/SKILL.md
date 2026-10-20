@@ -15,8 +15,8 @@ argument-hint: "[new <target-dir> --name \"<System>\" | sync <target-dir>]"
 
 # /new-project — spawn or refresh a Systems42 wiki
 
-The product and the project content live in one repository (ADR-0028). This
-skill is the boundary between them (ADR-0031): it drives
+The product and the project content live in one repository. This
+skill is the boundary between them: it drives
 `_system/scripts/new-project.sh`, which copies only the product allow-list and
 never a wiki page, a raw source, or this project's identity.
 
@@ -46,10 +46,8 @@ If it is unclear, ask. Don't guess from the presence of a directory.
    It makes an initial git commit in the target. Pass `--no-git` only if the
    user says the target will live inside another repository.
 3. **Read the script's output back** to the user: where the project is, that
-   only ADR-0001 to ADR-0003 (and the template) were taken over — the project
-   numbers its own decisions from ADR-0004, and other ADR numbers cited in
-   `CLAUDE.md` point at the meta repository — and that `wiki/` and `raw/`
-   are empty.
+   no decision records were taken over — decisions are content, the project
+   numbers its own from DR-001 — and that `wiki/` and `raw/` are empty.
 4. **Hand off.** Do **not** run the bootstrap workflow from here: the new
    folder's own `CLAUDE.md` must drive it. Tell the user to open the new
    directory in Obsidian and Claude Code and say "Run the bootstrap workflow".
@@ -60,22 +58,23 @@ If it is unclear, ask. Don't guess from the presence of a directory.
 ## `sync` — refresh method files in an existing project
 
 1. **Confirm the target** was created from this repository (it has
-   `_system/wiki.yaml` and ADR-0001..0003). The script refuses anything
-   else.
+   `_system/wiki.yaml`). The script refuses anything else. It also refuses a
+   project that still has `_system/adr/` (spawned before decisions became
+   wiki pages): run `_system/scripts/new-project.sh migrate-decisions
+   <target-dir>` (or `make migrate-decisions TARGET=<dir>`) first, have the
+   user set each new record's `kind`, review and commit in the target, then
+   sync.
 2. **Warn once** that `sync` overwrites `CLAUDE.md`, `_templates/`,
    `_system/anchors/`, `_system/workflows/`, `_system/scripts/`,
    `_system/apps/`, `README.md`, `Makefile`, `dashboard.sh`, `.gitignore` and
    `_system/README.md` in the target. Skills and docs the project added are
-   kept; its `wiki/`, `raw/`, `wiki.yaml`, `index.md`, `log.md` and
-   `_system/adr/` are never touched. If the user edited any of the overwritten
+   kept; its `wiki/` (decision records included), `raw/`, `wiki.yaml`,
+   `index.md` and `log.md` are never touched. If the user edited any of the overwritten
    files in the target, those edits are lost — the fix belongs here, then sync.
 3. **Run** `_system/scripts/new-project.sh sync <target-dir>`.
-4. **Relay the ADR gap report** the script prints (ADRs present here, absent
-   there). The user decides which to port by hand; schema ADRs usually should
-   be, project ADRs usually not.
-5. **Tell the user to review and commit in the target**:
+4. **Tell the user to review and commit in the target**:
    `git -C <target-dir> status`. Do not commit there on their behalf.
-6. **Log it here**: `## [YYYY-MM-DD] sync | <target>` with the commit synced from.
+5. **Log it here**: `## [YYYY-MM-DD] sync | <target>` with the commit synced from.
 
 ## Bringing method changes back (`harvest`)
 
@@ -90,18 +89,19 @@ a new template or content type should look like. `harvest` is the way back.
    `make harvest TARGET=<dir>`). It writes `harvest-<project>-<date>.patch`
    into this repository (git-ignored) with every difference on the product
    paths, and prints two lists: `wiki/` folders the project has and this
-   repository lacks, and the project's own ADRs with this repository's next
-   free ADR number. It changes nothing else.
+   repository lacks, and the project's decision records with this
+   repository's next free `DR-` number. It changes nothing else.
 3. **Review the patch with the user** — a project README or changelog line
    that is project-specific does not belong here; drop those hunks. Then
    `git apply --3way <patch>`.
 4. **Complete what a patch cannot carry**: `mkdir -p wiki/<type> && touch
    wiki/<type>/.gitkeep` for each new content type, its row in the
    `CLAUDE.md` type table, its `_templates/` file and dashboard catalog entry
-   if the patch did not bring them; re-record each *method* decision from the
-   project's ADRs here under the next free number, citing the project ADR it
-   came from (project-only decisions stay there).
-5. **Write the ADR, open a PR** (`CLAUDE.md` commit policy: schema changes go
+   if the patch did not bring them; re-record each *method* decision among the
+   project's decision records here as a `DR-` under the next free number,
+   citing the project record it came from (decisions about the project's own
+   system stay there).
+5. **Record the decision, open a PR** (`CLAUDE.md` commit policy: schema changes go
    via PR), and after the merge **`sync` the project** so both sides match.
 6. **Log it here**: `## [YYYY-MM-DD] harvest | <target>` naming the patch and
    what was taken.
@@ -119,4 +119,4 @@ a new template or content type should look like. `harvest` is the way back.
   `harvest` carries files; sources carry the reasoning.
 - **Never widen the allow-list ad hoc.** It lives at the top of
   `new-project.sh` and is tested by `_system/scripts/test-new-project.sh`.
-  Shipping a new path is an ADR-0031 amendment, not a quick edit.
+  Shipping a new path amends the export decision; record it, don't just edit.

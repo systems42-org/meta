@@ -6,7 +6,7 @@ status: draft
 created: 2026-10-13
 updated: 2026-10-13
 sources: ["[[SRC-007-team-meeting-2026-10-12]]"]
-related: ["[[FR-003-configurable-requirements-hierarchy]]", "[[0018-projections-from-typed-edges]]", "[[STK-001-business-analysts]]"]
+related: ["[[FR-003-configurable-requirements-hierarchy]]", "[[DR-018-projections-from-typed-edges]]", "[[STK-001-business-analysts]]"]
 tags: [functional-requirement]
 stereotype: story
 parent: ["[[FR-010-requirements-dashboard]]"]
@@ -35,7 +35,7 @@ lists**.
 - Given I select one element, then a detail diagram shows its children and its
   linked building blocks.
 - Given a page changes, then the diagram reflects it without manual redrawing
-  (a projection, [[0018-projections-from-typed-edges|ADR-0018]]).
+  (a projection, [[DR-018-projections-from-typed-edges|DR-018]]).
 
 ## Hierarchy
 

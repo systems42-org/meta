@@ -2,21 +2,21 @@
 `systems42-sections-en-v2.svg` (R = req42, A = arc42, C = common). One place
 for every label, folder, route and colour the dashboard needs to lay out the
 home page, the area pages, breadcrumbs and the area colour bar — replacing the
-former REQ42_BLOCKS list and the tile list that used to restate it (ADR-0033).
+former REQ42_BLOCKS list and the tile list that used to restate it (DR-033).
 
 Colours mean *place*, never action: "req" green = requirements (req42's colour,
 problem space), "arc" blue = architecture (arc42's colour, solution space), "org" red = organisation
 and project. A section drawn with a blend in the diagram lists two colours.
 
 `scope`: "in" = captured in wiki folders · "out" = deliberately not captured
-(no route) · "planned" = arc42, no wiki folders yet (ADR-0033 follow-on).
+(no route) · "planned" = arc42, no wiki folders yet (DR-033 follow-on).
 """
 from __future__ import annotations
 
 AREAS: list[dict] = [
     {"key": "requirements", "label": "Requirements", "subtitle": "goals, needs, constraints",
      "href": "/req42", "colors": ["req"]},
-    {"key": "architecture", "label": "Architecture", "subtitle": "structure, interfaces, decisions",
+    {"key": "architecture", "label": "Architecture", "subtitle": "structure, interfaces, views",
      "href": "/arc42", "colors": ["arc"]},
     {"key": "commons", "label": "Commons", "subtitle": "shared by both peaks",
      "href": "/commons", "colors": ["req", "arc"]},
@@ -34,7 +34,7 @@ SECTIONS: list[dict] = [
     {"id": "R3", "area": "requirements", "title": "Functional Requirements",
      "folders": ["functional-requirements"], "href": "/req42/backlog", "slug": "backlog",
      "scope": "in", "colors": ["req"],
-     "note": "One type, stereotype epic|feature|story; hierarchy via parent: (ADR-0012)."},
+     "note": "One type, stereotype epic|feature|story; hierarchy via parent: (DR-012)."},
     {"id": "R4", "area": "requirements", "title": "Supporting Models",
      "folders": ["use-cases", "activity-models", "data-models"], "href": "/req42/models",
      "slug": "models", "scope": "in", "colors": ["req"], "note": ""},
@@ -55,9 +55,6 @@ SECTIONS: list[dict] = [
      "href": None, "slug": None, "scope": "planned", "colors": ["arc"], "note": ""},
     {"id": "A5", "area": "architecture", "title": "Crosscutting Concepts", "folders": [],
      "href": None, "slug": None, "scope": "planned", "colors": ["arc"], "note": ""},
-    {"id": "A6", "area": "architecture", "title": "Architecture Decisions", "folders": [],
-     "href": None, "slug": None, "scope": "planned", "colors": ["arc"],
-     "note": "Solution decisions about the system under design — not the wiki's own method ADRs."},
     # --- common ------------------------------------------------------------
     {"id": "C1", "area": "commons", "title": "Quality Requirements",
      "folders": ["quality-requirements"], "href": "/req42/quality", "slug": "quality",
@@ -75,6 +72,9 @@ SECTIONS: list[dict] = [
     {"id": "C6", "area": "commons", "title": "Risks & Assumptions", "folders": ["issues"],
      "href": "/issues", "slug": None, "scope": "in", "colors": ["org", "arc"],
      "note": "Issues (especially kind: risk) plus [!assumption] markers."},
+    {"id": "C7", "area": "commons", "title": "Decisions", "folders": ["decisions"],
+     "href": "/decisions", "slug": None, "scope": "in", "colors": ["req", "arc"],
+     "note": "Decision records of kind architecture, business or undefined (FR-009)."},
 ]
 
 AREA_BY_KEY: dict[str, dict] = {a["key"]: a for a in AREAS}
@@ -106,7 +106,7 @@ def area_for_folder(folder: str) -> dict | None:
 
 def area_for_path(path: str) -> dict | None:
     """Which area a request path belongs to, for the breadcrumb's area level
-    and the colour bar under the topbar. None for home, ADRs, help, search,
+    and the colour bar under the topbar. None for home, help, search,
     join, who — pages that belong to no cabinet."""
     for a in AREAS:
         if path == a["href"]:

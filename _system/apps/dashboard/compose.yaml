@@ -1,13 +1,13 @@
-# Explicit project name. Without it, Compose derives the project from this
-# file's directory (`dashboard`), which collides with any other vault that
-# keeps its dashboard at the same path — bringing this one up would then
-# recreate (and thereby destroy) the other vault's container.
-name: tsu-demo
+# Fallback project name for a bare `docker compose` call. dashboard.sh passes
+# a per-vault one (`-p systems42-<folder>-<hash>`): every vault ships this same
+# file, and a shared project name would let bringing one vault up recreate
+# (and thereby destroy) another vault's container. For the same reason there
+# is no fixed `container_name`; Compose names it `<project>-dashboard-1`.
+name: systems42
 
 services:
   dashboard:
     build: .
-    container_name: tsu-demo-dashboard
     environment:
       # timezone for the "last refreshed" footer
       TZ: "${TZ:-UTC}"
@@ -16,22 +16,24 @@ services:
       # LAN address the QR code / /join page point at; dashboard.sh exports it
       DASH_PUBLIC_URL: "${DASH_PUBLIC_URL:-}"
     ports:
-      - "8080:8000"
+      # host port; dashboard.sh exports DASH_PORT (default 8080)
+      - "${DASH_PORT:-8080}:8000"
     volumes:
       # The wiki layer, mounted read-only. WIKI_DIR is exported by dashboard.sh;
       # the fallback resolves wiki/ relative to this compose file for direct use.
       - "${WIKI_DIR:-../../../wiki}:/wiki:ro"
-      # ADRs live outside the wiki layer, in _system/adr/ — also read-only.
-      - "${ADR_DIR:-../../../_system/adr}:/adr:ro"
       # Provenance records (raw/sources/) — counted on the home status strip.
       - "${SOURCES_DIR:-../../../raw/sources}:/sources:ro"
+      # Project docs (docs/) — only the page `about:` in wiki.yaml names, and the
+      # files beside it, are served (/about). Read-only.
+      - "${DOCS_DIR:-../../../docs}:/docs:ro"
       # Project identity (_system/wiki.yaml), read-only like the rest.
       - "${CONFIG_FILE:-../../wiki.yaml}:/config/wiki.yaml:ro"
       # Dashboard settings — the ONE read-write mount: the Configure dialog
-      # rewrites this file in place (ADR-0033).
+      # rewrites this file in place (DR-033).
       - "${DASHBOARD_CONFIG:-../../dashboard.yaml}:/config/dashboard.yaml"
     # No auto-restart: the dashboard is an on-demand viewer that stops itself
     # (stop button or last-tab-closed) and must then stay down. A restart
     # policy would fight the self-shutdown and bring the container back up.
-    # See ADR-0022.
+    # See DR-022.
     restart: "no"

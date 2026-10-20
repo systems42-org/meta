@@ -1,4 +1,4 @@
-// Configure dialog: the hide list behind _system/dashboard.yaml (ADR-0033).
+// Configure dialog: the hide list behind _system/dashboard.yaml (DR-033).
 // Everyone can look; only the facilitator (the tab base.html's ping marked
 // data-facilitator="1") can save. Posts the same client_id the heartbeat uses.
 (function () {
@@ -12,7 +12,7 @@
   var cancel = document.getElementById("settings-cancel");
 
   function clientId() {
-    try { return sessionStorage.getItem("etsu-client-id") || ""; } catch (e) { return ""; }
+    try { return sessionStorage.getItem("systems42-client-id") || ""; } catch (e) { return ""; }
   }
   function facilitator() { return document.documentElement.dataset.facilitator === "1"; }
 

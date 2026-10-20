@@ -23,7 +23,7 @@ this wiki. There is no glossary entry fixing its meaning.
 **Affects.** [[SRC-003-assets-and-team|SRC-003]] (titled "Assets & Team"),
 [[GOAL-001-systems42-vision|GOAL-001]] (req42/arc42 named as foundation),
 [[STK-008-founders-and-maintainers|STK-008]]; the `raw/assets/` folder;
-ADR-0024.
+[[DR-024-graphical-brand-requirements|DR-024]].
 
 **Context / evidence.** Meanings currently in play:
 1. **req42 section 09 "Assets" (Betriebsmittel & Personal)** — budget, time, staff,
@@ -31,7 +31,7 @@ ADR-0024.
    Marked *out of scope* for this vault (`_system/anchors/req42.md`).
 2. **Intellectual foundations** — req42 and arc42 as existing resources Systems42
    builds on; the human calls these assets in the req42 sense (2026-10-07).
-3. **Brand / binary assets** — logos, fonts, images in `raw/assets/` (ADR-0024).
+3. **Brand / binary assets** — logos, fonts, images in `raw/assets/` ([[DR-024-graphical-brand-requirements|DR-024]]).
 4. Common usage in software (digital assets, IT asset management, …).
 
 Raised at the request of the human during the capture of SRC-003.

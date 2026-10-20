@@ -1,6 +1,6 @@
 """Multi-client presence tracking and the "Yoda" facilitator.
 
-Covers the addendum to ADR-0022: presence moved from a single "last seen"
+Covers the addendum to DR-022: presence moved from a single "last seen"
 scalar to a per-client_id dict; the facilitator ("Yoda") is whichever
 currently-connected client has the earliest first_seen — no token, no
 cookie, just connection order (see `_facilitator_client_id` in app.py).
@@ -24,11 +24,10 @@ _tmp = Path(tempfile.mkdtemp())
 _wiki = _tmp / "wiki"
 for _f in WIKI_FOLDERS:
     (_wiki / _f).mkdir(parents=True)
-(_tmp / "adr").mkdir()
 os.environ["WIKI_DIR"] = str(_wiki)
-os.environ["ADR_DIR"] = str(_tmp / "adr")
 os.environ["WIKI_CONFIG"] = str(_tmp / "wiki.yaml")
-# without a browser heartbeat the watchdog SIGTERMs this process (ADR-0022)
+os.environ["DASHBOARD_CONFIG"] = str(_tmp / "dashboard.yaml")
+# without a browser heartbeat the watchdog SIGTERMs this process (DR-022)
 os.environ["DASH_STARTUP_GRACE"] = "3600"
 os.environ["DASH_HEARTBEAT_GRACE"] = "3600"
 
@@ -143,7 +142,7 @@ def test_facilitator_role_transfers_when_yoda_disconnects():
 def test_presence_count_includes_the_current_facilitator():
     # Yoda's own tab is a client like any other: a facilitator alone in the
     # room must see "1 client", not "0 clients" next to "Welcome, Yoda"
-    # (reported 2026-09-08; reverses the earlier exclusion in ADR-0022).
+    # (reported 2026-09-08; reverses the earlier exclusion in DR-022).
     _reset_presence()
     client = app.app.test_client()
     _ping(client, "yoda")             # connects first -> becomes facilitator
@@ -208,6 +207,20 @@ def test_disconnect_all_accepts_the_facilitator():
     app._shutting_down = False
 
 
+def test_a_page_restored_from_the_bfcache_pings_again():
+    # Regression (Firefox): Back/Forward restores a page from the bfcache
+    # without reloading it, so base.html's load-time ping never runs — while
+    # the page just left has already sent /leaving. The server then dropped
+    # the only tab after the ~5s leave grace and shut down with the page
+    # still open. A `pageshow` with `persisted` must ping straight away.
+    # Required by QR-004 (current browser support).
+    base = (Path(app.__file__).parent / "templates" / "base.html").read_text(encoding="utf-8")
+    i = base.find('addEventListener("pageshow"')
+    assert i != -1, "base.html has no pageshow handler"
+    handler = base[i:base.find("});", i)]
+    assert "persisted" in handler and "ping()" in handler, handler
+
+
 if __name__ == "__main__":
     test_ping_without_a_body_does_not_500()
     test_presence_count_reflects_distinct_clients()
@@ -223,4 +236,5 @@ if __name__ == "__main__":
     test_presence_list_shows_the_facilitator_as_yoda()
     test_disconnect_all_rejects_a_non_facilitator()
     test_disconnect_all_accepts_the_facilitator()
+    test_a_page_restored_from_the_bfcache_pings_again()
     print("all presence/disconnect-all tests passed")

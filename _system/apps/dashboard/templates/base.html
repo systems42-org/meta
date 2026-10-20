@@ -12,7 +12,7 @@
   // Dark is the default — the dashboard is made to be projected.
   (function () {
     try {
-      var t = localStorage.getItem("etsu-theme");
+      var t = localStorage.getItem("systems42-theme");
       if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
     } catch (e) {}   // private mode or blocked storage: fall through to dark
   })();
@@ -25,7 +25,7 @@
   {# One persistent topbar on every page: brand (omitted on the home page,
      where the hero already carries mark and name — showing both stacked was
      a duplicate), a short nav, search, and this tab's own nickname. The nav
-     holds the five sections a workshop keeps returning to (ADR-0032); the
+     holds the five sections a workshop keeps returning to (DR-032); the
      rest of req42's reading order is one click away on the home tiles. Breadcrumbs moved into <main>
      (same capture-the-block pattern, one level down) so the nav keeps the top
      row to itself; index.html defines no crumbs block, so the row is absent
@@ -89,7 +89,7 @@
     </div>
     <div class="foot-sub">
       Data last refreshed: {{ refreshed_at }} · wiki read-only · Karpathy LLM-wiki ·
-      {% for href, label in footer_areas %}<a href="{{ href }}">{{ label }}</a> · {% endfor %}<a href="/glossary">Glossary</a> · <a href="/adrs">ADRs</a> · <a href="/help">Help</a> ·
+      {% for href, label in footer_areas %}<a href="{{ href }}">{{ label }}</a> · {% endfor %}<a href="/glossary">Glossary</a> · <a href="/decisions">Decisions</a> · <a href="/help">Help</a> ·
       <span class="stack-badge" title="Built with Python + Flask">
         <svg class="stack-icon" viewBox="0 0 24 24" width="13" height="13" fill="none"
              stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
@@ -112,17 +112,17 @@
   // "disconnect all" to know when everyone is gone, and for the server to
   // tell each tab its own fun nickname and whether it's currently "Yoda"
   // (the facilitator — whoever connected first and is still here; see
-  // `_facilitator_client_id` in app.py). See app.py / ADR-0022.
+  // `_facilitator_client_id` in app.py). See app.py / DR-022.
   (function () {
     var HEARTBEAT_MS = 20000;   // < heartbeat grace period (90s); even a throttled
                                 // background tab (~1 ping/min) stays alive
     var CLIENT_ID = (function () {
       try {
-        var id = sessionStorage.getItem("etsu-client-id");
+        var id = sessionStorage.getItem("systems42-client-id");
         if (!id) {
           id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID()
               : (Date.now().toString(36) + Math.random().toString(36).slice(2));
-          sessionStorage.setItem("etsu-client-id", id);
+          sessionStorage.setItem("systems42-client-id", id);
         }
         return id;
       } catch (e) {
@@ -140,7 +140,7 @@
 
     function showSessionEnded() {
       if (document.getElementById("session-ended")) { return; }
-      document.documentElement.classList.add("etsu-disconnected");
+      document.documentElement.classList.add("systems42-disconnected");
       var bar = document.createElement("div");
       bar.id = "session-ended";
       bar.className = "session-ended";
@@ -197,6 +197,18 @@
         navigator.sendBeacon("/leaving", new Blob(
           [JSON.stringify({ client_id: CLIENT_ID })], { type: "application/json" }));
       }
+    });
+    // Back/forward into a page kept in the back-forward cache (Firefox does
+    // this readily) restores it as-is: no reload, so the load-time ping above
+    // never runs, while the page just left has already sent /leaving. Without
+    // pinging here, the next heartbeat is up to 20s away and the server drops
+    // this tab after the ~5s leave grace — shutting down with the page open.
+    // Required by QR-004 (current browser support).
+    window.addEventListener("pageshow", function (e) {
+      if (!e.persisted) { return; }
+      ping();
+      setTimeout(ping, 2500);
+      updatePresence();
     });
 
     // Footer "N connected" badge — a live-feeling nicety, not the shutdown
@@ -324,9 +336,9 @@
     btn.addEventListener("click", function () {
       var next = current() === "light" ? "dark" : "light";
       root.setAttribute("data-theme", next);
-      try { localStorage.setItem("etsu-theme", next); } catch (e) {}
+      try { localStorage.setItem("systems42-theme", next); } catch (e) {}
       paint();
-      if (window.ETSU_RERENDER_MERMAID) { window.ETSU_RERENDER_MERMAID(next); }
+      if (window.SYSTEMS42_RERENDER_MERMAID) { window.SYSTEMS42_RERENDER_MERMAID(next); }
     });
 
     paint();
