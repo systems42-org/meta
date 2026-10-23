@@ -97,6 +97,26 @@ def test_page_renders_tables_graph_and_examples():
     assert "metamodel-graph.js" in body and 'id="mm-graph-data"' in body
 
 
+def test_non_universal_type_shows_all_its_fields():
+    # Source is `universal: false`: it lists id, title, status … itself, and
+    # the page must show them rather than drop them as "universal".
+    body = app.app.test_client().get("/metamodel").get_data(as_text=True)
+    start = body.index('id="type-source"')
+    row = body[start:body.index("</tr>", start)]
+    for name in ("id", "title", "status", "sha256", "ingested-pages"):
+        assert f"<code>{name}</code>" in row, name
+    assert "ingested" in row and "+ universal" not in row
+
+
+def test_decision_records_link_to_their_page():
+    with app.app.test_request_context("/metamodel"):
+        # a bare ID resolves through the vault's decisions folder
+        assert 'href="/page/decisions/DR-001-carts-expire-after-a-day">DR-001</a>' in app._mm_dr_link("DR-001")
+        # one the vault lacks stays plain text, never a link that 404s
+        assert app._mm_dr_link("DR-999") == "DR-999"
+        assert "href" not in app._mm_wikilinks("[[DR-999]]", {})
+
+
 def test_menu_and_help_link_to_it():
     body = app.app.test_client().get("/help").get_data(as_text=True)
     assert 'href="/metamodel"' in body
@@ -117,6 +137,8 @@ if __name__ == "__main__":
     test_loader_reads_every_construct()
     test_graph_is_a_projection_of_types_and_relations()
     test_page_renders_tables_graph_and_examples()
+    test_non_universal_type_shows_all_its_fields()
+    test_decision_records_link_to_their_page()
     test_menu_and_help_link_to_it()
     test_every_type_has_a_colour_token_in_both_themes()
     print("OK: /metamodel")
