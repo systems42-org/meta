@@ -64,7 +64,7 @@ restating their definitions. When you apply a standard, you may note it inline
 
 **Enforcement is advisory.** During capture and inspect, check instances against the
 relevant anchor's checklist and raise an `ISS-NNN` for misfits (non-SMART goals,
-stories failing [[INVEST]], a hierarchy that is mostly `Must`). Flag and propose —
+stories failing [[INVEST]], a set of requirements that is mostly `Must`). Flag and propose —
 never block or silently rewrite. The human decides.
 
 ## Conventions

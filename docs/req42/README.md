@@ -53,7 +53,7 @@ Each section answers a question; you fill the ones your product needs, when it n
 3. **Scope & Abgrenzung** (Scope) — *What is in vs. out, and what are the neighbours?*
    System boundary, external interfaces, and the context around the system.
 4. **Funktionale Anforderungen** (Functional Requirements; "Product Backlog" until the
-   2026 edition, `_system/adr/0007-block-04-functional-requirements.md`) — *What shall the product do?* The functional requirements,
+   2026 edition; see `CHANGELOG.md`) — *What shall the product do?* The functional requirements,
    organised as **Epics → Features → User Stories**, written
    user-centred (*"As [role] I want [function] so that [benefit]"*) and prioritised
    value-first.
