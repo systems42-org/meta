@@ -88,7 +88,7 @@ coverage). Declaring what it **reads** is what makes "no drift by construction" 
 | `output` | `mermaid`, `table`, `nested-list`, `matrix` |
 | `stored` | always `false`; a projection that gets persisted has become a type |
 | `implemented` | `none` or the dashboard route |
-| `anchor`, `decision` | method and decision-record references |
+| `anchor`, `decision` | method and decision-record references; `decision` names full stems (`DR-013-…`), never bare IDs, because projects number their own decisions |
 
 ## 5. `anchor` — a standard applied to instances
 Already exists as `_system/anchors/` (frontmatter `type: anchor`, `applies-to`).

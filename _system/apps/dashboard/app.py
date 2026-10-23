@@ -3276,22 +3276,20 @@ def help_view():
 # from the metamodel pages, and the examples from the vault.
 
 _MM_DR_RE = re.compile(r"^DR-\d{3}\b")
-_MM_DR_ID_RE = re.compile(r"DR-\d{3}")
 _MM_ROUTE_RE = re.compile(r"^(/\S*)")
 
 
 def _mm_dr_link(ref: str, label: str = "") -> str:
-    """A decision record a metamodel page cites, as a link to its page: either a
-    full stem ('DR-035-explicit-metamodel') or the bare ID a projection's
-    `decision:` uses ('DR-019'). A bare ID is resolved through the vault's
-    decisions folder, because pages are addressed by stem; one the vault lacks
-    stays plain text instead of a link that 404s."""
-    stem = ref
-    if _MM_DR_ID_RE.fullmatch(ref):
-        stem = next((p.stem for p in load_folder("decisions")
-                     if p.id == ref or p.stem.startswith(ref + "-")), "")
+    """A decision record a metamodel page cites, as a link to its page — only
+    when the vault has a page with exactly that stem. The metamodel ships to
+    every project, but meta's decisions do not (DR-034), and a project numbers
+    its own from DR-001: a bare 'DR-013' there is a different decision. So a
+    bare ID is never linked, and a full stem ('DR-013-data-flows-as-…') the
+    vault lacks stays plain text instead of a link that 404s."""
     text = escape(label or ref)
-    return f'<a class="wl" href="{_page_url("decisions", stem)}">{text}</a>' if stem else str(text)
+    if ref in {p.stem for p in load_folder("decisions")}:
+        return f'<a class="wl" href="{_page_url("decisions", ref)}">{text}</a>'
+    return str(text)
 
 
 def _mm_wikilinks(text: str, anchors: dict[str, str]) -> str:
@@ -3463,7 +3461,7 @@ def metamodel_view():
                        "fields": rd.get("fields") or []} for rd in pr.get("reads") or []],
             "implemented": impl, "href": m.group(1) if m else "",
             "anchor_ref": pr.get("anchor") or "",
-            "decisions_html": ", ".join(_mm_dr_link(d.strip())
+            "decisions_html": ", ".join(_mm_dr_link(d.strip(), d.strip()[:6])
                                         for d in str(pr.get("decision") or "").split(",") if d.strip()),
             "summary_html": _mm_inline(pr.get("_summary") or "", anchors),
         })
@@ -3506,6 +3504,7 @@ def metamodel_view():
         field_kinds=meta.get("field_kinds") or [], version=meta.get("version") or "",
         frameworks=mm["frameworks"], n_blocks_in=n_in, n_blocks=len(mm["blocks"]),
         n_examples=sum(1 for t in types if t["example"]["count"]),
+        decision_html=_mm_dr_link("DR-035-explicit-metamodel", "DR-035"),
     )
 
 
