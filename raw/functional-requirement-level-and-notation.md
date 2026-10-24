@@ -34,8 +34,9 @@ goal: []
 `parent`, `building-blocks` and `goal` are independent of the notation.
 
 ### Building blocks: assignment and traceability are two statements
-- `FR.building-blocks:` says "this requirement belongs to these components". It
-  structures the requirements and is set when the requirement is captured.
+- `FR.building-blocks:` says "this requirement concerns these building blocks".
+  Not ownership: it structures the requirements and is set when the requirement
+  is captured.
   FR-020 to FR-022 (block-scoped IDs, moving a requirement, sub-indexes) need it
   on the requirement.
 - `BB.drivers:` (PR #23) says "this block answers that requirement". It is
