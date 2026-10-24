@@ -26,7 +26,7 @@ goal: []              # [[GOAL-...]] one or more goals this item serves; [] = ex
      order + priority + release. Title grammar (convention A): epic/feature =
      noun phrase naming an outcome (e.g. "Season Preparation"); story = verb + object
      (active goal, e.g. "Cancel Entity"). Title language: the wiki's ubiquitous
-     language (the Language convention in CLAUDE.md). -->
+     language (the Language convention in AGENTS.md). -->
 
 ## Story
 <!-- HEADING is stereotype-specific: for `stereotype: epic` rename it to

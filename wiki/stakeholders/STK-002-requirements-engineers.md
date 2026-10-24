@@ -4,7 +4,7 @@ type: stakeholder
 title: Requirements Engineers
 status: draft
 created: 2026-10-06
-updated: 2026-10-06
+updated: 2026-10-24
 sources: ["[[SRC-001-stakeholder-initial-version]]"]
 related: ["[[GOAL-001-systems42-vision]]", "[[GLO-001-living-spec]]"]
 tags: [stakeholder]
@@ -22,7 +22,7 @@ context_role:
 
 **Snapshot.** The primary hands-on operator of a Systems42 vault: curates
 `raw/`, decides what's in scope, answers the AI's questions, and owns the final
-call on every contradiction. In this vault's own terms (`CLAUDE.md`), this is
+call on every contradiction. In this vault's own terms (`AGENTS.md`), this is
 the "human" who curates while the agent writes.
 
 **Goals.** > follows [[PAM]]
@@ -42,5 +42,5 @@ the "human" who curates while the agent writes.
 this vault yet.
 
 > [!assumption] Goals/concerns above are inferred from this vault's own
-> operating model (`CLAUDE.md`), not sourced from the raw material (which names
+> operating model (`AGENTS.md`), not sourced from the raw material (which names
 > the role only). Correct or replace as needed.

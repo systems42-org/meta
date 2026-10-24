@@ -4,7 +4,7 @@ type: functional-requirement
 title: Requirements schemas
 status: draft
 created: 2026-10-15
-updated: 2026-10-15
+updated: 2026-10-24
 sources: ["[[SRC-009-additional-requirement-types]]"]
 related: ["[[FR-003-configurable-requirements-hierarchy]]", "[[FR-004-choose-the-hierarchy-vocabulary-per-project]]", "[[FR-019-choose-a-hierarchy-per-building-block]]", "[[GLO-015-requirements-schema]]", "[[GLO-013-requirement-notation]]", "[[GLO-011-backlog-axis]]", "[[GLO-003-capture]]", "[[ISS-019-use-cases-folder-redundant]]", "[[DR-012-functional-requirement-stereotypes]]", "[[STK-002-requirements-engineers]]", "[[STK-005-development-teams]]"]
 tags: [functional-requirement]
@@ -80,7 +80,7 @@ backlog axis (human, 2026-10-15).
 (the metric's calculation rule and worked example, the use case's minimal
 guarantee), the template marks it as required, capture asks for it, and
 Inspect flags a missing one. Nothing blocks (human, 2026-10-15; advisory
-enforcement per `CLAUDE.md`).
+enforcement per `AGENTS.md`).
 
 **Success metric(s).** Share of requirements that an implementing agent can act
 on without a clarifying question or a wrong guess, measured while Systems42 is
@@ -108,7 +108,7 @@ mixing notations requirement by requirement inside one schema.
 > - Priority Should (feature), set by the human during capture, 2026-10-15.
 > - Parked schema follow-up (human, 2026-10-15: "backlog now, schema later"):
 >   per-schema templates, a rationale field outside the agile schema, EARS and
->   Cockburn use-case anchors in `_system/anchors/`, and the `CLAUDE.md` type
+>   Cockburn use-case anchors in `_system/anchors/`, and the `AGENTS.md` type
 >   table. All of this is delivered by PR once built, together with FR-003's
 >   supersession of [[DR-012-functional-requirement-stereotypes|DR-012]].
 > - Whether the use-case schema writes `UC-` pages or FR pages in use-case

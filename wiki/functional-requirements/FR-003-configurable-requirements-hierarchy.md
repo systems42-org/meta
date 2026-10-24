@@ -4,7 +4,7 @@ type: functional-requirement
 title: Configurable requirements hierarchy
 status: draft
 created: 2026-10-13
-updated: 2026-10-15
+updated: 2026-10-24
 sources: ["[[SRC-007-team-meeting-2026-10-12]]", "[[SRC-008-backlog-structuring-requirements]]", "[[SRC-009-additional-requirement-types]]"]
 related: ["[[DR-012-functional-requirement-stereotypes]]", "[[FR-006-architecture-documentation-arc42]]", "[[STK-002-requirements-engineers]]", "[[STK-003-product-owners]]", "[[ISS-017-id-allocation-across-parallel-branches]]", "[[CON-004-architecture-documented-with-arc42]]", "[[GLO-011-backlog-axis]]", "[[ISS-019-use-cases-folder-redundant]]", "[[FR-020-block-scoped-requirement-ids]]", "[[FR-022-hierarchical-sub-indexes]]", "[[FR-023-requirements-schemas]]", "[[GLO-015-requirements-schema]]"]
 tags: [functional-requirement]
@@ -78,7 +78,7 @@ levels later. · out: an arc42 building block as a decomposition axis of its own
 > - Schema follow-ups, after [[ISS-017-id-allocation-across-parallel-branches|ISS-017]]
 >   and [[ISS-019-use-cases-folder-redundant|ISS-019]] are decided (human,
 >   2026-10-13): supersede [[DR-012-functional-requirement-stereotypes|DR-012]]; goal levels in the use-case template;
->   `aliases:` on FR/UC templates; ID and index rules in `CLAUDE.md`; the req42
+>   `aliases:` on FR/UC templates; ID and index rules in `AGENTS.md`; the req42
 >   mapping table. The wording change "building blocks" → [[GLO-008-req42-section|req42 sections]]
 >   was done on 2026-10-13 in its own PR.
 > - The same meeting floated "no IDs for requirements, tree structure instead".

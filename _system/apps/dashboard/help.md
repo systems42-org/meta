@@ -55,7 +55,7 @@ decisions as A6.
 ## Spawned from Systems42
 
 A project wiki is created from the Systems42 meta repository with `make new`
-(or the `/new-project` skill). It receives the method — `CLAUDE.md`,
+(or the `/new-project` skill). It receives the method — `AGENTS.md`,
 templates, anchors, workflows, skills, this dashboard, the docs — and none of
 the meta repository's content. **No decision records are taken over**:
 decisions are content, so `wiki/decisions/` starts empty and the project's own
