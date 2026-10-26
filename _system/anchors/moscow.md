@@ -18,5 +18,5 @@ and quality requirements. One definition, cited everywhere.
 
 ## Checklist (audit / grill)
 - [ ] Every `Must` is genuinely release-blocking, not a disguised `Should`.
-- [ ] `Must` items are a minority — a hierarchy that is mostly `Must` has not been prioritized.
+- [ ] `Must` items are a minority — a set of requirements that is mostly `Must` has not been prioritized.
 - [ ] Each `Won't` is recorded with a reason, so the decision is durable.

@@ -46,6 +46,9 @@ def fail(msg: str) -> None:
 
 
 def frontmatter(path: Path) -> dict:
+    if not path.is_file():
+        fail(f"{path.relative_to(ROOT)}: missing")
+        return {}
     m = _FM.match(path.read_text(encoding="utf-8"))
     if not m:
         fail(f"{path.relative_to(ROOT)}: no frontmatter")
@@ -99,7 +102,12 @@ def main() -> int:
     projections = load("projection", "projections")
     rules = load("rule", "rules")
     anchors = anchor_names()
-    blocks = {b["id"]: (fw_name, b) for fw_name, fw in frameworks.items() for b in fw.get("blocks", [])}
+    blocks: dict[str, tuple[str, dict]] = {}
+    for fw_name, fw in frameworks.items():
+        for b in fw.get("blocks", []):
+            if b["id"] in blocks:
+                fail(f"block {b['id']} is declared by both {blocks[b['id']][0]} and {fw_name}")
+            blocks[b["id"]] = (fw_name, b)
 
     # --- types -------------------------------------------------------------
     for name, t in types.items():
@@ -108,7 +116,11 @@ def main() -> int:
         if not tpl.is_file():
             fail(f"{where}: template {t.get('template')} missing")
             continue
-        tfm_text = _FM.match(tpl.read_text(encoding="utf-8")).group(1)
+        tfm = _FM.match(tpl.read_text(encoding="utf-8"))
+        if not tfm:
+            fail(f"{where}: template {t.get('template')} has no frontmatter")
+            continue
+        tfm_text = tfm.group(1)
         if not re.search(rf"^id:\s*{re.escape(str(t.get('prefix')))}-NNN", tfm_text, re.M):
             fail(f"{where}: template id prefix is not {t.get('prefix')}-NNN")
         if not re.search(rf"^type:\s*{re.escape(name)}\s*$", tfm_text, re.M):
@@ -176,7 +188,8 @@ def main() -> int:
                 if folder in folder_owner:
                     fail(f"{where}: folder {folder} is in {folder_owner[folder]} and {b['id']}")
                 folder_owner[folder] = b["id"]
-    for d in sorted((ROOT / "wiki").iterdir()):
+    wiki = ROOT / "wiki"
+    for d in sorted(wiki.iterdir()) if wiki.is_dir() else []:
         if d.is_dir() and d.name not in folder_owner:
             fail(f"wiki/{d.name}/ belongs to no framework block")
     try:
@@ -206,6 +219,9 @@ def main() -> int:
         where = pr["_path"].relative_to(ROOT)
         if pr.get("stored") is not False:
             fail(f"{where}: a projection is never stored")
+        for d in str(pr.get("decision") or "").split(","):
+            if re.fullmatch(r"DR-\d{3}", d.strip()):
+                fail(f"{where}: decision {d.strip()} is a bare ID; name the full stem (DR-NNN-slug)")
         for rd in pr.get("reads", []):
             tn = rd.get("type")
             if tn not in types:
@@ -217,7 +233,8 @@ def main() -> int:
                     fail(f"{where}: reads {tn}.{fld}, which is not declared")
 
     # --- altitude & rules --------------------------------------------------
-    alt = frontmatter(MM / "altitude.md")
+    # optional, like in the dashboard's reader (metamodel.py)
+    alt = frontmatter(MM / "altitude.md") if (MM / "altitude.md").is_file() else {}
     for a in alt.get("assignments", []):
         tn = a.get("type")
         if tn not in types:

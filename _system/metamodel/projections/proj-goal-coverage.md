@@ -10,7 +10,7 @@ output: matrix
 stored: false
 implemented: "/goals (covering-epic counts)"
 anchor: story-mapping
-decision: DR-018
+decision: DR-018-projections-from-typed-edges
 ---
 
 # Projection: goal coverage

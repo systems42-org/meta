@@ -3279,6 +3279,19 @@ _MM_DR_RE = re.compile(r"^DR-\d{3}\b")
 _MM_ROUTE_RE = re.compile(r"^(/\S*)")
 
 
+def _mm_dr_link(ref: str, label: str = "") -> str:
+    """A decision record a metamodel page cites, as a link to its page — only
+    when the vault has a page with exactly that stem. The metamodel ships to
+    every project, but meta's decisions do not (DR-034), and a project numbers
+    its own from DR-001: a bare 'DR-013' there is a different decision. So a
+    bare ID is never linked, and a full stem ('DR-013-data-flows-as-…') the
+    vault lacks stays plain text instead of a link that 404s."""
+    text = escape(label or ref)
+    if ref in {p.stem for p in load_folder("decisions")}:
+        return f'<a class="wl" href="{_page_url("decisions", ref)}">{text}</a>'
+    return str(text)
+
+
 def _mm_wikilinks(text: str, anchors: dict[str, str]) -> str:
     """Resolve the wikilinks metamodel pages use among themselves: another
     metamodel page → an in-page anchor, a decision record → its page, a method
@@ -3289,7 +3302,7 @@ def _mm_wikilinks(text: str, anchors: dict[str, str]) -> str:
         if base in anchors:
             return f'<a class="wl" href="#{anchors[base]}">{escape(alias or base)}</a>'
         if _MM_DR_RE.match(base):
-            return f'<a class="wl" href="{_page_url("decisions", base)}">{escape(alias or base)}</a>'
+            return _mm_dr_link(base, alias)
         return f'<span class="mm-anchor">{escape(alias or base)}</span>'
     return WIKILINK_RE.sub(repl, text)
 
@@ -3398,14 +3411,13 @@ def metamodel_view():
     meta = mm["meta"]
     universal_fields = [{**f, "doc_html": _mm_inline(str(f.get("doc") or ""), anchors)}
                         for f in meta.get("universal_fields") or []]
-    universal_names = {f.get("name") for f in universal_fields}
 
     types = []
     for t in mm["types"]:
         fields = []
+        # a type page lists only its own fields; a non-universal one (Source)
+        # lists all of them, because the universal set does not apply to it
         for f in t.get("fields") or []:
-            if not t.get("universal", True) and f.get("name") in universal_names:
-                continue            # a non-universal type lists them itself; show once
             fields.append({
                 "name": f.get("name"), "kind": f.get("kind") or "", "values": f.get("values") or [],
                 "required": bool(f.get("required")), "relation": f.get("relation") or "",
@@ -3448,7 +3460,9 @@ def metamodel_view():
                        "type_anchor": anchors.get(str(rd.get("type")), ""),
                        "fields": rd.get("fields") or []} for rd in pr.get("reads") or []],
             "implemented": impl, "href": m.group(1) if m else "",
-            "anchor_ref": pr.get("anchor") or "", "decision": str(pr.get("decision") or ""),
+            "anchor_ref": pr.get("anchor") or "",
+            "decisions_html": ", ".join(_mm_dr_link(d.strip(), d.strip()[:6])
+                                        for d in str(pr.get("decision") or "").split(",") if d.strip()),
             "summary_html": _mm_inline(pr.get("_summary") or "", anchors),
         })
 
@@ -3490,6 +3504,7 @@ def metamodel_view():
         field_kinds=meta.get("field_kinds") or [], version=meta.get("version") or "",
         frameworks=mm["frameworks"], n_blocks_in=n_in, n_blocks=len(mm["blocks"]),
         n_examples=sum(1 for t in types if t["example"]["count"]),
+        decision_html=_mm_dr_link("DR-035-explicit-metamodel", "DR-035"),
     )
 
 

@@ -177,7 +177,7 @@ got persisted would have become a type.</p>
   <tr id="{{ p.anchor }}" class="mm-row">
     <td class="c-term"><span class="term">{{ p.name }}</span><span class="aliases">{{ p.output }}{% if p.anchor_ref %} · <span class="mm-anchor">{{ p.anchor_ref }}</span>{% endif %}</span></td>
     <td>{% for rd in p.reads %}<div class="mm-reads"><a class="wl" href="#{{ rd.type_anchor }}">{{ rd.type }}</a> <span class="mm-reads-fields">{% for f in rd.fields %}<code>{{ f }}</code>{% endfor %}</span></div>{% endfor %}</td>
-    <td class="c-def">{{ p.summary_html | safe }}{% if p.decision %}<span class="aliases">{{ p.decision }}</span>{% endif %}</td>
+    <td class="c-def">{{ p.summary_html | safe }}{% if p.decisions_html %}<span class="aliases">{{ p.decisions_html | safe }}</span>{% endif %}</td>
     <td class="mm-c-where">{% if p.href %}<a class="wl" href="{{ p.href }}">{{ p.implemented }}</a>{% else %}<span class="muted">not rendered yet</span>{% endif %}</td>
   </tr>
   {% endfor %}
@@ -246,7 +246,7 @@ They know nothing about req42; adding arc42 later adds instances, never construc
 <div class="mm-language-grid">
   <div class="mm-card">
     <h3 class="mm-h3">Universal fields</h3>
-    <p class="mm-small">Every page carries these; the type pages list only their own.</p>
+    <p class="mm-small">Every type carries these and its page lists only its own fields, except a type marked not universal (Source), which lists all its fields itself.</p>
     <dl class="mm-field-list">
       {% for f in universal_fields %}<dt><code>{{ f.name }}</code> <span class="mm-kind">{{ f.kind }}{% if f.relation %} → <a class="wl" href="#rel-{{ f.relation }}">{{ f.relation }}</a>{% endif %}</span></dt><dd>{{ f.doc_html | safe }}</dd>{% endfor %}
     </dl>
@@ -263,7 +263,7 @@ They know nothing about req42; adding arc42 later adds instances, never construc
     <p class="mm-small">{% for fw in frameworks %}<strong>{{ fw.name }}</strong> ({{ fw.blocks|length }} blocks){% if not loop.last %} · {% endif %}{% endfor %} — {{ n_blocks_in }} of {{ n_blocks }} blocks are captured in wiki folders.</p>
   </div>
 </div>
-<p class="mm-small">Source: <code>_system/metamodel/</code>, checked by <code>_system/scripts/metamodel-lint.py</code>. Decision: <a class="wl" href="/page/decisions/DR-035-explicit-metamodel">DR-035</a>.</p>
+<p class="mm-small">Source: <code>_system/metamodel/</code>, checked by <code>_system/scripts/metamodel-lint.py</code>. Decision: {{ decision_html | safe }}.</p>
 </section>
 {% endif %}
 {% endblock %}
