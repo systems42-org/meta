@@ -4,7 +4,7 @@ type: functional-requirement
 title: Hierarchical sub-indexes
 status: draft
 created: 2026-10-13
-updated: 2026-10-13
+updated: 2026-10-24
 sources: ["[[SRC-008-backlog-structuring-requirements]]"]
 related: ["[[GLO-012-sub-index]]", "[[GLO-007-building-block-level]]", "[[QR-003-sub-index-navigability]]", "[[DR-018-projections-from-typed-edges]]", "[[ISS-017-id-allocation-across-parallel-branches]]", "[[FR-003-configurable-requirements-hierarchy]]", "[[FR-012-visualise-the-requirements-hierarchy]]"]
 tags: [functional-requirement]
@@ -45,4 +45,4 @@ A single global index across all issues, building blocks and pages is expected t
 - **Parent:** none. Related: [[FR-003-configurable-requirements-hierarchy|FR-003]] (the hierarchy it mirrors), [[FR-012-visualise-the-requirements-hierarchy|FR-012]] (the same tree as a diagram).
 
 > [!note] Open points
-> Generated indexes also remove the merge conflicts the hand-kept `_system/index.md` produces today (evidence in [[ISS-017-id-allocation-across-parallel-branches|ISS-017]]). Replacing `_system/index.md` changes `CLAUDE.md` and the capture workflow — schema follow-up.
+> Generated indexes also remove the merge conflicts the hand-kept `_system/index.md` produces today (evidence in [[ISS-017-id-allocation-across-parallel-branches|ISS-017]]). Replacing `_system/index.md` changes `AGENTS.md` and the capture workflow — schema follow-up.

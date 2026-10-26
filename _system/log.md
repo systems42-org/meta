@@ -187,3 +187,13 @@ greppable: `grep '^## \[' _system/log.md | tail -5`.
 - Updated: FR-010, STK-009 (related links).
 - Issues raised: none.
 - Agent's choice, not confirmed: ISO 25010 attribute portability (adaptability). The bug fix itself is on branch `dashboard-bfcache-heartbeat` (code, not wiki).
+
+## [2026-10-24] schema | Harness-neutral schema and skill locations (DR-037)
+- Why: Claude Code never saw `grilling` (it sat in `.agents/skills/` only), spawned projects shipped without it, and the contract test passed anyway. QR-002 asks for one method across Claude Code, Copilot, Codex, AGY and OpenCode.
+- Decided (human): the open-convention locations are canonical, Claude stays the primary tested harness; recorded as DR-037 (draft), on branch `harness-neutral-skills` for testing before it becomes a PR.
+- Moved: `CLAUDE.md` → `AGENTS.md` (the schema); new one-line `CLAUDE.md` (`@AGENTS.md`). `capture`, `grill-requirements`, `new-project`, `requirements-wiki` → `.agents/skills/`; `.claude/skills/<name>` are now symlinks to all four. Removed the vendored mattpocock/skills `grilling`, `grill-me` and `grill-with-docs` (human: focus on our own skills; git history shows `grilling` was meant as the closing round since the first commit, but it was never invoked in a Claude Code session here). The closing-round format is now in `capture.md` step 6.
+- Updated: AGENTS.md (Harnesses and skills section, commit-policy row, closing round instead of the `grilling` skill), skills (schema references, harness-neutral wording), `capture.md` (skill path, closing round written out in step 6), `bootstrap.md`, the functional-requirement template, READMEs, `docs/GETTING-STARTED.md`, dashboard help, `.obsidian/app.json`, `new-project.sh` (+ test: links, migration of old real skill folders; `harvest` stages both sides with the shipping excludes and diffs them with `git diff --no-index`, so links stay links and a skill edit is patched once — the old `diff -ruN` followed the links and produced a patch `git apply` refused), `test_skill_contract.py` (discoverability), CHANGELOG, index.
+- Checked: OpenCode 1.18.29 reads a skill linked into both folders once, with a duplicate-name warning; Claude Code picked up a skill through its new link in the same session.
+- Not changed: historical decision records, issues and log entries that mention `CLAUDE.md` describe their time. AGY left out until its skill path is known.
+- Tested manually (human, 2026-10-24) in Claude Code and Codex: skills discovered (the four own skills, no `grilling`/`grill-me`), schema loaded via `AGENTS.md`, and `/capture` in a freshly spawned test project ran `grill-requirements` first and closed with the new numbered closing round. `harvest` not tested by hand; `test-new-project.sh` covers it.
+

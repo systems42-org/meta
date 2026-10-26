@@ -22,16 +22,17 @@ rather than re-deriving from raw sources on every query.
 
 ## First: locate the vault and read its schema
 
-1. Find the vault root (the directory containing `CLAUDE.md`, `raw/`, `wiki/`,
+1. Find the vault root (the directory containing `AGENTS.md`, `raw/`, `wiki/`,
    `_templates/`, `_system/`). Walk up from the working directory if needed.
-2. **Read the vault's `CLAUDE.md`** — it is authoritative for structure, content
-   types, ID scheme, and conventions. This skill is the procedure; `CLAUDE.md` is
-   the data-specific schema. If they ever disagree, `CLAUDE.md` wins.
+2. **Read the vault's `AGENTS.md`** — it is authoritative for structure, content
+   types, ID scheme, and conventions. This skill is the procedure; `AGENTS.md` is
+   the data-specific schema. If they ever disagree, `AGENTS.md` wins.
 3. Read the relevant procedure in `_system/workflows/` before running it.
 
 If no vault exists and the user wants one, scaffold it: create the layer folders and
 copy the canonical `_templates/` and `_system/anchors/` from an existing vault (or
-recreate them from `CLAUDE.md`'s schema), then write `CLAUDE.md` and `_system/`.
+recreate them from `AGENTS.md`'s schema), then write `AGENTS.md`, a `CLAUDE.md`
+that only imports it (`@AGENTS.md`), and `_system/`.
 
 ## Core discipline (applies to every operation)
 
