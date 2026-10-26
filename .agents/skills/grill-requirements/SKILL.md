@@ -4,8 +4,8 @@ description: >
   A grilling session that stress-tests a requirements plan, draft, or idea against
   the existing requirements wiki — sharpening the ubiquitous language, exposing
   contradictions and gaps, and updating wiki pages, Issues, and decision records inline as
-  decisions crystallise. Claude MUST invoke this skill on its own before writing any
-  wiki page from a new or changed source — every capture is grill-gated (CLAUDE.md,
+  decisions crystallise. The agent MUST invoke this skill on its own before writing any
+  wiki page from a new or changed source — every capture is grill-gated (AGENTS.md,
   `_system/workflows/capture.md`) — and SHOULD invoke it whenever requirements are being
   captured, refined, or pressure-tested. Also use when the user asks to pressure-test
   thinking ("grill me on this feature", "stress-test these requirements", "challenge my
@@ -17,7 +17,7 @@ description: >
 **When to invoke.** This skill is the capture gate, not just a user command. Before any
 new or changed source becomes wiki pages, run it first to stress-test the material —
 invoke it **on your own initiative, without waiting to be asked** — and also whenever a
-requirement is being captured, refined, or challenged (CLAUDE.md,
+requirement is being captured, refined, or challenged (AGENTS.md,
 `_system/workflows/capture.md`). The user can still trigger it explicitly; you no longer
 need them to.
 
@@ -31,15 +31,15 @@ Ask the questions **one at a time**, waiting for feedback on each before continu
 If a question can be answered by exploring the wiki or the `raw/` sources, explore
 them instead of asking.
 
-**Language (the **Language** convention in `CLAUDE.md`):** The ubiquitous
+**Language (the **Language** convention in `AGENTS.md`):** The ubiquitous
 language is English. You may grill and ask in **any language** — whatever flows
 best with the human — but anything you write into the wiki (terms, requirements,
 Issues, decision records) is captured **in English.**
 
 ## Orient first
 
-Find the vault root (`CLAUDE.md`, `raw/`, `wiki/`, `_templates/`, `_system/`). Read
-`CLAUDE.md` for the schema, skim `_system/index.md` for what already exists, and note the
+Find the vault root (`AGENTS.md`, `raw/`, `wiki/`, `_templates/`, `_system/`). Read
+`AGENTS.md` for the schema, skim `_system/index.md` for what already exists, and note the
 `_system/anchors/` standards in play (SMART, PAM, user-story-format, INVEST, MoSCoW).
 The wiki is your source of truth the way a codebase is for the original skill.
 
@@ -85,7 +85,7 @@ meaningful at the requirements level.
 
 ### Offer a decision record sparingly
 Only offer a decision record (`wiki/decisions/`, `DR-NNN`, follows [[MADR]]) when
-all three tests of the **Decisions** convention in `CLAUDE.md` hold:
+all three tests of the **Decisions** convention in `AGENTS.md` hold:
 1. **Cross-cutting** — it shapes more than one requirement, content type or component.
 2. **Expensive to reverse** — changing course later costs real migration or rework.
 3. **A real choice** — genuine alternatives were weighed, and one was chosen for reasons.

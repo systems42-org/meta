@@ -31,15 +31,23 @@ echo "== new"
   || { cat "$TMP/new.out"; echo "new-project.sh new failed"; exit 1; }
 
 # product shipped
-for p in CLAUDE.md README.md CHANGELOG.md Makefile dashboard.sh .gitignore _system/README.md \
+for p in AGENTS.md CLAUDE.md README.md CHANGELOG.md Makefile dashboard.sh .gitignore _system/README.md \
          _templates/goal.md _system/anchors/req42.md _system/workflows/bootstrap.md \
          _system/workflows/capture.md _system/apps/dashboard/app.py \
-         _system/scripts/new-project.sh .claude/skills/capture/SKILL.md \
-         .claude/skills/new-project/SKILL.md docs/GETTING-STARTED.md docs/req42/README.md \
+         _system/scripts/new-project.sh .agents/skills/capture/SKILL.md \
+         .agents/skills/grill-requirements/SKILL.md .agents/skills/new-project/SKILL.md \
+         .claude/skills/capture/SKILL.md .claude/skills/grill-requirements/SKILL.md docs/GETTING-STARTED.md docs/req42/README.md \
          .obsidian/app.json; do
   [ -e "$TARGET/$p" ]; check $? "ships $p"
 done
+cmp -s "$SRC_ROOT/AGENTS.md" "$TARGET/AGENTS.md"; check $? "AGENTS.md is byte-identical to the source"
 cmp -s "$SRC_ROOT/CLAUDE.md" "$TARGET/CLAUDE.md"; check $? "CLAUDE.md is byte-identical to the source"
+# Skills live once in .agents/skills; Claude Code reaches each through a link (DR-037).
+for s in "$SRC_ROOT"/.agents/skills/*/; do
+  s="$(basename "$s")"
+  [ -L "$TARGET/.claude/skills/$s" ] && [ "$(readlink "$TARGET/.claude/skills/$s")" = "../../.agents/skills/$s" ]
+  check $? ".claude/skills/$s is a link to .agents/skills/$s"
+done
 [ -x "$TARGET/dashboard.sh" ]; check $? "dashboard.sh stays executable"
 [ ! -e "$TARGET/_system/adr" ]; check $? "no _system/adr/ (decisions are wiki content, DR-034)"
 [ -d "$TARGET/wiki/decisions" ] && only_gitkeep "$TARGET/wiki/decisions"; check $? "wiki/decisions exists and is empty"
@@ -94,9 +102,14 @@ echo "== sync"
 mkdir -p "$TARGET/wiki/goals"
 echo "planted" > "$TARGET/wiki/goals/GOAL-001-foo.md"
 echo "project-specific edit" >> "$TARGET/CLAUDE.md"
+echo "project-specific edit" >> "$TARGET/AGENTS.md"
+# a project from before DR-037: a real skill folder where a link now belongs
+rm "$TARGET/.claude/skills/capture" && mkdir -p "$TARGET/.claude/skills/capture" \
+  && echo "old copy" > "$TARGET/.claude/skills/capture/SKILL.md"
 mkdir -p "$TARGET/wiki/decisions"
 printf -- '---\nid: DR-001\ntitle: "Own decision"\n---\n' > "$TARGET/wiki/decisions/DR-001-own-decision.md"
 mkdir -p "$TARGET/.claude/skills/own-skill" && echo "mine" > "$TARGET/.claude/skills/own-skill/SKILL.md"
+mkdir -p "$TARGET/.agents/skills/own-agent-skill" && echo "mine" > "$TARGET/.agents/skills/own-agent-skill/SKILL.md"
 cp "$TARGET/_system/wiki.yaml" "$TMP/wiki.yaml.before"
 cp "$TARGET/_system/log.md" "$TMP/log.md.before"
 printf 'hidden: [C6]\n' > "$TARGET/_system/dashboard.yaml"
@@ -104,12 +117,15 @@ printf 'hidden: [C6]\n' > "$TARGET/_system/dashboard.yaml"
 
 [ "$(cat "$TARGET/wiki/goals/GOAL-001-foo.md")" = "planted" ]; check $? "sync keeps wiki pages"
 cmp -s "$SRC_ROOT/CLAUDE.md" "$TARGET/CLAUDE.md"; check $? "sync refreshes CLAUDE.md from the source"
+cmp -s "$SRC_ROOT/AGENTS.md" "$TARGET/AGENTS.md"; check $? "sync refreshes AGENTS.md from the source"
+[ -L "$TARGET/.claude/skills/capture" ]; check $? "sync turns an old real skill folder into the link"
 cmp -s "$TMP/wiki.yaml.before" "$TARGET/_system/wiki.yaml"; check $? "sync leaves wiki.yaml alone"
 cmp -s "$TMP/log.md.before" "$TARGET/_system/log.md"; check $? "sync leaves log.md alone"
 grep -q '^hidden: \[C6\]' "$TARGET/_system/dashboard.yaml"; check $? "sync leaves dashboard.yaml alone"
 [ -e "$TARGET/wiki/decisions/DR-001-own-decision.md" ]; check $? "sync keeps the project's own decision records"
 [ ! -e "$TARGET/wiki/decisions/DR-034-decisions-as-madr-records-in-the-wiki.md" ]; check $? "sync ships no decision record of this repository"
 [ -e "$TARGET/.claude/skills/own-skill/SKILL.md" ]; check $? "sync keeps the project's own skills"
+[ -e "$TARGET/.agents/skills/own-agent-skill/SKILL.md" ]; check $? "sync keeps the project's own .agents skills"
 [ ! -e "$TARGET/docs/superpowers" ]; check $? "sync still excludes docs/superpowers"
 
 echo "== harvest"
@@ -119,14 +135,38 @@ mkdir -p "$TARGET/wiki/runtime-scenarios" && touch "$TARGET/wiki/runtime-scenari
 printf -- '---\nid: DR-002\ntitle: "Runtime scenarios as a content type"\n---\n' > "$TARGET/wiki/decisions/DR-002-runtime-scenarios.md"
 echo "identity: changed" >> "$TARGET/_system/wiki.yaml"
 echo "content" > "$TARGET/wiki/goals/GOAL-002-bar.md"
+# skills (DR-037): an edit to a shipped skill, and a new skill with its Claude link
+echo "# harvested skill tweak" >> "$TARGET/.agents/skills/capture/SKILL.md"
+mkdir -p "$TARGET/.agents/skills/new-skill"
+printf -- '---\nname: new-skill\ndescription: A skill the project wrote.\n---\n' > "$TARGET/.agents/skills/new-skill/SKILL.md"
+ln -s ../../.agents/skills/new-skill "$TARGET/.claude/skills/new-skill"
+# junk the excludes must keep out
+echo junk > "$TARGET/.agents/skills/.DS_Store"
+mkdir -p "$TARGET/docs/superpowers" && echo "dev notes" > "$TARGET/docs/superpowers/notes.md"
 "$SCRIPT" harvest "$TARGET" --out "$TMP/h.patch" >"$TMP/harvest.out" 2>&1 || { cat "$TMP/harvest.out"; echo "harvest failed"; exit 1; }
 grep -q '^+# harvested tweak' "$TMP/h.patch"; check $? "patch carries the template edit"
 grep -q "^+++ b/_templates/$(basename "$tmpl")" "$TMP/h.patch"; check $? "patch paths carry a/ b/ prefixes"
 grep -q '^+++ b/.claude/skills/own-skill/SKILL.md' "$TMP/h.patch"; check $? "patch carries a skill the project added"
+grep -q '^+++ b/.agents/skills/own-agent-skill/SKILL.md' "$TMP/h.patch"; check $? "patch carries an .agents skill the project added"
 grep -q '^--- /dev/null' "$TMP/h.patch"; check $? "added files use /dev/null so git apply creates them"
 ! grep -q 'wiki.yaml\|GOAL-002\|identity: changed' "$TMP/h.patch"; check $? "patch excludes identity files and wiki content"
 ! grep -q '1970-01-01' "$TMP/h.patch"; check $? "no epoch timestamps left in the patch"
+[ "$(grep -c '^+# harvested skill tweak' "$TMP/h.patch")" -eq 1 ]; check $? "a skill edit appears once in the patch"
+grep -q '^+++ b/.agents/skills/capture/SKILL.md' "$TMP/h.patch"; check $? "the skill edit comes through its canonical .agents path"
+! grep -q '\.claude/skills/capture' "$TMP/h.patch"; check $? "nothing comes through the skill's .claude link"
+grep -q '^+++ b/.agents/skills/new-skill/SKILL.md' "$TMP/h.patch"; check $? "patch adds a new skill under .agents"
+grep -A1 '^diff --git .*/\.claude/skills/new-skill$' "$TMP/h.patch" | grep -q '^new file mode 120000'
+check $? "patch adds the new skill's .claude link as a symlink"
+grep -q '^+\.\./\.\./\.agents/skills/new-skill$' "$TMP/h.patch"; check $? "the new link points at ../../.agents/skills/new-skill"
+! grep -q 'DS_Store\|superpowers' "$TMP/h.patch"; check $? "patch honours the shipping excludes (.DS_Store, docs/superpowers)"
 git -C "$SRC_ROOT" apply --check "$TMP/h.patch"; check $? "patch applies here (git apply --check)"
+APPLIED="$TMP/applied"
+rsync -a --exclude .git --exclude .venv --exclude __pycache__ "$SRC_ROOT/" "$APPLIED/"
+(cd "$APPLIED" && git apply "$TMP/h.patch"); check $? "patch applies to a copy of this repository"
+[ -L "$APPLIED/.claude/skills/new-skill" ] && [ -f "$APPLIED/.claude/skills/new-skill/SKILL.md" ]
+check $? "applied, .claude/skills/new-skill is a link that reaches the new skill"
+grep -q '^# harvested skill tweak' "$APPLIED/.agents/skills/capture/SKILL.md" && [ -L "$APPLIED/.claude/skills/capture" ]
+check $? "applied, the skill edit lands in .agents and the .claude link stays a link"
 grep -q 'wiki/runtime-scenarios/' "$TMP/harvest.out"; check $? "reports the project's new wiki folder"
 grep -q 'DR-002-runtime-scenarios — Runtime scenarios as a content type' "$TMP/harvest.out"; check $? "lists the project's decision records with their titles"
 ! grep -q 'DR-001-record-architecture-decisions' "$TMP/harvest.out"; check $? "does not list this repository's decision records"

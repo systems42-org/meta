@@ -755,7 +755,7 @@ pre.mermaid:not([data-processed]) { color: transparent; min-height: 2rem; }
 /* The whole page desaturates the instant a session ends — a glance from
    across the room reads "this one's dead" without having to read the
    banner text. The banner still carries the reason. */
-html.etsu-disconnected {
+html.systems42-disconnected {
   filter: grayscale(1) brightness(.92);
   transition: filter .8s ease;
 }

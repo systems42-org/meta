@@ -49,8 +49,9 @@ If it is unclear, ask. Don't guess from the presence of a directory.
    no decision records were taken over — decisions are content, the project
    numbers its own from DR-001 — and that `wiki/` and `raw/` are empty.
 4. **Hand off.** Do **not** run the bootstrap workflow from here: the new
-   folder's own `CLAUDE.md` must drive it. Tell the user to open the new
-   directory in Obsidian and Claude Code and say "Run the bootstrap workflow".
+   folder's own `AGENTS.md` must drive it. Tell the user to open the new
+   directory in Obsidian and in their agentic harness (Claude Code, OpenCode,
+   Codex, …) and say "Run the bootstrap workflow".
 5. **Log it here.** Append to this repository's `_system/log.md`:
    `## [YYYY-MM-DD] new-project | <System>` with the target path and the commit
    it was created from. No index change — nothing in `wiki/` changed.
@@ -64,7 +65,8 @@ If it is unclear, ask. Don't guess from the presence of a directory.
    <target-dir>` (or `make migrate-decisions TARGET=<dir>`) first, have the
    user set each new record's `kind`, review and commit in the target, then
    sync.
-2. **Warn once** that `sync` overwrites `CLAUDE.md`, `_templates/`,
+2. **Warn once** that `sync` overwrites `AGENTS.md`, `CLAUDE.md`, `_templates/`,
+   the product's skills (turning old real `.claude/skills/` folders into links),
    `_system/anchors/`, `_system/workflows/`, `_system/scripts/`,
    `_system/apps/`, `README.md`, `Makefile`, `dashboard.sh`, `.gitignore` and
    `_system/README.md` in the target. Skills and docs the project added are
@@ -96,12 +98,12 @@ a new template or content type should look like. `harvest` is the way back.
    `git apply --3way <patch>`.
 4. **Complete what a patch cannot carry**: `mkdir -p wiki/<type> && touch
    wiki/<type>/.gitkeep` for each new content type, its row in the
-   `CLAUDE.md` type table, its `_templates/` file and dashboard catalog entry
+   `AGENTS.md` type table, its `_templates/` file and dashboard catalog entry
    if the patch did not bring them; re-record each *method* decision among the
    project's decision records here as a `DR-` under the next free number,
    citing the project record it came from (decisions about the project's own
    system stay there).
-5. **Record the decision, open a PR** (`CLAUDE.md` commit policy: schema changes go
+5. **Record the decision, open a PR** (`AGENTS.md` commit policy: schema changes go
    via PR), and after the merge **`sync` the project** so both sides match.
 6. **Log it here**: `## [YYYY-MM-DD] harvest | <target>` naming the patch and
    what was taken.

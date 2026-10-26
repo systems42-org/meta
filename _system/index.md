@@ -142,6 +142,7 @@ Former ADRs keep their number (ADR-NNNN → DR-NNN, see DR-034); gaps are record
 - [DR-034](../wiki/decisions/DR-034-decisions-as-madr-records-in-the-wiki.md) — Decisions are MADR records in `wiki/decisions/`; only cross-cutting, hard-to-reverse choices among named alternatives qualify; decisions do not ship to new projects. draft.
 - [DR-035](../wiki/decisions/DR-035-explicit-metamodel.md) — The metamodel is explicit: one page per type, relation, framework section and projection in `_system/metamodel/`, enforced by `metamodel-lint.py`; harvested from isaqb-atrium. draft.
 - [DR-036](../wiki/decisions/DR-036-arc42-building-blocks-and-drivers.md) — arc42 enters the metamodel with building blocks (A2) and a typed `drivers:` link from decisions and blocks to requirements; harvested from isaqb-atrium. draft.
+- [DR-037](../wiki/decisions/DR-037-agents-md-and-agents-skills-as-canonical-locations.md) — The schema lives in `AGENTS.md` and skills in `.agents/skills/`; Claude Code reaches both through `CLAUDE.md` (`@AGENTS.md`) and per-skill symlinks in `.claude/skills/`; amends [[DR-031-product-export-via-allow-list-script|DR-031]]. draft.
 
 ## Issues
 

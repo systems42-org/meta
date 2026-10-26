@@ -698,7 +698,7 @@ def extract_pam_bullet(page: Page, label: str, titles: dict[str, str],
 CLOSED_STATUSES = {"resolved", "wontfix"}
 
 
-# The four-step lifecycle every content type shares (CLAUDE.md: draft → review →
+# The four-step lifecycle every content type shares (AGENTS.md: draft → review →
 # accepted → deprecated). Issue statuses are mapped onto it so one thin
 # bar reads the same on every tile.
 MATURITY_ORDER = ["accepted", "review", "draft", "deprecated"]

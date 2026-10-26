@@ -18,20 +18,19 @@ Steps 7–9 are the bookkeeping that keeps the wiki navigable.
 
 Every capture is **gated by a grilling pass.** Before writing any page from a new
 source, activate the **grill-requirements** skill (load and follow
-`.claude/skills/grill-requirements/SKILL.md`) and stress-test the material against
+`.agents/skills/grill-requirements/SKILL.md`) and stress-test the material against
 the existing wiki — sharpen the ubiquitous language, expose contradictions and
 gaps, and let decisions crystallise. Only once the grilling has settled the shared
 understanding do you proceed to the steps below. Do not skip this gate, even for
 sources that look obvious.
 
-**Two grills, and they are not the same one.** `grill-requirements` (this gate)
-stress-tests the *material* against the wiki before you write anything.
-**`grilling`** (step 6) interviews the *human* to settle the questions that
-survive the writing. The first gates starting a capture; the second gates filing
-an Issue.
+**Two passes, and they are not the same one.** `grill-requirements` (this gate)
+stress-tests the *material* against the wiki before you write anything. The
+**closing round** (step 6) asks the *human* the questions that survive the
+writing. The first gates starting a capture; the second gates filing an Issue.
 
 **Language:** The ubiquitous language is English (see the **Language**
-convention in `CLAUDE.md`). You may grill and ask in any
+convention in `AGENTS.md`). You may grill and ask in any
 language, but every page you write below is captured **in English.**
 
 ## Steps
@@ -64,11 +63,30 @@ language, but every page you write below is captured **in English.**
    cite it; flag conformance gaps as Issues per step 6.
 6. **Ask first, then flag.** Every contradiction with existing content, gap,
    ambiguity, untestable quality goal or missing stakeholder is a **question
-   before it is an Issue.** Collect them all, then activate the **grilling**
-   skill (Skill tool, `grilling`; the human starts the same interview with
-   `/grill-me`) and put the whole frontier to the human in one numbered round,
-   each question carrying your recommended answer. Look up anything the wiki
-   can already answer yourself — finding facts is your job, deciding is theirs.
+   before it is an Issue.** Collect them all and put them to the human in a
+   **closing round**:
+
+   - **One message, every question that can be asked now.** Number them. Each
+     names the page or claim it concerns, lays out the options where there
+     are any, and ends with the answer you recommend and why.
+   - **Hold back what depends on another open answer.** A question that only
+     makes sense once a different one is settled waits for the next round;
+     asking it now forces the human to guess.
+   - **Look facts up yourself.** Anything the wiki, the sources or the
+     repository can answer is not a question. Finding facts is your job;
+     deciding is the human's.
+   - **Then wait, and go again.** Settled answers often unlock new questions;
+     ask those in the next round. Stop when nothing is left to ask.
+
+   A round looks like this:
+
+   ```
+   **Q1 — <short title>** (<page or claim>)
+   <the question, with the options if there are any>
+   → Recommended: <answer>, because <reason>.
+
+   **Q2 — …**
+   ```
 
    Write whatever the human settles straight into the pages. Whatever they
    decline, defer, or cannot answer becomes an `ISS-NNN` linking both sides,
@@ -76,12 +94,8 @@ language, but every page you write below is captured **in English.**
    leaves unanswered is enough to fall back to Issues, so a capture never
    blocks on an open question.
 
-   The skill ships with this repo, in `.agents/skills/grilling/`. If it is not
-   among your available skills anyway, **say so plainly** and file the Issues
-   without it. A missing skill is a loud fallback, never a silent one.
-
    Never silently overwrite a conflicting claim, and never pick a side on your
-   own. A grilled answer is the human deciding; an ungrilled one is you
+   own. An answered question is the human deciding; an unasked one is you
    guessing.
 7. **Update index.** Add/adjust entries in `_system/index.md` under the right type heading.
    A decision record the session produced goes under **Decisions** like any other type.

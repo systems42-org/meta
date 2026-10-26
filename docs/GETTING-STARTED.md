@@ -18,9 +18,12 @@ is compiled once and kept current as you add more. You browse it in Obsidian.
    *both* your knowledge base and the AI's workspace.
 2. **Open it in Obsidian** (Open folder as vault → pick the repo root). No
    plugins to install — you navigate with the built-in file list and **graph view**.
-   The hidden `.claude/` folder won't show up in Obsidian.
-3. **Point your AI agent at the same folder.** Launched there, Claude Code reads
-   `CLAUDE.md` automatically and discovers both skills in `.claude/skills/`.
+   The hidden `.agents/` and `.claude/` folders won't show up in Obsidian.
+3. **Point your AI agent at the same folder.** Launched there, any harness that
+   follows the open conventions reads `AGENTS.md` and finds the skills in
+   `.agents/skills/` — OpenCode, Codex and GitHub Copilot do this directly.
+   Claude Code gets the same files through `CLAUDE.md` (which imports
+   `AGENTS.md`) and the links in `.claude/skills/`.
 
 4. **Run the bootstrap workflow once.** Tell the agent: **"Run the bootstrap
    workflow."** It names the vault (the shipped name is `Systems42`, the starter's
@@ -125,9 +128,11 @@ Ask for what you need, e.g.:
 │   ├── scripts/        ← new-project.sh (spawn / refresh another wiki) and friends
 │   └── apps/dashboard/ ← the live dashboard (Flask)
 ├── docs/               ← this guide and other human documentation
-├── .claude/skills/     ← the AI skills: capture, grill-requirements, requirements-wiki,
+├── .agents/skills/     ← the AI skills: capture, grill-requirements, requirements-wiki,
 │                         new-project (hidden in Obsidian)
-├── CLAUDE.md           ← the AI's schema/rules (read first if curious)
+├── .claude/skills/     ← links to the same skills, for Claude Code
+├── AGENTS.md           ← the AI's schema/rules (read first if curious)
+├── CLAUDE.md           ← one line: imports AGENTS.md for Claude Code
 ├── README.md           ← repo overview
 ├── CHANGELOG.md        ← what changed in the method, templates, skills and dashboard
 ├── Makefile            ← make dev / down / local (dashboard), make new / sync (projects)
@@ -142,10 +147,10 @@ You only ever *touch* `raw/`. Everything in `wiki/` is the AI's job.
 ## Keeping the vault clean
 
 The repo ships with an Obsidian setting (in `.obsidian/app.json`) that **excludes**
-the machinery — `_system/`, `_templates/`, `docs/`, `CLAUDE.md`, `README.md` — from
+the machinery — `_system/`, `_templates/`, `docs/`, `AGENTS.md`, `CLAUDE.md`, `README.md` — from
 graph view, search, quick-switcher, and link autocomplete. So when you browse or
-graph, you see requirements content, not bookkeeping. The `.claude/` skills folder is
-hidden automatically (dot-folder).
+graph, you see requirements content, not bookkeeping. The `.agents/` and `.claude/`
+skills folders are hidden automatically (dot-folders).
 
 These files still appear, greyed, in the left file-tree pane — Obsidian can't fully
 hide them there without a plugin, and the repo deliberately uses none. If you want a
@@ -163,13 +168,13 @@ make new TARGET=../foo-shop NAME="Foo Shop" TAGLINE="Buy foo, fast."
 ```
 
 (or tell the agent: *"start a new project"*). The new folder gets every method
-file — `CLAUDE.md`, templates, anchors, workflows, skills, dashboard, this guide
+file — `AGENTS.md`, templates, anchors, workflows, skills, dashboard, this guide
 — and an empty `wiki/` and `raw/`, with its own name in `wiki.yaml` and an
 initial git commit. It inherits no decision records: decisions are content, so
 `wiki/decisions/` starts empty and the project's own decisions start at
 `DR-001`. The method files state their rules themselves; the reasons behind
-them stay with the vault you spawned from. Open it in Obsidian and Claude
-Code and run the bootstrap workflow there. The vault you spawned it from is
+them stay with the vault you spawned from. Open it in Obsidian and in your
+agentic harness and run the bootstrap workflow there. The vault you spawned it from is
 untouched.
 
 When you later fix a template or workflow in the original, push the fix into

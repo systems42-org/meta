@@ -14,12 +14,31 @@
 # stopped container or stop a still-running one manually. `local` is a fallback
 # for machines where Docker will not start (e.g. a workshop laptop).
 #
+# Each vault gets its own Compose project (see project_name below), so two
+# vaults on one machine never touch each other's container. Only the host port
+# is shared: run a second one at the same time with DASH_PORT=8081.
+#
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 COMPOSE_FILE="$ROOT/_system/apps/dashboard/compose.yaml"
-URL="http://localhost:8080"
+DASH_PORT="${DASH_PORT:-8080}"
+export DASH_PORT
+URL="http://localhost:$DASH_PORT"
 LOCAL_URL="http://localhost:8000"
+
+# Compose project for this vault: its folder name plus a short hash of its
+# path, e.g. `systems42-meta-1a2b3c`. A fixed name would be shared by every
+# vault spawned from this product, and bringing one up would recreate (and
+# thereby destroy) another's container. Override with DASH_PROJECT=<name>.
+project_name() {
+  local base hash
+  base="$(basename "$ROOT" | tr '[:upper:]' '[:lower:]' | tr -cs 'a-z0-9_' '-' | sed 's/^-//; s/-$//')"
+  hash="$(printf '%s' "$ROOT" | cksum | awk '{printf "%06x", $1 % 16777216}')"
+  printf 'systems42-%s-%s' "${base:-vault}" "$hash"
+}
+PROJECT="${DASH_PROJECT:-$(project_name)}"
+compose() { docker compose -p "$PROJECT" -f "$COMPOSE_FILE" "$@"; }
 
 # Absolute paths to the mounted layers, consumed by compose.yaml.
 export WIKI_DIR="$ROOT/wiki"
@@ -73,6 +92,13 @@ wait_for_url() {
   return 1
 }
 
+# `up` fails most often because another vault's dashboard holds the port.
+port_hint() {
+  echo "✗ Could not start. If port $DASH_PORT is taken (another vault's dashboard?)," >&2
+  echo "  pick another: DASH_PORT=$((DASH_PORT + 1)) ./dashboard.sh" >&2
+  exit 1
+}
+
 cmd="${1:-up}"
 
 # Docker is required for every mode except `local`, which is the escape hatch
@@ -84,28 +110,28 @@ fi
 
 case "$cmd" in
   up)
-    export DASH_PUBLIC_URL="${DASH_PUBLIC_URL:-http://${LAN_IP:-localhost}:8080}"
-    docker compose -f "$COMPOSE_FILE" up --build -d
+    export DASH_PUBLIC_URL="${DASH_PUBLIC_URL:-http://${LAN_IP:-localhost}:$DASH_PORT}"
+    compose up --build -d || port_hint
     wait_for_url "$URL" || echo "… still starting; reload the page if it does not answer."
     echo "✓ Dashboard running at $URL"
     echo "✓ Others in the room: $DASH_PUBLIC_URL (QR on the home page, /join to project it)"
     open_browser_at "$URL"
     ;;
   rebuild)
-    export DASH_PUBLIC_URL="${DASH_PUBLIC_URL:-http://${LAN_IP:-localhost}:8080}"
-    docker compose -f "$COMPOSE_FILE" build --no-cache
-    docker compose -f "$COMPOSE_FILE" up -d
+    export DASH_PUBLIC_URL="${DASH_PUBLIC_URL:-http://${LAN_IP:-localhost}:$DASH_PORT}"
+    compose build --no-cache
+    compose up -d || port_hint
     wait_for_url "$URL" || echo "… still starting; reload the page if it does not answer."
     echo "✓ Dashboard rebuilt, running at $URL"
     echo "✓ Others in the room: $DASH_PUBLIC_URL (QR on the home page, /join to project it)"
     open_browser_at "$URL"
     ;;
   down)
-    docker compose -f "$COMPOSE_FILE" down
+    compose down
     echo "✓ Dashboard stopped."
     ;;
   logs)
-    docker compose -f "$COMPOSE_FILE" logs -f
+    compose logs -f
     ;;
   local)
     cd "$ROOT/_system/apps/dashboard"

@@ -77,7 +77,7 @@ check(not leaked, "opaque hex colour outside the palette blocks: " + "; ".join(l
 # The stamp must run in <head>, before the stylesheet, or a light-theme reload
 # flashes the dark palette.
 head = BASE.split("</head>", 1)[0]
-check("etsu-theme" in head, "the theme stamp is not in <head>")
+check("systems42-theme" in head, "the theme stamp is not in <head>")
 check(head.index("localStorage.getItem") < head.index("style.css"),
       "the theme stamp must precede the stylesheet link, or the page flashes")
 
@@ -85,8 +85,8 @@ check('id="theme-toggle"' in BASE, "the menu theme control is missing")
 if 'id="theme-toggle"' in BASE:
     check(BASE.index('id="theme-toggle"') < BASE.index("</details>"),
           "the theme control must live inside the hamburger menu (<details class=\"menu\">)")
-check("ETSU_RERENDER_MERMAID" in BASE, "the switch never re-renders mermaid")
-check("ETSU_RERENDER_MERMAID" in MERMAID, "_mermaid.html publishes no re-render hook")
+check("SYSTEMS42_RERENDER_MERMAID" in BASE, "the switch never re-renders mermaid")
+check("SYSTEMS42_RERENDER_MERMAID" in MERMAID, "_mermaid.html publishes no re-render hook")
 check("mermaidSrc" in MERMAID,
       "mermaid's source is not retained, so a re-render has nothing to render")
 
