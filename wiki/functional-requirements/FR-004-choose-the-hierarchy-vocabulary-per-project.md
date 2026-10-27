@@ -34,8 +34,9 @@ one**.
 - Given a new project, when I choose a notation, then its ordered levels and
   writing form govern new functional requirements; the default is Agile with
   Epic → Feature → Story.
-- Given a Jira-style team, when I choose two levels (e.g. Epic → Story), then
-  the hierarchy has exactly those two levels.
+- Given a team that wants a shorter hierarchy, when I define a custom notation
+  with two levels (e.g. Epic → Story), then the hierarchy has exactly those two
+  levels.
 - Given none of the shipped notations fits, when I define a custom notation
   with 2–4 levels, then capture uses its levels and writing form.
 - Given a project with captured requirements, when I rename or add a level

@@ -8,7 +8,7 @@ updated: 2026-10-27
 sources: ["[[SRC-009-additional-requirement-types]]", "[[SRC-012-functional-requirement-level-and-notation]]"]
 related: ["[[GLO-013-requirement-notation]]", "[[GLO-011-backlog-axis]]", "[[GLO-006-building-block]]", "[[FR-023-requirements-schemas]]", "[[FR-004-choose-the-hierarchy-vocabulary-per-project]]", "[[FR-019-choose-a-hierarchy-per-building-block]]"]
 tags: [glossary]
-aliases: [requirement schema]
+aliases: [requirements schema, requirement schema]
 bounded-context: Systems42 method
 agreed: true
 stereotype:

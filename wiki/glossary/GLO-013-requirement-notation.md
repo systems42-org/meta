@@ -8,7 +8,7 @@ updated: 2026-10-27
 sources: ["[[SRC-009-additional-requirement-types]]", "[[SRC-012-functional-requirement-level-and-notation]]"]
 related: ["[[GLO-015-requirements-schema]]", "[[GLO-016-ears-requirement]]", "[[GLO-017-report-brief]]", "[[GLO-019-metric-definition]]", "[[GLO-011-backlog-axis]]", "[[FR-023-requirements-schemas]]"]
 tags: [glossary]
-aliases: [notation, requirements schema, requirement schema]
+aliases: [notation]
 bounded-context: Systems42 method
 agreed: true
 stereotype:
