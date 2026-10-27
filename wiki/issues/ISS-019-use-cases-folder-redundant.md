@@ -25,7 +25,7 @@ resolved: null
 - [[SRC-007-team-meeting-2026-10-12|SRC-007]] lists "Use Case → Activity → Subactivity" without defining whether the lower levels are requirements or flow steps.
 - [[SRC-009-additional-requirement-types|SRC-009]] treats use cases as one requirement notation among user story, EARS, prose and report brief.
 - During capture of [[SRC-012-functional-requirement-level-and-notation|SRC-012]] on 2026-10-27, the human confirmed that use cases are functional requirements written in use-case notation, with levels `kite`, `sea`, `fish`. The human confirmed that the Activity Model versus Activity Diagram choice remains open.
-- No `UC-` pages exist yet. Two `ACT-` pages describe the Capture and Inspect loops.
+- Use-case requirements are stored as functional-requirement pages; two `ACT-` pages describe the Capture and Inspect loops.
 
 **Options.**
 1. **Keep Activity Models as stored content.** They remain linked to use-case requirements as supporting models.

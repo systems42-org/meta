@@ -40,7 +40,7 @@ concern was given for either.
 - Spec drift forcing re-architecture work that a living spec was meant to
   prevent.
 
-**Interactions.** None captured yet — no [[UC-...]] or [[FR-...]] pages exist in
+**Interactions.** None captured yet — no direct requirement links are recorded in
 this vault yet.
 
 > [!assumption] Goals/concerns above are inferred from the role's standard

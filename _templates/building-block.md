@@ -9,7 +9,7 @@ sources: []
 related: []           # [[GLO-...]] the domain terms this block implements, [[ISS-...]]
 tags: [building-block]
 parent:               # [[BB-...]] the enclosing block; empty or [[CTX-...]] = level 1
-drivers: []           # [[GOAL-...]], [[UC-...]], [[FR-...]], [[QR-...]], [[CON-...]] this block answers
+drivers: []           # [[GOAL-...]], [[FR-...]], [[QR-...]], [[CON-...]] this block answers
 decisions: []         # [[DR-...]] that shaped this block
 uses: []              # [[BB-...]] / [[EIF-...]] it depends on (arrows of the white box)
 location:             # optional: directory / module / package in the code

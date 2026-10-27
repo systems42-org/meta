@@ -38,7 +38,7 @@ the "human" who curates while the agent writes.
 - Drift between the wiki and the raw sources it was built from going
   undetected.
 
-**Interactions.** None captured yet — no [[UC-...]] or [[FR-...]] pages exist in
+**Interactions.** None captured yet — no direct requirement links are recorded in
 this vault yet.
 
 > [!assumption] Goals/concerns above are inferred from this vault's own

@@ -16,13 +16,15 @@ release: unscheduled
 lane: backbone
 order:
 goal: []
+delivery:             # optional; partial | implemented | outdated | removed
+delivery-checked:     # optional ISO 8601 timestamp with timezone
 ---
 
 # {{title}}
 
 <!-- Optional delivery fields on directly implementable levels:
      `delivery: partial | implemented | outdated | removed` and
-     `delivery-checked: <ISO 8601 timestamp>`. Absence is no delivery record.
+     `delivery-checked: <ISO 8601 timestamp>`. Blank or absent means no record.
      `notation` selects the writing form and `level` selects one of its ordered
      levels. Read `_system/metamodel/notations/<notation>.md` for the body
      sections, extra fields and anchors. A project-specific notation can live in

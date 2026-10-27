@@ -82,7 +82,7 @@ never block or silently rewrite. The human decides.
   a **closing round** of numbered questions to the **human**, each with your
   recommended answer, so the questions the writing threw up are answered before
   any of them become Issues. See `_system/workflows/capture.md`, step 6.
-- **IDs**: `TYPE-NNN`, e.g. `GLO-001`, `STK-003`, `UC-012`, `QR-004`, `ISS-009`.
+- **IDs**: `TYPE-NNN`, e.g. `GLO-001`, `STK-003`, `FR-024`, `QR-004`, `ISS-009`.
   IDs are stable and never reused. Filenames: `TYPE-NNN-kebab-title.md`.
 - **Links**: use Obsidian wikilinks `[[FEAT-002-checkout]]`. Every cross-reference
   is a real link so the graph view works. No bare prose references.

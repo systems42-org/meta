@@ -261,8 +261,8 @@ _system/apps/dashboard/
 
 ## Tests
 
-Plain Python scripts with bare `assert`s — no pytest, no runner. From this
-directory, inside the venv `./dashboard.sh local` builds:
+Plain Python scripts with bare `assert`s — not `unittest` or pytest, and no test
+runner. From this directory, inside the venv that `./dashboard.sh local` builds:
 
 ```sh
 for t in tests/test_*.py; do .venv/bin/python "$t" || echo "FAILED: $t"; done

@@ -25,8 +25,6 @@ Unreleased changes sit at the top until the next Starter Kit release.
   implementable levels. (`delivery`, `delivery-checked`; DR-038.)
 - Project-specific requirement notation files under `_system/notations/` are
   preserved by `make sync` and excluded from `make harvest`.
-
-### Changed
 - req42 block 04 is now named **Functional Requirements** everywhere (the 2026
   edition of req42 renamed it from "Product Backlog"; "backlog" is reserved for
   a ranked projection over the hierarchy, never stored). Touches `CLAUDE.md`,

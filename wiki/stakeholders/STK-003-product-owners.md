@@ -36,7 +36,7 @@ as a target user of the framework.
   falling out of sync with what's actually shipped.
 - Over-use of `Must` priority diluting [[MoSCoW]]'s signal.
 
-**Interactions.** None captured yet — no [[UC-...]] or [[FR-...]] pages exist in
+**Interactions.** None captured yet — no direct requirement links are recorded in
 this vault yet.
 
 > [!assumption] Goals/concerns above are inferred from the role's standard

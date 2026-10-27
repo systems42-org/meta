@@ -21,8 +21,8 @@ fields:
   - {name: lane, kind: enum, values: [backbone, platform, display], doc: "story-map lane"}
   - {name: order, kind: int, doc: "narrative order within the lane"}
   - {name: goal, kind: link-list, relation: goal, doc: "goals served; [] = explicit enabler"}
-  - {name: delivery, kind: enum, values: [partial, implemented, outdated, removed], template: false, doc: "optional implementation state on directly implementable levels; absent means no delivery record"}
-  - {name: delivery-checked, kind: timestamp, template: false, doc: "optional ISO 8601 check timestamp; Git derives the implementation baseline from the commit that changes either delivery field"}
+  - {name: delivery, kind: enum, values: [partial, implemented, outdated, removed], doc: "optional implementation state on directly implementable levels; absent means no delivery record"}
+  - {name: delivery-checked, kind: timestamp, doc: "optional ISO 8601 check timestamp; Git derives the implementation baseline from the commit that changes either delivery field"}
   - {name: primary-actor, kind: link, relation: primary-actor, template: false, doc: "notation-specific primary actor for Cockburn use-case requirements"}
 anchors: [MoSCoW, req42]
 projections: [story-map, backlog-ranking, goal-coverage]
@@ -32,8 +32,8 @@ projections: [story-map, backlog-ranking, goal-coverage]
 
 req42 block 04, **one functional-requirement type** with notation-specific
 `level:` values. The hierarchy is the `parent` relation, independent of level;
-the story map, ranked backlog and goal coverage are projections. See
-[[DR-038-functional-requirement-notations-and-levels]]. Renamed from "Product
+the story map, ranked backlog and goal coverage are projections. Notation and
+level vocabularies are defined by the selected notation. Renamed from "Product
 Backlog item" in the 2026 edition of req42.
 
 - Each notation defines its writing form, levels, optional fields, anchors and

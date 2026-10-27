@@ -38,7 +38,7 @@ hit its limits.
 - Losing the low-friction feel of vibe coding for something that feels like
   bureaucracy.
 
-**Interactions.** None captured yet — no [[UC-...]] or [[FR-...]] pages exist in
+**Interactions.** None captured yet — no direct requirement links are recorded in
 this vault yet.
 
 > [!assumption] Goals/concerns above are inferred from the one line of context
