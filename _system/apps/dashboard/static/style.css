@@ -61,6 +61,18 @@
   --layer-eif-ink: #b39ad6;
   --layer-goal-ink: #e0c068;
   --layer-rest-ink: #aab4c9;
+  /* the remaining types, for the metamodel graph on /metamodel (DR-035);
+     the term network keeps its five named layers + REST */
+  --layer-fr-ink: #86d48e;
+  --layer-uc-ink: #5fcbdc;
+  --layer-act-ink: #f0a56a;
+  --layer-qr-ink: #e39ad8;
+  --layer-con-ink: #cfa37c;
+  --layer-ctx-ink: #c5cde0;
+  --layer-iss-ink: #ff8a9e;
+  --layer-src-ink: #8291ad;
+  --layer-dr-ink: #a3b1f5;
+  --layer-bb-ink: #7fb8ff;
   /* area colours (DR-033): place, not action — req green (req42), arc blue (arc42), org red */
   --area-req: #7fd4a0;
   --area-arc: #7fb3f0;
@@ -110,6 +122,16 @@
   --layer-eif-ink: #59418c;
   --layer-goal-ink: #7a6014;
   --layer-rest-ink: #4d5a72;
+  --layer-fr-ink: #1f7a46;
+  --layer-uc-ink: #0f6e80;
+  --layer-act-ink: #a85a14;
+  --layer-qr-ink: #8c2f7e;
+  --layer-con-ink: #7a4e23;
+  --layer-ctx-ink: #4a5670;
+  --layer-iss-ink: #c22c46;
+  --layer-src-ink: #6a7792;
+  --layer-dr-ink: #3d4f9e;
+  --layer-bb-ink: #1f5fa8;
   --area-req: #1f7a46;
   --area-arc: #1d5fb0;
   --area-org: #b03a3a;
@@ -857,58 +879,58 @@ html.systems42-disconnected {
   .c-def { max-width: none; }
 }
 
-/* --- Product Backlog page (req42 block 04) -------------------------------- */
+/* --- Functional Requirements page (req42 block 04) -------------------------------- */
 /* Reuses the .goals-diagram chrome for the mermaid tree; cards below echo the
    .goal-card pattern. Tokens (--card, --line, --radius, --ink-*) are shared. */
-.backlog-card { background: var(--card); border: 1px solid var(--line);
+.fr-card { background: var(--card); border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 1.1rem 1.2rem 1.2rem; margin-bottom: 1.4rem; }
-.backlog-card-head { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; }
-.backlog-card-head h2 { font-size: 1.15rem; margin: 0; }
-.backlog-card-head h2 a { color: var(--ink); text-decoration: none; }
-.backlog-card-head h2 a:hover { color: var(--accent); }
-.backlog-card-head .ml-id { font-size: .9rem; font-weight: 700; color: var(--accent); }
-.backlog-card-head .stereo { font-size: .72rem; text-transform: uppercase; letter-spacing: .05em;
+.fr-card-head { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; }
+.fr-card-head h2 { font-size: 1.15rem; margin: 0; }
+.fr-card-head h2 a { color: var(--ink); text-decoration: none; }
+.fr-card-head h2 a:hover { color: var(--accent); }
+.fr-card-head .ml-id { font-size: .9rem; font-weight: 700; color: var(--accent); }
+.fr-card-head .stereo { font-size: .72rem; text-transform: uppercase; letter-spacing: .05em;
   padding: .12rem .45rem; border: 1px solid var(--line); border-radius: 999px; color: var(--ink-soft); }
-.backlog-counter { margin-left: auto; font-variant-numeric: tabular-nums;
+.fr-counter { margin-left: auto; font-variant-numeric: tabular-nums;
   color: var(--ink-soft); font-size: .9rem; }
 
-.backlog-features { margin-top: .9rem; display: flex; flex-direction: column; gap: .7rem; }
-.backlog-feature { border-left: 3px solid var(--line); padding: .2rem 0 .2rem .8rem; }
-.backlog-feature-head { display: flex; align-items: center; flex-wrap: wrap; gap: .45rem; }
-.backlog-feature-head a { color: var(--ink); text-decoration: none; font-weight: 600; }
-.backlog-feature-head a:hover { color: var(--accent); }
-.backlog-feature-head .stereo-feature { font-size: .66rem; text-transform: uppercase;
+.fr-features { margin-top: .9rem; display: flex; flex-direction: column; gap: .7rem; }
+.fr-feature { border-left: 3px solid var(--line); padding: .2rem 0 .2rem .8rem; }
+.fr-feature-head { display: flex; align-items: center; flex-wrap: wrap; gap: .45rem; }
+.fr-feature-head a { color: var(--ink); text-decoration: none; font-weight: 600; }
+.fr-feature-head a:hover { color: var(--accent); }
+.fr-feature-head .stereo-feature { font-size: .66rem; text-transform: uppercase;
   letter-spacing: .05em; padding: .1rem .4rem; border: 1px solid var(--line);
   border-radius: 999px; color: var(--ink-dim); }
 
-.backlog-stories { list-style: none; margin: .45rem 0 0; padding: 0; }
-.backlog-stories li { display: flex; align-items: center; gap: .45rem;
+.fr-stories { list-style: none; margin: .45rem 0 0; padding: 0; }
+.fr-stories li { display: flex; align-items: center; gap: .45rem;
   padding: .25rem 0; border-bottom: 1px solid var(--line); }
-.backlog-stories li:last-child { border-bottom: 0; }
-.backlog-stories a { color: var(--ink); text-decoration: none; }
-.backlog-stories a:hover { color: var(--accent); }
+.fr-stories li:last-child { border-bottom: 0; }
+.fr-stories a { color: var(--ink); text-decoration: none; }
+.fr-stories a:hover { color: var(--accent); }
 
-.backlog-empty { color: var(--ink-dim); font-style: italic; font-size: .9rem; margin: .6rem 0 0; }
-.backlog-orphans { border-color: rgba(255,180,84,.4); }
+.fr-empty { color: var(--ink-dim); font-style: italic; font-size: .9rem; margin: .6rem 0 0; }
+.fr-orphans { border-color: rgba(255,180,84,.4); }
 
 /* Overview: one slim, clickable summary card per epic; the deep Feature→Story
-   breakdown lives on each epic's own page (/req42/backlog/<stem>). */
-.backlog-epics { display: flex; flex-direction: column; gap: .8rem; margin-bottom: 1.4rem; }
-.backlog-epics .backlog-card { margin-bottom: 0; }
-.backlog-card-link { display: block; text-decoration: none; color: inherit;
+   breakdown lives on each epic's own page (/req42/functional-requirements/<stem>). */
+.fr-epics { display: flex; flex-direction: column; gap: .8rem; margin-bottom: 1.4rem; }
+.fr-epics .fr-card { margin-bottom: 0; }
+.fr-card-link { display: block; text-decoration: none; color: inherit;
   transition: border-color .12s ease, box-shadow .12s ease; }
-.backlog-card-link:hover { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
-.backlog-card-link .backlog-card-head h2 { color: var(--ink); }
-.backlog-card-sub { margin: .55rem 0 0; color: var(--ink-soft); font-size: .9rem; }
-.backlog-card-sub.backlog-empty { margin-top: .55rem; }
+.fr-card-link:hover { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.fr-card-link .fr-card-head h2 { color: var(--ink); }
+.fr-card-sub { margin: .55rem 0 0; color: var(--ink-soft); font-size: .9rem; }
+.fr-card-sub.fr-empty { margin-top: .55rem; }
 
 /* FR detail page (epic/feature/story): full text first, then the "Breakdown"
-   breakdown (own subtree diagram + child cards). Reuses .backlog-* and the
+   breakdown (own subtree diagram + child cards). Reuses .fr-* and the
    .goals-diagram chrome. */
 .fr-breakdown { margin-top: 1.6rem; border-top: 1px solid var(--line); padding-top: 1.1rem; }
 .fr-breakdown-head { font-size: 1.05rem; margin: 0 0 .9rem; color: var(--ink); }
-.fr-breakdown > .backlog-stories { background: var(--card); border: 1px solid var(--line);
+.fr-breakdown > .fr-stories { background: var(--card); border: 1px solid var(--line);
   border-radius: var(--radius); padding: .3rem .9rem; }
 
 /* Stereotype pill on the FR detail head + shared accent colours so epic/feature/
@@ -943,12 +965,14 @@ html.systems42-disconnected {
 .layer-STK  { border-color: var(--layer-stk-ink); color: var(--layer-stk-ink); }
 .layer-EIF  { border-color: var(--layer-eif-ink); color: var(--layer-eif-ink); }
 .layer-GOAL { border-color: var(--layer-goal-ink); color: var(--layer-goal-ink); }
+.layer-BB   { border-color: var(--layer-bb-ink); color: var(--layer-bb-ink); }
 .layer-REST { border-color: var(--layer-rest-ink); color: var(--layer-rest-ink); }
 .layer-btn.on { color: var(--card); background: var(--ink-soft); border-color: var(--ink-soft); }
 .layer-DM.on   { background: var(--layer-dm-ink); }
 .layer-STK.on  { background: var(--layer-stk-ink); }
 .layer-EIF.on  { background: var(--layer-eif-ink); }
 .layer-GOAL.on { background: var(--layer-goal-ink); }
+.layer-BB.on   { background: var(--layer-bb-ink); }
 .layer-REST.on { background: var(--layer-rest-ink); }
 .layer-btn.on .layer-n { background: rgba(0,0,0,.22); color: inherit; }
 .layer-reset { margin-left: auto; }
@@ -969,6 +993,16 @@ html.systems42-disconnected {
 }
 
 /* --- detail-page relations panel (Links to / Linked from) --- */
+/* arc42 traceability (drivers, shaped by, used by, addressed by): the relations
+   panel's look, with an architecture-blue rule so it reads as the bridge. */
+.detail-trace { border-left: 3px solid var(--layer-bb-ink); padding-left: var(--space-3); }
+
+/* A2 building-block levels: nested lists, one indent per level */
+.bb-levels { margin: var(--space-4) 0; }
+.bb-tree { list-style: none; margin: 0; padding-left: var(--space-4); }
+.bb-levels > .bb-tree { padding-left: 0; }
+.bb-tree li { margin: var(--space-1) 0; }
+
 .detail-relations {
   margin-top: 1.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;
 }
@@ -997,7 +1031,7 @@ html.systems42-disconnected {
 .lg-dot { width: 16px; height: 16px; border-radius: 4px; border: 3px solid transparent; background: var(--card); flex: none; }
 .lg-GLO { border-color: var(--layer-glo-ink); } .lg-DM { border-color: var(--layer-dm-ink); }
 .lg-STK { border-color: var(--layer-stk-ink); } .lg-EIF { border-color: var(--layer-eif-ink); }
-.lg-GOAL { border-color: var(--layer-goal-ink); } .lg-REST { border-color: var(--layer-rest-ink); }
+.lg-BB { border-color: var(--layer-bb-ink); } .lg-GOAL { border-color: var(--layer-goal-ink); } .lg-REST { border-color: var(--layer-rest-ink); }
 .lg-state-agreed { border-color: var(--layer-glo-ink); }
 .lg-state-draft { border-color: var(--layer-glo-ink); border-style: dashed; }
 .lg-state-deprecated { border-color: var(--layer-glo-ink); border-style: dotted; opacity: .6; }
@@ -1100,3 +1134,133 @@ html.systems42-disconnected {
 .help-prose { max-width: 46rem; }
 .help-diagram { margin: var(--space-3) 0; padding: var(--space-3); background: var(--plate); border-radius: var(--radius); }
 .help-diagram img { display: block; width: 100%; height: auto; max-width: 660px; }
+
+/* ---- /metamodel: the explicit metamodel as a help page (DR-035) ---- */
+.mm-toc { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 var(--space-5); position: sticky;
+  top: var(--topbar-h); z-index: 3; padding: .5rem 0; background: var(--bg); }
+@media (max-width: 780px) { .mm-toc { position: static; } }
+.mm-toc a { font-size: .85rem; color: var(--ink-soft); text-decoration: none; padding: .25rem .7rem;
+  border: 1px solid var(--line); border-radius: 999px; background: var(--card-2); }
+.mm-toc a:hover { color: var(--ink); border-color: var(--accent); }
+.mm-section { margin: 0 0 var(--space-6); scroll-margin-top: calc(var(--topbar-h) + 3.2rem); }
+.mm-h2 { font-size: var(--step-2); font-weight: 700; margin: 0 0 var(--space-2); }
+.mm-h3 { font-size: var(--step-0); font-weight: 650; margin: var(--space-3) 0 var(--space-1); }
+.mm-h3:first-child { margin-top: 0; }
+.mm-lead { color: var(--ink-soft); margin: 0 0 var(--space-4); max-width: 60rem; }
+.mm-small { color: var(--ink-soft); font-size: var(--step--1); margin: .4rem 0 0; }
+.muted { color: var(--ink-dim); }
+/* a method anchor (PAM, INVEST, MoSCoW …) cited by a metamodel page: a chip, not a link —
+   the anchors have no dashboard page */
+.mm-anchor { display: inline-block; font-size: .72rem; line-height: 1.5; padding: .02rem .45rem; margin: 0 .1rem;
+  border-radius: 999px; border: 1px solid var(--line); color: var(--ink-soft); background: var(--card-2); white-space: nowrap; }
+/* graph */
+.mm-canvas { height: 64vh; min-height: 440px; }
+.mm-toggle { display: inline-flex; align-items: center; gap: .35rem; font-size: .85rem; color: var(--ink-soft);
+  margin-left: auto; cursor: pointer; }
+.mm-toggle input { accent-color: var(--accent); }
+.mm-edge-sample { display: inline-block; width: 28px; height: 0; border-top: 2px solid var(--ink-dim); flex: none; }
+.mm-edge-directed { position: relative; }
+.mm-edge-directed::after { content: ""; position: absolute; right: -1px; top: -5px; border: 4px solid transparent; border-left: 7px solid var(--ink-dim); }
+.mm-edge-hierarchy { border-top-style: dashed; }
+.mm-edge-block { height: 12px; border: 1px dashed var(--ink-dim); border-radius: 3px; background: var(--bg-soft); }
+.mm-universal { color: var(--ink-soft); font-size: var(--step--1); margin: var(--space-3) 0 0; }
+.mm-universal-item { white-space: nowrap; }
+.mm-universal-item code { color: var(--ink); }
+/* tables: these carry prose and lists, so no sticky header, a looser row and
+   fixed column shares — the definition column must stay a readable width */
+.mm-table thead th { position: static; }
+.mm-table table { table-layout: fixed; }
+.mm-table .c-term { white-space: normal; }
+.mm-table-types .c-term { width: 17%; } .mm-table-types .mm-c-block { width: 14%; }
+.mm-table-types .c-def { width: 33%; max-width: none; } .mm-table-types .mm-c-structure { width: 21%; }
+.mm-table-types .mm-c-example { width: 15%; }
+.mm-table-relations .c-term { width: 12%; } .mm-table-relations .mm-c-meaning { width: 34%; max-width: none; }
+.mm-table-relations .mm-c-inverse { width: 16%; }
+.mm-table-projections .c-term { width: 16%; } .mm-table-projections .c-def { width: 36%; max-width: none; }
+.mm-table-projections .mm-c-where { width: 14%; }
+.mm-table-rules .c-term { width: 18%; } .mm-table-rules .mm-c-applies { width: 16%; }
+.mm-table-rules .c-def { width: 46%; max-width: none; } .mm-table-rules .mm-c-action { width: 14%; }
+@media (max-width: 780px) { .mm-table table { table-layout: auto; } }
+.mm-table .c-term code, .mm-table .aliases code { white-space: normal; word-break: break-all; }
+.mm-table tbody td { line-height: 1.45; }
+.mm-row:target { background: rgba(62,166,255,.1); }
+.mm-row:target td { border-top: 1px solid var(--accent); }
+.mm-type { display: inline-flex; align-items: center; gap: .5rem; }
+.mm-type .lg-dot { width: 14px; height: 14px; }
+.mm-type .term { display: inline; }
+.mm-c-block { white-space: nowrap; }
+.mm-block-chip { display: inline-block; font: 600 .72rem/1.6 var(--font-mono); padding: 0 .4rem; border-radius: 4px;
+  background: var(--chip-bg); color: var(--ink); }
+.mm-block-title { color: var(--ink-soft); font-size: var(--step--1); }
+.mm-naming { display: block; margin-top: .4rem; font-size: .8rem; color: var(--ink-dim); font-style: italic; }
+.mm-c-structure { min-width: 0; }
+.mm-stereos { display: flex; flex-wrap: wrap; gap: .3rem; margin-bottom: .4rem; }
+.mm-stereo { color: var(--ink); border-color: var(--line); }
+.mm-fields > summary { cursor: pointer; color: var(--accent); font-size: .85rem; list-style: none; }
+.mm-fields > summary::before { content: "\25B8"; display: inline-block; margin-right: .3rem; transition: transform .12s; }
+.mm-fields[open] > summary::before { transform: rotate(90deg); }
+.mm-field-list { margin: .5rem 0 0; font-size: .85rem; }
+.mm-field-list dt { margin-top: .35rem; }
+.mm-field-list dt code { color: var(--ink); }
+.mm-field-list dd { margin: 0 0 0 .9rem; color: var(--ink-soft); }
+.mm-req { color: var(--warn); margin-left: .1rem; }
+.mm-kind { color: var(--ink-dim); font-size: .78rem; margin-left: .35rem; }
+.mm-values { font-family: var(--font-mono); font-size: .78rem; color: var(--ink-soft); }
+.mm-c-example { min-width: 0; }
+.mm-c-example .term { display: inline; }
+.mm-c-example code { color: var(--ink-dim); margin-right: .2rem; }
+/* relations */
+.mm-field { font-size: .95em; color: var(--ink); }
+.mm-edge { margin: .15rem 0; }
+.mm-arrow { color: var(--ink-dim); margin: 0 .3rem; }
+.mm-cardinality { font-family: var(--font-mono); font-size: .78rem; color: var(--ink-dim); margin-left: .3rem; }
+.mm-note { display: block; color: var(--ink-dim); font-size: .8rem; }
+.mm-c-meaning { color: var(--ink-soft); }
+.mm-sem { color: var(--ink); border-color: var(--line); margin-right: .3rem; }
+.mm-c-inverse { overflow-wrap: anywhere; }
+/* projections */
+.mm-reads { margin: .15rem 0; }
+.mm-reads-fields { display: inline; }
+.mm-reads-fields code { margin-right: .25rem; color: var(--ink-soft); white-space: normal; overflow-wrap: anywhere; }
+.mm-c-where { overflow-wrap: anywhere; }
+/* granularity */
+.mm-rungs { list-style: none; margin: 0 0 var(--space-3); padding: 0; display: grid; gap: .4rem; }
+.mm-rungs li { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; padding: .55rem .9rem;
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
+.mm-rungs li:nth-child(2) { margin-left: 1.5rem; }
+.mm-rungs li:nth-child(3) { margin-left: 3rem; }
+.mm-rung { font-weight: 650; min-width: 7.5rem; }
+.mm-assign { display: inline-flex; align-items: center; gap: .35rem; font-size: .85rem; padding: .15rem .6rem;
+  border-radius: 999px; border: 1px solid var(--line); background: var(--card-2); }
+.mm-assign-status { font-size: .68rem; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-dim); }
+.mm-assign-proposed { border-style: dashed; }
+.mm-assign-open { border-style: dotted; border-color: var(--warn); }
+.mm-assign-open .mm-assign-status { color: var(--warn); }
+.mm-assign-agreed { border-color: var(--accent-2); }
+.mm-prose { max-width: 60rem; color: var(--ink-soft); }
+.mm-prose h2 { font-size: var(--step-1); color: var(--ink); margin: var(--space-3) 0 var(--space-1); }
+.mm-prose strong { color: var(--ink); }
+/* rules */
+.mm-c-applies { overflow-wrap: anywhere; }
+.mm-c-action { overflow-wrap: anywhere; }
+.mm-action { color: var(--ink); }
+.mm-action-auto-fix { color: var(--accent-2); border-color: rgba(70,211,176,.4); }
+.mm-action-ask { color: var(--accent); border-color: rgba(62,166,255,.35); }
+.mm-action-issue { color: var(--warn); border-color: rgba(255,180,84,.4); }
+/* language */
+.mm-constructs { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 var(--space-4); }
+.mm-construct { font-family: var(--font-mono); font-size: .85rem; padding: .3rem .7rem; border-radius: 6px;
+  border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+.mm-language-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+@media (max-width: 780px) { .mm-language-grid { grid-template-columns: 1fr; } }
+.mm-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--space-3) var(--space-4); }
+/* legend swatches for every type, one token each (the term network's five + the rest) */
+.mm-dot-glo { border-color: var(--layer-glo-ink); } .mm-dot-dm { border-color: var(--layer-dm-ink); }
+.mm-dot-stk { border-color: var(--layer-stk-ink); } .mm-dot-eif { border-color: var(--layer-eif-ink); }
+.mm-dot-goal { border-color: var(--layer-goal-ink); } .mm-dot-fr { border-color: var(--layer-fr-ink); }
+.mm-dot-uc { border-color: var(--layer-uc-ink); } .mm-dot-act { border-color: var(--layer-act-ink); }
+.mm-dot-qr { border-color: var(--layer-qr-ink); } .mm-dot-con { border-color: var(--layer-con-ink); }
+.mm-dot-ctx { border-color: var(--layer-ctx-ink); } .mm-dot-iss { border-color: var(--layer-iss-ink); }
+.mm-dot-src { border-color: var(--layer-src-ink); border-style: dashed; }
+.mm-dot-dr { border-color: var(--layer-dr-ink); }
+.mm-dot-bb { border-color: var(--layer-bb-ink); }

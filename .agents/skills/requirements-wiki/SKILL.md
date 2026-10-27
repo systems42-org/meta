@@ -9,9 +9,11 @@ description: >
   bootstrap a new requirements vault. Triggers: "capture this into the wiki", "ingest this",
   "inspect the wiki", "audit the requirements", "what open issues do we have", "requirements
   coverage", mentions of glossary/ubiquitous language, stakeholders/personas, use
-  cases, user stories, features, quality requirements, constraints. Content types:
-  glossary term, stakeholder, data model, activity model, use case, user story,
-  feature, quality requirement, constraint, and issue (a first-class meta-type).
+  cases, epics/features/stories, quality requirements, constraints, building blocks, traceability from requirements to architecture. Content types:
+  glossary term, goal, stakeholder, context, external interface, data model,
+  activity model, use case, functional requirement (stereotype epic | feature |
+  story), quality requirement, constraint, decision record, building block (arc42
+  section 5; `drivers:` traces it to requirements), and issue (a first-class meta-type).
 ---
 
 # Requirements Wiki

@@ -131,8 +131,8 @@ grep -q '^hidden: \[C6\]' "$TARGET/_system/dashboard.yaml"; check $? "sync leave
 echo "== harvest"
 tmpl="$(ls "$TARGET/_templates"/*.md | head -1)"
 echo "# harvested tweak" >> "$tmpl"
-mkdir -p "$TARGET/wiki/building-blocks" && touch "$TARGET/wiki/building-blocks/.gitkeep"
-printf -- '---\nid: DR-002\ntitle: "Building blocks as a content type"\n---\n' > "$TARGET/wiki/decisions/DR-002-building-blocks.md"
+mkdir -p "$TARGET/wiki/runtime-scenarios" && touch "$TARGET/wiki/runtime-scenarios/.gitkeep"
+printf -- '---\nid: DR-002\ntitle: "Runtime scenarios as a content type"\n---\n' > "$TARGET/wiki/decisions/DR-002-runtime-scenarios.md"
 echo "identity: changed" >> "$TARGET/_system/wiki.yaml"
 echo "content" > "$TARGET/wiki/goals/GOAL-002-bar.md"
 # skills (DR-037): an edit to a shipped skill, and a new skill with its Claude link
@@ -167,8 +167,8 @@ rsync -a --exclude .git --exclude .venv --exclude __pycache__ "$SRC_ROOT/" "$APP
 check $? "applied, .claude/skills/new-skill is a link that reaches the new skill"
 grep -q '^# harvested skill tweak' "$APPLIED/.agents/skills/capture/SKILL.md" && [ -L "$APPLIED/.claude/skills/capture" ]
 check $? "applied, the skill edit lands in .agents and the .claude link stays a link"
-grep -q 'wiki/building-blocks/' "$TMP/harvest.out"; check $? "reports the project's new wiki folder"
-grep -q 'DR-002-building-blocks — Building blocks as a content type' "$TMP/harvest.out"; check $? "lists the project's decision records with their titles"
+grep -q 'wiki/runtime-scenarios/' "$TMP/harvest.out"; check $? "reports the project's new wiki folder"
+grep -q 'DR-002-runtime-scenarios — Runtime scenarios as a content type' "$TMP/harvest.out"; check $? "lists the project's decision records with their titles"
 ! grep -q 'DR-001-record-architecture-decisions' "$TMP/harvest.out"; check $? "does not list this repository's decision records"
 grep -q 'as DR-[0-9][0-9][0-9] onward' "$TMP/harvest.out"; check $? "names the next free DR number here"
 ! grep -q 'decisions/DR-' "$TMP/h.patch"; check $? "patch carries no decision record"

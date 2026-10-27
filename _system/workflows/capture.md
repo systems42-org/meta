@@ -49,8 +49,9 @@ language, but every page you write below is captured **in English.**
 3. **Read & discuss.** Read the source fully. Surface the key takeaways to the
    human *before* writing pages. Agree on emphasis.
 4. **Extract by type.** For each piece of requirements knowledge, decide its type
-   (glossary / stakeholder / data-model / activity-model / use-case / user-story /
-   feature / quality-requirement / constraint). Prefer extending an existing page
+   (glossary / goal / stakeholder / context / external-interface / data-model /
+   activity-model / use-case / functional-requirement with `stereotype: epic | feature | story` /
+   quality-requirement / constraint). Prefer extending an existing page
    over creating a near-duplicate — check `_system/index.md` first.
 5. **Write / update pages.** Use the matching template. Assign the next free
    `TYPE-NNN`. Wikilink every cross-reference. If the page is the *same domain concept*
@@ -98,6 +99,10 @@ language, but every page you write below is captured **in English.**
    guessing.
 7. **Update index.** Add/adjust entries in `_system/index.md` under the right type heading.
    A decision record the session produced goes under **Decisions** like any other type.
+   When a source gives the *reason* for a decision or a building block, fill its
+   `drivers:` with the goals, use cases, FRs, QRs or constraints named — linked,
+   not restated. Building blocks follow [[arc42]] section 5: one page per block,
+   `parent:` for the level, `uses:` for dependencies.
 8. **Append to `_system/log.md`.** `## [YYYY-MM-DD] capture | <source title>` followed by a
    terse list of pages created/updated and issues raised.
 9. **Archive the source.** Move the captured original from the `raw/` inbox

@@ -32,7 +32,7 @@ SECTIONS: list[dict] = [
      "href": None, "slug": None, "scope": "out", "colors": ["org"],
      "note": "Project resources — " + _OUT.lower()},
     {"id": "R3", "area": "requirements", "title": "Functional Requirements",
-     "folders": ["functional-requirements"], "href": "/req42/backlog", "slug": "backlog",
+     "folders": ["functional-requirements"], "href": "/req42/functional-requirements", "slug": "functional-requirements",
      "scope": "in", "colors": ["req"],
      "note": "One type, stereotype epic|feature|story; hierarchy via parent: (DR-012)."},
     {"id": "R4", "area": "requirements", "title": "Supporting Models",
@@ -47,8 +47,9 @@ SECTIONS: list[dict] = [
     # --- arc42 (planned: no content types in the wiki yet) --------------------
     {"id": "A1", "area": "architecture", "title": "Solution Strategy", "folders": [],
      "href": None, "slug": None, "scope": "planned", "colors": ["arc"], "note": ""},
-    {"id": "A2", "area": "architecture", "title": "Building Block View", "folders": [],
-     "href": None, "slug": None, "scope": "planned", "colors": ["arc"], "note": ""},
+    {"id": "A2", "area": "architecture", "title": "Building Block View",
+     "folders": ["building-blocks"], "href": "/arc42/building-blocks", "slug": "building-blocks",
+     "scope": "in", "colors": ["arc"], "note": ""},
     {"id": "A3", "area": "architecture", "title": "Deployment View", "folders": [],
      "href": None, "slug": None, "scope": "planned", "colors": ["arc"], "note": ""},
     {"id": "A4", "area": "architecture", "title": "Runtime View", "folders": [],
@@ -117,7 +118,7 @@ def area_for_path(path: str) -> dict | None:
     for prefix, key in _EXTRA_PATH_PREFIXES.items():
         if path.startswith(prefix):
             return AREA_BY_KEY[key]
-    # longest href first, so /req42/backlog wins over /req42
+    # longest href first, so /req42/functional-requirements wins over /req42
     for s in sorted((s for s in SECTIONS if s["href"]), key=lambda s: -len(s["href"])):
         if path == s["href"] or path.startswith(s["href"] + "/") or path.startswith(s["href"] + "?"):
             return AREA_BY_KEY[s["area"]]

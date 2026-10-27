@@ -66,12 +66,12 @@ def test_requirements_area_lists_its_sections_in_order():
     assert "req42-block" not in body and "twelve building blocks" not in body
 
 
-def test_architecture_area_is_visible_and_empty():
+def test_architecture_area_has_a2_live_and_the_rest_planned():
     code, body = _get("/arc42")
     assert code == 200
     assert _tiles(body) == ["a1", "a2", "a3", "a4", "a5"]
-    assert body.count("Not captured yet") == 5
-    assert 'class="tile-count"' not in body
+    assert body.count("Not captured yet") == 4      # A1, A3-A5 planned; A2 building blocks
+    assert 'href="/arc42/building-blocks"' in body
 
 
 def test_commons_area_lists_c1_to_c7():
@@ -102,7 +102,7 @@ def test_breadcrumbs_carry_the_area():
     (_wiki / "stakeholders" / "STK-001-shop-owner.md").write_text(STK, encoding="utf-8")
     try:
         for path, area in (("/stakeholders", "Commons"), ("/goals", "Requirements"),
-                           ("/req42/backlog", "Requirements"), ("/req42/quality", "Commons"),
+                           ("/req42/functional-requirements", "Requirements"), ("/req42/quality", "Commons"),
                            ("/glossary", "Commons"), ("/issues", "Commons"),
                            ("/page/stakeholders/STK-001-shop-owner", "Commons")):
             _, body = _get(path)
@@ -122,7 +122,7 @@ def test_unknown_area_404s():
 
 if __name__ == "__main__":
     test_requirements_area_lists_its_sections_in_order()
-    test_architecture_area_is_visible_and_empty()
+    test_architecture_area_has_a2_live_and_the_rest_planned()
     test_commons_area_lists_c1_to_c7()
     test_hidden_section_drops_tile_but_route_stays()
     test_hidden_area_page_still_renders_by_url()

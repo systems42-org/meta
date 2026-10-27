@@ -16,7 +16,7 @@ baseline:               # current value, once measured/estimated — otherwise e
 target:                 # target value (e.g. "≤ 50%", "< 15 min")
 horizon:                # time horizon (e.g. "from season 2027"); empty → still PAM, filled → [[SMART]]-ready
 short_title:            # optional: a shorter label for diagram nodes and tile rows
-                        # (the goal tree and the backlog map are tight). Empty -> `title`.
+                        # (the goal tree and the goal/epic map are tight). Empty -> `title`.
 tile_claim:             # vision only: ONE short line (≤ ~90 chars) for the dashboard's
                         # Vision tile and the req42 section-01 sub-headline. The tile is small —
                         # this is the pitch, not the full Moore paragraph below. Empty → no claim shown.

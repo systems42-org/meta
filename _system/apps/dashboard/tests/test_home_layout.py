@@ -70,7 +70,7 @@ tags: [{type}]
 """
 
 ORDER = ["area-tile-requirements", "valley", "area-tile-architecture", "area-tile-commons"]
-NAV = ["Goals", "Stakeholders", "Backlog", "Quality", "Issues"]   # DR-032
+NAV = ["Goals", "Stakeholders", "Functional Reqs", "Quality", "Issues"]   # DR-032
 
 
 def _home():
@@ -99,7 +99,7 @@ def test_area_tiles_link_to_area_pages_and_list_sections():
     for sid in ("C1", "C2", "C3", "C4", "C5", "C6"):
         assert sid in com, sid
     arc = body[body.index("area-tile-architecture"):body.index("area-tile-commons")]
-    assert "Not captured yet" in arc
+    assert "A2" in arc and "Building Block View" in arc
 
 
 def test_section_lines_link_to_their_pages_and_tiles_are_not_one_big_link():
@@ -114,7 +114,7 @@ def test_section_lines_link_to_their_pages_and_tiles_are_not_one_big_link():
     for part in ('class="tile-title"', 'class="area-subtitle"', 'class="tile-count"'):
         assert part in top, part
     assert '<a class="area-section-link" href="/goals"><code class="ml-id">R1</code>' in req, req
-    assert 'href="/req42/backlog"><code class="ml-id">R3</code>' in req
+    assert 'href="/req42/functional-requirements"><code class="ml-id">R3</code>' in req
     assert 'href="/req42#tile-r2"><code class="ml-id">R2</code>' in req
     arc = body[body.index("area-tile-architecture"):body.index("area-tile-commons")]
     assert 'href="/arc42#tile-a1"><code class="ml-id">A1</code>' in arc and 'href="/arc42#tile-a5">' in arc
@@ -171,7 +171,7 @@ def test_unknown_hide_entry_is_a_warning_not_an_error():
 
 def test_every_page_has_the_main_nav():
     c = app.app.test_client()
-    for route in ("/", "/glossary", "/issues", "/req42/backlog", "/arc42"):
+    for route in ("/", "/glossary", "/issues", "/req42/functional-requirements", "/arc42"):
         body = c.get(route).get_data(as_text=True)
         assert 'class="mainnav"' in body, route
         assert 'id="nav-search"' in body, route

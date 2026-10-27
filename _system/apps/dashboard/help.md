@@ -52,6 +52,27 @@ Risks & Assumptions and Decisions. Architecture and business decisions share
 one list there, filterable by kind; the diagram still draws architecture
 decisions as A6.
 
+## The metamodel
+
+Which kinds of pages the wiki holds, which frontmatter fields link them, and
+which views are only ever projected from them is declared in
+`_system/metamodel/`, one page per type, relation, framework section,
+projection and rule. **[Metamodel](/metamodel)** shows it: the types as a
+network grouped by section, with the relations as arrows, and tables with
+each construct's definition, its fields and a live example page from this wiki.
+It is also where the granularity scale and its open question (use cases versus
+epics) are shown.
+
+## From requirements to architecture
+
+Decision records and building blocks name the requirements they rest on in
+`drivers:`. A building block page lists them under **Drivers**, together with
+the decisions that shaped it and the blocks that use it; a goal, use case,
+functional or quality requirement or constraint shows under **Addressed by**
+which decisions and blocks answer it. **[Building Block View](/arc42/building-blocks)**
+shows the levels; a block with parts shows its white box, drawn live from the
+parts and their `uses:`.
+
 ## Spawned from Systems42
 
 A project wiki is created from the Systems42 meta repository with `make new`

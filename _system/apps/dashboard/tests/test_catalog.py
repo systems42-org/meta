@@ -14,7 +14,7 @@ import catalog  # noqa: E402
 WIKI_FOLDERS = [
     "glossary", "goals", "stakeholders", "context", "external-interfaces",
     "data-models", "activity-models", "use-cases", "functional-requirements",
-    "quality-requirements", "constraints", "issues", "decisions",
+    "quality-requirements", "constraints", "issues", "decisions", "building-blocks",
 ]
 
 
@@ -47,9 +47,13 @@ def test_every_wiki_folder_belongs_to_exactly_one_section():
     assert set(owners) == set(WIKI_FOLDERS), set(owners) ^ set(WIKI_FOLDERS)
 
 
-def test_architecture_sections_are_planned_and_empty():
+def test_architecture_a2_is_live_and_the_rest_planned():
     for s in catalog.sections_of("architecture"):
-        assert s["scope"] == "planned" and s["folders"] == [] and s["href"] is None, s["id"]
+        if s["id"] == "A2":
+            assert s["scope"] == "in" and s["folders"] == ["building-blocks"], s
+            assert s["href"] == "/arc42/building-blocks", s
+        else:
+            assert s["scope"] == "planned" and s["folders"] == [] and s["href"] is None, s["id"]
 
 
 def test_out_of_scope_sections_have_no_folders_or_route():
@@ -61,7 +65,7 @@ def test_out_of_scope_sections_have_no_folders_or_route():
 def test_routes_are_unchanged():
     by_id = catalog.SECTION_BY_ID
     assert by_id["R1"]["href"] == "/goals"
-    assert by_id["R3"]["href"] == "/req42/backlog" and by_id["R3"]["slug"] == "backlog"
+    assert by_id["R3"]["href"] == "/req42/functional-requirements" and by_id["R3"]["slug"] == "functional-requirements"
     assert by_id["R4"]["href"] == "/req42/models" and by_id["R4"]["slug"] == "models"
     assert by_id["C1"]["href"] == "/req42/quality" and by_id["C1"]["slug"] == "quality"
     assert by_id["C2"]["href"] == "/req42/constraints" and by_id["C2"]["slug"] == "constraints"
@@ -69,14 +73,15 @@ def test_routes_are_unchanged():
     assert by_id["C4"]["href"] == "/stakeholders"
     assert by_id["C5"]["href"] == "/glossary"
     assert by_id["C6"]["href"] == "/issues"
-    assert set(catalog.SECTION_BY_SLUG) == {"backlog", "models", "quality", "constraints", "scope"}
+    assert set(catalog.SECTION_BY_SLUG) == {"functional-requirements", "models", "quality", "constraints", "scope",
+                                           "building-blocks"}
 
 
 def test_lookups():
     assert catalog.section_for_folder("stakeholders")["id"] == "C4"
     assert catalog.area_for_folder("external-interfaces")["key"] == "commons"
     assert catalog.area_for_folder("nope") is None
-    assert catalog.area_for_path("/req42/backlog")["key"] == "requirements"
+    assert catalog.area_for_path("/req42/functional-requirements")["key"] == "requirements"
     assert catalog.area_for_path("/req42/quality")["key"] == "commons"
     assert catalog.area_for_path("/req42")["key"] == "requirements"
     assert catalog.area_for_path("/arc42")["key"] == "architecture"
@@ -94,7 +99,7 @@ if __name__ == "__main__":
     test_three_areas_in_diagram_order()
     test_eighteen_sections_with_diagram_ids()
     test_every_wiki_folder_belongs_to_exactly_one_section()
-    test_architecture_sections_are_planned_and_empty()
+    test_architecture_a2_is_live_and_the_rest_planned()
     test_out_of_scope_sections_have_no_folders_or_route()
     test_routes_are_unchanged()
     test_lookups()

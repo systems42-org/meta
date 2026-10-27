@@ -99,7 +99,7 @@ Ask for what you need, e.g.:
 | **Data model** | Entities, attributes, relationships. |
 | **Activity model** | A process: trigger → steps → outcome. |
 | **Use case** | An actor's goal with main and alternate flows. |
-| **Functional requirement** | A backlog item, stereotyped **epic / feature / story**, in an Epic→Feature→Story hierarchy (story format + acceptance criteria for stories). |
+| **Functional requirement** | A req42 functional requirement, stereotyped **epic / feature / story**, in an Epic→Feature→Story hierarchy (story format + acceptance criteria for stories). |
 | **Quality requirement** | A measurable target (performance, security, …). |
 | **Constraint** | A fixed limit on the solution. |
 | **Issue** | An open question, contradiction, or gap — tracked until resolved. |

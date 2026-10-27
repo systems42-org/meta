@@ -8,7 +8,7 @@ applies-to: [functional-requirement (story stereotype), use-case special require
 
 # Acceptance Criteria (Given/When/Then)
 
-Testable **conditions of satisfaction** for a backlog item — the check that says "done
+Testable **conditions of satisfaction** for a functional requirement (story) — the check that says "done
 and correct." Written in **Gherkin** form so they're unambiguous and verifiable:
 
 > **Given** &lt;context / precondition&gt;

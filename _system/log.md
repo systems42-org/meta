@@ -188,6 +188,19 @@ greppable: `grep '^## \[' _system/log.md | tail -5`.
 - Issues raised: none.
 - Agent's choice, not confirmed: ISO 25010 attribute portability (adaptability). The bug fix itself is on branch `dashboard-bfcache-heartbeat` (code, not wiki).
 
+## [2026-10-19] harvest | isaqb-atrium: explicit metamodel, /metamodel page, block 04 rename
+- Taken from isaqb-atrium (spawned from meta @ 2cd459e) by cherry-picking its method commits onto main, not via the harvest patch: main had moved on (decision records, C7, A6 removed), and the patch would have reverted that. `_system/metamodel/` was outside meta's allow-list, so the patch could not carry it anyway.
+- 2c81046 (its ADR-0007): req42 block 04 "Functional Requirements" — a rename, so a CHANGELOG entry, no DR.
+- 4680011 + 0986b78 (its ADR-0008): `_system/metamodel/`, `metamodel-lint.py`, allow-list entry → DR-035. Adapted: decision-record type, `amends` / `superseded-by` relations, C7 Decisions, A6 dropped, ADR cites → DR numbers; lint now also requires a type page per template.
+- 3604e68: dashboard `/metamodel` page, help section, `METAMODEL_DIR` mount; links decision records instead of `/adrs`.
+- Left in the project: atrium brand, README, compose name, its ADR-0004/0005/0006 (WordPress source, German content and titles), the vendored `grilling` skill, `.obsidian` settings.
+- Next: after the merge, `make sync TARGET=../isaqb-atrium` (the project still has `_system/adr/`, so run `migrate-decisions` first).
+
+## [2026-10-19] harvest | isaqb-atrium: arc42 building blocks and decision drivers
+- Built in isaqb-atrium (its DR-009, plan in `docs/superpowers/plans/`), cherry-picked here: building-block type (A2), relations drivers / uses / shaped-by, projections bb-tree / whitebox / addressed-by, `arc42` anchor, templates, dashboard (A2 view, white box, Drivers / Shaped by / Used by / Addressed by, drivers on `/decisions`, glossary layer), `Page.id` falls back to the file name.
+- Re-recorded as DR-036. Docs: CLAUDE.md type table (15 types), capture.md, help, requirements-wiki skill, CHANGELOG.
+- CLAUDE.md no longer links meta's own GLO-006/GLO-008: shipped, those IDs mean other terms in a project.
+- Left in the project: atrium's language rules, its DR numbering and content.
 ## [2026-10-24] schema | Harness-neutral schema and skill locations (DR-037)
 - Why: Claude Code never saw `grilling` (it sat in `.agents/skills/` only), spawned projects shipped without it, and the contract test passed anyway. QR-002 asks for one method across Claude Code, Copilot, Codex, AGY and OpenCode.
 - Decided (human): the open-convention locations are canonical, Claude stays the primary tested harness; recorded as DR-037 (draft), on branch `harness-neutral-skills` for testing before it becomes a PR.
@@ -196,4 +209,3 @@ greppable: `grep '^## \[' _system/log.md | tail -5`.
 - Checked: OpenCode 1.18.29 reads a skill linked into both folders once, with a duplicate-name warning; Claude Code picked up a skill through its new link in the same session.
 - Not changed: historical decision records, issues and log entries that mention `CLAUDE.md` describe their time. AGY left out until its skill path is known.
 - Tested manually (human, 2026-10-24) in Claude Code and Codex: skills discovered (the four own skills, no `grilling`/`grill-me`), schema loaded via `AGENTS.md`, and `/capture` in a freshly spawned test project ran `grill-requirements` first and closed with the new numbered closing round. `harvest` not tested by hand; `test-new-project.sh` covers it.
-
