@@ -24,6 +24,10 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [GLO-019](../wiki/glossary/GLO-019-metric-definition.md) — Metric definition: what one figure means and how it is computed; calculation rule and worked example mandatory. draft.
 
 - [GLO-020](../wiki/glossary/GLO-020-clarify.md) — Clarify: the human-driven third loop; pick an Issue, discuss with the AI, update the spec or its rules. draft.
+- [GLO-021](../wiki/glossary/GLO-021-implement-loop.md) — Implement loop: human-selected requirement → approved plan → deliverable with checked evidence. draft.
+- [GLO-022](../wiki/glossary/GLO-022-delivery-status.md) — Delivery status: direct implementation state of an FR, separate from page maturity. draft.
+- [GLO-023](../wiki/glossary/GLO-023-implementation-baseline.md) — Implementation baseline: Git commit for the requirement version used in the latest delivery check. draft.
+- [GLO-024](../wiki/glossary/GLO-024-use-case-slice.md) — Use-case slice: part of a use-case flow implemented and checked in one run. draft.
 
 ## Goals
 
@@ -60,6 +64,7 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [ACT-001](../wiki/activity-models/ACT-001-capture.md) — Capture raw input into the spec: normalise → file & cross-link, or → questions/Issues. draft.
 - [ACT-002](../wiki/activity-models/ACT-002-inspect.md) — Inspect the spec against its guardrails: automatic or on request → check → findings become Issues. draft.
 - [ACT-003](../wiki/activity-models/ACT-003-clarify.md) — Clarify open Issues and update the spec: dashboard → human picks and discusses an Issue → AI updates the spec. draft.
+- [ACT-004](../wiki/activity-models/ACT-004-implement.md) — Implement a functional requirement: human selects → readiness and plan → approved build → evidence and PR. draft.
 
 ## Use cases
 
@@ -75,7 +80,7 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [FR-008](../wiki/functional-requirements/FR-008-use-architecture-information-in-code-generation-and-planning.md) — Use architecture information in code generation and planning (story, Could; parent FR-006).
 - [FR-009](../wiki/functional-requirements/FR-009-decision-records.md) — Decision records: one type, kind architecture/business/undefined, in Commons; hardens the ADR rule (feature, Should; **built** 2026-10-17, DR-034).
 - [FR-010](../wiki/functional-requirements/FR-010-requirements-dashboard.md) — Requirements dashboard (feature, Must; grouping parent; Must confirmed).
-- [FR-011](../wiki/functional-requirements/FR-011-configure-what-the-dashboard-shows.md) — Configure what the dashboard shows (story, Should; **implemented** by [[DR-033-dashboard-three-areas-two-levels-hide-list|DR-033]]).
+- [FR-011](../wiki/functional-requirements/FR-011-configure-what-the-dashboard-shows.md) — Configure what the dashboard shows (story, Should; legacy implementation marker; verify through Implement).
 - [FR-012](../wiki/functional-requirements/FR-012-visualise-the-requirements-hierarchy.md) — Visualise the requirements hierarchy (story, Should; parent FR-010).
 - [FR-013](../wiki/functional-requirements/FR-013-hide-cross-references-and-metadata.md) — Hide cross-references and metadata, setting stored in the browser (story, Should; parent FR-010).
 - [FR-014](../wiki/functional-requirements/FR-014-capture-a-meeting-transcript.md) — Capture a meeting transcript (story, Should; parent FR-002).
@@ -93,6 +98,12 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [FR-026](../wiki/functional-requirements/FR-026-write-requirements-in-prose-with-acceptance-criteria.md) — Write requirements in prose notation with acceptance criteria (story, Could; parent FR-023).
 - [FR-027](../wiki/functional-requirements/FR-027-specify-an-information-need-as-report-brief-and-metric-definitions.md) — Specify information needs in report-brief notation, with metric definitions (story, Could; parent FR-023).
 - [FR-028](../wiki/functional-requirements/FR-028-clarify-open-issues-with-the-ai.md) — Clarify open Issues with the AI (feature, Should).
+- [FR-029](../wiki/functional-requirements/FR-029-implement-requirements.md) — Implement requirements (feature, Should; approved, traceable implementation loop).
+- [FR-030](../wiki/functional-requirements/FR-030-approve-and-build-a-requirement-slice.md) — Approve and build a requirement slice (story, Should; parent FR-029).
+- [FR-031](../wiki/functional-requirements/FR-031-track-requirement-delivery.md) — Track requirement delivery (story, Should; direct FR status, Git baseline; parent FR-029).
+- [FR-032](../wiki/functional-requirements/FR-032-detect-requirement-drift.md) — Detect requirement drift (story, Should; Inspect marks changed pages outdated; parent FR-029).
+- [FR-033](../wiki/functional-requirements/FR-033-warn-on-changes-to-delivered-requirements.md) — Warn on changes to delivered requirements (story, Should; Capture and Clarify; parent FR-029).
+- [FR-034](../wiki/functional-requirements/FR-034-show-delivery-status-on-the-dashboard.md) — Show delivery status on the dashboard (story, Could; parent FR-029 and FR-010).
 
 ## Quality requirements
 
@@ -175,3 +186,4 @@ Former ADRs keep their number (ADR-NNNN → DR-NNN, see DR-034); gaps are record
 - [SRC-010](../raw/sources/SRC-010-clarify-loop-definition.md) — Clarify, the third loop. Origin: `raw/ingested/Clarify - the third loop.md`.
 - [SRC-011](../raw/sources/SRC-011-dashboard-firefox-shutdown.md) — Dashboard shut down in Firefox although the page was open. Origin: `raw/ingested/dashboard-firefox-shutdown.md`.
 - [SRC-012](../raw/sources/SRC-012-functional-requirement-level-and-notation.md) — Functional requirements: separate level and notation. Origin: `raw/ingested/functional-requirement-level-and-notation.md`.
+- [SRC-013](../raw/sources/SRC-013-implement-loop-definition.md) — Implement — the fourth loop (v1). Origin: `raw/ingested/Implement - the fourth loop.md`.

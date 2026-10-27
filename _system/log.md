@@ -218,3 +218,10 @@ greppable: `grep '^## \[' _system/log.md | tail -5`.
 - Follow-up fixes (2026-10-27, review of this capture): `[[AGENTS.md]]` and the CON-003 link in FR-023 repaired (the capture had renamed the CON-003 target to a file that does not exist); GLO-011 now links GLO-007 (building-block level) instead of GLO-006; DR-038 names Peter Gerstbach as decision-maker and states that it is not realized yet. FR-004: the two-level criterion no longer says "Jira-style" and uses a custom notation. DR-038 shortened to the decision itself; precedence of notations, custom notation files and concerns/drives now only link to FR-003, FR-004, FR-005, FR-019 and FR-023. GLO-013 no longer carries the aliases `requirements schema` / `requirement schema`; they live on GLO-015, which stays as the synonym page.
 - `stereotype:` stays in the FR frontmatter on purpose: only the requirements are defined here, the type change comes with the implementation PR.
 - Parked: metamodel/template implementation follows DR-038 by PR; the Activity Model versus Activity Diagram choice remains open for Hruschka/Starke on ISS-019.
+
+## [2026-10-27] capture | Implement — the fourth loop (v1)
+- Source: SRC-013 (`raw/Implement - the fourth loop.md` → `raw/ingested/`), sha256 `78a927e00d2a77edabf1991d62bcfc8c88c810aa90b9c1898108a9d3bb2ea231`. Grilled before writing; delivery applies to directly implementable FRs, `partial` only to use-case slices, same-day checks use a timestamp, Git supplies the baseline commit, and criterion-level tracking is the trigger for revisiting the full design.
+- Created: SRC-013; draft GLO-021–GLO-024, ACT-004, FR-029–FR-034.
+- Updated: ACT-001–ACT-003; FR-005, FR-007, FR-010, FR-011, FR-016; index.
+- Closing round: priorities confirmed (FR-029–FR-033 Should; FR-034 Could). FR-011 test-coverage concern retained as a verification hint, not an Issue. Human confirmed branch protection is not configured and requested no follow-up; Implement PRs still require human review and merge by workflow.
+- Issues raised: none.

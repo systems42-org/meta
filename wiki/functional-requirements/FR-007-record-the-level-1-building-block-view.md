@@ -5,8 +5,8 @@ title: Record the level-1 building block view
 status: draft
 created: 2026-10-13
 updated: 2026-10-13
-sources: ["[[SRC-007-team-meeting-2026-10-12]]"]
-related: ["[[STK-004-software-system-architects]]", "[[FR-005-link-a-requirement-to-a-building-block]]", "[[CON-004-architecture-documented-with-arc42]]", "[[GLO-006-building-block]]"]
+sources: ["[[SRC-007-team-meeting-2026-10-12]]", "[[SRC-013-implement-loop-definition]]"]
+related: ["[[STK-004-software-system-architects]]", "[[FR-005-link-a-requirement-to-a-building-block]]", "[[CON-004-architecture-documented-with-arc42]]", "[[GLO-006-building-block]]", "[[FR-029-implement-requirements]]"]
 tags: [functional-requirement]
 stereotype: story
 parent: ["[[FR-006-architecture-documentation-arc42]]"]
@@ -44,3 +44,4 @@ system's main parts**.
 >   **Must** because the Must story
 >   [[FR-005-link-a-requirement-to-a-building-block|FR-005]] has nothing to link
 >   to without it (2026-10-13).
+> - The Implement proposal identifies this requirement for a delivery backfill after the arc42 building-block implementation (PR #23); that PR is now merged. Backfill belongs to the implementation work, not this capture.

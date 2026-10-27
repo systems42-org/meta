@@ -6,7 +6,7 @@ status: draft
 created: 2026-10-13
 updated: 2026-10-18
 sources: ["[[SRC-007-team-meeting-2026-10-12]]"]
-related: ["[[GLO-002-starter-kit]]", "[[DR-033-dashboard-three-areas-two-levels-hide-list]]", "[[STK-001-business-analysts]]", "[[STK-007-subject-matter-experts]]", "[[STK-009-workshop-facilitator]]", "[[QR-004-current-browser-support]]"]
+related: ["[[GLO-002-starter-kit]]", "[[DR-033-dashboard-three-areas-two-levels-hide-list]]", "[[STK-001-business-analysts]]", "[[STK-007-subject-matter-experts]]", "[[STK-009-workshop-facilitator]]", "[[QR-004-current-browser-support]]", "[[FR-029-implement-requirements]]"]
 tags: [functional-requirement]
 stereotype: feature
 parent: []
@@ -40,9 +40,10 @@ filters noise. · out: editing requirements in the dashboard.
 ## Hierarchy
 
 - **Parent:** none.
-- **Children:** [[FR-011-configure-what-the-dashboard-shows|FR-011]] (implemented),
+- **Children:** [[FR-011-configure-what-the-dashboard-shows|FR-011]] (legacy “implemented” marker; verify through Implement),
   [[FR-012-visualise-the-requirements-hierarchy|FR-012]],
-  [[FR-013-hide-cross-references-and-metadata|FR-013]].
+  [[FR-013-hide-cross-references-and-metadata|FR-013]],
+  [[FR-034-show-delivery-status-on-the-dashboard|FR-034]].
 
 > [!note] Open points
 > - Created during capture as the grouping parent for the meeting's
