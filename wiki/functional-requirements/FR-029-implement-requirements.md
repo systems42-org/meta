@@ -1,0 +1,45 @@
+---
+id: FR-029
+type: functional-requirement
+title: Implement requirements
+status: draft
+created: 2026-10-27
+updated: 2026-10-27
+sources: ["[[SRC-013-implement-loop-definition]]"]
+related: ["[[GLO-021-implement-loop]]", "[[GLO-022-delivery-status]]", "[[ACT-004-implement]]", "[[FR-003-configurable-requirements-hierarchy]]", "[[FR-005-link-a-requirement-to-a-building-block]]", "[[FR-007-record-the-level-1-building-block-view]]", "[[FR-010-requirements-dashboard]]", "[[FR-011-configure-what-the-dashboard-shows]]", "[[FR-016-spec-inspection]]", "[[FR-023-requirements-schemas]]", "[[FR-024-write-requirements-as-cockburn-style-use-cases]]", "[[GOAL-004-spec-and-code-in-sync]]", "[[GOAL-007-faster-product-delivery-with-ai]]", "[[CON-001-human-decides-agent-proposes]]", "[[CON-003-systems42-is-built-with-systems42]]"]
+tags: [functional-requirement]
+stereotype: feature
+parent: []
+priority: Should
+release: backlog
+lane: backbone
+order:
+goal: ["[[GOAL-004-spec-and-code-in-sync]]", "[[GOAL-007-faster-product-delivery-with-ai]]"]
+---
+
+# Implement requirements
+
+## Story
+
+As a [[STK-002-requirements-engineers|requirements engineer]] I want **an AI agent to implement a selected requirement through an approved, traceable loop**, so that **the delivered product can be checked against the specification and its implementation status stays visible**.
+
+**PROBLEM / GOAL**
+
+[[GLO-003-capture|Capture]], [[GLO-004-inspect|Inspect]] and [[GLO-020-clarify|Clarify]] maintain the specification, but they do not turn a requirement into a deliverable. Existing implementation notes and tags, such as the marker on [[FR-011-configure-what-the-dashboard-shows|FR-011]], do not reliably show which version was checked or what evidence supports the claim.
+
+**Success metric(s).** Share of Implement PRs that contain an approved plan and criterion-by-criterion results with evidence; target 100% (the proposal requires this for every Implement PR). Baseline is not yet measured.
+
+**Scope.** in: human-selected, directly implementable functional requirements and use-case slices; readiness, approved plan, branch implementation, criterion-level evidence, delivery status, Git-based drift detection, warnings from Capture and Clarify, and dashboard visibility. · out: non-Git operation, per-criterion snapshots or fingerprints, change records in the vault, automatic tests on every merge, independent verification, and GitHub Actions automation.
+
+## Hierarchy
+
+- **Parent:** none.
+- **Children:** [[FR-030-approve-and-build-a-requirement-slice|FR-030]], [[FR-031-track-requirement-delivery|FR-031]], [[FR-032-detect-requirement-drift|FR-032]], [[FR-033-warn-on-changes-to-delivered-requirements|FR-033]], [[FR-034-show-delivery-status-on-the-dashboard|FR-034]].
+
+> [!note] Open points
+> - The success measure's baseline has not yet been measured.
+> - The existing ad-hoc implementation marker on FR-011 and the backfill of FR-005 and FR-007 are starting points for the first real run. PR #23, which delivered the arc42 building blocks, is already merged.
+> - The source says FR-011's test checks navigation and footer behaviour but may not cover the criterion that routes and search hits remain available. Keep this as a backfill verification note; the human declined to file an Issue (2026-10-27).
+> - The requirement fields belong on directly implementable FR units, including use-case notation; implementation must account for the pending FR type consolidation in [[DR-038-functional-requirement-notations-and-levels]].
+> - Branch protection is not configured on `main`; the human requested no follow-up action (2026-10-27). Human review and merge remain part of the Implement workflow.
+> - Revisit the full design when a real Implement run needs acceptance-criterion-level tracking beyond the page-level status.

@@ -1,0 +1,45 @@
+---
+id: FR-031
+type: functional-requirement
+title: Track requirement delivery
+status: draft
+created: 2026-10-27
+updated: 2026-10-27
+sources: ["[[SRC-013-implement-loop-definition]]"]
+related: ["[[FR-029-implement-requirements]]", "[[GLO-022-delivery-status]]", "[[GLO-023-implementation-baseline]]", "[[GLO-024-use-case-slice]]", "[[DR-038-functional-requirement-notations-and-levels]]", "[[STK-002-requirements-engineers]]"]
+tags: [functional-requirement]
+stereotype: story
+parent: ["[[FR-029-implement-requirements]]"]
+priority: Should
+release: backlog
+lane: backbone
+order:
+goal: ["[[GOAL-004-spec-and-code-in-sync]]"]
+---
+
+# Track requirement delivery
+
+## Story
+
+> follows [[user-story-format]], [[INVEST]]
+
+As a [[STK-002-requirements-engineers|requirements engineer]] I want **each directly implementable functional requirement to record its delivery state and last check time**, so that **I can tell whether its current specification has verified implementation**.
+
+**Acceptance criteria.** > follows [[acceptance-criteria]]
+- Given a directly implementable FR has not been checked by the loop, when I inspect its page, then no delivery value is inferred and absence means no record, not “not implemented”.
+- Given an Implement run completes, when its PR is prepared, then the requirement records `delivery` and `delivery-checked` as a timestamp.
+- Given the delivery fields change, when Git records the commit, then that commit is the implementation baseline; no baseline hash is copied into the requirement page.
+- Given a merge strategy may discard individual commit trailers, when the Implement PR is titled, then the PR title names the requirement so delivery remains traceable.
+- Given some but not all slices of a use-case requirement are implemented, when a run is checked, then its delivery is `partial` and the implemented slice is identified in commit trailers.
+- Given all acceptance criteria for a directly implementable story pass, when the implementation is checked, then its delivery is `implemented`; a story with incomplete criteria is not marked `partial`.
+- Given the implementing PR is reverted, when the revert is merged, then the delivery fields revert with it.
+- Given a requirement is deprecated while code remains, when the removal work has not completed, then the delivery remains `implemented` or `outdated`; it becomes `removed` only after the implementation is removed.
+- Given a feature or epic has children with delivery values, when its progress is displayed, then its delivery is derived from its children rather than stored as another direct status.
+- Given a quality requirement or constraint is not a functional requirement, when its page is inspected, then it has no direct delivery field.
+
+**Hierarchy**
+
+- **Parent:** [[FR-029-implement-requirements|FR-029]].
+
+> [!note] Open points
+> The `delivery` field is separate from the page maturity `status`. Implementation must align with the unified FR type selected in [[DR-038-functional-requirement-notations-and-levels]], which is not implemented yet.

@@ -5,8 +5,8 @@ title: Link a requirement to a building block
 status: draft
 created: 2026-10-13
 updated: 2026-10-27
-sources: ["[[SRC-007-team-meeting-2026-10-12]]", "[[SRC-008-backlog-structuring-requirements]]", "[[SRC-012-functional-requirement-level-and-notation]]"]
-related: ["[[STK-002-requirements-engineers]]", "[[STK-004-software-system-architects]]", "[[FR-007-record-the-level-1-building-block-view]]", "[[GLO-006-building-block]]", "[[GLO-010-scope-building-block]]", "[[CON-004-architecture-documented-with-arc42]]"]
+sources: ["[[SRC-007-team-meeting-2026-10-12]]", "[[SRC-008-backlog-structuring-requirements]]", "[[SRC-012-functional-requirement-level-and-notation]]", "[[SRC-013-implement-loop-definition]]"]
+related: ["[[STK-002-requirements-engineers]]", "[[STK-004-software-system-architects]]", "[[FR-007-record-the-level-1-building-block-view]]", "[[GLO-006-building-block]]", "[[GLO-010-scope-building-block]]", "[[CON-004-architecture-documented-with-arc42]]", "[[FR-029-implement-requirements]]"]
 tags: [functional-requirement]
 stereotype: story
 parent: ["[[FR-003-configurable-requirements-hierarchy]]", "[[FR-006-architecture-documentation-arc42]]"]
@@ -66,3 +66,4 @@ requirement applies from the rationale a building block answers**.
 > - `concerns` is assignment/structure; `drives` is traceability. Both may link
 >   the same requirement and block, but they make different statements
 >   ([[SRC-012-functional-requirement-level-and-notation|SRC-012]]).
+> - The Implement proposal identifies this requirement for a delivery backfill after the arc42 building-block implementation (PR #23); that PR is now merged. Backfill belongs to the implementation work, not this capture.

@@ -5,8 +5,8 @@ title: Configure what the dashboard shows
 status: draft
 created: 2026-10-13
 updated: 2026-10-13
-sources: ["[[SRC-007-team-meeting-2026-10-12]]"]
-related: ["[[DR-033-dashboard-three-areas-two-levels-hide-list]]", "[[STK-009-workshop-facilitator]]"]
+sources: ["[[SRC-007-team-meeting-2026-10-12]]", "[[SRC-013-implement-loop-definition]]"]
+related: ["[[DR-033-dashboard-three-areas-two-levels-hide-list]]", "[[STK-009-workshop-facilitator]]", "[[FR-029-implement-requirements]]", "[[FR-034-show-delivery-status-on-the-dashboard]]"]
 tags: [functional-requirement, implemented]
 stereotype: story
 parent: ["[[FR-010-requirements-dashboard]]"]
@@ -40,6 +40,9 @@ use**.
 > By [[DR-033-dashboard-three-areas-two-levels-hide-list|DR-033]]: a hide list
 > in `_system/dashboard.yaml`, written from the facilitator-only Configure
 > dialog. Recorded so the backlog reflects it.
+
+> [!note] Legacy implementation marker
+> The `implemented` tag and this note predate delivery tracking. They do not identify a verified implementation baseline. The first Implement run should verify the acceptance criteria and replace this ad-hoc marker with the delivery fields. [[SRC-013-implement-loop-definition|SRC-013]] notes that current tests may not cover the route and search-hit criterion; the human chose to keep this as a verification hint, not an Issue (2026-10-27).
 
 ## History
 
