@@ -4,8 +4,8 @@ type: functional-requirement
 title: Link a requirement to a building block
 status: draft
 created: 2026-10-13
-updated: 2026-10-13
-sources: ["[[SRC-007-team-meeting-2026-10-12]]", "[[SRC-008-backlog-structuring-requirements]]"]
+updated: 2026-10-27
+sources: ["[[SRC-007-team-meeting-2026-10-12]]", "[[SRC-008-backlog-structuring-requirements]]", "[[SRC-012-functional-requirement-level-and-notation]]"]
 related: ["[[STK-002-requirements-engineers]]", "[[STK-004-software-system-architects]]", "[[FR-007-record-the-level-1-building-block-view]]", "[[GLO-006-building-block]]", "[[GLO-010-scope-building-block]]", "[[CON-004-architecture-documented-with-arc42]]"]
 tags: [functional-requirement]
 stereotype: story
@@ -23,15 +23,19 @@ goal: ["[[GOAL-004-spec-and-code-in-sync]]", "[[GOAL-006-predictable-change-effo
 
 > follows [[user-story-format]], [[INVEST]]
 
-As a [[STK-004-software-system-architects|software architect]] I want **to link a
-requirement, at any level of the hierarchy, to the architecture building
-block(s) that realise it**, so that **I can see which parts of the system a
-requirement touches, and which requirements a building block serves**.
+As a [[STK-004-software-system-architects|software architect]] I want **to record
+which architecture building blocks a requirement concerns and which
+requirements drive a building block**, so that **I can distinguish where a
+requirement applies from the rationale a building block answers**.
 
 **Acceptance criteria.** > follows [[acceptance-criteria]]
-- Given a building block "Dashboard" in the building block view, when I link a
-  feature to it, then the feature page shows the link and the building block
-  lists the feature.
+- Given a requirement that concerns the "Dashboard" building block, when I
+  assign that block to the requirement, then the requirement records the
+  `concerns` relationship and the Dashboard can list the assignment.
+- Given a requirement that drives the "Dashboard" building block, when I add
+  it to the block's `drivers:` list, then the relation reads `drives` from the
+  requirement to the block and the requirement page shows the block as
+  addressed by it.
 - Given a requirement at any hierarchy level (e.g. an epic, a use case, an
   activity), when I link it, then the link works the same way at every level.
 - Given a requirement linked to several building blocks, then all of them are
@@ -59,3 +63,6 @@ requirement touches, and which requirements a building block serves**.
 >   ([[SRC-008-backlog-structuring-requirements|SRC-008]]).
 > - Needs building blocks to exist first:
 >   [[FR-007-record-the-level-1-building-block-view|FR-007]].
+> - `concerns` is assignment/structure; `drives` is traceability. Both may link
+>   the same requirement and block, but they make different statements
+>   ([[SRC-012-functional-requirement-level-and-notation|SRC-012]]).

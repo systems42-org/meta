@@ -4,9 +4,9 @@ type: functional-requirement
 title: Specify an information need as report brief and metric definitions
 status: draft
 created: 2026-10-15
-updated: 2026-10-15
-sources: ["[[SRC-009-additional-requirement-types]]"]
-related: ["[[GLO-017-report-brief]]", "[[GLO-019-metric-definition]]", "[[GLO-015-requirements-schema]]", "[[FR-019-choose-a-hierarchy-per-building-block]]", "[[ISS-020-metric-definition-versus-glossary-term]]", "[[STK-001-business-analysts]]", "[[STK-002-requirements-engineers]]"]
+updated: 2026-10-27
+sources: ["[[SRC-009-additional-requirement-types]]", "[[SRC-012-functional-requirement-level-and-notation]]"]
+related: ["[[GLO-017-report-brief]]", "[[GLO-019-metric-definition]]", "[[GLO-013-requirement-notation]]", "[[FR-019-choose-a-hierarchy-per-building-block]]", "[[ISS-020-metric-definition-versus-glossary-term]]", "[[STK-001-business-analysts]]", "[[STK-002-requirements-engineers]]"]
 tags: [functional-requirement]
 stereotype: story
 parent: ["[[FR-023-requirements-schemas]]"]
@@ -23,14 +23,14 @@ goal: ["[[GOAL-002-reliable-specifications-faster]]", "[[GOAL-007-faster-product
 
 > follows [[user-story-format]], [[INVEST]]
 
-As a [[STK-001-business-analysts|business analyst]] I want **to choose the data
-schema, so that reports, dashboards, exports and KPIs are captured as a
+As a [[STK-001-business-analysts|business analyst]] I want **to use the
+report-brief notation, so that reports, dashboards, exports and KPIs are captured as a
 [[GLO-017-report-brief|report brief]] plus one
 [[GLO-019-metric-definition|metric definition]] per figure**, so that **every
 figure has one meaning, and an agent can write a correct query and test from it**.
 
 **Acceptance criteria.** > follows [[acceptance-criteria]]
-- Given a project or building block on the data schema, when a source describes
+- Given a project or building block on the report-brief notation, when a source describes
   a report, dashboard, export or KPI, then capture writes a report brief with:
   purpose (the decision or action it supports), audience, guiding questions,
   included metrics, dimensions and filters with granularity, data freshness and
@@ -57,9 +57,9 @@ figure has one meaning, and an agent can write a correct query and test from it*
 > - Delivery, scheduling, permissions and performance of reports are not part
 >   of the brief. They stay behavioural or quality requirements
 >   ([[SRC-009-additional-requirement-types|SRC-009]]), written in the
->   project's default schema even when the building block uses the data schema
+>   project's default notation even when the building block uses the report-brief notation
 >   (human, 2026-10-15).
-> - The data schema is typically chosen for one building block, e.g.
+> - The report-brief notation is typically chosen for one building block, e.g.
 >   "Reporting"; this gives [[FR-019-choose-a-hierarchy-per-building-block|FR-019]]
 >   the structuring approach it was missing. Priority Could, like FR-019 (human,
 >   2026-10-15).

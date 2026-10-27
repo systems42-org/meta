@@ -209,3 +209,10 @@ greppable: `grep '^## \[' _system/log.md | tail -5`.
 - Checked: OpenCode 1.18.29 reads a skill linked into both folders once, with a duplicate-name warning; Claude Code picked up a skill through its new link in the same session.
 - Not changed: historical decision records, issues and log entries that mention `CLAUDE.md` describe their time. AGY left out until its skill path is known.
 - Tested manually (human, 2026-10-24) in Claude Code and Codex: skills discovered (the four own skills, no `grilling`/`grill-me`), schema loaded via `AGENTS.md`, and `/capture` in a freshly spawned test project ran `grill-requirements` first and closed with the new numbered closing round. `harvest` not tested by hand; `test-new-project.sh` covers it.
+
+## [2026-10-27] capture | Functional requirements: separate level and notation
+- Source: SRC-012 (`raw/functional-requirement-level-and-notation.md` → `raw/ingested/`), sha256 recorded. Grilled before writing; the human confirmed one FR type with notation-specific levels, explicit per-FR notation override, `kite | sea | fish`, `FR-` IDs for new use cases, separate `concerns` and `drives` relations, and `requirement notation` as the canonical term.
+- Created: SRC-012 provenance record; draft DR-038.
+- Updated: FR-003, FR-004, FR-005, FR-019, FR-023–FR-027; GLO-007, GLO-009, GLO-011, GLO-013, GLO-015–GLO-017, GLO-019; ISS-019 (use-case/type and level questions settled; Activity Models versus Activity Diagrams remains open), ISS-020 (terminology only; question remains open); index.
+- Issues raised: none. Existing ISS-009, ISS-019 and ISS-020 remain open for their recorded questions.
+- Parked: metamodel/template implementation follows DR-038 by PR; the Activity Model versus Activity Diagram choice remains open for Hruschka/Starke on ISS-019.

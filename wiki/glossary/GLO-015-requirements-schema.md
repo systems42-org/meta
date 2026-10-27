@@ -4,22 +4,20 @@ type: glossary-term
 title: Requirements schema
 status: draft
 created: 2026-10-15
-updated: 2026-10-24
-sources: ["[[SRC-009-additional-requirement-types]]"]
+updated: 2026-10-27
+sources: ["[[SRC-009-additional-requirement-types]]", "[[SRC-012-functional-requirement-level-and-notation]]"]
 related: ["[[GLO-013-requirement-notation]]", "[[GLO-011-backlog-axis]]", "[[GLO-006-building-block]]", "[[FR-023-requirements-schemas]]", "[[FR-004-choose-the-hierarchy-vocabulary-per-project]]", "[[FR-019-choose-a-hierarchy-per-building-block]]"]
 tags: [glossary]
 aliases: [requirement schema]
 bounded-context: Systems42 method
-agreed: false
+agreed: true
 stereotype:
 ---
 
 # Requirements schema
 
-**Definition.** The configured bundle of a [[GLO-011-backlog-axis|backlog axis]] (hierarchy levels) and a [[GLO-013-requirement-notation|requirement notation]] that a project, or one [[GLO-006-building-block|building block]], uses for its functional requirements. The planned schemas are agile, use case, EARS, prose and data.
+**Definition.** Synonym for [[GLO-013-requirement-notation|requirement notation]]. Use *requirement notation* as the canonical term.
 
-**In context.** Usually one requirements schema holds for the whole project. A building block may use a different one, e.g. the data schema for "Reporting" ([[FR-019-choose-a-hierarchy-per-building-block|FR-019]]). Choosing the hierarchy vocabulary ([[FR-004-choose-the-hierarchy-vocabulary-per-project|FR-004]]) and choosing the notation are one setting, not two (human, 2026-10-15). The default is the agile schema: Epic → Feature → Story, written as user stories.
+**In context.** Older pages used *requirements schema* for a configured bundle of hierarchy vocabulary and notation. The current model treats the notation as the single choice: each notation defines its levels and writing form, and a project or Building Block selects a default ([[FR-023-requirements-schemas|FR-023]]). The default is Agile: Epic → Feature → Story, written as user stories.
 
-**Distinguish from.**
-- The wiki's *schema layer* (`AGENTS.md`, `_templates/`, `_system/anchors/`): the whole rulebook. A requirements schema is the part of it a project selects.
-- *Style*: a variant within one notation, e.g. Cockburn style for use cases ([[GLO-013-requirement-notation|GLO-013]]).
+**Distinguish from.** The wiki's *schema layer* (`AGENTS.md`, `_templates/`, `_system/anchors/`) is its rulebook. Use *requirement notation* for the format and levels of functional requirements.

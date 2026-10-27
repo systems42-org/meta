@@ -1,11 +1,11 @@
 ---
 id: FR-023
 type: functional-requirement
-title: Requirements schemas
+title: Requirement notations
 status: draft
 created: 2026-10-15
-updated: 2026-10-24
-sources: ["[[SRC-009-additional-requirement-types]]"]
+updated: 2026-10-27
+sources: ["[[SRC-009-additional-requirement-types]]", "[[SRC-012-functional-requirement-level-and-notation]]"]
 related: ["[[FR-003-configurable-requirements-hierarchy]]", "[[FR-004-choose-the-hierarchy-vocabulary-per-project]]", "[[FR-019-choose-a-hierarchy-per-building-block]]", "[[GLO-015-requirements-schema]]", "[[GLO-013-requirement-notation]]", "[[GLO-011-backlog-axis]]", "[[GLO-003-capture]]", "[[ISS-019-use-cases-folder-redundant]]", "[[DR-012-functional-requirement-stereotypes]]", "[[STK-002-requirements-engineers]]", "[[STK-005-development-teams]]"]
 tags: [functional-requirement]
 stereotype: feature
@@ -17,7 +17,7 @@ order:
 goal: ["[[GOAL-002-reliable-specifications-faster]]", "[[GOAL-007-faster-product-delivery-with-ai]]"]
 ---
 
-# Requirements schemas
+# Requirement notations
 
 ## Story
 
@@ -46,59 +46,61 @@ For Systems42 this weighs more than usual: AI agents read the requirements and
 act on them, and an agent does not ask when something is ambiguous or missing.
 It guesses. Each notation is chosen to make one kind of gap visible.
 
-**The five [[GLO-015-requirements-schema|requirements schemas]]** (human,
-2026-10-15). A schema bundles a hierarchy vocabulary ([[GLO-011-backlog-axis|backlog axis]])
-and a notation, so choosing one is the same setting as
-[[FR-004-choose-the-hierarchy-vocabulary-per-project|FR-004]]. Usually one
-schema holds for the whole project; a building block may choose another
-([[FR-019-choose-a-hierarchy-per-building-block|FR-019]]).
+**The shipped requirement notations** combine a writing form with its allowed
+levels; `level:` records one of those levels on each FR page. The selected
+notation also defines the available hierarchy vocabulary.
 
-| Schema | Notation | Fits | Story |
+| Notation | Levels | Form | Fits |
 |---|---|---|---|
-| Agile (default) | Epic → (Feature →) user story | Units of planning for a team | exists ([[FR-004-choose-the-hierarchy-vocabulary-per-project\|FR-004]]) |
-| Use case | Cockburn-style use case | Multi-step flows with failure paths | [[FR-024-write-requirements-as-cockburn-style-use-cases\|FR-024]] |
-| EARS | [[GLO-016-ears-requirement\|EARS sentence]] | Single functions or rules, easy to state | [[FR-025-write-requirements-as-ears-sentences\|FR-025]] |
-| Prose | Prose with acceptance criteria | Rules with exceptions, or rules that need context | [[FR-026-write-requirements-in-prose-with-acceptance-criteria\|FR-026]] |
-| Data | [[GLO-017-report-brief\|Report brief]] + [[GLO-019-metric-definition\|metric definitions]] | Reports, dashboards, exports, KPIs | [[FR-027-specify-an-information-need-as-report-brief-and-metric-definitions\|FR-027]] |
+| Agile (default) | `epic`, `feature`, `story` | Story format | Planning units for a team |
+| Use case | `kite`, `sea`, `fish` | Cockburn-style use case | Multi-step flows with failure paths |
+| EARS | `feature`, `requirement` | [[GLO-016-ears-requirement|EARS sentence]] | Single functions or rules |
+| Prose | `feature`, `requirement` | Prose with acceptance criteria | Rules with exceptions or context |
+| Report brief | To be defined | [[GLO-017-report-brief|Report brief]] plus [[GLO-019-metric-definition|metric definitions]] | Reports, dashboards, exports, KPIs |
 
-The source's "which type when" table routed each single requirement. In
-Systems42 it guides the choice of schema for a project or building block
-instead. Where a requirement fits EARS, EARS is preferred over prose (source).
+An FR stores both `notation:` and `level:`. The notation's levels are ordered
+from coarse to fine; they do not determine the `parent:` graph depth, and a
+requirement may skip a level. All functional requirements, including use cases,
+remain one type in `wiki/functional-requirements/`. New use-case requirements
+use `FR-NNN` IDs and `notation: use-case`; existing IDs, if any, remain stable.
 
-**Common to all schemas.** Stable IDs, a rationale, and links to related items,
-so that requirements can reference each other without duplicating content. In
-the agile schema the story's "so that" clause is the rationale; every other
-schema's template gets its own rationale (human, 2026-10-15).
+The default notation is Agile. A Building Block may override the project
+default. An explicitly selected notation on one FR has highest priority. Without
+that explicit choice, the applicable Building Block default wins over the
+project default. If an FR concerns Building Blocks with different defaults,
+Capture asks which notation applies. Where a requirement fits EARS, EARS is
+preferred over prose ([[SRC-009-additional-requirement-types|SRC-009]]).
 
-**Hierarchy per schema.** Agile: Epic → (Feature →) Story. Use case: Cockburn
-[[GLO-009-goal-level|goal levels]] or Use Case → Activity → Subactivity
-([[FR-004-choose-the-hierarchy-vocabulary-per-project|FR-004]]). EARS and
-prose: **Feature → Requirement** by default (two levels), configurable like any
-backlog axis (human, 2026-10-15).
+**Common to all notations.** Stable IDs, a rationale, and links to related
+items. Agile uses the story's "so that" clause as its rationale; other
+notations have a Rationale section ([[SRC-009-additional-requirement-types|SRC-009]]).
+Priority, release and order are optional planning fields independent of
+notation. Missing content is an Inspect finding; Capture remains advisory
+([[AGENTS.md]]).
 
-**Mandatory parts are advisory.** Where a schema marks a part as mandatory
-(the metric's calculation rule and worked example, the use case's minimal
-guarantee), the template marks it as required, capture asks for it, and
-Inspect flags a missing one. Nothing blocks (human, 2026-10-15; advisory
-enforcement per `AGENTS.md`).
+`building-blocks:` on an FR records the `concerns` assignment; `drivers:` on a
+Building Block records requirements that `drive` that block. These are distinct
+relations and may both connect the same pair ([[FR-005-link-a-requirement-to-a-building-block|FR-005]]).
+
+Project-specific notations may be added as custom notation files. They survive
+`make sync`, are not overwritten or deleted, and are not harvested back into
+the product repository ([[DR-038-functional-requirement-notations-and-levels|DR-038]]).
 
 **Success metric(s).** Share of requirements that an implementing agent can act
 on without a clarifying question or a wrong guess, measured while Systems42 is
-built with itself ([[CON-003-systems42-is-built-with-systems42|CON-003]]). No
+built with itself ([[CON-003-systems42-is-built-with-itself|CON-003]]). No
 baseline or target yet (human, 2026-10-15).
 
-**Scope.** in: templates and capture support for the four new schemas; a
-rationale in every schema; the schema choice per project and per building
-block. · out: delivery, scheduling, permissions and performance of reports.
-These are written in the project's default schema, and performance as quality
-requirements, even when the building block uses the data schema (human,
-2026-10-15; [[FR-027-specify-an-information-need-as-report-brief-and-metric-definitions|FR-027]]);
-mixing notations requirement by requirement inside one schema.
+**Scope.** in: shipped and custom notations; per-project and per-Building-Block
+defaults; explicit per-FR notation; a rationale in every notation. · out:
+delivery, scheduling, permissions and performance of reports. These stay
+behavioural or quality requirements even when a Building Block uses report-brief
+notation ([[FR-027-specify-an-information-need-as-report-brief-and-metric-definitions|FR-027]]).
 
 ## Hierarchy
 
-- **Parent:** none. Sibling of [[FR-003-configurable-requirements-hierarchy|FR-003]],
-  whose hierarchy vocabulary a schema contains.
+- **Parent:** none. Related to [[FR-003-configurable-requirements-hierarchy|FR-003]],
+  which constrains notation levels and the requirement parent graph.
 - **Children:** [[FR-024-write-requirements-as-cockburn-style-use-cases|FR-024]],
   [[FR-025-write-requirements-as-ears-sentences|FR-025]],
   [[FR-026-write-requirements-in-prose-with-acceptance-criteria|FR-026]],
@@ -106,10 +108,9 @@ mixing notations requirement by requirement inside one schema.
 
 > [!note] Open points
 > - Priority Should (feature), set by the human during capture, 2026-10-15.
-> - Parked schema follow-up (human, 2026-10-15: "backlog now, schema later"):
->   per-schema templates, a rationale field outside the agile schema, EARS and
->   Cockburn use-case anchors in `_system/anchors/`, and the `AGENTS.md` type
->   table. All of this is delivered by PR once built, together with FR-003's
->   supersession of [[DR-012-functional-requirement-stereotypes|DR-012]].
-> - Whether the use-case schema writes `UC-` pages or FR pages in use-case
->   notation depends on [[ISS-019-use-cases-folder-redundant|ISS-019]].
+> - The meaning change to the FR type and its metamodel implementation follow
+>   draft [[DR-038-functional-requirement-notations-and-levels|DR-038]].
+> - Whether Activity Models remain a content type or Activity Diagrams become
+>   projections remains open on [[ISS-019-use-cases-folder-redundant|ISS-019]].
+> - The relation between metric definitions and glossary terms remains open on
+>   [[ISS-020-metric-definition-versus-glossary-term|ISS-020]].
