@@ -16,8 +16,8 @@ stereotype:
 
 # Implementation baseline
 
-**Definition.** The Git commit that last changed a requirement page's delivery field or delivery-check timestamp, representing the page version used for the latest check.
+**Definition.** The latest Git commit that changed a requirement's delivery fields and recorded an active checked state (`implemented` or `partial`), representing the page version used for that check.
 
-**In context.** The drift check compares the current requirement page with the implementation baseline, ignoring the delivery fields themselves. Git history provides the commit reference; the requirement page stores the verification timestamp.
+**In context.** The drift check compares the current requirement page with the implementation baseline, ignoring the delivery fields themselves. Git history provides the commit reference; the requirement page stores the verification timestamp. A transition to `outdated` does not replace the baseline, so repeated checks keep detecting the same drift. A human-confirmed recheck records the active state and a new timestamp, creating a new baseline.
 
 **Distinguish from.** A goal baseline is the measured starting value of a goal metric, not a Git revision ([[ISS-002-goal-baselines-missing]]).
