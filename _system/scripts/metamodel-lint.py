@@ -15,7 +15,7 @@ raises when they drift, so this script diffs them:
   * every `framework`: block types exist, every wiki folder sits in exactly
     one block, and the dashboard catalog agrees on id, title and folders;
   * every `projection`: the types and fields it reads exist;
-  * the altitude scale: assigned types / stereotypes exist.
+  * notation definitions: levels, extra fields, relations and anchors exist.
 
 Run from the repo root:  python3 _system/scripts/metamodel-lint.py
 Exit status 1 on any finding. Requires PyYAML.
@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import re
 import sys
+from datetime import datetime
 from pathlib import Path
 
 try:
@@ -90,6 +91,29 @@ def load(construct: str, folder: str) -> dict[str, dict]:
     return out
 
 
+def load_notations() -> dict[str, dict]:
+    """Built-in notation definitions plus project-specific notation pages."""
+    out: dict[str, dict] = {}
+    for directory in (MM / "notations", ROOT / "_system" / "notations"):
+        for p in sorted(directory.glob("*.md")) if directory.is_dir() else []:
+            if p.name == "README.md":
+                continue
+            fm = frontmatter(p)
+            if fm.get("type") != "metamodel" or fm.get("construct") != "notation":
+                fail(f"{p.relative_to(ROOT)}: expected type: metamodel, construct: notation")
+                continue
+            name = str(fm.get("name") or "")
+            if not name:
+                fail(f"{p.relative_to(ROOT)}: notation has no name")
+                continue
+            if name in out:
+                fail(f"{p.relative_to(ROOT)}: duplicate notation name {name}")
+                continue
+            fm["_path"] = p
+            out[name] = fm
+    return out
+
+
 def main() -> int:
     meta = frontmatter(MM / "meta-metamodel.md")
     universal = [f["name"] for f in meta.get("universal_fields", [])]
@@ -101,6 +125,7 @@ def main() -> int:
     frameworks = load("framework", "frameworks")
     projections = load("projection", "projections")
     rules = load("rule", "rules")
+    notations = load_notations()
     anchors = anchor_names()
     blocks: dict[str, tuple[str, dict]] = {}
     for fw_name, fw in frameworks.items():
@@ -125,7 +150,7 @@ def main() -> int:
             fail(f"{where}: template id prefix is not {t.get('prefix')}-NNN")
         if not re.search(rf"^type:\s*{re.escape(name)}\s*$", tfm_text, re.M):
             fail(f"{where}: template `type:` is not {name}")
-        declared = [f["name"] for f in t.get("fields", [])]
+        declared = [f["name"] for f in t.get("fields", []) if f.get("template", True)]
         expected = set(declared) | (set(universal) if t.get("universal", True) else set())
         actual = template_keys(tpl)
         if expected != actual:
@@ -172,6 +197,9 @@ def main() -> int:
             src = e.get("from")
             if src != "any":
                 fields = [f["name"] for f in types[src].get("fields", [])] if src in types else []
+                if src == "functional-requirement":
+                    fields += [str(f.get("name")) for n in notations.values()
+                               for f in (n.get("fields") or []) if isinstance(f, dict)]
                 if r["field"] not in fields and r["field"] not in universal:
                     fail(f"{where}: type {src} declares no field {r['field']}")
 
@@ -232,17 +260,81 @@ def main() -> int:
                 if fld not in have:
                     fail(f"{where}: reads {tn}.{fld}, which is not declared")
 
-    # --- altitude & rules --------------------------------------------------
-    # optional, like in the dashboard's reader (metamodel.py)
-    alt = frontmatter(MM / "altitude.md") if (MM / "altitude.md").is_file() else {}
-    for a in alt.get("assignments", []):
-        tn = a.get("type")
-        if tn not in types:
-            fail(f"altitude.md: unknown type {tn}")
-        elif a.get("stereotype") and a["stereotype"] not in types[tn].get("stereotypes", []):
-            fail(f"altitude.md: {tn} has no stereotype {a['stereotype']}")
-        if a.get("rung") not in alt.get("rungs", []) and a.get("status") != "open":
-            fail(f"altitude.md: {tn} assigned to unknown rung {a.get('rung')}")
+    # --- notations & rules -------------------------------------------------
+    if "functional-requirement" not in types:
+        fail("no functional-requirement type for notation definitions")
+    fr_fields = {f["name"]: f for f in types.get("functional-requirement", {}).get("fields", [])}
+    for name, notation in notations.items():
+        where = notation["_path"].relative_to(ROOT)
+        levels = notation.get("levels") or []
+        if not levels or not all(isinstance(level, str) and level for level in levels):
+            fail(f"{where}: levels must be a non-empty list of names")
+        for anchor in notation.get("anchors", []):
+            if anchor not in anchors:
+                fail(f"{where}: anchor {anchor} not in _system/anchors/")
+        seen_fields: set[str] = set()
+        for field in notation.get("fields", []):
+            if not isinstance(field, dict) or not field.get("name"):
+                fail(f"{where}: each notation field needs a name")
+                continue
+            field_name = str(field["name"])
+            if field_name in seen_fields:
+                fail(f"{where}: duplicate field {field_name}")
+            seen_fields.add(field_name)
+            if field.get("kind") not in kinds:
+                fail(f"{where}: field {field_name} has unknown kind {field.get('kind')}")
+            rel = field.get("relation")
+            if rel:
+                if rel not in relations:
+                    fail(f"{where}: field {field_name} names unknown relation {rel}")
+                elif not any(e.get("from") in ("functional-requirement", "any")
+                             for e in relations[rel].get("edges", [])):
+                    fail(f"{where}: relation {rel} has no edge from functional-requirement")
+                if field.get("kind") not in ("link", "link-list"):
+                    fail(f"{where}: relation field {field_name} must use link or link-list")
+            if field_name in fr_fields and field.get("kind") != fr_fields[field_name].get("kind"):
+                fail(f"{where}: field {field_name} kind differs from functional-requirement metamodel")
+        for level in notation.get("implementable_levels", []):
+            if level not in levels:
+                fail(f"{where}: implementable level {level} is not in levels")
+    # --- functional-requirement instances -------------------------------
+    fr_type = types.get("functional-requirement", {})
+    fr_dir = ROOT / str(fr_type.get("folder") or "wiki/functional-requirements")
+    common = set(universal) | {f["name"] for f in fr_type.get("fields", [])}
+    for page in sorted(fr_dir.glob("*.md")) if fr_dir.is_dir() else []:
+        where = page.relative_to(ROOT)
+        data = frontmatter(page)
+        notation_name = str(data.get("notation") or "agile")
+        notation = notations.get(notation_name)
+        if not notation:
+            fail(f"{where}: unknown notation {notation_name}")
+            continue
+        level = str(data.get("level") or "")
+        if level not in (notation.get("levels") or []):
+            fail(f"{where}: level {level or '(missing)'} is not in notation {notation_name}")
+        extra = notation.get("fields") or []
+        allowed = common | {str(f.get("name")) for f in extra if isinstance(f, dict)}
+        for key in sorted(set(data) - allowed):
+            fail(f"{where}: field {key} is not declared by functional-requirement or notation {notation_name}")
+        for field in extra:
+            if isinstance(field, dict) and field.get("required") and field.get("name") not in data:
+                fail(f"{where}: notation {notation_name} requires field {field['name']}")
+        state = data.get("delivery")
+        checked = data.get("delivery-checked")
+        if state is not None:
+            if state not in (fr_fields.get("delivery", {}).get("values") or []):
+                fail(f"{where}: invalid delivery state {state}")
+            if level not in (notation.get("implementable_levels") or []):
+                fail(f"{where}: delivery is not allowed at {notation_name} level {level}")
+            if checked is None:
+                fail(f"{where}: delivery requires delivery-checked")
+        elif checked is not None:
+            fail(f"{where}: delivery-checked without delivery")
+        if checked is not None:
+            try:
+                datetime.fromisoformat(str(checked).replace("Z", "+00:00"))
+            except ValueError:
+                fail(f"{where}: delivery-checked must be an ISO 8601 timestamp")
     for name, ru in rules.items():
         where = ru["_path"].relative_to(ROOT)
         tn = (ru.get("applies_to") or {}).get("type")

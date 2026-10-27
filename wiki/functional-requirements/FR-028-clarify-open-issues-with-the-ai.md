@@ -8,7 +8,8 @@ updated: 2026-10-16
 sources: ["[[SRC-010-clarify-loop-definition]]"]
 related: ["[[GLO-020-clarify]]", "[[ACT-003-clarify]]", "[[FR-010-requirements-dashboard]]", "[[FR-017-define-consistency-rules-as-checkable-guardrails]]", "[[STK-002-requirements-engineers]]", "[[STK-001-business-analysts]]", "[[CON-001-human-decides-agent-proposes]]"]
 tags: [functional-requirement]
-stereotype: feature
+notation: agile
+level: feature
 parent: []
 priority: Should
 release: backlog

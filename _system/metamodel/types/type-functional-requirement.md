@@ -10,29 +10,37 @@ label: Functional requirement
 label_de: Funktionale Anforderung
 block: R3
 lifecycle: content
-stereotypes: [epic, feature, story]
-naming: "epic/feature: noun phrase naming an outcome; story: verb + object (convention A)"
+stereotypes: []
+naming: "Defined by notation; Agile defaults to epic/feature nouns and story verbs; Cockburn use cases express actor goals"
 fields:
-  - {name: stereotype, kind: enum, values: [epic, feature, story], required: true, doc: "level in the Epic → Feature → Story hierarchy"}
+  - {name: notation, kind: scalar, required: true, doc: "writing form and level vocabulary; default is agile"}
+  - {name: level, kind: scalar, required: true, doc: "one of the selected notation's levels; independent of graph depth"}
   - {name: parent, kind: link-list, relation: parent, doc: "coarser item(s); several allowed, so the hierarchy is a graph"}
   - {name: priority, kind: enum, values: [Must, Should, Could, "Won't"], doc: "MoSCoW"}
-  - {name: release, kind: scalar, doc: "release/milestone tag, story-map swim-lane; `unscheduled` = not planned"}
+  - {name: release, kind: scalar, doc: "release/milestone tag; `unscheduled` = not planned"}
   - {name: lane, kind: enum, values: [backbone, platform, display], doc: "story-map lane"}
   - {name: order, kind: int, doc: "narrative order within the lane"}
   - {name: goal, kind: link-list, relation: goal, doc: "goals served; [] = explicit enabler"}
-anchors: [user-story-format, acceptance-criteria, INVEST, MoSCoW, story-mapping, req42]
+  - {name: delivery, kind: enum, values: [partial, implemented, outdated, removed], template: false, doc: "optional implementation state on directly implementable levels; absent means no delivery record"}
+  - {name: delivery-checked, kind: timestamp, template: false, doc: "optional ISO 8601 check timestamp; Git derives the implementation baseline from the commit that changes either delivery field"}
+  - {name: primary-actor, kind: link, relation: primary-actor, template: false, doc: "notation-specific primary actor for Cockburn use-case requirements"}
+anchors: [MoSCoW, req42]
 projections: [story-map, backlog-ranking, goal-coverage]
 ---
 
 # Type: functional requirement
 
-req42 block 04, **one type with three stereotypes** instead of three types: the
-hierarchy is the `parent` relation, and everything else (story map, ranked backlog,
-goal coverage) is a [[proj-story-map|projection]] over it. Renamed from "Product
-Backlog item" (the 2026 edition of req42).
+req42 block 04, **one functional-requirement type** with notation-specific
+`level:` values. The hierarchy is the `parent` relation, independent of level;
+the story map, ranked backlog and goal coverage are projections. See
+[[DR-038-functional-requirement-notations-and-levels]]. Renamed from "Product
+Backlog item" in the 2026 edition of req42.
 
-- Stories carry the story sentence and Gherkin acceptance criteria; epics and
-  features carry problem/goal, success metric and scope — same page order for all.
+- Each notation defines its writing form, levels, optional fields, anchors and
+  body sections; the Agile default carries the existing epic/feature/story form.
+- Direct delivery fields are optional and may appear only on levels declared
+  implementable by their notation. Git history derives the latest baseline from
+  a committed `implemented` or `partial` record; an `outdated` state preserves
+  that prior baseline.
 - `goal: []` is a statement, not an omission: the item is an enabler
   ([[proj-goal-coverage]]).
-- Granularity relative to use cases: see [[altitude]] — **open**.

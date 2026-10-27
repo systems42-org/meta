@@ -8,7 +8,8 @@ updated: 2026-10-13
 sources: ["[[SRC-007-team-meeting-2026-10-12]]"]
 related: ["[[GLO-004-inspect]]", "[[ACT-002-inspect]]", "[[ISS-009-inspect-vocabulary-collides-with-constraint-type]]", "[[STK-002-requirements-engineers]]", "[[FR-029-implement-requirements]]", "[[FR-032-detect-requirement-drift]]"]
 tags: [functional-requirement]
-stereotype: feature
+notation: agile
+level: feature
 parent: []
 priority: Should
 release: backlog

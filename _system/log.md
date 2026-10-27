@@ -225,3 +225,9 @@ greppable: `grep '^## \[' _system/log.md | tail -5`.
 - Updated: ACT-001–ACT-003; FR-005, FR-007, FR-010, FR-011, FR-016; index.
 - Closing round: priorities confirmed (FR-029–FR-033 Should; FR-034 Could). FR-011 test-coverage concern retained as a verification hint, not an Issue. Human confirmed branch protection is not configured and requested no follow-up; Implement PRs still require human review and merge by workflow.
 - Issues raised: none.
+
+## [2026-10-27] implement | Implement Loop v1
+- Implemented one FR type with notation-defined levels, migrated the 34 existing FR pages, moved use-case support into Cockburn notation, and removed the standalone use-case type/template and altitude construct.
+- Added the harness-neutral implement skill and workflow, Git-based active-delivery drift checker, delivery warnings in Capture/Clarify/Inspect, dashboard badges/filter, and project-specific notation sync behavior.
+- Backfilled [[FR-007-record-the-level-1-building-block-view|FR-007]] and [[FR-011-configure-what-the-dashboard-shows|FR-011]] as implemented after code review. Left [[FR-005-link-a-requirement-to-a-building-block|FR-005]] without a delivery record because its `concerns` relation is missing; `drivers` is not equivalent.
+- Updated [[DR-038-functional-requirement-notations-and-levels|DR-038]] implementation status. Schema linter, Python syntax compilation, and `git diff --check` passed. Dashboard test suites were not run.

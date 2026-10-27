@@ -8,7 +8,8 @@ updated: 2026-10-13
 sources: ["[[SRC-007-team-meeting-2026-10-12]]"]
 related: ["[[FR-003-configurable-requirements-hierarchy]]", "[[DR-018-projections-from-typed-edges]]", "[[STK-001-business-analysts]]"]
 tags: [functional-requirement]
-stereotype: story
+notation: agile
+level: story
 parent: ["[[FR-010-requirements-dashboard]]"]
 priority: Should
 release: backlog

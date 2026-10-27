@@ -4,17 +4,20 @@ type: functional-requirement
 title: Configure what the dashboard shows
 status: draft
 created: 2026-10-13
-updated: 2026-10-13
+updated: 2026-10-27
 sources: ["[[SRC-007-team-meeting-2026-10-12]]", "[[SRC-013-implement-loop-definition]]"]
 related: ["[[DR-033-dashboard-three-areas-two-levels-hide-list]]", "[[STK-009-workshop-facilitator]]", "[[FR-029-implement-requirements]]", "[[FR-034-show-delivery-status-on-the-dashboard]]"]
-tags: [functional-requirement, implemented]
-stereotype: story
+tags: [functional-requirement]
+notation: agile
+level: story
 parent: ["[[FR-010-requirements-dashboard]]"]
 priority: Should
 release: backlog
 lane: display
 order:
 goal: ["[[GOAL-005-fast-adoption]]"]
+delivery: implemented
+delivery-checked: 2026-10-27T21:44:55+01:00
 ---
 
 # Configure what the dashboard shows
@@ -41,8 +44,8 @@ use**.
 > in `_system/dashboard.yaml`, written from the facilitator-only Configure
 > dialog. Recorded so the backlog reflects it.
 
-> [!note] Legacy implementation marker
-> The `implemented` tag and this note predate delivery tracking. They do not identify a verified implementation baseline. The first Implement run should verify the acceptance criteria and replace this ad-hoc marker with the delivery fields. [[SRC-013-implement-loop-definition|SRC-013]] notes that current tests may not cover the route and search-hit criterion; the human chose to keep this as a verification hint, not an Issue (2026-10-27).
+> [!note] Delivery evidence
+> The facilitator-only Configure dialog persists hidden sections in `_system/dashboard.yaml`. Routes remain addressable, and global search indexes all wiki pages without consulting the hidden-section list. Existing tests cover hidden-area routes; the route/search behavior was also reviewed in the dashboard route and search implementation. The possible test-coverage gap remains a hint, not an Issue, as the human decided (2026-10-27; [[SRC-013-implement-loop-definition|SRC-013]]).
 
 ## History
 

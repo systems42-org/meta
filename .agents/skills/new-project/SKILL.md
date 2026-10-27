@@ -69,7 +69,9 @@ If it is unclear, ask. Don't guess from the presence of a directory.
    the product's skills (turning old real `.claude/skills/` folders into links),
    `_system/anchors/`, `_system/workflows/`, `_system/scripts/`,
    `_system/apps/`, `README.md`, `Makefile`, `dashboard.sh`, `.gitignore` and
-   `_system/README.md` in the target. Skills and docs the project added are
+   `_system/README.md` in the target. Project-specific notation definitions in
+   `_system/notations/` are preserved and merged; only the product README is
+   refreshed. Skills and docs the project added are
    kept; its `wiki/` (decision records included), `raw/`, `wiki.yaml`,
    `index.md` and `log.md` are never touched. If the user edited any of the overwritten
    files in the target, those edits are lost — the fix belongs here, then sync.
@@ -119,6 +121,9 @@ a new template or content type should look like. `harvest` is the way back.
   spawned project is raw material for *this* wiki: a notes file dropped into
   this repository's `raw/` inbox and captured like any other source.
   `harvest` carries files; sources carry the reasoning.
+- **Project-specific FR notations stay local.** Put definitions in
+  `_system/notations/`; `sync` preserves them, while `harvest` carries only the
+  product README, never project-specific notation files.
 - **Never widen the allow-list ad hoc.** It lives at the top of
   `new-project.sh` and is tested by `_system/scripts/test-new-project.sh`.
   Shipping a new path amends the export decision; record it, don't just edit.

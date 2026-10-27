@@ -12,6 +12,20 @@ Unreleased changes sit at the top until the next Starter Kit release.
 
 ## [Unreleased]
 
+### Added
+- Implement loop v1: the harness-neutral `implement` skill and
+  `_system/workflows/implement.md`, Git-based delivery drift checker, delivery
+  fields, warnings in Capture/Clarify, and delivery status badge/filter in the
+  dashboard (FR-029–FR-034).
+
+### Changed
+- Functional requirements now use one `notation:` + `level:` model; use cases
+  are FRs written in Cockburn notation. The Agile story map remains a projection
+  over Agile FRs. Delivery tracking is optional and applies only to directly
+  implementable levels. (`delivery`, `delivery-checked`; DR-038.)
+- Project-specific requirement notation files under `_system/notations/` are
+  preserved by `make sync` and excluded from `make harvest`.
+
 ### Changed
 - req42 block 04 is now named **Functional Requirements** everywhere (the 2026
   edition of req42 renamed it from "Product Backlog"; "backlog" is reserved for
@@ -36,7 +50,7 @@ Unreleased changes sit at the top until the next Starter Kit release.
   layer in the glossary term network.
 - `_system/metamodel/`: the wiki's metamodel made explicit (DR-035). A
   framework-agnostic meta-meta language (`meta-metamodel.md`: type, relation,
-  framework, projection, anchor, altitude-scale, rule) and its instances as one
+  framework, projection, anchor, notation, rule) and its instances as one
   markdown page each with machine-readable frontmatter: 14 types, 12 relations,
   3 frameworks (req42 / arc42 / commons, 18 sections), 6 projections, an
   altitude scale that records the open use-case ↔ epic question, 3 rules.

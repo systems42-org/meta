@@ -8,7 +8,8 @@ updated: 2026-10-27
 sources: ["[[SRC-013-implement-loop-definition]]"]
 related: ["[[FR-029-implement-requirements]]", "[[FR-031-track-requirement-delivery]]", "[[FR-010-requirements-dashboard]]", "[[FR-011-configure-what-the-dashboard-shows]]", "[[STK-007-subject-matter-experts]]", "[[STK-009-workshop-facilitator]]"]
 tags: [functional-requirement]
-stereotype: story
+notation: agile
+level: story
 parent: ["[[FR-029-implement-requirements]]", "[[FR-010-requirements-dashboard]]"]
 priority: Could
 release: backlog

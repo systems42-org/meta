@@ -8,7 +8,8 @@ updated: 2026-10-27
 sources: ["[[SRC-007-team-meeting-2026-10-12]]", "[[SRC-008-backlog-structuring-requirements]]", "[[SRC-012-functional-requirement-level-and-notation]]", "[[SRC-013-implement-loop-definition]]"]
 related: ["[[STK-002-requirements-engineers]]", "[[STK-004-software-system-architects]]", "[[FR-007-record-the-level-1-building-block-view]]", "[[GLO-006-building-block]]", "[[GLO-010-scope-building-block]]", "[[CON-004-architecture-documented-with-arc42]]", "[[FR-029-implement-requirements]]"]
 tags: [functional-requirement]
-stereotype: story
+notation: agile
+level: story
 parent: ["[[FR-003-configurable-requirements-hierarchy]]", "[[FR-006-architecture-documentation-arc42]]"]
 priority: Must
 release: backlog
@@ -66,4 +67,4 @@ requirement applies from the rationale a building block answers**.
 > - `concerns` is assignment/structure; `drives` is traceability. Both may link
 >   the same requirement and block, but they make different statements
 >   ([[SRC-012-functional-requirement-level-and-notation|SRC-012]]).
-> - The Implement proposal identifies this requirement for a delivery backfill after the arc42 building-block implementation (PR #23); that PR is now merged. Backfill belongs to the implementation work, not this capture.
+> - The Implement proposal identified this requirement for delivery backfill after the arc42 building-block implementation (PR #23), which is merged. The backfill remains pending: the current metamodel and dashboard support `drivers` (traceability), but not the distinct `concerns` assignment required by this story.

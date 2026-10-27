@@ -3,7 +3,7 @@ type: metamodel
 construct: rule
 name: fr-traces-to-goal
 aliases: [rule-fr-traces-to-goal]
-applies_to: {type: functional-requirement, stereotype: [epic, feature]}
+applies_to: {type: functional-requirement, notation: agile, level: [epic, feature]}
 check: "`goal` is non-empty, or `lane` is platform | display (an explicit enabler)"
 confidence: medium
 action: issue
