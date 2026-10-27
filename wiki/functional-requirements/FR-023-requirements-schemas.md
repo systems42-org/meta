@@ -88,7 +88,7 @@ the product repository ([[DR-038-functional-requirement-notations-and-levels|DR-
 
 **Success metric(s).** Share of requirements that an implementing agent can act
 on without a clarifying question or a wrong guess, measured while Systems42 is
-built with itself ([[CON-003-systems42-is-built-with-itself|CON-003]]). No
+built with itself ([[CON-003-systems42-is-built-with-systems42|CON-003]]). No
 baseline or target yet (human, 2026-10-15).
 
 **Scope.** in: shipped and custom notations; per-project and per-Building-Block
