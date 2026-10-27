@@ -32,7 +32,6 @@ The current functional-requirement type uses `stereotype: epic | feature | story
 - Keep every functional requirement, including use cases, in one page type and one hierarchy graph.
 - Let each notation define the writing form and the levels it supports.
 - Keep requirement level independent of depth in the `parent:` graph.
-- Distinguish assignment to a Building Block from traceability to the requirements that drive it.
 
 ## Considered Options
 
@@ -42,18 +41,16 @@ The current functional-requirement type uses `stereotype: epic | feature | story
 
 ## Decision Outcome
 
-Chosen option: **one functional-requirement type with notation-specific levels**. Each FR records its notation and one of that notation's levels. The notation defines its ordered levels and writing form; project or Building-Block defaults select a notation, and an explicit per-FR selection overrides those defaults. The default is Agile. For a use-case notation, the available levels are `kite`, `sea`, and `fish`; new use-case requirements receive `FR-NNN` IDs.
+Chosen option: **one functional-requirement type with notation-specific levels**. Each FR records its `notation:` and one of that notation's `level:` values. A requirement's level is stored, not derived from the `parent:` graph, which stays a graph and can skip levels. One notation file defines the levels, extra fields, anchors and page body; there is no separate template copy.
 
-The `parent:` relation remains a graph and can skip levels. A requirement level is stored, not derived from that graph. One notation file defines the notation's levels, additional fields, anchors and page body; no separate template copy is maintained. Custom notation files under `_templates/notations/custom-*.md` survive `make sync` and are not harvested back to the product repository.
+Use cases become the `use-case` notation of this type, with the levels `kite`, `sea` and `fish`. The `altitude-scale` construct is removed. The canonical term is **requirement notation**; **requirements schema** is a synonym.
 
-A requirement's `building-blocks:` assignment means `concerns`; a Building Block's `drivers:` list means its linked requirements `drive` it. These relationships are distinct and may both connect the same pair.
-
-The project-wide `altitude-scale` construct is removed; Cockburn's goal levels remain defined within use-case notation. The canonical term is **requirement notation**; **requirements schema** is a synonym.
+Rules that follow from this are requirements, not part of this decision: the choice of notation per project, building block and requirement and the custom notation files in [[FR-023-requirements-schemas|FR-023]] and [[FR-019-choose-a-hierarchy-per-building-block|FR-019]], the levels per project in [[FR-003-configurable-requirements-hierarchy|FR-003]] and [[FR-004-choose-the-hierarchy-vocabulary-per-project|FR-004]], and the assignment of requirements to building blocks (`concerns`) next to the building blocks' `drivers:` in [[FR-005-link-a-requirement-to-a-building-block|FR-005]].
 
 ### Consequences
 
 - Good: Use cases join the FR type and all notations participate in the same FR projections.
-- Good: each notation may define levels and sections that fit its writing form; explicit per-FR choices can override defaults.
+- Good: each notation may define levels and sections that fit its writing form.
 - Bad: the FR type, templates, metamodel readers, lint and projections require coordinated implementation and migration.
 - Open: whether Activity Models remain stored or Activity Diagrams become projections stays on [[ISS-019-use-cases-folder-redundant|ISS-019]].
 
