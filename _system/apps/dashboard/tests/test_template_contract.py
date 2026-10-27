@@ -55,6 +55,9 @@ _KEY_RE = re.compile(r"^([a-zA-Z][a-zA-Z0-9_-]*)\s*:", re.MULTILINE)
 # `SRC-` records live in raw/sources/, not in the wiki layer, so they carry no
 # entry in the wiki type maps (DR-006).
 NON_WIKI_PREFIXES = {"SRC"}
+# Migrated use-case pages keep their stable `UC-` IDs, but new FRs (including
+# new use-case requirements) use the functional-requirement template and `FR-`.
+LEGACY_WIKI_PREFIXES = {"UC"}
 
 
 def _templates() -> list[Path]:
@@ -102,7 +105,8 @@ def test_every_template_id_prefix_is_known_to_the_type_maps():
 
 def test_no_type_map_entry_is_dead():
     """The other half of the same check: a mapped prefix no template emits is a
-    key that can never match a page."""
+    key that can never match a page. `UC` remains mapped for migrated pages whose
+    stable IDs predate the unified functional-requirement type."""
     emitted = set()
     for f in _templates():
         m = re.search(r"^id:\s*([A-Z]+)-", _frontmatter(f), re.MULTILINE)
@@ -110,11 +114,15 @@ def test_no_type_map_entry_is_dead():
     for name, keys in (("_TYPE_FOLDER", set(app._TYPE_FOLDER)),
                        ("_TYPE_LABEL", set(app._TYPE_LABEL)),
                        ("_REL_TYPE_ORDER", set(app._REL_TYPE_ORDER))):
-        dead = sorted(keys - emitted)
+        dead = sorted(keys - emitted - LEGACY_WIKI_PREFIXES)
         assert not dead, f"{name} maps prefixes no template emits: {dead}"
     codes = {m["code"] for m in app.SUPPORTING_MODEL_TYPES}
     assert codes <= emitted, \
         f"SUPPORTING_MODEL_TYPES uses codes no template emits: {sorted(codes - emitted)}"
+
+
+def test_legacy_use_case_ids_resolve_to_functional_requirements():
+    assert app._TYPE_FOLDER["UC"] == "functional-requirements"
 
 
 def test_data_model_attribute_bullets_are_extractable():

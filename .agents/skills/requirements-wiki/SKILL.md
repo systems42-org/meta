@@ -59,14 +59,9 @@ that only imports it (`@AGENTS.md`), and `_system/`.
   capture is gated on this pass (see `_system/workflows/capture.md`). Then record
   provenance (`SRC-NNN` + sha256), read, discuss takeaways, extend-don't-duplicate,
   write pages, flag issues, update index, append log. Expect 8–15 pages touched.
-- **Inspect** (formerly audit) — health-check: contradictions, stale claims, requirement delivery drift, orphans, broken links,
+- **Inspect** (formerly audit) — health-check: contradictions, stale claims, orphans, broken links,
   untestable quality requirements, unsourced claims, source drift, coverage gaps.
   Auto-fix only mechanical issues; queue judgment calls as Issues.
-- **Clarify** — resolve an open Issue with the human; warn before changing a
-  requirement with an active delivery record and inspect for drift afterwards.
-- **Implement** — use `.agents/skills/implement/SKILL.md` and
-  `_system/workflows/implement.md` for the approved-plan, evidence-based delivery
-  loop and human-reviewed PR.
 - **Report** — derive a view (open issues, coverage, stakeholder matrix, quality
   scenarios, glossary, traceability). File lasting reports back as wiki pages.
 
