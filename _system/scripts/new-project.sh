@@ -39,13 +39,14 @@ SRC_ROOT="$(cd "$HERE/../.." && pwd)"
 
 # --- the product allow-list ---------------------------------------------------
 # Single files, copied as-is.
-PRODUCT_FILES=(CLAUDE.md README.md CHANGELOG.md Makefile dashboard.sh .gitignore _system/README.md)
+PRODUCT_FILES=(AGENTS.md CLAUDE.md README.md CHANGELOG.md Makefile dashboard.sh .gitignore _system/README.md)
 # Directories owned entirely by the product: mirrored, stale files removed on sync.
 PRODUCT_DIRS_MIRROR=(_templates _system/anchors _system/metamodel _system/workflows _system/scripts _system/apps raw/examples)
 # Directories the product ships but a project may add to: merged, nothing removed.
 # .obsidian carries the vault settings the guide relies on (excluded files, themes);
-# workspace.json is gitignored and never travels.
-PRODUCT_DIRS_MERGE=(docs .claude/skills .obsidian)
+# workspace.json is gitignored and never travels. Skills live in .agents/skills;
+# .claude/skills holds one symlink per skill for Claude Code (DR-037).
+PRODUCT_DIRS_MERGE=(docs .agents/skills .claude/skills .obsidian)
 # Decision records are wiki content (wiki/decisions/, DR-034): a new project
 # inherits none and starts at DR-001; the product states its rules in place.
 DR_DIR=wiki/decisions
@@ -73,6 +74,15 @@ copy_product() {  # copy_product <target> <mirror|merge-only>
     else
       rsync -a "${RSYNC_EXCLUDES[@]}" "$SRC_ROOT/$p/" "$target/$p/"
     fi
+  done
+  # A project from before DR-037 has real skill folders in .claude/skills where
+  # the product now ships links; rsync cannot turn a folder into a link, so the
+  # product's own copies go first. Skills the project added stay untouched.
+  local s
+  for s in "$SRC_ROOT"/.claude/skills/*; do
+    [ -L "$s" ] || continue
+    s="$target/.claude/skills/$(basename "$s")"
+    if [ -d "$s" ] && [ ! -L "$s" ]; then rm -rf "$s"; fi
   done
   for p in "${PRODUCT_DIRS_MERGE[@]}"; do
     [ -d "$SRC_ROOT/$p" ] || continue
@@ -263,28 +273,33 @@ cmd_harvest() {  # harvest <target-dir> [--out <patch-file>]
   [ -n "$out" ] || out="$SRC_ROOT/harvest-$slug-$(date +%Y%m%d).patch"
   case "$out" in /*) ;; *) out="$PWD/$out" ;; esac
 
-  # Diff every product path project -> here, from a scratch dir where `a` is this
-  # repository and `b` the project, so the patch carries a/ and b/ prefixes and
-  # `git apply` (-p1) applies it here. -N shows added/removed files; their
-  # 1970 timestamps become /dev/null so git creates or deletes them.
+  # Stage the product paths of both sides in a scratch dir — `a` this repository,
+  # `b` the project — with the same excludes `new` and `sync` use, then let git
+  # diff them, so the patch carries a/ and b/ prefixes and `git apply` (-p1)
+  # applies it here. rsync and git both keep a symlink a symlink: the
+  # .claude/skills links (DR-037) show up as links, never as a second copy of
+  # the skill they point to, which `git apply` would refuse.
   local work; work="$(mktemp -d)"
-  ln -s "$SRC_ROOT" "$work/a"; ln -s "$target" "$work/b"
-  local x=() e
-  for e in .venv __pycache__ '*.pyc' .pytest_cache .DS_Store workspace.json workspace-mobile.json superpowers; do
-    x+=(-x "$e")
+  local side src p rc
+  for side in a b; do
+    if [ "$side" = a ]; then src="$SRC_ROOT"; else src="$target"; fi
+    for p in "${PRODUCT_FILES[@]}"; do
+      [ -e "$src/$p" ] || continue
+      mkdir -p "$work/$side/$(dirname "$p")"
+      rsync -a "$src/$p" "$work/$side/$p"
+    done
+    for p in "${PRODUCT_DIRS_MIRROR[@]}" "${PRODUCT_DIRS_MERGE[@]}"; do
+      [ -d "$src/$p" ] || continue
+      mkdir -p "$work/$side/$p"
+      rsync -a "${RSYNC_EXCLUDES[@]}" "$src/$p/" "$work/$side/$p/"
+    done
   done
-  : > "$out"
-  local p rc
-  for p in "${PRODUCT_FILES[@]}" "${PRODUCT_DIRS_MIRROR[@]}" "${PRODUCT_DIRS_MERGE[@]}"; do
-    [ -e "$work/a/$p" ] || [ -e "$work/b/$p" ] || continue
-    rc=0
-    (cd "$work" && diff -ruN "${x[@]}" "a/$p" "b/$p" >> "$out") || rc=$?
-    [ "$rc" -le 1 ] || die "harvest: diff failed on $p (exit $rc)"
-  done
+  rc=0
+  (cd "$work" && git diff --no-index --no-prefix --binary --no-renames --no-color \
+                  --no-ext-diff --no-textconv a b > "$out") || rc=$?
   rm -rf "$work"
-  sed -i.bak -E 's#^--- a/.*[[:space:]]1970-01-01 .*$#--- /dev/null#; s#^\+\+\+ b/.*[[:space:]]1970-01-01 .*$#+++ /dev/null#' "$out"
-  rm -f "$out.bak"
-  local n_files; n_files="$(grep -c '^+++ ' "$out" || true)"
+  [ "$rc" -le 1 ] || die "harvest: git diff failed (exit $rc)"
+  local n_files; n_files="$(grep -c '^diff --git ' "$out" || true)"
 
   # New content types need their wiki/ folder here, or the next `new` lacks it.
   local d n folders=()
@@ -322,7 +337,7 @@ cmd_harvest() {  # harvest <target-dir> [--out <patch-file>]
     echo
     echo "wiki/ folders the project has and this repository lacks (new content types?):"
     for n in "${folders[@]}"; do
-      echo "  wiki/$n/   →  mkdir -p wiki/$n && touch wiki/$n/.gitkeep   (plus its _templates/ file, CLAUDE.md row, catalog entry)"
+      echo "  wiki/$n/   →  mkdir -p wiki/$n && touch wiki/$n/.gitkeep   (plus its _templates/ file, AGENTS.md row, catalog entry)"
     done
   fi
   if [ "${#drs[@]}" -gt 0 ]; then
@@ -331,7 +346,7 @@ cmd_harvest() {  # harvest <target-dir> [--out <patch-file>]
     printf '  %s\n' "${drs[@]}"
   fi
   echo
-  echo "After applying: record the decision behind a schema change, open a PR (CLAUDE.md commit policy), then"
+  echo "After applying: record the decision behind a schema change, open a PR (AGENTS.md commit policy), then"
   echo "  $0 sync \"$target\"   # so the project matches again"
 }
 

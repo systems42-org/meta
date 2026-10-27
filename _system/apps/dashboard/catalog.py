@@ -47,8 +47,9 @@ SECTIONS: list[dict] = [
     # --- arc42 (planned: no content types in the wiki yet) --------------------
     {"id": "A1", "area": "architecture", "title": "Solution Strategy", "folders": [],
      "href": None, "slug": None, "scope": "planned", "colors": ["arc"], "note": ""},
-    {"id": "A2", "area": "architecture", "title": "Building Block View", "folders": [],
-     "href": None, "slug": None, "scope": "planned", "colors": ["arc"], "note": ""},
+    {"id": "A2", "area": "architecture", "title": "Building Block View",
+     "folders": ["building-blocks"], "href": "/arc42/building-blocks", "slug": "building-blocks",
+     "scope": "in", "colors": ["arc"], "note": ""},
     {"id": "A3", "area": "architecture", "title": "Deployment View", "folders": [],
      "href": None, "slug": None, "scope": "planned", "colors": ["arc"], "note": ""},
     {"id": "A4", "area": "architecture", "title": "Runtime View", "folders": [],

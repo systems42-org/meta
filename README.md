@@ -8,7 +8,7 @@ This vault follows the Karpathy three-layer LLM-wiki pattern. `raw/` holds your
 immutable sources — interview notes, transcripts, specs — which you drop in and
 never edit. `wiki/` holds the structured, interlinked requirements knowledge
 (glossary, stakeholders, use cases, stories, and more) that the AI agent reads
-sources into and keeps current. A schema layer — `CLAUDE.md`, `_templates/`,
+sources into and keeps current. A schema layer — `AGENTS.md`, `_templates/`,
 `_system/anchors/` — defines the content types and conventions both layers share,
 and evolves with you over time.
 
@@ -20,8 +20,9 @@ and evolves with you over time.
    directly with Python at `http://localhost:8000`.
 2. Open this folder in Obsidian (**Open folder as vault**) to navigate and
    graph-view the wiki directly.
-3. Point Claude Code at this same folder — it reads `CLAUDE.md` automatically and
-   discovers the bundled skills in `.claude/skills/`.
+3. Point your agentic harness at this same folder. It reads `AGENTS.md` and
+   finds the bundled skills in `.agents/skills/` (OpenCode, Codex, Copilot);
+   Claude Code reads them through `CLAUDE.md` and the links in `.claude/skills/`.
 4. Need a second wiki for another system? `make new TARGET=../foo NAME="Foo"`
    creates one beside this folder with the method files and none of the content
    (or ask the agent: "start a new project"). It starts with an empty

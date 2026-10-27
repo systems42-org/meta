@@ -313,7 +313,9 @@ class Page:
 
     @property
     def id(self) -> str:
-        return self.meta.get("id", self.stem)
+        # a blank `id:` (a draft still being written) falls back to the file
+        # name, so sorting and linking never meet None
+        return str(self.meta.get("id") or self.stem)
 
     @property
     def title(self) -> str:
@@ -696,7 +698,7 @@ def extract_pam_bullet(page: Page, label: str, titles: dict[str, str],
 CLOSED_STATUSES = {"resolved", "wontfix"}
 
 
-# The four-step lifecycle every content type shares (CLAUDE.md: draft → review →
+# The four-step lifecycle every content type shares (AGENTS.md: draft → review →
 # accepted → deprecated). Issue statuses are mapped onto it so one thin
 # bar reads the same on every tile.
 MATURITY_ORDER = ["accepted", "review", "draft", "deprecated"]
@@ -756,6 +758,7 @@ def load_decisions() -> list[dict]:
             "decided": str(decided) or "—",
             "aliases": p.aliases,
             "url": _page_url("decisions", p.stem),
+            "drivers": [l for g in build_drivers(p.stem) for l in g["links"]],
             "html": render_markdown(p.body, titles),
         })
     return out
@@ -785,6 +788,7 @@ FOLDER_LABELS = {
     "stakeholders": "Stakeholder",
     "issues": "Issue",
     "decisions": "Decision record",
+    "building-blocks": "Building block",
 }
 
 REQ42_BY_SLUG = catalog.SECTION_BY_SLUG
@@ -1033,7 +1037,7 @@ _TYPE_FOLDER = {
     "EIF": "external-interfaces", "GOAL": "goals", "CTX": "context",
     "FR": "functional-requirements", "CON": "constraints", "ISS": "issues",
     "UC": "use-cases", "ACT": "activity-models", "QR": "quality-requirements",
-    "DR": "decisions",
+    "DR": "decisions", "BB": "building-blocks",
 }
 
 
@@ -1101,7 +1105,7 @@ def build_glossary_graph() -> dict:
             "assumption": "[!assumption]" in p.body,
             "aliases": ", ".join(p.aliases),
         })
-    named = {"DM", "STK", "EIF", "GOAL"}   # types with their own colour + button
+    named = {"DM", "STK", "EIF", "GOAL", "BB"}   # types with their own colour + button
     for stem in sorted(neighbour_stems):
         pg = by_stem[stem]
         ntype = _type_of(stem)
@@ -1127,7 +1131,7 @@ def build_glossary_graph() -> dict:
 
 # Neighbour types the per-term ego snippet offers as buttons (DR-023): GLO shown by
 # default, DM/STK/GOAL revealed on demand. A focused 1-hop slice for a glossary detail page.
-_EGO_TYPES = {"GLO", "DM", "STK", "GOAL"}
+_EGO_TYPES = {"GLO", "DM", "STK", "GOAL", "BB"}
 
 
 def build_glossary_ego_graph(stem: str) -> dict | None:
@@ -1174,16 +1178,18 @@ _TYPE_LABEL = {
     "GLO": "Glossary", "STK": "Stakeholders", "DM": "Data models", "CTX": "Context",
     "EIF": "External interfaces", "GOAL": "Goals", "FR": "Functional requirements",
     "UC": "Use cases", "ACT": "Activity models", "QR": "Quality requirements",
-    "CON": "Constraints", "DR": "Decisions", "ISS": "Issues",
+    "CON": "Constraints", "DR": "Decisions", "BB": "Building blocks", "ISS": "Issues",
 }
-_REL_TYPE_ORDER = ["GLO", "STK", "DM", "CTX", "EIF", "GOAL", "FR", "UC", "ACT", "QR", "CON", "DR", "ISS"]
+_REL_TYPE_ORDER = ["GLO", "STK", "DM", "CTX", "EIF", "GOAL", "FR", "UC", "ACT", "QR", "CON", "DR", "BB", "ISS"]
 
 
-def build_relations_panel(stem: str) -> dict:
+def build_relations_panel(stem: str, exclude: set[str] | None = None) -> dict:
     """Outbound links (this page's `related:` + body wikilinks) and inbound
     backlinks (other pages that reference it), grouped by type, as link dicts.
     A pure projection over the link graph (DR-018) — powers the outbound
-    / inbound relations section on a detail page."""
+    / inbound relations section on a detail page. `exclude` drops stems the
+    page already lists in a typed panel (drivers, addressed by, …)."""
+    exclude = exclude or set()
     titles = title_index()
     pages = load_all_pages()
     by_stem = {p.stem: p for p in pages}
@@ -1201,10 +1207,11 @@ def build_relations_panel(stem: str) -> dict:
                 "label": titles.get(s, s), "url": url, "type": ntype}
 
     me = by_stem.get(stem)
-    outbound = sorted(s for s in (me.link_targets() if me else ()) if s in by_stem)
+    outbound = sorted(s for s in (me.link_targets() if me else ())
+                      if s in by_stem and s not in exclude)
     out_set = set(outbound)
     inbound = sorted(q.stem for q in pages
-                     if q.stem != stem and q.stem not in out_set
+                     if q.stem != stem and q.stem not in out_set and q.stem not in exclude
                      and stem in q.link_targets())
 
     def grouped(stems: list) -> list:
@@ -1598,6 +1605,187 @@ def _fr_ancestors(stem: str) -> list[dict]:
     return list(reversed(out))
 
 
+# --- arc42 building blocks (A2) and the `drivers` link ----------------------
+#
+# One page per building block; levels come from `parent:` (a block whose parent
+# is empty, a context page or missing is level 1). The tree, a block's white box
+# and the "addressed by" side of `drivers:` are projections, never stored.
+
+def links_of(page: Page, field: str) -> list[str]:
+    """Existing target stems of a link field, in order, without duplicates.
+    Accepts '[[stem]]', '[[stem|alias]]', a bare stem, a single value or a
+    list, and the nested list YAML makes of an unquoted [[stem]]."""
+    by_stem = {p.stem for p in load_all_pages()}
+    out: list[str] = []
+
+    def walk(v: object) -> None:
+        if isinstance(v, (list, tuple)):
+            for x in v:
+                walk(x)
+            return
+        s = _stem_of_link(v) if v else ""
+        if s and s in by_stem and s not in out:
+            out.append(s)
+
+    walk(page.meta.get(field))
+    return out
+
+
+def _bb_parent(p: Page, bb_stems: set[str]) -> str | None:
+    return next((s for s in links_of(p, "parent") if s in bb_stems), None)
+
+
+def build_bb_tree() -> list[dict]:
+    """The building-block levels as nested dicts, level 1 first, by ID. Every
+    block appears exactly once: a block caught in a `parent:` cycle has no
+    level-1 ancestor, so it is promoted to level 1 instead of vanishing."""
+    pages = {p.stem: p for p in load_folder("building-blocks")}
+    stems = set(pages)
+    children: dict[str | None, list[str]] = {}
+    for s, p in pages.items():
+        children.setdefault(_bb_parent(p, stems), []).append(s)
+    seen: set[str] = set()
+
+    def node(s: str) -> dict:
+        seen.add(s)
+        p = pages[s]
+        kids = sorted((k for k in children.get(s, []) if k not in seen), key=lambda k: pages[k].id)
+        return {"stem": s, "id": p.id, "title": p.title, "status": p.status,
+                "url": _page_url("building-blocks", s),
+                "children": [node(k) for k in kids if k not in seen]}
+
+    roots = [node(s) for s in sorted(children.get(None, []), key=lambda k: pages[k].id)]
+    for s in sorted(stems - seen, key=lambda k: pages[k].id):
+        if s not in seen:
+            roots.append(node(s))
+    return sorted(roots, key=lambda n: n["id"])
+
+
+def _bb_find(nodes: list[dict], stem: str) -> dict | None:
+    for n in nodes:
+        if n["stem"] == stem:
+            return n
+        hit = _bb_find(n["children"], stem)
+        if hit:
+            return hit
+    return None
+
+
+def build_whitebox(stem: str | None) -> str | None:
+    """Mermaid flowchart of a block's inside (stem=None: the whole system, i.e.
+    level 1): its children as boxes, their `uses:` among each other as arrows,
+    external interfaces they use as neighbour boxes. None for a leaf."""
+    tree = build_bb_tree()
+    if stem is None:
+        kids = tree
+    else:
+        me = _bb_find(tree, stem)
+        kids = me["children"] if me else []
+    if not kids:
+        return None
+    inside = {n["stem"] for n in kids}
+    pages = {p.stem: p for p in load_folder("building-blocks")}
+    eifs = {p.stem: p for p in load_folder("external-interfaces")}
+    lines = ["flowchart LR"]
+    for n in kids:
+        lines.append(f'  {_diagram_node_id(n["id"])}["{n["id"]} · {_clean_label(n["title"])}"]:::block')
+    neighbours: list[str] = []
+    edges: list[str] = []
+    outside: list[str] = []
+    for n in kids:
+        for t in links_of(pages[n["stem"]], "uses"):
+            if t in inside:
+                edges.append(f'  {_diagram_node_id(n["id"])} --> {_diagram_node_id(pages[t].id)}')
+            elif t in pages:
+                # a block elsewhere in the tree: drawn as a neighbour, so the
+                # dependency stays visible on this level
+                if t not in outside:
+                    outside.append(t)
+                edges.append(f'  {_diagram_node_id(n["id"])} --> {_diagram_node_id(pages[t].id)}')
+            elif t in eifs:
+                if t not in neighbours:
+                    neighbours.append(t)
+                edges.append(f'  {_diagram_node_id(n["id"])} --> {_diagram_node_id(eifs[t].id)}')
+    for t in outside:
+        lines.append(f'  {_diagram_node_id(pages[t].id)}["{pages[t].id} · {_clean_label(pages[t].title)}"]:::outside')
+    for t in neighbours:
+        lines.append(f'  {_diagram_node_id(eifs[t].id)}["{_clean_label(eifs[t].title)}"]:::system')
+    lines += edges
+    lines += [
+        "  classDef block fill:#2f6fb3,stroke:#7fc0ff,color:#ffffff;",
+        "  classDef outside fill:#e3ecf7,stroke:#2f6fb3,stroke-dasharray:4 3,color:#15202e;",
+        "  classDef system fill:#d7dbe3,stroke:#9aa3b2,color:#15202e;",
+    ]
+    return "\n".join(lines)
+
+
+def _link_groups(stems: list[str]) -> list[dict]:
+    """Stems as link dicts grouped by type prefix, in the relations-panel order."""
+    by_stem = {p.stem: p for p in load_all_pages()}
+    buckets: dict[str, list] = {}
+    for s in stems:
+        p = by_stem[s]
+        t = _type_of(s)
+        buckets.setdefault(t, []).append({"id": p.id, "label": p.title, "type": t,
+                                          "url": _page_url(p.folder, s)})
+    ordered = _REL_TYPE_ORDER + [t for t in buckets if t not in _REL_TYPE_ORDER]
+    return [{"type": t, "label": _TYPE_LABEL.get(t, t), "links": buckets[t]}
+            for t in ordered if t in buckets]
+
+
+def build_drivers(stem: str) -> list[dict]:
+    """The requirements a decision record or building block rests on."""
+    p = next((q for q in load_all_pages() if q.stem == stem), None)
+    return _link_groups(links_of(p, "drivers")) if p else []
+
+
+def build_addressed_by(stem: str) -> list[dict]:
+    """Decision records and building blocks whose `drivers:` name this page."""
+    hits = [p.stem for folder in ("decisions", "building-blocks")
+            for p in sorted(load_folder(folder), key=lambda q: q.id)
+            if stem in links_of(p, "drivers")]
+    return _link_groups(hits)
+
+
+# Requirement folders a `drivers:` link may point at (rel-drivers).
+_ADDRESSABLE = {"goals", "use-cases", "functional-requirements", "quality-requirements", "constraints"}
+
+
+def build_trace(stem: str, folder: str) -> dict:
+    """The typed traceability panels of one page: drivers + shaped-by + used-by
+    on a building block, drivers on a decision record, addressed-by on a
+    requirement. Empty lists where a panel does not apply."""
+    trace = {"drivers": [], "shaped_by": [], "used_by": [], "addressed_by": []}
+    if folder in ("building-blocks", "decisions"):
+        trace["drivers"] = build_drivers(stem)
+    if folder == "building-blocks":
+        me = next((p for p in load_folder(folder) if p.stem == stem), None)
+        if me:
+            trace["shaped_by"] = _link_groups(links_of(me, "decisions"))
+        trace["used_by"] = _link_groups([p.stem for p in sorted(load_folder(folder), key=lambda q: q.id)
+                                         if stem in links_of(p, "uses")])
+    if folder in _ADDRESSABLE:
+        trace["addressed_by"] = build_addressed_by(stem)
+    return trace
+
+
+def trace_stems(trace: dict) -> set[str]:
+    """Every page a trace panel already shows, to keep it out of the generic one."""
+    return {Path(l["url"]).name for groups in trace.values() for g in groups for l in g["links"]}
+
+
+@app.route("/arc42/building-blocks")
+def building_blocks_view():
+    """A2 Building Block View: the level tree and the level-1 white box."""
+    block = catalog.SECTION_BY_SLUG["building-blocks"]
+    pages = load_folder("building-blocks")
+    tree = build_bb_tree()
+    return render_template(
+        "building_blocks.html", block=block, tree=tree, total=len(pages),
+        whitebox=build_whitebox(None), maturity=maturity(p.status for p in pages),
+    )
+
+
 # --- global search ---------------------------------------------------------
 
 def build_search_records() -> list[dict]:
@@ -1785,7 +1973,7 @@ def glossary_graph_view():
     graph = build_glossary_graph()
     counts = graph["layer_counts"]
     NAMED = [("DM", "Data model"), ("STK", "Stakeholder"),
-             ("EIF", "Interface"), ("GOAL", "Goals")]
+             ("EIF", "Interface"), ("GOAL", "Goals"), ("BB", "Building block")]
     named_keys = {k for k, _ in NAMED}
     named_layers = [{"key": k, "label": l, "count": counts[k]}
                     for k, l in NAMED if counts.get(k)]
@@ -1904,11 +2092,14 @@ def page_detail(folder, stem):
     context_flows = build_context_flows() if folder == "context" else None
     # glossary pages carry a focused ego-graph snippet above the definition (DR-023)
     ego_graph = build_glossary_ego_graph(stem) if folder == "glossary" else None
+    trace = build_trace(stem, folder)
+    whitebox = build_whitebox(stem) if folder == "building-blocks" else None
     ego_layers = None
     if ego_graph:
         c = ego_graph["layer_counts"]
         ego_layers = [{"key": k, "label": l} for k, l in
-                      (("DM", "Data model"), ("STK", "Stakeholder"), ("GOAL", "Goals"))
+                      (("DM", "Data model"), ("STK", "Stakeholder"), ("GOAL", "Goals"),
+                       ("BB", "Building block"))
                       if c.get(k)]
         for L in ego_layers:
             L["count"] = c[L["key"]]
@@ -1918,9 +2109,10 @@ def page_detail(folder, stem):
         updated=str(page.meta.get("updated", "")), tags=page.meta.get("tags") or [],
         body_html=body_html, crumb="Search", crumb_href="/search",
         context_diagram=context_diagram, context_flows=context_flows,
-        relations=build_relations_panel(stem),
+        relations=build_relations_panel(stem, exclude=trace_stems(trace)),
+        trace=trace, whitebox=whitebox,
         ego_graph=ego_graph, ego_layers=ego_layers,
-        needs_mermaid=bool(context_diagram) or "language-mermaid" in body_html,
+        needs_mermaid=bool(context_diagram) or bool(whitebox) or "language-mermaid" in body_html,
         sources=provenance(page),
     )
 
@@ -2548,6 +2740,7 @@ def fr_view(stem):
     return render_template(
         "fr.html", fr=fr, body_html=body_html, diagram=diagram,
         ancestors=_fr_ancestors(stem),
+        trace=build_trace(stem, "functional-requirements"),
         needs_mermaid=bool(diagram) or "language-mermaid" in body_html,
         sources=provenance(page),
     )
@@ -3086,6 +3279,19 @@ _MM_DR_RE = re.compile(r"^DR-\d{3}\b")
 _MM_ROUTE_RE = re.compile(r"^(/\S*)")
 
 
+def _mm_dr_link(ref: str, label: str = "") -> str:
+    """A decision record a metamodel page cites, as a link to its page — only
+    when the vault has a page with exactly that stem. The metamodel ships to
+    every project, but meta's decisions do not (DR-034), and a project numbers
+    its own from DR-001: a bare 'DR-013' there is a different decision. So a
+    bare ID is never linked, and a full stem ('DR-013-data-flows-as-…') the
+    vault lacks stays plain text instead of a link that 404s."""
+    text = escape(label or ref)
+    if ref in {p.stem for p in load_folder("decisions")}:
+        return f'<a class="wl" href="{_page_url("decisions", ref)}">{text}</a>'
+    return str(text)
+
+
 def _mm_wikilinks(text: str, anchors: dict[str, str]) -> str:
     """Resolve the wikilinks metamodel pages use among themselves: another
     metamodel page → an in-page anchor, a decision record → its page, a method
@@ -3096,7 +3302,7 @@ def _mm_wikilinks(text: str, anchors: dict[str, str]) -> str:
         if base in anchors:
             return f'<a class="wl" href="#{anchors[base]}">{escape(alias or base)}</a>'
         if _MM_DR_RE.match(base):
-            return f'<a class="wl" href="{_page_url("decisions", base)}">{escape(alias or base)}</a>'
+            return _mm_dr_link(base, alias)
         return f'<span class="mm-anchor">{escape(alias or base)}</span>'
     return WIKILINK_RE.sub(repl, text)
 
@@ -3205,14 +3411,13 @@ def metamodel_view():
     meta = mm["meta"]
     universal_fields = [{**f, "doc_html": _mm_inline(str(f.get("doc") or ""), anchors)}
                         for f in meta.get("universal_fields") or []]
-    universal_names = {f.get("name") for f in universal_fields}
 
     types = []
     for t in mm["types"]:
         fields = []
+        # a type page lists only its own fields; a non-universal one (Source)
+        # lists all of them, because the universal set does not apply to it
         for f in t.get("fields") or []:
-            if not t.get("universal", True) and f.get("name") in universal_names:
-                continue            # a non-universal type lists them itself; show once
             fields.append({
                 "name": f.get("name"), "kind": f.get("kind") or "", "values": f.get("values") or [],
                 "required": bool(f.get("required")), "relation": f.get("relation") or "",
@@ -3255,7 +3460,9 @@ def metamodel_view():
                        "type_anchor": anchors.get(str(rd.get("type")), ""),
                        "fields": rd.get("fields") or []} for rd in pr.get("reads") or []],
             "implemented": impl, "href": m.group(1) if m else "",
-            "anchor_ref": pr.get("anchor") or "", "decision": str(pr.get("decision") or ""),
+            "anchor_ref": pr.get("anchor") or "",
+            "decisions_html": ", ".join(_mm_dr_link(d.strip(), d.strip()[:6])
+                                        for d in str(pr.get("decision") or "").split(",") if d.strip()),
             "summary_html": _mm_inline(pr.get("_summary") or "", anchors),
         })
 
@@ -3297,6 +3504,7 @@ def metamodel_view():
         field_kinds=meta.get("field_kinds") or [], version=meta.get("version") or "",
         frameworks=mm["frameworks"], n_blocks_in=n_in, n_blocks=len(mm["blocks"]),
         n_examples=sum(1 for t in types if t["example"]["count"]),
+        decision_html=_mm_dr_link("DR-035-explicit-metamodel", "DR-035"),
     )
 
 

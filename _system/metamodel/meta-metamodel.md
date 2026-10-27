@@ -58,7 +58,7 @@ Prose wikilinks in the body are untyped edges and are not declared.
 |-----|---------|
 | `field` | the frontmatter key |
 | `direction` | `directed` or `symmetric` |
-| `semantics` | one word: `hierarchy`, `association`, `provenance`, `serves`, `actor`, `beneficiary`, `structure`, `origin`, `revision` |
+| `semantics` | one word: `hierarchy`, `association`, `provenance`, `serves`, `actor`, `beneficiary`, `structure`, `origin`, `revision`, `rationale`, `dependency` |
 | `inverse` | the name of the reverse reading (e.g. `children`) |
 | `inverse_stored` | `false` ⇒ the reverse is a **projection**; `true` ⇒ stored as `inverse_field` on the target |
 | `reciprocity` | `enforced` (the relations linter repairs missing back-links) or `none` |
@@ -88,7 +88,7 @@ coverage). Declaring what it **reads** is what makes "no drift by construction" 
 | `output` | `mermaid`, `table`, `nested-list`, `matrix` |
 | `stored` | always `false`; a projection that gets persisted has become a type |
 | `implemented` | `none` or the dashboard route |
-| `anchor`, `decision` | method and decision-record references |
+| `anchor`, `decision` | method and decision-record references; `decision` names full stems (`DR-013-…`), never bare IDs, because projects number their own decisions |
 
 ## 5. `anchor` — a standard applied to instances
 Already exists as `_system/anchors/` (frontmatter `type: anchor`, `applies-to`).

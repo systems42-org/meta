@@ -1,7 +1,7 @@
 # Changelog
 
 What changed in the Systems42 **product** — the method files a project ships
-with: `CLAUDE.md`, templates, anchors, workflows, skills, dashboard, docs. One
+with: `AGENTS.md`, templates, anchors, workflows, skills, dashboard, docs. One
 entry per user-visible change, newest first. Decisions behind the changes are
 decision records in the Systems42 meta repository's `wiki/decisions/` (cited
 here as DR-NNN; they do not ship); day-to-day operations on *this* wiki's content are in
@@ -24,6 +24,16 @@ Unreleased changes sit at the top until the next Starter Kit release.
   corrected to the one-type model. (Harvested from isaqb-atrium.)
 
 ### Added
+- arc42 Building Block View (A2): content type **building block** (`BB`,
+  `wiki/building-blocks/`, `_templates/building-block.md`) — one page per block,
+  levels via `parent:`, dependencies via `uses:`, `decisions:`, `location`;
+  `/arc42/building-blocks` with the level tree and the level-1 white box; block
+  pages with their projected white box. New `arc42` anchor. (DR-036; from isaqb-atrium)
+- `drivers:` on decision records and building blocks: the goals, use cases, FRs,
+  QRs and constraints they rest on; requirement pages show the inverse as
+  **Addressed by**. Metamodel relations `drivers`, `uses`, `shaped-by`;
+  projections `bb-tree`, `whitebox`, `addressed-by`. Building blocks are a
+  layer in the glossary term network.
 - `_system/metamodel/`: the wiki's metamodel made explicit (DR-035). A
   framework-agnostic meta-meta language (`meta-metamodel.md`: type, relation,
   framework, projection, anchor, altitude-scale, rule) and its instances as one
@@ -84,6 +94,38 @@ Unreleased changes sit at the top until the next Starter Kit release.
   writes. (DR-033)
 
 ### Changed
+- The schema is `AGENTS.md`, read by OpenCode, Codex and GitHub Copilot;
+  `CLAUDE.md` is now the one line `@AGENTS.md`, so Claude Code reads the same
+  file. References to the schema across workflows, skills, templates and docs
+  name `AGENTS.md`. (DR-037)
+- Skills live once, in `.agents/skills/<name>/`; `.claude/skills/<name>` is a
+  symlink to each, for Claude Code. `new-project.sh` ships both, and `sync`
+  turns a project's old real skill folders in `.claude/skills/` into the links.
+  `harvest` now diffs staged copies with `git diff --no-index`, so a link stays
+  a link in the patch: a skill edit appears once, through `.agents/skills/`, and
+  a new skill's `.claude/skills` link comes through as a symlink. Before, the
+  patch carried every skill edit twice and `git apply` refused it. (DR-037)
+- Skill and workflow wording is harness-neutral: no Claude Code tool names
+  ("call the Skill tool"); `$ARGUMENTS` named as Claude Code's form of
+  the user's argument; sub-agent lookups fall back to a direct lookup. (DR-037)
+- Capture: the closing round that asks the human before any Issue is filed is
+  written into `capture.md` step 6 (numbered questions, each with a recommended
+  answer; dependent questions wait for the next round), instead of delegating
+  to the vendored `grilling` skill. (DR-037)
+- The skill contract test checks discoverability, not mere presence: every
+  skill in `.agents/skills/` with a resolving `.claude/skills` link, valid
+  lowercase-hyphen names matching the directory, a description, skill-to-skill
+  references, and the `CLAUDE.md` import. (DR-037)
+- Dashboard: each vault runs its own Compose project,
+  `systems42-<folder>-<hash>` (before: the fixed `tsu-demo`, shared by every
+  spawned project, so bringing one vault's dashboard up recreated another's
+  container). No fixed `container_name` any more; `DASH_PROJECT` overrides the
+  project name, `DASH_PORT` the host port (default 8080), so two dashboards can
+  run side by side. A container left over under the old name has to be removed
+  once: `docker compose -p tsu-demo down`.
+- Dashboard: the remaining `etsu` names are now `systems42`: browser keys
+  `systems42-theme` and `systems42-client-id` (the saved theme choice resets
+  once), class `systems42-disconnected`, hook `SYSTEMS42_RERENDER_MERMAID`.
 - A spawned project inherits no decision records (before: ADR-0001 to 0003);
   `wiki/decisions/` starts empty, `make sync` and `make harvest` no longer
   handle `_system/adr/`, and harvest lists the project's decision records
@@ -145,6 +187,12 @@ Unreleased changes sit at the top until the next Starter Kit release.
   project instead of the removed `reset.sh`; file tree updated.
 
 ### Removed
+- The vendored mattpocock/skills skills `grilling`, `grill-me` and
+  `grill-with-docs`. `grilling` sat where Claude Code never looked, so every
+  capture closed in plain chat anyway; its round format now lives in
+  `capture.md`. `grill-with-docs` called a `domain-modeling` skill that was
+  never vendored, and `grill-requirements` replaces it. Anyone who wants them
+  can install them in their personal skills folder. (DR-037)
 - `_system/adr/` and its Nygard template: the records moved to
   `wiki/decisions/` with their numbers (ADR-NNNN → DR-NNN, `aliases:
   [ADR-NNNN]`). (DR-034)

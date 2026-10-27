@@ -13,6 +13,8 @@ edges:
   - {from: functional-requirement, to: functional-requirement, cardinality: "0..*", note: "story → feature → epic; several parents make it a graph, the dashboard draws the first (DR-012)"}
   - {from: goal, to: goal, cardinality: "0..1", note: "objective → vision (DR-016)"}
   - {from: data-model, to: data-model, cardinality: "0..1", note: "sum-type variant → sum-type (DR-019)"}
+  - {from: building-block, to: building-block, cardinality: "0..1", note: "block → enclosing block (arc42 levels)"}
+  - {from: building-block, to: context, cardinality: "0..1", note: "level-1 block → the system's context page"}
 ---
 
 # Relation: parent

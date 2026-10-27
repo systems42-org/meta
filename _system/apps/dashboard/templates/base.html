@@ -12,7 +12,7 @@
   // Dark is the default — the dashboard is made to be projected.
   (function () {
     try {
-      var t = localStorage.getItem("etsu-theme");
+      var t = localStorage.getItem("systems42-theme");
       if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
     } catch (e) {}   // private mode or blocked storage: fall through to dark
   })();
@@ -119,11 +119,11 @@
                                 // background tab (~1 ping/min) stays alive
     var CLIENT_ID = (function () {
       try {
-        var id = sessionStorage.getItem("etsu-client-id");
+        var id = sessionStorage.getItem("systems42-client-id");
         if (!id) {
           id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID()
               : (Date.now().toString(36) + Math.random().toString(36).slice(2));
-          sessionStorage.setItem("etsu-client-id", id);
+          sessionStorage.setItem("systems42-client-id", id);
         }
         return id;
       } catch (e) {
@@ -141,7 +141,7 @@
 
     function showSessionEnded() {
       if (document.getElementById("session-ended")) { return; }
-      document.documentElement.classList.add("etsu-disconnected");
+      document.documentElement.classList.add("systems42-disconnected");
       var bar = document.createElement("div");
       bar.id = "session-ended";
       bar.className = "session-ended";
@@ -337,9 +337,9 @@
     btn.addEventListener("click", function () {
       var next = current() === "light" ? "dark" : "light";
       root.setAttribute("data-theme", next);
-      try { localStorage.setItem("etsu-theme", next); } catch (e) {}
+      try { localStorage.setItem("systems42-theme", next); } catch (e) {}
       paint();
-      if (window.ETSU_RERENDER_MERMAID) { window.ETSU_RERENDER_MERMAID(next); }
+      if (window.SYSTEMS42_RERENDER_MERMAID) { window.SYSTEMS42_RERENDER_MERMAID(next); }
     });
 
     paint();

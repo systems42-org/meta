@@ -99,7 +99,7 @@ def test_area_tiles_link_to_area_pages_and_list_sections():
     for sid in ("C1", "C2", "C3", "C4", "C5", "C6"):
         assert sid in com, sid
     arc = body[body.index("area-tile-architecture"):body.index("area-tile-commons")]
-    assert "Not captured yet" in arc
+    assert "A2" in arc and "Building Block View" in arc
 
 
 def test_section_lines_link_to_their_pages_and_tiles_are_not_one_big_link():

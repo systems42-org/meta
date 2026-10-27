@@ -4,7 +4,7 @@ type: functional-requirement
 title: Order objectives by importance
 status: draft
 created: 2026-10-07
-updated: 2026-10-07
+updated: 2026-10-24
 sources: ["[[SRC-004-additional-requirements]]"]
 related: ["[[GOAL-007-faster-product-delivery-with-ai]]", "[[STK-002-requirements-engineers]]", "[[STK-006-it-management]]"]
 tags: [functional-requirement]
@@ -47,5 +47,5 @@ No parent yet — no epic/feature for goal management exists in the backlog.
 >   vault builds Systems42.
 > - Implementing it adds a field to the goal template → a `CHANGELOG.md` entry;
 >   a decision record only if it changes the goal type's meaning or a projection
->   (the **Decisions** convention in `CLAUDE.md`).
+>   (the **Decisions** convention in `AGENTS.md`).
 > - `priority: Should` confirmed by the human (2026-10-07).

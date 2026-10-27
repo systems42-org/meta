@@ -10,7 +10,7 @@ output: mermaid
 stored: false
 implemented: "/data-model"
 anchor: req42
-decision: DR-019, DR-027
+decision: DR-019-data-model-product-and-sum-types, DR-027-data-model-projected-from-two-carriers
 ---
 
 # Projection: data-model class diagram

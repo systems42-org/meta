@@ -9,7 +9,7 @@ output: table
 stored: false
 implemented: none
 anchor: story-mapping
-decision: DR-012
+decision: DR-012-functional-requirement-stereotypes
 ---
 
 # Projection: story map

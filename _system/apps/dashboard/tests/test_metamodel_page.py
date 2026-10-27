@@ -28,7 +28,7 @@ ROOT = Path(__file__).resolve().parent.parent
 def test_loader_reads_every_construct():
     mm = metamodel.load()
     assert mm["present"]
-    assert len(mm["types"]) == 14, [t["name"] for t in mm["types"]]
+    assert len(mm["types"]) == 15, [t["name"] for t in mm["types"]]
     assert mm["relations"] and mm["projections"] and mm["rules"] and mm["altitude"]
     assert [f["name"] for f in mm["frameworks"]] == ["req42", "commons", "arc42"]
     # types come in block order: goals (R1) first, the blockless source last
@@ -86,15 +86,45 @@ def test_page_renders_tables_graph_and_examples():
     # a type with no page in this vault says so instead of inventing one
     assert "none yet" in body
     # metamodel wikilinks resolve to in-page anchors, decision records to
-    # their page, method anchors to chips
+    # their page (when the vault has it), method anchors to chips
     assert 'href="#rel-parent"' in body
-    assert 'href="/page/decisions/DR-035-explicit-metamodel">DR-035</a>' in app._mm_wikilinks(
-        "[[DR-035-explicit-metamodel|DR-035]]", {})
+    with app.app.test_request_context("/metamodel"):
+        assert 'href="/page/decisions/DR-001-carts-expire-after-a-day">DR-001</a>' in app._mm_wikilinks(
+            "[[DR-001-carts-expire-after-a-day|DR-001]]", {})
     assert '<span class="mm-anchor">PAM</span>' in body
     # the open altitude question is shown as such
     assert "mm-assign-open" in body and "use cases versus epics" in body.lower()
     # the graph script and data are on the page
     assert "metamodel-graph.js" in body and 'id="mm-graph-data"' in body
+
+
+def test_non_universal_type_shows_all_its_fields():
+    # Source is `universal: false`: it lists id, title, status … itself, and
+    # the page must show them rather than drop them as "universal".
+    body = app.app.test_client().get("/metamodel").get_data(as_text=True)
+    start = body.index('id="type-source"')
+    row = body[start:body.index("</tr>", start)]
+    for name in ("id", "title", "status", "sha256", "ingested-pages"):
+        assert f"<code>{name}</code>" in row, name
+    assert "ingested" in row and "+ universal" not in row
+
+
+def test_decision_records_link_only_to_the_exact_page():
+    # The metamodel ships to every project, meta's decisions do not, and a
+    # project numbers its own from DR-001. The fixture vault has its own
+    # DR-001-carts-expire-after-a-day: an ID that collides with it must not
+    # link there.
+    with app.app.test_request_context("/metamodel"):
+        exact = app._mm_dr_link("DR-001-carts-expire-after-a-day", "DR-001")
+        assert 'href="/page/decisions/DR-001-carts-expire-after-a-day">DR-001</a>' in exact
+        assert app._mm_dr_link("DR-001") == "DR-001"                        # bare ID: never linked
+        assert app._mm_dr_link("DR-001-context-diagram") == "DR-001-context-diagram"  # same ID, other decision
+        assert "href" not in app._mm_wikilinks("[[DR-001]]", {})
+        assert "href" not in app._mm_wikilinks("[[DR-035-explicit-metamodel|DR-035]]", {})  # not in this vault
+    # the page's own projections cite meta's decisions, which this vault lacks
+    body = app.app.test_client().get("/metamodel").get_data(as_text=True)
+    for meta_stem in ("DR-013-data-flows-as-edges-context-diagram-as-projection", "DR-035-explicit-metamodel"):
+        assert f'href="/page/decisions/{meta_stem}"' not in body, meta_stem
 
 
 def test_menu_and_help_link_to_it():
@@ -117,6 +147,8 @@ if __name__ == "__main__":
     test_loader_reads_every_construct()
     test_graph_is_a_projection_of_types_and_relations()
     test_page_renders_tables_graph_and_examples()
+    test_non_universal_type_shows_all_its_fields()
+    test_decision_records_link_only_to_the_exact_page()
     test_menu_and_help_link_to_it()
     test_every_type_has_a_colour_token_in_both_themes()
     print("OK: /metamodel")

@@ -12,7 +12,7 @@
   var cancel = document.getElementById("settings-cancel");
 
   function clientId() {
-    try { return sessionStorage.getItem("etsu-client-id") || ""; } catch (e) { return ""; }
+    try { return sessionStorage.getItem("systems42-client-id") || ""; } catch (e) { return ""; }
   }
   function facilitator() { return document.documentElement.dataset.facilitator === "1"; }
 
