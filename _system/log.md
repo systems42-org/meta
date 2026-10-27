@@ -307,3 +307,7 @@ greppable: `grep '^## \[' _system/log.md | tail -5`.
 - Left as they are: this log, the source records SRC-007, SRC-011, SRC-013 and SRC-014 (their `ingested-pages:` name pages that no longer exist) and the plans and specs under `docs/superpowers/`.
 - The deprecated stubs that #50 made of these ten pages are removed with them.
 - Accepted pages were touched, so this goes as a PR. No decision and no status changed in meta.
+
+## [2026-10-27] implement | Implement loop review verification
+- The Implement-skill references now live on the delivery branch, where the skill and workflow are installed.
+- Verified on `implement-delivery-loop`: the complete dashboard script suite, metamodel lint and `test-new-project.sh` pass; `delivery.py --dry-run FR-007 FR-011` reports no drift.
