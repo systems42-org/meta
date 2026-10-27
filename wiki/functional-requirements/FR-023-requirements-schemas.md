@@ -76,7 +76,7 @@ items. Agile uses the story's "so that" clause as its rationale; other
 notations have a Rationale section ([[SRC-009-additional-requirement-types|SRC-009]]).
 Priority, release and order are optional planning fields independent of
 notation. Missing content is an Inspect finding; Capture remains advisory
-([[AGENTS.md]]).
+(`AGENTS.md`).
 
 `building-blocks:` on an FR records the `concerns` assignment; `drivers:` on a
 Building Block records requirements that `drive` that block. These are distinct

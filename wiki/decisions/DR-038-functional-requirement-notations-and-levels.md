@@ -11,7 +11,7 @@ tags: [decision-record]
 aliases: []
 kind: architecture
 decided: 2026-10-27
-decision-makers: []
+decision-makers: [Peter Gerstbach]
 consulted: []
 informed: []
 drivers: ["[[FR-003-configurable-requirements-hierarchy]]", "[[FR-023-requirements-schemas]]"]
@@ -56,6 +56,10 @@ The project-wide `altitude-scale` construct is removed; Cockburn's goal levels r
 - Good: each notation may define levels and sections that fit its writing form; explicit per-FR choices can override defaults.
 - Bad: the FR type, templates, metamodel readers, lint and projections require coordinated implementation and migration.
 - Open: whether Activity Models remain stored or Activity Diagrams become projections stays on [[ISS-019-use-cases-folder-redundant|ISS-019]].
+
+## Implementation status
+
+Not realized yet. This record defines the requirements only. The functional-requirement type still carries `stereotype:`, use cases are still a separate type, and `altitude-scale` is still in the metamodel, templates, readers, lint and dashboard. Until the implementation PR lands, those are the current state, and "removed" and "replaced" above describe the target.
 
 ## More Information
 

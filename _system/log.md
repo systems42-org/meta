@@ -215,4 +215,6 @@ greppable: `grep '^## \[' _system/log.md | tail -5`.
 - Created: SRC-012 provenance record; draft DR-038.
 - Updated: FR-003, FR-004, FR-005, FR-019, FR-023–FR-027; GLO-007, GLO-009, GLO-011, GLO-013, GLO-015–GLO-017, GLO-019; ISS-019 (use-case/type and level questions settled; Activity Models versus Activity Diagrams remains open), ISS-020 (terminology only; question remains open); index.
 - Issues raised: none. Existing ISS-009, ISS-019 and ISS-020 remain open for their recorded questions.
+- Follow-up fixes (2026-10-27, review of this capture): `[[AGENTS.md]]` in FR-023 back to code format; GLO-011 now links GLO-007 (building-block level) instead of GLO-006; DR-038 names Peter Gerstbach as decision-maker and states that it is not realized yet; FR-023 also repairs the broken CON-003 link (`-built-with-itself` → `-built-with-systems42`).
+- `stereotype:` stays in the FR frontmatter on purpose: only the requirements are defined here, the type change comes with the implementation PR.
 - Parked: metamodel/template implementation follows DR-038 by PR; the Activity Model versus Activity Diagram choice remains open for Hruschka/Starke on ISS-019.
