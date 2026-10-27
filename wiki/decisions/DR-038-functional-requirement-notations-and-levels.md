@@ -56,7 +56,7 @@ Rules that follow from this are requirements, not part of this decision: the cho
 
 ## Implementation status
 
-Not realized yet. This record defines the requirements only. The functional-requirement type still carries `stereotype:`, use cases are still a separate type, and `altitude-scale` is still in the metamodel, templates, readers, lint and dashboard. Until the implementation PR lands, those are the current state, and "removed" and "replaced" above describe the target.
+Implemented on branch `implement-loop`: functional requirements now carry `notation:` and notation-specific `level:`; existing FR pages were migrated, use cases are represented by the Cockburn notation, and the `altitude-scale` construct and separate use-case template/type were removed. The metamodel linter and dashboard consume notation definitions. The implementation is awaiting human review and merge.
 
 ## More Information
 

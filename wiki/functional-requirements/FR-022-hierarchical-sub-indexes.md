@@ -8,7 +8,8 @@ updated: 2026-10-24
 sources: ["[[SRC-008-backlog-structuring-requirements]]"]
 related: ["[[GLO-012-sub-index]]", "[[GLO-007-building-block-level]]", "[[QR-003-sub-index-navigability]]", "[[DR-018-projections-from-typed-edges]]", "[[ISS-017-id-allocation-across-parallel-branches]]", "[[FR-003-configurable-requirements-hierarchy]]", "[[FR-012-visualise-the-requirements-hierarchy]]"]
 tags: [functional-requirement]
-stereotype: feature
+notation: agile
+level: feature
 parent: []
 priority: Should
 release: backlog

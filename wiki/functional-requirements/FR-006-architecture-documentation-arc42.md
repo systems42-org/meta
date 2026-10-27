@@ -8,7 +8,8 @@ updated: 2026-10-24
 sources: ["[[SRC-007-team-meeting-2026-10-12]]"]
 related: ["[[DR-033-dashboard-three-areas-two-levels-hide-list]]", "[[STK-004-software-system-architects]]", "[[STK-005-development-teams]]", "[[FR-009-decision-records]]", "[[CON-004-architecture-documented-with-arc42]]"]
 tags: [functional-requirement]
-stereotype: feature
+notation: agile
+level: feature
 parent: []
 priority: Must
 release: backlog

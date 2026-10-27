@@ -8,7 +8,8 @@ updated: 2026-10-13
 sources: ["[[SRC-007-team-meeting-2026-10-12]]"]
 related: ["[[STK-007-subject-matter-experts]]", "[[FR-011-configure-what-the-dashboard-shows]]"]
 tags: [functional-requirement]
-stereotype: story
+notation: agile
+level: story
 parent: ["[[FR-010-requirements-dashboard]]"]
 priority: Should
 release: backlog

@@ -106,8 +106,8 @@ wiki folders), `out` (deliberately not captured, an inactive tile) or `planned`
 |----|------|------------|-------|
 | **R1** Vision & Goals | Requirements | the vision claim line and the objectives with covering-epic counts | `/goals` |
 | **R2** Resources & Staff | Requirements | out of scope, inactive tile | — |
-| **R3** Functional Requirements | Requirements | epic/feature/story counts and a per-epic breakdown | `/req42/functional-requirements` |
-| **R4** Supporting Models | Requirements | use-case, activity-model and data-model page counts | `/req42/models` |
+| **R3** Functional Requirements | Requirements | notation-specific FR levels and a per-epic Agile breakdown | `/req42/functional-requirements` |
+| **R4** Supporting Models | Requirements | activity-model and data-model page counts | `/req42/models` |
 | **R5** Team Structure | Requirements | out of scope, inactive tile | — |
 | **R6** Roadmap | Requirements | out of scope, inactive tile | — |
 | **A1** Solution Strategy | Architecture | planned, "not captured yet" | — |
@@ -189,10 +189,9 @@ metamodel (DR-035) from `_system/metamodel/`, read live by `metamodel.py`:
 the content types as a cytoscape network grouped by section with every
 declared relation as a labelled arrow (`static/metamodel-graph.js`, same
 visual language as the term network), then tables — types with definition,
-fields, stereotypes and a live example page of the vault; relations with
+fields and a live example page of the vault; requirement notations and levels; relations with
 direction, cardinality and whether the reverse side is stored; projections
-with the fields they read and the route that renders them; the granularity
-scale with its open assignments; the rules; and the meta-meta language
+with the fields they read and the route that renders them; the rules; and the meta-meta language
 (constructs, universal fields, lifecycles). Metamodel wikilinks resolve to
 in-page anchors, decision-record links to `/decisions`, method anchors to
 chips. The folder is mounted read-only at `/metamodel` in the container
@@ -211,7 +210,7 @@ nodes, hidden, or shaped (person vs. organization) via their `context_role` /
 
 The **goal tree** (vision → objectives) and the **goal/epic map** on
 `/req42/functional-requirements` are projections in the same style, built from the goal pages'
-`stereotype:`/`parent:` fields and each FR's `goal:` field (DR-016, DR-018).
+`notation:`/`level:`/`parent:` fields and each FR's `goal:` field (DR-018, DR-038).
 
 mermaid.js is **vendored for offline use** at `static/vendor/mermaid.min.js` (no
 CDN at runtime; see that folder's README for versions and licenses) and loaded

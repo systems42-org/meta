@@ -81,7 +81,7 @@ grep -q '^tagline: "Buy foo, fast."' "$TARGET/_system/wiki.yaml"; check $? "wiki
 [ -f "$TARGET/_system/dashboard.yaml" ]; check $? "dashboard.yaml created on new"
 grep -q '^hidden: \[\]' "$TARGET/_system/dashboard.yaml"; check $? "dashboard.yaml starts with nothing hidden"
 for h in Glossary Goals Stakeholders Context "External interfaces" "Data models" "Activity models" \
-         "Use cases" "Functional requirements" "Quality requirements" Constraints Decisions Issues Sources; do
+         "Functional requirements" "Quality requirements" Constraints Decisions Issues Sources; do
   grep -q "^## $h\$" "$TARGET/_system/index.md"; check $? "index.md has heading '$h'"
 done
 ! grep -q '^- \[' "$TARGET/_system/index.md"; check $? "index.md lists no entries"

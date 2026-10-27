@@ -8,6 +8,28 @@
 <h1 class="page-h1">Functional Requirements</h1>
 <p class="lead">Goals and the epics that contribute to them, projected from each requirement's <code>goal:</code> field (DR-018). Each epic opens its own feature&nbsp;→&nbsp;story breakdown.</p>
 
+<form method="get" class="fr-delivery-filter">
+  <label for="delivery-filter">Delivery status</label>
+  <select id="delivery-filter" name="delivery">
+    <option value="" {% if not delivery_filter %}selected{% endif %}>All requirements</option>
+    <option value="none" {% if delivery_filter == 'none' %}selected{% endif %}>No delivery record</option>
+    {% for state in ['partial', 'implemented', 'outdated', 'removed'] %}
+    <option value="{{ state }}" {% if delivery_filter == state %}selected{% endif %}>{{ state|capitalize }}</option>
+    {% endfor %}
+  </select>
+  <button type="submit">Filter</button>
+</form>
+
+{% if delivery_filter %}
+<ul class="fr-stories fr-filtered-results">
+  {% for item in filtered_frs %}
+  <li><code class="ml-id">{{ item.id }}</code> <a href="/functional-requirements/{{ item.stem }}">{{ item.title }}</a>
+    <span class="badge">{{ item.notation }} · {{ item.level }}</span>
+    {% if item.delivery %}<span class="badge delivery delivery-{{ item.delivery }}">{{ item.delivery }}</span>{% else %}<span class="badge">no delivery record</span>{% endif %}
+  </li>
+  {% else %}<li>No requirements match this delivery status.</li>{% endfor %}
+</ul>
+{% else %}
 {% if diagram %}
 <figure class="goals-diagram">
   <pre class="mermaid">{{ diagram }}</pre>
@@ -21,10 +43,11 @@
     <header class="fr-card-head">
       <code class="ml-id">{{ e.id }}</code>
       <h2>{{ e.title }}</h2>
-      <span class="stereo stereo-epic">Epic</span>
+      <span class="stereo stereo-epic">{{ e.level|capitalize }}</span>
       {% if e.priority %}<span class="badge badge-prio">{{ e.priority }}</span>{% endif %}
       {% if e.release %}<span class="badge">{{ e.release }}</span>{% endif %}
       {% if e.status %}<span class="badge">{{ e.status }}</span>{% endif %}
+      {% if e.delivery %}<span class="badge delivery delivery-{{ e.delivery }}">{{ e.delivery }}</span>{% endif %}
       <span class="fr-counter">{{ plural(e.n_stories, 'story', 'stories') }} · {{ plural(e.n_features, 'feature') }}</span>
     </header>
     {% if e.n_features or e.n_stories %}
@@ -35,7 +58,7 @@
   </a>
   {% endfor %}
 </div>
-{% else %}
+{% elif not hierarchy.other_notations %}
 {{ empty_state("functional requirements") }}
 {% endif %}
 
@@ -48,11 +71,28 @@
     <li>
       <code class="ml-id">{{ o.id }}</code>
       <a href="/functional-requirements/{{ o.stem }}">{{ o.title }}</a>
-      <span class="badge">{{ o.stereotype }}</span>
+      <span class="badge">{{ o.level }}</span>
+      {% if o.delivery %}<span class="badge delivery delivery-{{ o.delivery }}">{{ o.delivery }}</span>{% endif %}
     </li>
     {% endfor %}
   </ul>
 </section>
+{% endif %}
+
+{% set other_notations = hierarchy.other_notations %}
+{% if other_notations %}
+<section class="fr-other-notations">
+  <h2>Other notations</h2>
+  <ul class="fr-stories">
+    {% for o in other_notations %}
+    <li><code class="ml-id">{{ o.id }}</code> <a href="/functional-requirements/{{ o.stem }}">{{ o.title }}</a>
+      <span class="badge">{{ o.notation }} · {{ o.level }}</span>
+      {% if o.delivery %}<span class="badge delivery delivery-{{ o.delivery }}">{{ o.delivery }}</span>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
 {% endif %}
 
 {% endblock %}

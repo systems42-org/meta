@@ -46,7 +46,7 @@ PRODUCT_DIRS_MIRROR=(_templates _system/anchors _system/metamodel _system/workfl
 # .obsidian carries the vault settings the guide relies on (excluded files, themes);
 # workspace.json is gitignored and never travels. Skills live in .agents/skills;
 # .claude/skills holds one symlink per skill for Claude Code (DR-037).
-PRODUCT_DIRS_MERGE=(docs .agents/skills .claude/skills .obsidian)
+PRODUCT_DIRS_MERGE=(docs .agents/skills .claude/skills .obsidian _system/notations)
 # Decision records are wiki content (wiki/decisions/, DR-034): a new project
 # inherits none and starts at DR-001; the product states its rules in place.
 DR_DIR=wiki/decisions
@@ -291,7 +291,13 @@ cmd_harvest() {  # harvest <target-dir> [--out <patch-file>]
     for p in "${PRODUCT_DIRS_MIRROR[@]}" "${PRODUCT_DIRS_MERGE[@]}"; do
       [ -d "$src/$p" ] || continue
       mkdir -p "$work/$side/$p"
-      rsync -a "${RSYNC_EXCLUDES[@]}" "$src/$p/" "$work/$side/$p/"
+      if [ "$p" = "_system/notations" ]; then
+        # Project-specific notation definitions are local configuration. Keep
+        # only the product README in harvest patches; never harvest custom files.
+        rsync -a --include='/README.md' --exclude='*' "$src/$p/" "$work/$side/$p/"
+      else
+        rsync -a "${RSYNC_EXCLUDES[@]}" "$src/$p/" "$work/$side/$p/"
+      fi
     done
   done
   rc=0

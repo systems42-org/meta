@@ -8,7 +8,8 @@ updated: 2026-10-13
 sources: ["[[SRC-008-backlog-structuring-requirements]]"]
 related: ["[[FR-020-block-scoped-requirement-ids]]", "[[FR-022-hierarchical-sub-indexes]]", "[[CON-001-human-decides-agent-proposes]]", "[[STK-002-requirements-engineers]]"]
 tags: [functional-requirement]
-stereotype: story
+notation: agile
+level: story
 parent: ["[[FR-020-block-scoped-requirement-ids]]"]
 priority: Should
 release: backlog

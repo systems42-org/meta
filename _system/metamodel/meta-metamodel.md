@@ -18,8 +18,8 @@ lifecycles:
   content: [draft, review, accepted, deprecated]
   issue:   [open, in-progress, resolved, wontfix]
   source:  [ingested]
-field_kinds: [scalar, enum, bool, int, date, list, link, link-list, structured-list]
-constructs: [type, relation, framework, projection, anchor, altitude-scale, rule]
+field_kinds: [scalar, enum, bool, int, date, timestamp, list, link, link-list, structured-list]
+constructs: [type, relation, framework, projection, anchor, notation, rule]
 ---
 
 # The meta-metamodel — the language a metamodel is written in
@@ -94,16 +94,18 @@ coverage). Declaring what it **reads** is what makes "no drift by construction" 
 Already exists as `_system/anchors/` (frontmatter `type: anchor`, `applies-to`).
 The metamodel does not duplicate anchors; type pages reference them by alias.
 
-## 6. `altitude-scale` — comparable granularity across types
-An ordered list of rungs, coarse to fine, and assignments of types / stereotypes /
-field values to rungs, each with a `status` (`agreed`, `proposed`, `open`). This is
-what lets a check say "a story linked to a use case of the same altitude is
-suspicious" — once the assignments are agreed.
+## 6. `notation` — a writing form and its levels
+A functional-requirement notation defines its ordered levels, notation-specific
+fields, anchors, and page-body form. Built-in definitions ship in
+`_system/metamodel/notations/`; project-specific definitions live in
+`_system/notations/` and survive sync.
 
 | key | meaning |
 |-----|---------|
-| `rungs` | ordered names, coarse → fine |
-| `assignments` | `{type, stereotype?, field?, rung, status, note?}` |
+| `levels` | ordered names, coarse → fine |
+| `fields` | notation-specific field declarations using the field kinds above |
+| `anchors` | standards applied to instances written in this notation |
+| `body` | the required page sections and their purpose |
 
 ## 7. `rule` — a check as data
 What `inspect.md` and `relations.md` describe in prose: where it applies, what it

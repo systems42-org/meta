@@ -25,7 +25,7 @@ def test_metamodel_lint_passes():
 
 def test_broken_input_is_a_finding_not_a_crash():
     # a copy of the files the lint reads, then broken on purpose: a template
-    # without frontmatter, no wiki/, no altitude.md, a block declared twice
+    # without frontmatter, no wiki/, no Agile notation, a block declared twice
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
         for rel in ("_system/metamodel", "_system/anchors", "_templates"):
@@ -34,7 +34,7 @@ def test_broken_input_is_a_finding_not_a_crash():
             (root / rel).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy(REPO / rel, root / rel)
         (root / "_templates" / "goal.md").write_text("# no frontmatter\n", encoding="utf-8")
-        (root / "_system" / "metamodel" / "altitude.md").unlink()
+        (root / "_system" / "metamodel" / "notations" / "notation-agile.md").unlink()
         fw = root / "_system" / "metamodel" / "frameworks" / "fw-commons.md"
         fw.write_text(fw.read_text(encoding="utf-8").replace(
             "blocks:\n", "blocks:\n  - {id: R3, title: Functional Requirements, types: [], scope: in}\n", 1),

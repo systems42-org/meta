@@ -8,7 +8,8 @@ updated: 2026-10-27
 sources: ["[[SRC-013-implement-loop-definition]]"]
 related: ["[[FR-029-implement-requirements]]", "[[GLO-022-delivery-status]]", "[[GLO-023-implementation-baseline]]", "[[GLO-024-use-case-slice]]", "[[DR-038-functional-requirement-notations-and-levels]]", "[[STK-002-requirements-engineers]]"]
 tags: [functional-requirement]
-stereotype: story
+notation: agile
+level: story
 parent: ["[[FR-029-implement-requirements]]"]
 priority: Should
 release: backlog
@@ -28,7 +29,8 @@ As a [[STK-002-requirements-engineers|requirements engineer]] I want **each dire
 **Acceptance criteria.** > follows [[acceptance-criteria]]
 - Given a directly implementable FR has not been checked by the loop, when I inspect its page, then no delivery value is inferred and absence means no record, not “not implemented”.
 - Given an Implement run completes, when its PR is prepared, then the requirement records `delivery` and `delivery-checked` as a timestamp.
-- Given the delivery fields change, when Git records the commit, then that commit is the implementation baseline; no baseline hash is copied into the requirement page.
+- Given Git records a checked state of `implemented` or `partial`, when it changes either delivery field, then that commit is the implementation baseline; no baseline hash is copied into the requirement page.
+- Given a delivery check finds drift, when the page becomes `outdated`, then the previous active baseline remains in effect until a human confirms a successful recheck and a new active-state commit is recorded.
 - Given a merge strategy may discard individual commit trailers, when the Implement PR is titled, then the PR title names the requirement so delivery remains traceable.
 - Given some but not all slices of a use-case requirement are implemented, when a run is checked, then its delivery is `partial` and the implemented slice is identified in commit trailers.
 - Given all acceptance criteria for a directly implementable story pass, when the implementation is checked, then its delivery is `implemented`; a story with incomplete criteria is not marked `partial`.
@@ -42,4 +44,4 @@ As a [[STK-002-requirements-engineers|requirements engineer]] I want **each dire
 - **Parent:** [[FR-029-implement-requirements|FR-029]].
 
 > [!note] Open points
-> The `delivery` field is separate from the page maturity `status`. Implementation must align with the unified FR type selected in [[DR-038-functional-requirement-notations-and-levels]], which is not implemented yet.
+> The `delivery` field is separate from the page maturity `status`; only directly implementable levels of the unified FR type may carry it ([[DR-038-functional-requirement-notations-and-levels]]). An `outdated` transition preserves the last active baseline; only a human-confirmed successful recheck establishes a new one.

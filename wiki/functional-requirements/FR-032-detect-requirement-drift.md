@@ -8,7 +8,8 @@ updated: 2026-10-27
 sources: ["[[SRC-013-implement-loop-definition]]"]
 related: ["[[FR-029-implement-requirements]]", "[[FR-031-track-requirement-delivery]]", "[[GLO-023-implementation-baseline]]", "[[ACT-002-inspect]]", "[[FR-016-spec-inspection]]"]
 tags: [functional-requirement]
-stereotype: story
+notation: agile
+level: story
 parent: ["[[FR-029-implement-requirements]]"]
 priority: Should
 release: backlog

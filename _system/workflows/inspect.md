@@ -34,8 +34,15 @@ realises loop step 2. Run after a capture, periodically, or on request.
   `origin:` path (archived sources live in `raw/ingested/`); mismatch means
   the raw file changed after capture → re-capture. A missing file at `origin:` is itself
   an Issue.
-- **Coverage gaps** — features with no stories/use-cases; stakeholders with no
-  linked use-cases; use-cases with no acceptance path.
+- **Requirement delivery drift** — run `python3 _system/scripts/delivery.py`.
+  For pages with `delivery: implemented` or `partial`, compare the current FR
+  with its latest committed active-delivery baseline while ignoring `delivery`
+  and `delivery-checked`.
+  Content changes set `delivery: outdated` and print a diff. Even a likely typo
+  requires human review; only the human may confirm no functional change before
+  the prior delivery value and a new check timestamp are restored.
+- **Coverage gaps** — Agile features with no stories; Cockburn use-case
+  requirements with no acceptance path or linked primary actor.
 - **Context edges & projection** — the edges the context diagram is projected from
   (`EIF.flows`, `STK.provides`/`receives`) are the single source of truth.
   Check: every flow names an existing partner/role, the flows are mutually

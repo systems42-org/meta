@@ -37,8 +37,8 @@ them in English throughout, per its ubiquitous-language decision.
 | 01 | Business Goals | `wiki/goals/` — one type, `stereotype: vision\|objective`; the vision is the roof, objectives hang under it via `parent:`; framed via [[PAM]] (req42's primary notation), promoted to [[SMART]] once a horizon is set |
 | 02 | Stakeholders | `wiki/stakeholders/` |
 | 03 | Scope | `wiki/context/` (boundary, in/out-of-scope) + `wiki/external-interfaces/` (neighbours) |
-| 04 | Functional Requirements (DE: Funktionale Anforderungen; called "Product Backlog" until the 2026 edition) | `wiki/functional-requirements/` — one type, `stereotype: epic\|feature\|story`; **Epic → Feature → Story** via `parent:` links, projected as a [[story-mapping\|story map]]; [[user-story-format]], [[acceptance-criteria]], [[INVEST]], [[MoSCoW]] |
-| 05 | Supporting Models | `wiki/use-cases/`, `wiki/activity-models/`, `wiki/data-models/` |
+| 04 | Functional Requirements (DE: Funktionale Anforderungen; called "Product Backlog" until the 2026 edition) | `wiki/functional-requirements/` — one type with notation-specific `level:` vocabularies; Agile defaults to **Epic → Feature → Story**, Cockburn use cases are FRs too; hierarchy via `parent:` and projected as a [[story-mapping\|story map]]; [[user-story-format]], [[acceptance-criteria]], [[INVEST]], [[MoSCoW]] |
+| 05 | Supporting Models | `wiki/activity-models/`, `wiki/data-models/` |
 | 06 | Quality Requirements | `wiki/quality-requirements/` (ISO 25010 + ATAM) |
 | 07 | Constraints | `wiki/constraints/` (arc42 categories) |
 | 08 | Domain Terminology | `wiki/glossary/` (ubiquitous language) |

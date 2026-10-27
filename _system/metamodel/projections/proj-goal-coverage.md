@@ -4,7 +4,7 @@ construct: projection
 name: goal-coverage
 aliases: [proj-goal-coverage]
 reads:
-  - {type: functional-requirement, fields: [stereotype, goal, lane]}
+  - {type: functional-requirement, fields: [notation, level, goal, lane]}
   - {type: goal, fields: [stereotype]}
 output: matrix
 stored: false

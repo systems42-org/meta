@@ -8,7 +8,8 @@ updated: 2026-10-13
 sources: ["[[SRC-007-team-meeting-2026-10-12]]"]
 related: ["[[FR-002-multi-format-source-capture]]", "[[FR-014-capture-a-meeting-transcript]]", "[[DR-008-raw-inbox-ingested-archive]]", "[[CON-001-human-decides-agent-proposes]]", "[[STK-008-founders-and-maintainers]]"]
 tags: [functional-requirement, idea]
-stereotype: story
+notation: agile
+level: story
 parent: []
 priority: Won't
 release: backlog

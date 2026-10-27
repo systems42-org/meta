@@ -7,14 +7,16 @@
 {% block content %}
 
 <div class="detail-head">
-  <span class="stereo stereo-{{ fr.stereotype }}">{{ fr.stereotype|capitalize }}</span>
+  <span class="stereo">{{ fr.notation }} · {{ fr.level|capitalize }}</span>
   <code class="detail-id">{{ fr.id }}</code>
   {% if fr.status %}<span class="status status-{{ fr.status }}">{{ fr.status }}</span>{% endif %}
   {% if fr.priority %}<span class="badge badge-prio">{{ fr.priority }}</span>{% endif %}
   {% if fr.release %}<span class="badge">{{ fr.release }}</span>{% endif %}
-  {% if fr.stereotype in ('epic', 'feature') and (fr.n_stories or fr.n_features) %}
-  <span class="fr-counter">{{ plural(fr.n_stories, 'story', 'stories') }}{% if fr.stereotype == 'epic' %} · {{ plural(fr.n_features, 'feature') }}{% endif %}</span>
+  {% if fr.notation == 'agile' and fr.level in ('epic', 'feature') and (fr.n_stories or fr.n_features) %}
+  <span class="fr-counter">{{ plural(fr.n_stories, 'story', 'stories') }}{% if fr.level == 'epic' %} · {{ plural(fr.n_features, 'feature') }}{% endif %}</span>
   {% endif %}
+  {% if fr.delivery %}<span class="badge delivery delivery-{{ fr.delivery }}">{{ fr.delivery }}</span>{% endif %}
+  {% if fr.delivery_checked %}<span class="badge">checked {{ fr.delivery_checked }}</span>{% endif %}
 </div>
 {% if sources is not none %}{{ provenance_chips(sources) }}{% endif %}
 <h1 class="page-h1">{{ fr.title }}</h1>
@@ -41,7 +43,7 @@
       <div class="fr-feature-head">
         <code class="ml-id">{{ f.id }}</code>
         <a href="/functional-requirements/{{ f.stem }}">{{ f.title }}</a>
-        <span class="stereo stereo-feature">Feature</span>
+        <span class="stereo">{{ f.level|capitalize }}</span>
         {% if f.priority %}<span class="badge badge-prio">{{ f.priority }}</span>{% endif %}
       </div>
       {% if f.stories %}
