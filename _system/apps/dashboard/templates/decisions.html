@@ -27,6 +27,7 @@
       <th class="c-id">ID</th>
       <th>Title</th>
       <th class="c-status">Kind</th>
+      <th class="c-status">Drivers</th>
       <th class="c-status">Decided</th>
       <th class="c-status">Status</th>
     </tr>
@@ -37,6 +38,7 @@
       <td class="c-id"><code>{{ a.id }}</code></td>
       <td class="c-term"><span class="term">{{ a.title }}</span></td>
       <td class="c-status">{{ a.kind }}</td>
+      <td class="c-status">{% for l in a.drivers %}<a class="wl" href="{{ l.url }}" title="{{ l.label }}"><code>{{ l.id }}</code></a>{% if not loop.last %} {% endif %}{% endfor %}</td>
       <td class="c-status">{{ a.decided }}</td>
       <td class="c-status"><span class="status status-{{ a.status }}">{{ a.status }}</span></td>
     </tr>

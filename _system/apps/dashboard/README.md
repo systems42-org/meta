@@ -57,7 +57,7 @@ network at runtime) and rendered inline as SVG so it follows the theme.
 
 Every page carries the same topbar: the vault name (back to the home page;
 omitted on the home page itself, where the hero already shows mark and name),
-a five-entry nav (Goals · Stakeholders · Backlog · Quality · Issues) with the
+a five-entry nav (Goals · Stakeholders · Functional Reqs · Quality · Issues) with the
 current section marked, a search box and the ≡ menu. Pressing <kbd>⌘K</kbd>
 (<kbd>Ctrl K</kbd> elsewhere) anywhere focuses the search box; submitting it
 lands on `/search`, the full-text view. The nav is about frequency, not
@@ -106,7 +106,7 @@ wiki folders), `out` (deliberately not captured, an inactive tile) or `planned`
 |----|------|------------|-------|
 | **R1** Vision & Goals | Requirements | the vision claim line and the objectives with covering-epic counts | `/goals` |
 | **R2** Resources & Staff | Requirements | out of scope, inactive tile | — |
-| **R3** Functional Requirements | Requirements | epic/feature/story counts and a per-epic breakdown | `/req42/backlog` |
+| **R3** Functional Requirements | Requirements | epic/feature/story counts and a per-epic breakdown | `/req42/functional-requirements` |
 | **R4** Supporting Models | Requirements | use-case, activity-model and data-model page counts | `/req42/models` |
 | **R5** Team Structure | Requirements | out of scope, inactive tile | — |
 | **R6** Roadmap | Requirements | out of scope, inactive tile | — |
@@ -182,6 +182,22 @@ title (default "About <system_name>"). Relative image and link URLs in the page,
 so neither `..` nor a symlink reaches a file outside `docs/` (404). `docs/` is
 mounted read-only at `/docs` (`DOCS_DIR`).
 
+## Metamodel page
+
+`/metamodel` (≡ menu, footer, linked from `/help`) explains the wiki's
+metamodel (DR-035) from `_system/metamodel/`, read live by `metamodel.py`:
+the content types as a cytoscape network grouped by section with every
+declared relation as a labelled arrow (`static/metamodel-graph.js`, same
+visual language as the term network), then tables — types with definition,
+fields, stereotypes and a live example page of the vault; relations with
+direction, cardinality and whether the reverse side is stored; projections
+with the fields they read and the route that renders them; the granularity
+scale with its open assignments; the rules; and the meta-meta language
+(constructs, universal fields, lifecycles). Metamodel wikilinks resolve to
+in-page anchors, decision-record links to `/decisions`, method anchors to
+chips. The folder is mounted read-only at `/metamodel` in the container
+(`METAMODEL_DIR`).
+
 ## Diagrams (mermaid)
 
 The **system-context diagram** is not stored — it is *projected live* from the
@@ -194,7 +210,7 @@ nodes, hidden, or shaped (person vs. organization) via their `context_role` /
 (`/page/context/…`) and on the req42 Scope page (`/req42/scope`).
 
 The **goal tree** (vision → objectives) and the **goal/epic map** on
-`/req42/backlog` are projections in the same style, built from the goal pages'
+`/req42/functional-requirements` are projections in the same style, built from the goal pages'
 `stereotype:`/`parent:` fields and each FR's `goal:` field (DR-016, DR-018).
 
 mermaid.js is **vendored for offline use** at `static/vendor/mermaid.min.js` (no
@@ -223,14 +239,16 @@ status-strip source count already reads.
 _system/apps/dashboard/
   app.py             Flask app + wiki parser + all diagram projections
   catalog.py         the three areas and eighteen sections (labels, folders, routes, colours)
+  metamodel.py       reader for _system/metamodel/ (the /metamodel page, ADR-0008)
   help.md            source of the /help page
   templates/         base, index, _empty (shared empty state), _macros (plural()),
                      _maturity (maturity bar/legend), _mermaid (loader),
                      _provenance (sources chips), glossary, graph, stakeholders,
-                     issues, decisions, search, detail, goals, backlog, fr, data_model,
-                     req42_block, _tile (section tile), area (area pages), help, join, who
+                     issues, decisions, search, detail, goals, functional_requirements, fr, data_model,
+                     req42_block, _tile (section tile), area (area pages), help, metamodel, join, who
   static/style.css   dashboard styling
   static/glossary-graph.js   the cytoscape term network
+  static/metamodel-graph.js  the cytoscape metamodel network on /metamodel
   static/settings.js   the Configure dialog
   static/systems42-sections.svg   the sections diagram shown on /help
   static/systems42-logo.svg, systems42-favicon.png   the Systems42 mark
@@ -262,7 +280,7 @@ status, so without it a test failing in the middle scrolls past and the shell
 still exits 0.
 
 They cover the empty vault (every route must render on day one), a populated
-fixture vault, the backlog and goal projections, the glossary graphs, the
+fixture vault, the functional-requirements hierarchy and goal projections, the glossary graphs, the
 context diagram projection (one line per neighbour, short labels, `tier:` bands,
 and deprecated interfaces drawn nowhere), the data-model class diagram (DM pages
 plus marked glossary terms as `<<term>>` stubs, context and focus filters),
@@ -279,6 +297,11 @@ its in-place write), `test_areas.py`, `test_area_chrome.py` (breadcrumbs,
 colour bar), `test_menu.py`, `test_help.py` and `test_home_layout.py`.
 `test_config_isolation.py` keeps every script that imports `app` on its own
 `DASHBOARD_CONFIG`, so a project's hide list never reaches the tests.
+The metamodel is pinned twice: `test_metamodel_lint.py` runs
+`_system/scripts/metamodel-lint.py` (templates, folders, anchors and the
+catalog must agree with `_system/metamodel/`), and `test_metamodel_page.py`
+checks the `/metamodel` page (loader, graph as a pure projection, every type a
+row with an anchor and a colour token, wikilink resolution, live examples).
 
 ## Obsidian
 

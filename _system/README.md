@@ -3,7 +3,12 @@
 Internal machinery for the wiki. Not requirements content — this is *about* the wiki.
 
 - `workflows/` — the operating procedures the agent follows: **capture** (formerly ingest), **inspect**
-  (formerly audit; content lint), **relations** (graph/link lint), **report**. `CLAUDE.md` points here.
+  (formerly audit; content lint), **relations** (graph/link lint), **report**. `AGENTS.md` points here.
+- `metamodel/` — the explicit metamodel: `meta-metamodel.md` is the
+  framework-agnostic language (type, relation, framework, projection, anchor,
+  altitude-scale, rule); `types/`, `relations/`, `frameworks/`, `projections/`,
+  `altitude.md`, `rules/` are the req42 instances. `scripts/metamodel-lint.py`
+  keeps templates and the dashboard catalog in agreement with it.
 - `anchors/` — reusable methodological standards (SMART, PAM, user-story-format,
   INVEST, MoSCoW) cited across content types. Method, not domain knowledge; see its
   own README.

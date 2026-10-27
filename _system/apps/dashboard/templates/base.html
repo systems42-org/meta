@@ -52,6 +52,7 @@
         <li><button type="button" class="menu-item" id="theme-toggle" role="menuitem"><span class="theme-toggle-label">Light theme</span></button></li>
         <li><a class="menu-item" href="/who" role="menuitem">Who's here</a></li>
         <li><a class="menu-item" href="/help" role="menuitem">Help</a></li>
+        <li><a class="menu-item" href="/metamodel" role="menuitem">Metamodel</a></li>
         <li><button type="button" class="menu-item" id="reload-data" role="menuitem" title="Re-read the wiki from disk and refresh this page">Reload</button></li>
         <li><button type="button" class="menu-item disconnect-all" id="disconnect-all" role="menuitem" hidden>Disconnect all</button></li>
       </ul>
@@ -89,7 +90,7 @@
     </div>
     <div class="foot-sub">
       Data last refreshed: {{ refreshed_at }} · wiki read-only · Karpathy LLM-wiki ·
-      {% for href, label in footer_areas %}<a href="{{ href }}">{{ label }}</a> · {% endfor %}<a href="/glossary">Glossary</a> · <a href="/decisions">Decisions</a> · <a href="/help">Help</a> ·
+      {% for href, label in footer_areas %}<a href="{{ href }}">{{ label }}</a> · {% endfor %}<a href="/glossary">Glossary</a> · <a href="/decisions">Decisions</a> · <a href="/metamodel">Metamodel</a> · <a href="/help">Help</a> ·
       <span class="stack-badge" title="Built with Python + Flask">
         <svg class="stack-icon" viewBox="0 0 24 24" width="13" height="13" fill="none"
              stroke="currentColor" stroke-width="1.6" stroke-linecap="round"

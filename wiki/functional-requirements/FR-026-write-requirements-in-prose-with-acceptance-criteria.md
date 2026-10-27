@@ -4,9 +4,9 @@ type: functional-requirement
 title: Write requirements in prose with acceptance criteria
 status: draft
 created: 2026-10-15
-updated: 2026-10-15
-sources: ["[[SRC-009-additional-requirement-types]]"]
-related: ["[[GLO-015-requirements-schema]]", "[[GLO-016-ears-requirement]]", "[[FR-025-write-requirements-as-ears-sentences]]", "[[acceptance-criteria]]", "[[STK-002-requirements-engineers]]"]
+updated: 2026-10-27
+sources: ["[[SRC-009-additional-requirement-types]]", "[[SRC-012-functional-requirement-level-and-notation]]"]
+related: ["[[GLO-013-requirement-notation]]", "[[GLO-016-ears-requirement]]", "[[FR-025-write-requirements-as-ears-sentences]]", "[[acceptance-criteria]]", "[[STK-002-requirements-engineers]]"]
 tags: [functional-requirement]
 stereotype: story
 parent: ["[[FR-023-requirements-schemas]]"]
@@ -24,12 +24,12 @@ goal: ["[[GOAL-002-reliable-specifications-faster]]", "[[GOAL-007-faster-product
 > follows [[user-story-format]], [[INVEST]]
 
 As a [[STK-002-requirements-engineers|requirements engineer]] I want **to choose
-the prose schema, so that captured requirements are written as prose with
+the prose notation, so that captured requirements are written as prose with
 acceptance criteria**, so that **rules with exceptions, and rules that need
 context, are stated in full instead of being forced into one sentence**.
 
 **Acceptance criteria.** > follows [[acceptance-criteria]]
-- Given a project or building block on the prose schema, when a source states a
+- Given a project or building block on the prose notation, when a source states a
   rule with exceptions or one that needs context, then capture writes it as
   prose followed by acceptance criteria.
 - Given a prose requirement, then its acceptance criteria are either a
@@ -44,7 +44,7 @@ context, are stated in full instead of being forced into one sentence**.
 > [!note] Open points
 > - The source calls prose "the fallback" and prefers EARS where a requirement
 >   fits it ([[SRC-009-additional-requirement-types|SRC-009]]). The human made
->   prose a schema of its own, not a fallback inside the EARS schema
+>   prose is a notation of its own, not a fallback inside the EARS notation
 >   (2026-10-15).
 > - Priority Could. Hierarchy Feature → Requirement by default (human,
 >   2026-10-15).

@@ -29,7 +29,7 @@ groups:
 
 - **Clean Start** — 01 Business Goals · 09 Assets · 02 Stakeholder · 03 Scope. The
   Product-Owner foundation: align goals, know your means, your stakeholders and your boundary.
-- **Main part** — 04 Product Backlog · 08 Domain Terminology ·
+- **Main part** — 04 Functional Requirements · 08 Domain Terminology ·
   06 Quality Requirements · 07 Constraints · 05 Supporting Models. The day-to-day RE work.
 - **Management** — 11 Roadmaps · 10 Teams · 12 Risks & Assumptions.
 
@@ -52,14 +52,15 @@ Each section answers a question; you fill the ones your product needs, when it n
    roles whose goals, concerns and influence shape it.
 3. **Scope & Abgrenzung** (Scope) — *What is in vs. out, and what are the neighbours?*
    System boundary, external interfaces, and the context around the system.
-4. **Product Backlog** — *What shall the product do?* The single, ranked source of
-   functional requirements, organised as **Epics → Features → User Stories**, written
+4. **Funktionale Anforderungen** (Functional Requirements; "Product Backlog" until the
+   2026 edition; see `CHANGELOG.md`) — *What shall the product do?* The functional requirements,
+   organised as **Epics → Features → User Stories**, written
    user-centred (*"As [role] I want [function] so that [benefit]"*) and prioritised
    value-first.
 5. **Modelle zur Unterstützung** (Supporting Models) — *How do we clarify complex
    items?* Graphical models that aid communication: flowcharts/activity diagrams, BPMN,
    state models, data/domain models, UI prototypes & wireframes. Used when they help
-   (e.g. loops/conditional logic), linked bidirectionally to backlog items — not for
+   (e.g. loops/conditional logic), linked bidirectionally to functional requirements — not for
    their own sake.
 6. **Qualitätsanforderungen** (Quality Requirements) — *How well?* Quality goals and
    measurable scenarios (the *-ilities*): performance, usability, security, etc.
@@ -86,7 +87,7 @@ content units, and uses req42's recommended standards as semantic anchors. It do
 | 01 Business Goals (Visionen & Ziele) | `wiki/goals/`, framed via `[[PAM]]` / `[[SMART]]` |
 | 02 Stakeholder | `wiki/stakeholders/` |
 | 03 Scope (Scope & Abgrenzung) | `wiki/context/` + `wiki/external-interfaces/` |
-| 04 Product Backlog | `wiki/functional-requirements/` — one type, `stereotype: epic\|feature\|story`; hierarchy via `parent:`, story-mapped + `[[user-story-format]]`, `[[acceptance-criteria]]`, `[[INVEST]]`, `[[MoSCoW]]` |
+| 04 Functional Requirements (Funktionale Anforderungen) | `wiki/functional-requirements/` — one type, `stereotype: epic\|feature\|story`; hierarchy via `parent:`, story-mapped + `[[user-story-format]]`, `[[acceptance-criteria]]`, `[[INVEST]]`, `[[MoSCoW]]` |
 | 05 Supporting Models (Modelle zur Unterstützung) | `wiki/use-cases/`, `wiki/activity-models/`, `wiki/data-models/` |
 | 06 Quality Requirements (Qualitätsanforderungen) | `wiki/quality-requirements/` (ISO 25010 + ATAM) |
 | 07 Constraints (Randbedingungen) | `wiki/constraints/` (arc42 categories) |
@@ -96,6 +97,9 @@ content units, and uses req42's recommended standards as semantic anchors. It do
 | 11 Roadmaps | *out of scope* |
 | 12 Risks & Assumptions (Risiken & Annahmen) | `wiki/issues/` (`kind: risk`) + `[!assumption]` flags |
 
+## Sources
+
+- The 2026 req42 chapter (Hruschka/Starke, *arc42 in Aktion*, Hanser 2026, section IX) renames block 04 to **Funktionale Anforderungen**; `req42-framework-DE.md` beside this file mirrors the older **2.0 DE template (March 2023)** and still says "Product Backlog".
 ## Sources
 
 - req42 framework repository — <https://github.com/Hruschka/req42-framework> (CC BY-SA 4.0)

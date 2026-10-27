@@ -24,7 +24,7 @@ Grilling resumes as normal from the first real `capture.md` run onward.
 2. **Confirm the ubiquitous language.** Ask whether the group will work in
    English. If they want to capture requirements in their own domain language
    instead, record their language as a Constraint (`CON-NNN`, organizational)
-   and change the **Language** convention in `CLAUDE.md` to match. Otherwise
+   and change the **Language** convention in `AGENTS.md` to match. Otherwise
    proceed — English stays default.
 3. **Capture the vision as `GOAL-001`.** Use `_templates/goal.md` with
    `stereotype: vision`, following the Geoffrey Moore frame: *for [target group]

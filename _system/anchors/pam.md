@@ -8,6 +8,9 @@ applies-to: [goals in stakeholder, feature rationale]
 
 # PAM — Purpose, Advantage, Metric
 
+> req42's 2026 text (*arc42 in Aktion*, Hanser) spells the M as *Measurement*;
+> this wiki keeps the shorter *Metric* on purpose.
+
 A lightweight goal frame — the minimal viable alternative to [[SMART]] when full
 rigor is unwarranted or premature. Three parts:
 

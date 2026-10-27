@@ -4,7 +4,8 @@ ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
     WIKI_DIR=/wiki \
     RAW_SOURCES_DIR=/sources \
-    DOCS_DIR=/docs
+    DOCS_DIR=/docs \
+    METAMODEL_DIR=/metamodel
 
 WORKDIR /app
 
@@ -13,6 +14,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY app.py .
 COPY catalog.py .
+COPY metamodel.py .
 COPY help.md .
 COPY templates ./templates
 COPY static ./static

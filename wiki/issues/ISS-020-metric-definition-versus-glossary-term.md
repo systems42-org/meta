@@ -4,8 +4,8 @@ type: issue
 title: How does a metric definition relate to a glossary term of the same name?
 status: open
 created: 2026-10-15
-updated: 2026-10-15
-sources: ["[[SRC-009-additional-requirement-types]]"]
+updated: 2026-10-27
+sources: ["[[SRC-009-additional-requirement-types]]", "[[SRC-012-functional-requirement-level-and-notation]]"]
 related: ["[[GLO-019-metric-definition]]", "[[GLO-017-report-brief]]", "[[FR-027-specify-an-information-need-as-report-brief-and-metric-definitions]]", "[[FR-023-requirements-schemas]]", "[[DR-027-data-model-projected-from-two-carriers]]"]
 tags: [issue]
 severity: minor
@@ -16,16 +16,16 @@ resolved: null
 
 # How does a metric definition relate to a glossary term of the same name?
 
-**What's unresolved.** The data schema adds [[GLO-019-metric-definition|metric definitions]] such as "revenue": a business definition plus calculation rule, unit, aggregation and worked example ([[FR-027-specify-an-information-need-as-report-brief-and-metric-definitions|FR-027]]). The glossary already holds "one canonical meaning per term, per bounded context" (`CLAUDE.md`). Once a project has both, "revenue" can be defined in two places. The human was asked during capture (2026-10-15) and chose to leave it open.
+**What's unresolved.** The report-brief notation adds [[GLO-019-metric-definition|metric definitions]] such as "revenue": a business definition plus calculation rule, unit, aggregation and worked example ([[FR-027-specify-an-information-need-as-report-brief-and-metric-definitions|FR-027]]). The glossary already holds "one canonical meaning per term, per bounded context" (`CLAUDE.md`). Once a project has both, "revenue" can be defined in two places. The human was asked during capture (2026-10-15) and chose to leave it open.
 
-**Affects.** [[GLO-019-metric-definition|GLO-019]], [[FR-027-specify-an-information-need-as-report-brief-and-metric-definitions|FR-027]], the future data-schema templates ([[FR-023-requirements-schemas|FR-023]]), the glossary template, and the Tier-1 same-concept linking rule in `_system/workflows/relations.md`.
+**Affects.** [[GLO-019-metric-definition|GLO-019]], [[FR-027-specify-an-information-need-as-report-brief-and-metric-definitions|FR-027]], the future report-brief notation template ([[FR-023-requirements-schemas|FR-023]]), the glossary template, and the Tier-1 same-concept linking rule in `_system/workflows/relations.md`.
 
 **Context / evidence.** [[SRC-009-additional-requirement-types|SRC-009]]: "most reporting disputes come from the same figure being understood differently". A precedent for two carriers of one concept is [[DR-027-data-model-projected-from-two-carriers|DR-027]]: a glossary term marked `stereotype: entity` is a stub that a `DM-` page supersedes.
 
 **Options.**
 1. **Metric page + reciprocal glossary link.** The metric definition is a requirement page; a glossary term of the same name gets a reciprocal `related:` link (Tier 1, like DM↔GLO); the two definitions must not contradict each other.
 2. **Metric as a glossary stereotype.** The glossary gains `stereotype: metric` with the extra fields; there is no separate requirement page.
-3. **Metrics only in the data schema.** The glossary holds no metrics; a metric name never becomes a glossary term.
+3. **Metrics only in the report-brief notation.** The glossary holds no metrics; a metric name never becomes a glossary term.
 4. **Stub and supersede ([[DR-027-data-model-projected-from-two-carriers|DR-027]] pattern).** A glossary term may name a metric until a metric definition exists, which then supersedes it.
 
 **Resolution.** <open>

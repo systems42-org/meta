@@ -4,7 +4,7 @@ type: constraint
 title: Systems42 is built with Systems42
 status: draft
 created: 2026-10-07
-updated: 2026-10-13
+updated: 2026-10-24
 sources: ["[[SRC-004-additional-requirements]]", "[[SRC-007-team-meeting-2026-10-12]]"]
 related: ["[[GLO-002-starter-kit]]", "[[STK-008-founders-and-maintainers]]", "[[ISS-006-separate-product-from-project-content]]", "[[GOAL-001-systems42-vision]]"]
 tags: [constraint]
@@ -35,6 +35,6 @@ repository; how to separate them later is open —
 - Branches are fine for individual experiments; coordination happens directly
   on `main`, merged by agreement.
 
-These operate within the commit policy in `CLAUDE.md` (drafts and Issues to
+These operate within the commit policy in `AGENTS.md` (drafts and Issues to
 `main`; promotions and schema changes by PR), which stays unchanged (human,
 2026-10-13).

@@ -1,0 +1,26 @@
+{# Typed link groups (drivers, shaped by, used by, addressed by) in the look of
+   the relations panel: one block per heading, one group per page type. #}
+{% macro link_groups(heading, groups) %}
+{% if groups %}
+<section class="rel-block">
+  <h2 class="rel-h">{{ heading }}</h2>
+  {% for grp in groups %}
+  <div class="rel-group">
+    <span class="rel-type">{{ grp.label }}</span>
+    <ul>{% for it in grp.links %}<li><a class="wl" href="{{ it.url }}"><code>{{ it.id }}</code> {{ it.label }}</a></li>{% endfor %}</ul>
+  </div>
+  {% endfor %}
+</section>
+{% endif %}
+{% endmacro %}
+
+{% macro trace_panel(trace) %}
+{% if trace and (trace.drivers or trace.shaped_by or trace.used_by or trace.addressed_by) %}
+<nav class="detail-relations detail-trace" aria-label="Traceability">
+  {{ link_groups("Drivers", trace.drivers) }}
+  {{ link_groups("Shaped by", trace.shaped_by) }}
+  {{ link_groups("Used by", trace.used_by) }}
+  {{ link_groups("Addressed by", trace.addressed_by) }}
+</nav>
+{% endif %}
+{% endmacro %}

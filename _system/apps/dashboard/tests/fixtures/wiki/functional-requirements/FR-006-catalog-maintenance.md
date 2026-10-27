@@ -11,7 +11,7 @@ tags: [functional-requirement]
 stereotype: epic
 parent: []
 priority: Could
-release: backlog
+release: unscheduled
 lane: platform
 order: 2
 goal: []

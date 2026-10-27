@@ -187,3 +187,34 @@ greppable: `grep '^## \[' _system/log.md | tail -5`.
 - Updated: FR-010, STK-009 (related links).
 - Issues raised: none.
 - Agent's choice, not confirmed: ISO 25010 attribute portability (adaptability). The bug fix itself is on branch `dashboard-bfcache-heartbeat` (code, not wiki).
+
+## [2026-10-19] harvest | isaqb-atrium: explicit metamodel, /metamodel page, block 04 rename
+- Taken from isaqb-atrium (spawned from meta @ 2cd459e) by cherry-picking its method commits onto main, not via the harvest patch: main had moved on (decision records, C7, A6 removed), and the patch would have reverted that. `_system/metamodel/` was outside meta's allow-list, so the patch could not carry it anyway.
+- 2c81046 (its ADR-0007): req42 block 04 "Functional Requirements" — a rename, so a CHANGELOG entry, no DR.
+- 4680011 + 0986b78 (its ADR-0008): `_system/metamodel/`, `metamodel-lint.py`, allow-list entry → DR-035. Adapted: decision-record type, `amends` / `superseded-by` relations, C7 Decisions, A6 dropped, ADR cites → DR numbers; lint now also requires a type page per template.
+- 3604e68: dashboard `/metamodel` page, help section, `METAMODEL_DIR` mount; links decision records instead of `/adrs`.
+- Left in the project: atrium brand, README, compose name, its ADR-0004/0005/0006 (WordPress source, German content and titles), the vendored `grilling` skill, `.obsidian` settings.
+- Next: after the merge, `make sync TARGET=../isaqb-atrium` (the project still has `_system/adr/`, so run `migrate-decisions` first).
+
+## [2026-10-19] harvest | isaqb-atrium: arc42 building blocks and decision drivers
+- Built in isaqb-atrium (its DR-009, plan in `docs/superpowers/plans/`), cherry-picked here: building-block type (A2), relations drivers / uses / shaped-by, projections bb-tree / whitebox / addressed-by, `arc42` anchor, templates, dashboard (A2 view, white box, Drivers / Shaped by / Used by / Addressed by, drivers on `/decisions`, glossary layer), `Page.id` falls back to the file name.
+- Re-recorded as DR-036. Docs: CLAUDE.md type table (15 types), capture.md, help, requirements-wiki skill, CHANGELOG.
+- CLAUDE.md no longer links meta's own GLO-006/GLO-008: shipped, those IDs mean other terms in a project.
+- Left in the project: atrium's language rules, its DR numbering and content.
+## [2026-10-24] schema | Harness-neutral schema and skill locations (DR-037)
+- Why: Claude Code never saw `grilling` (it sat in `.agents/skills/` only), spawned projects shipped without it, and the contract test passed anyway. QR-002 asks for one method across Claude Code, Copilot, Codex, AGY and OpenCode.
+- Decided (human): the open-convention locations are canonical, Claude stays the primary tested harness; recorded as DR-037 (draft), on branch `harness-neutral-skills` for testing before it becomes a PR.
+- Moved: `CLAUDE.md` → `AGENTS.md` (the schema); new one-line `CLAUDE.md` (`@AGENTS.md`). `capture`, `grill-requirements`, `new-project`, `requirements-wiki` → `.agents/skills/`; `.claude/skills/<name>` are now symlinks to all four. Removed the vendored mattpocock/skills `grilling`, `grill-me` and `grill-with-docs` (human: focus on our own skills; git history shows `grilling` was meant as the closing round since the first commit, but it was never invoked in a Claude Code session here). The closing-round format is now in `capture.md` step 6.
+- Updated: AGENTS.md (Harnesses and skills section, commit-policy row, closing round instead of the `grilling` skill), skills (schema references, harness-neutral wording), `capture.md` (skill path, closing round written out in step 6), `bootstrap.md`, the functional-requirement template, READMEs, `docs/GETTING-STARTED.md`, dashboard help, `.obsidian/app.json`, `new-project.sh` (+ test: links, migration of old real skill folders; `harvest` stages both sides with the shipping excludes and diffs them with `git diff --no-index`, so links stay links and a skill edit is patched once — the old `diff -ruN` followed the links and produced a patch `git apply` refused), `test_skill_contract.py` (discoverability), CHANGELOG, index.
+- Checked: OpenCode 1.18.29 reads a skill linked into both folders once, with a duplicate-name warning; Claude Code picked up a skill through its new link in the same session.
+- Not changed: historical decision records, issues and log entries that mention `CLAUDE.md` describe their time. AGY left out until its skill path is known.
+- Tested manually (human, 2026-10-24) in Claude Code and Codex: skills discovered (the four own skills, no `grilling`/`grill-me`), schema loaded via `AGENTS.md`, and `/capture` in a freshly spawned test project ran `grill-requirements` first and closed with the new numbered closing round. `harvest` not tested by hand; `test-new-project.sh` covers it.
+
+## [2026-10-27] capture | Functional requirements: separate level and notation
+- Source: SRC-012 (`raw/functional-requirement-level-and-notation.md` → `raw/ingested/`), sha256 recorded. Grilled before writing; the human confirmed one FR type with notation-specific levels, explicit per-FR notation override, `kite | sea | fish`, `FR-` IDs for new use cases, separate `concerns` and `drives` relations, and `requirement notation` as the canonical term.
+- Created: SRC-012 provenance record; draft DR-038.
+- Updated: FR-003, FR-004, FR-005, FR-019, FR-023–FR-027; GLO-007, GLO-009, GLO-011, GLO-013, GLO-015–GLO-017, GLO-019; ISS-019 (use-case/type and level questions settled; Activity Models versus Activity Diagrams remains open), ISS-020 (terminology only; question remains open); index.
+- Issues raised: none. Existing ISS-009, ISS-019 and ISS-020 remain open for their recorded questions.
+- Follow-up fixes (2026-10-27, review of this capture): `[[AGENTS.md]]` and the CON-003 link in FR-023 repaired (the capture had renamed the CON-003 target to a file that does not exist); GLO-011 now links GLO-007 (building-block level) instead of GLO-006; DR-038 names Peter Gerstbach as decision-maker and states that it is not realized yet. FR-004: the two-level criterion no longer says "Jira-style" and uses a custom notation. DR-038 shortened to the decision itself; precedence of notations, custom notation files and concerns/drives now only link to FR-003, FR-004, FR-005, FR-019 and FR-023. GLO-013 no longer carries the aliases `requirements schema` / `requirement schema`; they live on GLO-015, which stays as the synonym page.
+- `stereotype:` stays in the FR frontmatter on purpose: only the requirements are defined here, the type change comes with the implementation PR.
+- Parked: metamodel/template implementation follows DR-038 by PR; the Activity Model versus Activity Diagram choice remains open for Hruschka/Starke on ISS-019.

@@ -30,6 +30,7 @@ from flask import (Flask, abort, g, has_request_context, redirect,
 from markupsafe import escape
 
 import catalog  # the section catalog (DR-033)
+import metamodel  # reader for _system/metamodel/ (DR-035)
 
 # some slim base images lack a webp entry in their mime.types
 mimetypes.add_type("image/webp", ".webp")
@@ -259,7 +260,7 @@ def inject_area():
 # Nav entries tagged with the section each one opens, so a hidden section
 # leaves the nav (spec section 4). Order is the nav order.
 _NAV_ENTRIES = [("R1", "/goals", "Goals"), ("C4", "/stakeholders", "Stakeholders"),
-                ("R3", "/req42/backlog", "Backlog"), ("C1", "/req42/quality", "Quality"),
+                ("R3", "/req42/functional-requirements", "Functional Reqs"), ("C1", "/req42/quality", "Quality"),
                 ("C6", "/issues", "Issues")]
 
 
@@ -312,7 +313,9 @@ class Page:
 
     @property
     def id(self) -> str:
-        return self.meta.get("id", self.stem)
+        # a blank `id:` (a draft still being written) falls back to the file
+        # name, so sorting and linking never meet None
+        return str(self.meta.get("id") or self.stem)
 
     @property
     def title(self) -> str:
@@ -695,7 +698,7 @@ def extract_pam_bullet(page: Page, label: str, titles: dict[str, str],
 CLOSED_STATUSES = {"resolved", "wontfix"}
 
 
-# The four-step lifecycle every content type shares (CLAUDE.md: draft → review →
+# The four-step lifecycle every content type shares (AGENTS.md: draft → review →
 # accepted → deprecated). Issue statuses are mapped onto it so one thin
 # bar reads the same on every tile.
 MATURITY_ORDER = ["accepted", "review", "draft", "deprecated"]
@@ -755,6 +758,7 @@ def load_decisions() -> list[dict]:
             "decided": str(decided) or "—",
             "aliases": p.aliases,
             "url": _page_url("decisions", p.stem),
+            "drivers": [l for g in build_drivers(p.stem) for l in g["links"]],
             "html": render_markdown(p.body, titles),
         })
     return out
@@ -784,6 +788,7 @@ FOLDER_LABELS = {
     "stakeholders": "Stakeholder",
     "issues": "Issue",
     "decisions": "Decision record",
+    "building-blocks": "Building block",
 }
 
 REQ42_BY_SLUG = catalog.SECTION_BY_SLUG
@@ -1032,7 +1037,7 @@ _TYPE_FOLDER = {
     "EIF": "external-interfaces", "GOAL": "goals", "CTX": "context",
     "FR": "functional-requirements", "CON": "constraints", "ISS": "issues",
     "UC": "use-cases", "ACT": "activity-models", "QR": "quality-requirements",
-    "DR": "decisions",
+    "DR": "decisions", "BB": "building-blocks",
 }
 
 
@@ -1100,7 +1105,7 @@ def build_glossary_graph() -> dict:
             "assumption": "[!assumption]" in p.body,
             "aliases": ", ".join(p.aliases),
         })
-    named = {"DM", "STK", "EIF", "GOAL"}   # types with their own colour + button
+    named = {"DM", "STK", "EIF", "GOAL", "BB"}   # types with their own colour + button
     for stem in sorted(neighbour_stems):
         pg = by_stem[stem]
         ntype = _type_of(stem)
@@ -1126,7 +1131,7 @@ def build_glossary_graph() -> dict:
 
 # Neighbour types the per-term ego snippet offers as buttons (DR-023): GLO shown by
 # default, DM/STK/GOAL revealed on demand. A focused 1-hop slice for a glossary detail page.
-_EGO_TYPES = {"GLO", "DM", "STK", "GOAL"}
+_EGO_TYPES = {"GLO", "DM", "STK", "GOAL", "BB"}
 
 
 def build_glossary_ego_graph(stem: str) -> dict | None:
@@ -1173,16 +1178,18 @@ _TYPE_LABEL = {
     "GLO": "Glossary", "STK": "Stakeholders", "DM": "Data models", "CTX": "Context",
     "EIF": "External interfaces", "GOAL": "Goals", "FR": "Functional requirements",
     "UC": "Use cases", "ACT": "Activity models", "QR": "Quality requirements",
-    "CON": "Constraints", "DR": "Decisions", "ISS": "Issues",
+    "CON": "Constraints", "DR": "Decisions", "BB": "Building blocks", "ISS": "Issues",
 }
-_REL_TYPE_ORDER = ["GLO", "STK", "DM", "CTX", "EIF", "GOAL", "FR", "UC", "ACT", "QR", "CON", "DR", "ISS"]
+_REL_TYPE_ORDER = ["GLO", "STK", "DM", "CTX", "EIF", "GOAL", "FR", "UC", "ACT", "QR", "CON", "DR", "BB", "ISS"]
 
 
-def build_relations_panel(stem: str) -> dict:
+def build_relations_panel(stem: str, exclude: set[str] | None = None) -> dict:
     """Outbound links (this page's `related:` + body wikilinks) and inbound
     backlinks (other pages that reference it), grouped by type, as link dicts.
     A pure projection over the link graph (DR-018) — powers the outbound
-    / inbound relations section on a detail page."""
+    / inbound relations section on a detail page. `exclude` drops stems the
+    page already lists in a typed panel (drivers, addressed by, …)."""
+    exclude = exclude or set()
     titles = title_index()
     pages = load_all_pages()
     by_stem = {p.stem: p for p in pages}
@@ -1200,10 +1207,11 @@ def build_relations_panel(stem: str) -> dict:
                 "label": titles.get(s, s), "url": url, "type": ntype}
 
     me = by_stem.get(stem)
-    outbound = sorted(s for s in (me.link_targets() if me else ()) if s in by_stem)
+    outbound = sorted(s for s in (me.link_targets() if me else ())
+                      if s in by_stem and s not in exclude)
     out_set = set(outbound)
     inbound = sorted(q.stem for q in pages
-                     if q.stem != stem and q.stem not in out_set
+                     if q.stem != stem and q.stem not in out_set and q.stem not in exclude
                      and stem in q.link_targets())
 
     def grouped(stems: list) -> list:
@@ -1336,12 +1344,12 @@ def build_vision_tile(data: dict, titles: dict[str, str]) -> dict:
     }
 
 
-# --- product backlog (req42 block 04: Epic→Feature→Story hierarchy) ---------
+# --- functional requirements (req42 block 04: Epic→Feature→Story hierarchy) ---
 #
 # One content type `functional-requirement` with stereotype epic|feature|story
-# (DR-012). The hierarchy edge is the `parent:` wikilink field; build_backlog
+# (DR-012). The hierarchy edge is the `parent:` wikilink field; build_fr_hierarchy
 # is a pure projection over those edges — the single source for both the home
-# tile and the /req42/backlog page (cf. load_goals / _mermaid_goal_tree).
+# tile and the /req42/functional-requirements page (cf. load_goals / _mermaid_goal_tree).
 
 def _fr_stem_from_ref(ref: object) -> str:
     """From '[[FR-009-foo]]' / 'FR-009-foo' / a bare stem, return the page stem
@@ -1356,7 +1364,7 @@ def _fr_stereotype(p: "Page") -> str:
 
 
 def _fr_sort_key(p: "Page"):
-    """Backlog order: numeric `order:` field, then id as a stable tiebreak."""
+    """Hierarchy order: numeric `order:` field, then id as a stable tiebreak."""
     try:
         order = int(p.meta.get("order"))
     except (TypeError, ValueError):
@@ -1373,7 +1381,7 @@ def _fr_node(p: "Page") -> dict:
     }
 
 
-def build_backlog() -> dict:
+def build_fr_hierarchy() -> dict:
     """Project the Epic→Feature→Story hierarchy from each FR's `parent:` field.
 
     Returns:
@@ -1388,7 +1396,7 @@ def build_backlog() -> dict:
                        known FR (normally empty; surfaced for visibility).
     """
     # A deprecated item has been retired — split, superseded or withdrawn — so it
-    # is not part of the live backlog and must not be counted, drawn, or listed as
+    # is not part of the live hierarchy and must not be counted, drawn, or listed as
     # an orphan. Same rule as the context projection applies to a deprecated
     # interface. A live child of a retired parent correctly becomes an orphan.
     pages = [p for p in load_folder("functional-requirements")
@@ -1396,7 +1404,7 @@ def build_backlog() -> dict:
     by_stem = {p.stem: p for p in pages}
 
     def parent_stem(p: "Page") -> str | None:
-        # The backlog is a tree: we take the first parent only. A page with
+        # The hierarchy is a tree: we take the first parent only. A page with
         # multiple parents is placed under its first; multi-parent graphs are
         # out of scope for this view.
         for ref in (p.meta.get("parent") or []):
@@ -1460,15 +1468,15 @@ def build_backlog() -> dict:
     }
 
 
-def _mermaid_goal_epic_tree(goals: dict, backlog: dict) -> str | None:
-    """Compact top-of-backlog map: each Objective links down to the Epics that
+def _mermaid_goal_epic_tree(goals: dict, hierarchy: dict) -> str | None:
+    """Compact top-of-hierarchy map: each Objective links down to the Epics that
     contribute to it (FR `goal:` coverage, DR-018). Enabler epics (`goal: []`)
     hang under a shared `Platform / Enabler` node so they stay visible. Two
-    levels only — it must stay readable as the backlog grows, which is exactly
+    levels only — it must stay readable as the hierarchy grows, which is exactly
     why the old full Epic→Feature→Story tree was split out to the epic pages.
     Goal nodes jump to their card on /goals; epic nodes open their epic page.
     Returns None when there are no epics."""
-    epics = backlog.get("epics") or []
+    epics = hierarchy.get("epics") or []
     if not epics:
         return None
     epic_by_id = {e["id"]: e for e in epics}
@@ -1517,7 +1525,7 @@ def _mermaid_goal_epic_tree(goals: dict, backlog: dict) -> str | None:
 
 def _mermaid_fr_subtree(node: dict | None) -> str | None:
     """One FR's own breakdown as a focused mermaid, drawn on its FR page so the
-    backlog overview can stay compact. Handles both an epic root (→ its Features
+    hierarchy overview can stay compact. Handles both an epic root (→ its Features
     → their Stories, plus stories hung straight off the epic) and a feature root
     (→ its Stories). Descendant nodes click through to their own FR page.
     Returns None when the node is a leaf (a story, or an un-broken-down FR)."""
@@ -1555,11 +1563,11 @@ def _mermaid_fr_subtree(node: dict | None) -> str | None:
     return "\n".join(lines)
 
 
-def _backlog_node(backlog: dict, stem: str) -> tuple[dict | None, str | None]:
-    """Locate the built hierarchy node for a stem within build_backlog()'s tree.
+def _fr_hierarchy_node(hierarchy: dict, stem: str) -> tuple[dict | None, str | None]:
+    """Locate the built hierarchy node for a stem within build_fr_hierarchy()'s tree.
     Returns (node, kind) with kind ∈ {epic, feature, story}; (None, None) if the
-    stem is not an FR in the backlog (e.g. an orphan or unknown page)."""
-    for e in backlog["epics"]:
+    stem is not an FR in the hierarchy (e.g. an orphan or unknown page)."""
+    for e in hierarchy["epics"]:
         if e["stem"] == stem:
             return e, "epic"
         for f in e["features"]:
@@ -1595,6 +1603,187 @@ def _fr_ancestors(stem: str) -> list[dict]:
         out.append({"id": parent.id, "title": parent.title, "stem": parent.stem})
         cur = parent
     return list(reversed(out))
+
+
+# --- arc42 building blocks (A2) and the `drivers` link ----------------------
+#
+# One page per building block; levels come from `parent:` (a block whose parent
+# is empty, a context page or missing is level 1). The tree, a block's white box
+# and the "addressed by" side of `drivers:` are projections, never stored.
+
+def links_of(page: Page, field: str) -> list[str]:
+    """Existing target stems of a link field, in order, without duplicates.
+    Accepts '[[stem]]', '[[stem|alias]]', a bare stem, a single value or a
+    list, and the nested list YAML makes of an unquoted [[stem]]."""
+    by_stem = {p.stem for p in load_all_pages()}
+    out: list[str] = []
+
+    def walk(v: object) -> None:
+        if isinstance(v, (list, tuple)):
+            for x in v:
+                walk(x)
+            return
+        s = _stem_of_link(v) if v else ""
+        if s and s in by_stem and s not in out:
+            out.append(s)
+
+    walk(page.meta.get(field))
+    return out
+
+
+def _bb_parent(p: Page, bb_stems: set[str]) -> str | None:
+    return next((s for s in links_of(p, "parent") if s in bb_stems), None)
+
+
+def build_bb_tree() -> list[dict]:
+    """The building-block levels as nested dicts, level 1 first, by ID. Every
+    block appears exactly once: a block caught in a `parent:` cycle has no
+    level-1 ancestor, so it is promoted to level 1 instead of vanishing."""
+    pages = {p.stem: p for p in load_folder("building-blocks")}
+    stems = set(pages)
+    children: dict[str | None, list[str]] = {}
+    for s, p in pages.items():
+        children.setdefault(_bb_parent(p, stems), []).append(s)
+    seen: set[str] = set()
+
+    def node(s: str) -> dict:
+        seen.add(s)
+        p = pages[s]
+        kids = sorted((k for k in children.get(s, []) if k not in seen), key=lambda k: pages[k].id)
+        return {"stem": s, "id": p.id, "title": p.title, "status": p.status,
+                "url": _page_url("building-blocks", s),
+                "children": [node(k) for k in kids if k not in seen]}
+
+    roots = [node(s) for s in sorted(children.get(None, []), key=lambda k: pages[k].id)]
+    for s in sorted(stems - seen, key=lambda k: pages[k].id):
+        if s not in seen:
+            roots.append(node(s))
+    return sorted(roots, key=lambda n: n["id"])
+
+
+def _bb_find(nodes: list[dict], stem: str) -> dict | None:
+    for n in nodes:
+        if n["stem"] == stem:
+            return n
+        hit = _bb_find(n["children"], stem)
+        if hit:
+            return hit
+    return None
+
+
+def build_whitebox(stem: str | None) -> str | None:
+    """Mermaid flowchart of a block's inside (stem=None: the whole system, i.e.
+    level 1): its children as boxes, their `uses:` among each other as arrows,
+    external interfaces they use as neighbour boxes. None for a leaf."""
+    tree = build_bb_tree()
+    if stem is None:
+        kids = tree
+    else:
+        me = _bb_find(tree, stem)
+        kids = me["children"] if me else []
+    if not kids:
+        return None
+    inside = {n["stem"] for n in kids}
+    pages = {p.stem: p for p in load_folder("building-blocks")}
+    eifs = {p.stem: p for p in load_folder("external-interfaces")}
+    lines = ["flowchart LR"]
+    for n in kids:
+        lines.append(f'  {_diagram_node_id(n["id"])}["{n["id"]} · {_clean_label(n["title"])}"]:::block')
+    neighbours: list[str] = []
+    edges: list[str] = []
+    outside: list[str] = []
+    for n in kids:
+        for t in links_of(pages[n["stem"]], "uses"):
+            if t in inside:
+                edges.append(f'  {_diagram_node_id(n["id"])} --> {_diagram_node_id(pages[t].id)}')
+            elif t in pages:
+                # a block elsewhere in the tree: drawn as a neighbour, so the
+                # dependency stays visible on this level
+                if t not in outside:
+                    outside.append(t)
+                edges.append(f'  {_diagram_node_id(n["id"])} --> {_diagram_node_id(pages[t].id)}')
+            elif t in eifs:
+                if t not in neighbours:
+                    neighbours.append(t)
+                edges.append(f'  {_diagram_node_id(n["id"])} --> {_diagram_node_id(eifs[t].id)}')
+    for t in outside:
+        lines.append(f'  {_diagram_node_id(pages[t].id)}["{pages[t].id} · {_clean_label(pages[t].title)}"]:::outside')
+    for t in neighbours:
+        lines.append(f'  {_diagram_node_id(eifs[t].id)}["{_clean_label(eifs[t].title)}"]:::system')
+    lines += edges
+    lines += [
+        "  classDef block fill:#2f6fb3,stroke:#7fc0ff,color:#ffffff;",
+        "  classDef outside fill:#e3ecf7,stroke:#2f6fb3,stroke-dasharray:4 3,color:#15202e;",
+        "  classDef system fill:#d7dbe3,stroke:#9aa3b2,color:#15202e;",
+    ]
+    return "\n".join(lines)
+
+
+def _link_groups(stems: list[str]) -> list[dict]:
+    """Stems as link dicts grouped by type prefix, in the relations-panel order."""
+    by_stem = {p.stem: p for p in load_all_pages()}
+    buckets: dict[str, list] = {}
+    for s in stems:
+        p = by_stem[s]
+        t = _type_of(s)
+        buckets.setdefault(t, []).append({"id": p.id, "label": p.title, "type": t,
+                                          "url": _page_url(p.folder, s)})
+    ordered = _REL_TYPE_ORDER + [t for t in buckets if t not in _REL_TYPE_ORDER]
+    return [{"type": t, "label": _TYPE_LABEL.get(t, t), "links": buckets[t]}
+            for t in ordered if t in buckets]
+
+
+def build_drivers(stem: str) -> list[dict]:
+    """The requirements a decision record or building block rests on."""
+    p = next((q for q in load_all_pages() if q.stem == stem), None)
+    return _link_groups(links_of(p, "drivers")) if p else []
+
+
+def build_addressed_by(stem: str) -> list[dict]:
+    """Decision records and building blocks whose `drivers:` name this page."""
+    hits = [p.stem for folder in ("decisions", "building-blocks")
+            for p in sorted(load_folder(folder), key=lambda q: q.id)
+            if stem in links_of(p, "drivers")]
+    return _link_groups(hits)
+
+
+# Requirement folders a `drivers:` link may point at (rel-drivers).
+_ADDRESSABLE = {"goals", "use-cases", "functional-requirements", "quality-requirements", "constraints"}
+
+
+def build_trace(stem: str, folder: str) -> dict:
+    """The typed traceability panels of one page: drivers + shaped-by + used-by
+    on a building block, drivers on a decision record, addressed-by on a
+    requirement. Empty lists where a panel does not apply."""
+    trace = {"drivers": [], "shaped_by": [], "used_by": [], "addressed_by": []}
+    if folder in ("building-blocks", "decisions"):
+        trace["drivers"] = build_drivers(stem)
+    if folder == "building-blocks":
+        me = next((p for p in load_folder(folder) if p.stem == stem), None)
+        if me:
+            trace["shaped_by"] = _link_groups(links_of(me, "decisions"))
+        trace["used_by"] = _link_groups([p.stem for p in sorted(load_folder(folder), key=lambda q: q.id)
+                                         if stem in links_of(p, "uses")])
+    if folder in _ADDRESSABLE:
+        trace["addressed_by"] = build_addressed_by(stem)
+    return trace
+
+
+def trace_stems(trace: dict) -> set[str]:
+    """Every page a trace panel already shows, to keep it out of the generic one."""
+    return {Path(l["url"]).name for groups in trace.values() for g in groups for l in g["links"]}
+
+
+@app.route("/arc42/building-blocks")
+def building_blocks_view():
+    """A2 Building Block View: the level tree and the level-1 white box."""
+    block = catalog.SECTION_BY_SLUG["building-blocks"]
+    pages = load_folder("building-blocks")
+    tree = build_bb_tree()
+    return render_template(
+        "building_blocks.html", block=block, tree=tree, total=len(pages),
+        whitebox=build_whitebox(None), maturity=maturity(p.status for p in pages),
+    )
 
 
 # --- global search ---------------------------------------------------------
@@ -1633,7 +1822,7 @@ def _tile_rows_by_relations(pages):
 
 def build_section_tile(section: dict) -> dict:
     """The tile payload for one catalog section, keyed by section ID. Vision
-    (R1), Backlog (R3), Supporting Models (R4), Scope (C3), Domain Terms (C5)
+    (R1), Functional Requirements (R3), Supporting Models (R4), Scope (C3), Domain Terms (C5)
     and Issues (C6) keep their special bodies; everything else is a count plus
     a relation-ranked preview."""
     sid = section["id"]
@@ -1654,14 +1843,14 @@ def build_section_tile(section: dict) -> dict:
         t.update({"key": "r1", "id": "R1", "eyebrow": "R1 · Vision & Goals",
                   "label": "Vision & Goals", "scope": "in", "colors": section["colors"]})
     elif sid == "R3":
-        backlog = build_backlog()
-        t.update({"count": backlog["total_epics"], "unit": "epic",
+        hierarchy = build_fr_hierarchy()
+        t.update({"count": hierarchy["total_epics"], "unit": "epic",
                   # counted nouns, not a pre-built string: the template runs
                   # each through `plural`, so one feature reads "1 feature".
-                  "sub_units": [{"n": backlog["total_features"], "one": "feature", "many": None},
-                                {"n": backlog["total_stories"], "one": "story", "many": "stories"}],
+                  "sub_units": [{"n": hierarchy["total_features"], "one": "feature", "many": None},
+                                {"n": hierarchy["total_stories"], "one": "story", "many": "stories"}],
                   "epic_rows": [{"id": e["id"], "title": e["title"], "n_features": e["n_features"],
-                                 "n_stories": e["n_stories"]} for e in backlog["epics"]]})
+                                 "n_stories": e["n_stories"]} for e in hierarchy["epics"]]})
     elif sid == "R4":
         # `relations` there is a page count per model type, not a link count
         t.update({"unit": "model page",
@@ -1784,7 +1973,7 @@ def glossary_graph_view():
     graph = build_glossary_graph()
     counts = graph["layer_counts"]
     NAMED = [("DM", "Data model"), ("STK", "Stakeholder"),
-             ("EIF", "Interface"), ("GOAL", "Goals")]
+             ("EIF", "Interface"), ("GOAL", "Goals"), ("BB", "Building block")]
     named_keys = {k for k, _ in NAMED}
     named_layers = [{"key": k, "label": l, "count": counts[k]}
                     for k, l in NAMED if counts.get(k)]
@@ -1903,11 +2092,14 @@ def page_detail(folder, stem):
     context_flows = build_context_flows() if folder == "context" else None
     # glossary pages carry a focused ego-graph snippet above the definition (DR-023)
     ego_graph = build_glossary_ego_graph(stem) if folder == "glossary" else None
+    trace = build_trace(stem, folder)
+    whitebox = build_whitebox(stem) if folder == "building-blocks" else None
     ego_layers = None
     if ego_graph:
         c = ego_graph["layer_counts"]
         ego_layers = [{"key": k, "label": l} for k, l in
-                      (("DM", "Data model"), ("STK", "Stakeholder"), ("GOAL", "Goals"))
+                      (("DM", "Data model"), ("STK", "Stakeholder"), ("GOAL", "Goals"),
+                       ("BB", "Building block"))
                       if c.get(k)]
         for L in ego_layers:
             L["count"] = c[L["key"]]
@@ -1917,9 +2109,10 @@ def page_detail(folder, stem):
         updated=str(page.meta.get("updated", "")), tags=page.meta.get("tags") or [],
         body_html=body_html, crumb="Search", crumb_href="/search",
         context_diagram=context_diagram, context_flows=context_flows,
-        relations=build_relations_panel(stem),
+        relations=build_relations_panel(stem, exclude=trace_stems(trace)),
+        trace=trace, whitebox=whitebox,
         ego_graph=ego_graph, ego_layers=ego_layers,
-        needs_mermaid=bool(context_diagram) or "language-mermaid" in body_html,
+        needs_mermaid=bool(context_diagram) or bool(whitebox) or "language-mermaid" in body_html,
         sources=provenance(page),
     )
 
@@ -2488,29 +2681,35 @@ def area_view(area_key):
                            maturity=maturity(p.status for p in pages), needs_mermaid=False)
 
 
-@app.route("/req42/backlog")
-def backlog_view():
-    """req42 block 04 — Product Backlog as the Epic→Feature→Story hierarchy.
-    A dedicated rich view for the `backlog` slug (the other /req42/<slug> blocks
+@app.route("/req42/functional-requirements")
+def functional_requirements_view():
+    """req42 block 04 — Functional Requirements as the Epic→Feature→Story hierarchy.
+    A dedicated rich view for the `functional-requirements` slug (the other /req42/<slug> blocks
     use the generic list). Flask matches this static rule ahead of the dynamic
-    /req42/<slug>. Doubles as the home `backlog` tile's click-target."""
-    backlog = build_backlog()
-    diagram = _mermaid_goal_epic_tree(load_goals(), backlog)
-    block = REQ42_BY_SLUG.get("backlog")
+    /req42/<slug>. Doubles as the home `functional-requirements` tile's click-target."""
+    hierarchy = build_fr_hierarchy()
+    diagram = _mermaid_goal_epic_tree(load_goals(), hierarchy)
+    block = REQ42_BY_SLUG.get("functional-requirements")
     return render_template(
-        "backlog.html", backlog=backlog, diagram=diagram,
+        "functional-requirements.html", hierarchy=hierarchy, diagram=diagram,
         block=block, needs_mermaid=bool(diagram),
     )
 
+
+@app.route("/req42/backlog")
+def backlog_redirect():
+    """The block's pre-2026 name. Permanent redirect so old links and
+    bookmarks keep working; the block itself is /req42/functional-requirements."""
+    return redirect("/req42/functional-requirements", code=301)
 
 @app.route("/functional-requirements/<stem>")
 def fr_view(stem):
     """Rich detail page for one functional requirement of any stereotype
     (epic/feature/story), mirroring the wiki/functional-requirements/ folder.
     Shows the FR's full text plus — for non-leaf FRs — its own Feature→Story
-    breakdown (mermaid + cards). Every FR node in the backlog diagrams clicks
+    breakdown (mermaid + cards). Every FR node in the hierarchy diagrams clicks
     here, so the whole hierarchy lives under one sprechenden path with a
-    'Product Backlog' breadcrumb (instead of the generic /page 'Search' crumb).
+    'Functional Requirements' breadcrumb (instead of the generic /page 'Search' crumb).
     404 if `stem` is not an FR page."""
     path = WIKI_DIR / "functional-requirements" / f"{stem}.md"
     page = _parse(path, "functional-requirements") if path.is_file() else None
@@ -2520,8 +2719,8 @@ def fr_view(stem):
     body = re.sub(r"^\s*#\s+.*(?:\n|$)", "", page.body, count=1)  # drop leading "# Title"
     body_html = render_markdown(body, titles)
 
-    backlog = build_backlog()
-    node, kind = _backlog_node(backlog, stem)
+    hierarchy = build_fr_hierarchy()
+    node, kind = _fr_hierarchy_node(hierarchy, stem)
     fr = {
         "id": page.id, "title": page.title, "stem": stem,
         "stereotype": kind or _fr_stereotype(page) or "story",
@@ -2541,6 +2740,7 @@ def fr_view(stem):
     return render_template(
         "fr.html", fr=fr, body_html=body_html, diagram=diagram,
         ancestors=_fr_ancestors(stem),
+        trace=build_trace(stem, "functional-requirements"),
         needs_mermaid=bool(diagram) or "language-mermaid" in body_html,
         sources=provenance(page),
     )
@@ -3063,6 +3263,249 @@ def help_view():
            f'alt="Systems42 sections: req42, arc42 and Common" width="660" height="608"></figure>')
     html = md.markdown(text.replace("{{DIAGRAM}}", img), extensions=["extra", "sane_lists"])
     return render_template("help.html", html=html)
+
+
+# --- /metamodel: the explicit metamodel as a help page (DR-035) --------------
+#
+# The schema lives in `_system/metamodel/` (one page per type, relation,
+# framework section, projection and rule; `metamodel.py` reads it). This page
+# explains it the way the term network explains the glossary: a graph of the
+# types with their declared relations as edges, grouped by section, and
+# tables with the definition of each construct plus a live example from the
+# wiki. Nothing here is a second statement of the schema — every cell comes
+# from the metamodel pages, and the examples from the vault.
+
+_MM_DR_RE = re.compile(r"^DR-\d{3}\b")
+_MM_ROUTE_RE = re.compile(r"^(/\S*)")
+
+
+def _mm_dr_link(ref: str, label: str = "") -> str:
+    """A decision record a metamodel page cites, as a link to its page — only
+    when the vault has a page with exactly that stem. The metamodel ships to
+    every project, but meta's decisions do not (DR-034), and a project numbers
+    its own from DR-001: a bare 'DR-013' there is a different decision. So a
+    bare ID is never linked, and a full stem ('DR-013-data-flows-as-…') the
+    vault lacks stays plain text instead of a link that 404s."""
+    text = escape(label or ref)
+    if ref in {p.stem for p in load_folder("decisions")}:
+        return f'<a class="wl" href="{_page_url("decisions", ref)}">{text}</a>'
+    return str(text)
+
+
+def _mm_wikilinks(text: str, anchors: dict[str, str]) -> str:
+    """Resolve the wikilinks metamodel pages use among themselves: another
+    metamodel page → an in-page anchor, a decision record → its page, a method
+    anchor (PAM, INVEST, …) → a chip."""
+    def repl(m: re.Match) -> str:
+        target, alias = m.group(1).strip(), (m.group(2) or "").strip()
+        base = target.split("/")[-1]
+        if base in anchors:
+            return f'<a class="wl" href="#{anchors[base]}">{escape(alias or base)}</a>'
+        if _MM_DR_RE.match(base):
+            return _mm_dr_link(base, alias)
+        return f'<span class="mm-anchor">{escape(alias or base)}</span>'
+    return WIKILINK_RE.sub(repl, text)
+
+
+def _mm_html(text: str, anchors: dict[str, str]) -> str:
+    """A metamodel page body (or a summary line) as HTML."""
+    return md.markdown(_mm_wikilinks(_unwrap_prose(text or ""), anchors),
+                       extensions=["extra", "sane_lists"])
+
+
+def _mm_inline(text: str, anchors: dict[str, str]) -> str:
+    """One line of markdown without the wrapping paragraph, for a table cell."""
+    html = _mm_html(text, anchors).strip()
+    if html.startswith("<p>") and html.endswith("</p>") and html.count("<p>") == 1:
+        html = html[3:-4]
+    return html
+
+
+_MM_BODY_H1_RE = re.compile(r"^#\s+[^\n]*\n", re.MULTILINE)
+
+# Which page of a folder serves as the example: the most mature first, then the
+# lowest ID — the page a reader would open first anyway.
+_MM_EXAMPLE_RANK = {"accepted": 0, "review": 1, "draft": 2,
+                    "open": 0, "in-progress": 1, "resolved": 2, "wontfix": 3,
+                    "ingested": 0}
+
+
+def _mm_example(t: dict) -> dict:
+    """A live example page for a type: `{count}` plus, when the folder has
+    pages, the id / title / url / status of the one that represents it best."""
+    folder = str(t.get("folder") or "")
+    if folder.startswith("raw/"):
+        pages = load_sources()
+        url = lambda p: f"/source/{p.stem}"             # noqa: E731
+    else:
+        name = Path(folder).name
+        pages = load_folder(name)
+        url = lambda p: _page_url(name, p.stem)         # noqa: E731
+    if not pages:
+        return {"count": 0}
+    best = min(pages, key=lambda p: (_MM_EXAMPLE_RANK.get(p.status, 9), p.id))
+    return {"count": len(pages), "id": best.id, "title": best.title, "url": url(best),
+            "status": best.status, "stereotype": best.meta.get("stereotype") or ""}
+
+
+def build_metamodel_graph(mm: dict) -> dict:
+    """The metamodel as cytoscape elements: one node per type, a compound
+    parent per framework block that holds a type, one directed edge per
+    declared relation edge between two named types. Relations declared on
+    `any` (sources, related) would connect everything to everything, so they
+    are returned separately as `universal` and the page states them in words.
+    Pure and dict-only, so it is testable without a request."""
+    nodes: list[dict] = []
+    edges: list[dict] = []
+    by_name = {t["name"]: t for t in mm["types"]}
+    used_blocks = {t.get("block") for t in mm["types"] if t.get("block")}
+    for b in mm["blocks"]:
+        if b["id"] in used_blocks:
+            nodes.append({"data": {"id": f"block:{b['id']}", "label": f"{b['id']} · {b['title']}",
+                                   "is_block": True, "area": b.get("area") or ""}})
+    for t in mm["types"]:
+        d = {"id": t["name"], "label": t.get("label") or t["name"], "prefix": t.get("prefix") or "",
+             "label_de": t.get("label_de") or "", "url": f"#type-{t['name']}",
+             "stereotypes": ", ".join(t.get("stereotypes") or []), "block_id": t.get("block") or ""}
+        if t.get("block"):
+            d["parent"] = f"block:{t['block']}"
+        nodes.append({"data": d})
+    universal: list[dict] = []
+    loops: dict[str, int] = {}
+    for r in mm["relations"]:
+        for e in r.get("edges") or []:
+            src, tgt = e.get("from"), e.get("to")
+            if src == "any" or tgt == "any":
+                universal.append({"field": r["field"], "from": src, "to": tgt,
+                                  "direction": r.get("direction"), "cardinality": e.get("cardinality") or "",
+                                  "note": e.get("note") or ""})
+                continue
+            if src not in by_name or tgt not in by_name:
+                continue
+            d = {"id": f"e{len(edges)}", "source": src, "target": tgt, "label": r["field"],
+                 "cardinality": str(e.get("cardinality") or ""), "semantics": r.get("semantics") or "",
+                 "symmetric": r.get("direction") == "symmetric", "note": e.get("note") or ""}
+            if src == tgt:
+                # several loops on one node (DM: parent + relationships) fan out
+                k = loops.get(src, 0)
+                loops[src] = k + 1
+                d["loop_dir"] = ("-45deg", "45deg", "135deg", "-135deg")[k % 4]
+            edges.append({"data": d})
+    return {"nodes": nodes, "edges": edges, "universal": universal}
+
+
+def _mm_type_label(name: object, by_name: dict) -> str:
+    if name == "any":
+        return "any page"
+    t = by_name.get(str(name))
+    return t.get("label") if t else str(name)
+
+
+@app.route("/metamodel")
+def metamodel_view():
+    """The metamodel, explained: graph + tables, every cell from
+    `_system/metamodel/` and every example from the live wiki (DR-035)."""
+    mm = metamodel.load()
+    anchors = metamodel.anchors(mm)
+    by_name = {t["name"]: t for t in mm["types"]}
+    meta = mm["meta"]
+    universal_fields = [{**f, "doc_html": _mm_inline(str(f.get("doc") or ""), anchors)}
+                        for f in meta.get("universal_fields") or []]
+
+    types = []
+    for t in mm["types"]:
+        fields = []
+        # a type page lists only its own fields; a non-universal one (Source)
+        # lists all of them, because the universal set does not apply to it
+        for f in t.get("fields") or []:
+            fields.append({
+                "name": f.get("name"), "kind": f.get("kind") or "", "values": f.get("values") or [],
+                "required": bool(f.get("required")), "relation": f.get("relation") or "",
+                "doc": _mm_inline(str(f.get("doc") or ""), anchors),
+            })
+        types.append({
+            "name": t["name"], "anchor": f"type-{t['name']}", "prefix": t.get("prefix") or "",
+            "label": t.get("label") or t["name"], "label_de": t.get("label_de") or "",
+            "block": t.get("block") or "", "block_title": t.get("block_title") or "",
+            "folder": t.get("folder") or "", "template": t.get("template") or "",
+            "lifecycle": t.get("lifecycle") or "", "stereotypes": t.get("stereotypes") or [],
+            "naming": t.get("naming") or "", "universal": t.get("universal", True),
+            "fields": fields, "anchors": t.get("anchors") or [], "projections": t.get("projections") or [],
+            "summary_html": _mm_inline(t.get("_summary") or "", anchors),
+            "example": _mm_example(t),
+        })
+
+    relations = []
+    for r in mm["relations"]:
+        relations.append({
+            "name": r["name"], "anchor": f"rel-{r['name']}", "field": r.get("field") or r["name"],
+            "direction": r.get("direction") or "", "semantics": r.get("semantics") or "",
+            "inverse": r.get("inverse") or "", "inverse_stored": bool(r.get("inverse_stored")),
+            "inverse_field": r.get("inverse_field") or "", "reciprocity": r.get("reciprocity") or "none",
+            "edges": [{"from": _mm_type_label(e.get("from"), by_name), "to": _mm_type_label(e.get("to"), by_name),
+                       "from_anchor": anchors.get(str(e.get("from")), ""), "to_anchor": anchors.get(str(e.get("to")), ""),
+                       "cardinality": str(e.get("cardinality") or ""),
+                       "note": _mm_inline(str(e.get("note") or ""), anchors)}
+                      for e in r.get("edges") or []],
+            "summary_html": _mm_inline(r.get("_summary") or "", anchors),
+        })
+
+    projections = []
+    for pr in mm["projections"]:
+        impl = str(pr.get("implemented") or "none")
+        m = _MM_ROUTE_RE.match(impl)
+        projections.append({
+            "name": pr["name"], "anchor": f"proj-{pr['name']}", "output": pr.get("output") or "",
+            "reads": [{"type": _mm_type_label(rd.get("type"), by_name),
+                       "type_anchor": anchors.get(str(rd.get("type")), ""),
+                       "fields": rd.get("fields") or []} for rd in pr.get("reads") or []],
+            "implemented": impl, "href": m.group(1) if m else "",
+            "anchor_ref": pr.get("anchor") or "",
+            "decisions_html": ", ".join(_mm_dr_link(d.strip(), d.strip()[:6])
+                                        for d in str(pr.get("decision") or "").split(",") if d.strip()),
+            "summary_html": _mm_inline(pr.get("_summary") or "", anchors),
+        })
+
+    alt = mm["altitude"]
+    altitude = None
+    if alt:
+        altitude = {
+            "rungs": alt.get("rungs") or [],
+            "assignments": [{"type": _mm_type_label(a.get("type"), by_name),
+                             "type_anchor": anchors.get(str(a.get("type")), ""),
+                             "stereotype": a.get("stereotype") or "", "field": a.get("field") or "",
+                             "rung": a.get("rung") or "", "status": a.get("status") or "",
+                             "note": a.get("note") or ""} for a in alt.get("assignments") or []],
+            "body_html": _mm_html(_MM_BODY_H1_RE.sub("", alt.get("_body") or "", count=1), anchors),
+        }
+
+    rules = []
+    for ru in mm["rules"]:
+        ap = ru.get("applies_to") or {}
+        st = ap.get("stereotype")
+        rules.append({
+            "name": ru["name"], "anchor": f"rule-{ru['name']}",
+            "applies_type": _mm_type_label(ap.get("type"), by_name),
+            "applies_anchor": anchors.get(str(ap.get("type")), ""),
+            "applies_stereotype": ", ".join(st) if isinstance(st, list) else (st or ""),
+            "check": _mm_inline(str(ru.get("check") or ""), anchors),
+            "confidence": ru.get("confidence") or "", "action": ru.get("action") or "",
+            "source": ru.get("source") or "",
+            "summary_html": _mm_inline(ru.get("_summary") or "", anchors),
+        })
+
+    graph = build_metamodel_graph(mm)
+    n_in = sum(1 for b in mm["blocks"] if b.get("scope") == "in")
+    return render_template(
+        "metamodel.html", present=mm["present"], types=types, relations=relations,
+        projections=projections, altitude=altitude, rules=rules, graph=graph,
+        universal=graph["universal"], universal_fields=universal_fields,
+        lifecycles=meta.get("lifecycles") or {}, constructs=meta.get("constructs") or [],
+        field_kinds=meta.get("field_kinds") or [], version=meta.get("version") or "",
+        frameworks=mm["frameworks"], n_blocks_in=n_in, n_blocks=len(mm["blocks"]),
+        n_examples=sum(1 for t in types if t["example"]["count"]),
+        decision_html=_mm_dr_link("DR-035-explicit-metamodel", "DR-035"),
+    )
 
 
 def _about_path() -> Path | None:

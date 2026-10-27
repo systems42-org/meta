@@ -14,6 +14,7 @@ decided: {{date}}     # when the decision was taken (not when the page was writt
 decision-makers: []   # optional: names of the people who decided ([[MADR]])
 consulted: []         # optional: names of the people whose advice was sought
 informed: []          # optional: names of the people who were told
+drivers: []           # [[GOAL-...]], [[UC-...]], [[FR-...]], [[QR-...]], [[CON-...]] this decision rests on
 amends: []            # [[DR-...]] whose points this record changes
 superseded-by: []     # [[DR-...]] successor; set together with status: deprecated
 ---

@@ -71,7 +71,7 @@ def _frontmatter(path: Path) -> str:
 
 def test_every_key_app_reads_is_declared_by_some_template():
     """The `tile_claim` failure class: app.py reads a key no template mentions,
-    CLAUDE.md forbids the agent from inventing fields, so the read is dead."""
+    AGENTS.md forbids the agent from inventing fields, so the read is dead."""
     declared: set[str] = set()
     for f in _templates():
         declared |= set(_KEY_RE.findall(_frontmatter(f)))

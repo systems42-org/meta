@@ -3,6 +3,7 @@
     "_system/",
     "_templates/",
     "docs/",
+    "AGENTS.md",
     "CLAUDE.md",
     "README.md"
   ],

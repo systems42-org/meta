@@ -40,7 +40,7 @@ def test_bar_on_section_and_area_pages_only():
     if _cfg.exists():
         _cfg.unlink()
     assert 'class="area-bar area-bar-req"' in _get("/goals")           # R1 is org-coloured, but the BAR is the area's
-    assert 'class="area-bar area-bar-req"' in _get("/req42/backlog")
+    assert 'class="area-bar area-bar-req"' in _get("/req42/functional-requirements")
     assert 'class="area-bar area-bar-2 area-bar-req area-bar-arc"' in _get("/stakeholders")
     assert 'class="area-bar area-bar-2 area-bar-req area-bar-arc"' in _get("/commons")
     for path in ("/", "/adrs", "/search", "/join"):

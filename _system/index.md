@@ -11,14 +11,14 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [GLO-004](../wiki/glossary/GLO-004-inspect.md) — Inspect: the loop in which the AI checks the spec against its guardrails and files findings as Issues. draft.
 - [GLO-005](../wiki/glossary/GLO-005-decision-record.md) — Decision record: a recorded decision of kind architecture, business or undefined. draft.
 - [GLO-006](../wiki/glossary/GLO-006-building-block.md) — Building block: arc42 static structural unit (section 5), refined level by level; carries a block code. draft.
-- [GLO-007](../wiki/glossary/GLO-007-building-block-level.md) — Building-block level: arc42 refinement depth (Level 1 = whole system). draft.
+- [GLO-007](../wiki/glossary/GLO-007-building-block-level.md) — Building-block level: arc42 tree depth; distinct from notation-defined requirement levels. draft.
 - [GLO-008](../wiki/glossary/GLO-008-req42-section.md) — req42 section: one of req42's 12 chapters; never called "building block". draft.
-- [GLO-009](../wiki/glossary/GLO-009-goal-level.md) — Goal level: Cockburn's cloud/kite/sea/fish/clam; independent of scope. draft.
+- [GLO-009](../wiki/glossary/GLO-009-goal-level.md) — Goal level: Cockburn's cloud/kite/sea/fish/clam; use-case notation currently uses kite/sea/fish. draft.
 - [GLO-010](../wiki/glossary/GLO-010-scope-building-block.md) — Scope building block: the one building block forming a use case's system under discussion. draft.
-- [GLO-011](../wiki/glossary/GLO-011-backlog-axis.md) — Backlog axis: the configured 2–4-level hierarchy vocabulary; default Epic → Feature → Story. draft.
+- [GLO-011](../wiki/glossary/GLO-011-backlog-axis.md) — Backlog axis: FR refinement through `parent:` links; notation supplies the ordered level vocabulary. draft.
 - [GLO-012](../wiki/glossary/GLO-012-sub-index.md) — Sub-index: generated per-building-block catalog nested under the root index. draft.
-- [GLO-013](../wiki/glossary/GLO-013-requirement-notation.md) — Requirement notation: the form a single requirement is written in (user story, use case, EARS, prose, report brief/metric); not a content type. draft.
-- [GLO-015](../wiki/glossary/GLO-015-requirements-schema.md) — Requirements schema: bundle of backlog axis + notation chosen per project or building block (agile, use case, EARS, prose, data). draft.
+- [GLO-013](../wiki/glossary/GLO-013-requirement-notation.md) — Requirement notation: writing form and ordered levels for an FR; canonical term, with “requirements schema” as synonym. draft.
+- [GLO-015](../wiki/glossary/GLO-015-requirements-schema.md) — Requirements schema: synonym of [[GLO-013-requirement-notation|requirement notation]]; retain for existing links. draft.
 - [GLO-016](../wiki/glossary/GLO-016-ears-requirement.md) — EARS requirement: one testable sentence in one of five EARS patterns; obligation in the sentence, priority separate. draft.
 - [GLO-017](../wiki/glossary/GLO-017-report-brief.md) — Report brief: an information need described by purpose, audience and content. draft.
 - [GLO-019](../wiki/glossary/GLO-019-metric-definition.md) — Metric definition: what one figure means and how it is computed; calculation rule and worked example mandatory. draft.
@@ -67,9 +67,9 @@ every capture (`_system/workflows/capture.md`, step 7).
 
 - [FR-001](../wiki/functional-requirements/FR-001-order-objectives-by-importance.md) — Order objectives by importance (story, Should).
 - [FR-002](../wiki/functional-requirements/FR-002-multi-format-source-capture.md) — Multi-format source capture (feature, Must; text Must, graphics/slides Should, audio Could).
-- [FR-003](../wiki/functional-requirements/FR-003-configurable-requirements-hierarchy.md) — Configurable requirements hierarchy (feature, Must; 2–4 levels, default Epic → Feature → Story, vocabulary per project; supersedes [[DR-012-functional-requirement-stereotypes|DR-012]]'s fixed stereotype once built).
-- [FR-004](../wiki/functional-requirements/FR-004-choose-the-hierarchy-vocabulary-per-project.md) — Choose the hierarchy vocabulary per project (story, Must; parent FR-003).
-- [FR-005](../wiki/functional-requirements/FR-005-link-a-requirement-to-a-building-block.md) — Link a requirement to a building block (story, Must; parents FR-003 and FR-006).
+- [FR-003](../wiki/functional-requirements/FR-003-configurable-requirements-hierarchy.md) — Configurable hierarchy (feature, Must; notation supplies levels; parent graph may skip levels; DR-038 records the selected model).
+- [FR-004](../wiki/functional-requirements/FR-004-choose-the-hierarchy-vocabulary-per-project.md) — Choose project notation (story, Must; default Agile, explicit per-FR override allowed; parent FR-003).
+- [FR-005](../wiki/functional-requirements/FR-005-link-a-requirement-to-a-building-block.md) — Link requirements and Building Blocks through distinct `concerns` and `drives` relations (story, Must; parents FR-003 and FR-006).
 - [FR-006](../wiki/functional-requirements/FR-006-architecture-documentation-arc42.md) — Architecture documentation (arc42): content types and schema (feature, Must).
 - [FR-007](../wiki/functional-requirements/FR-007-record-the-level-1-building-block-view.md) — Record the level-1 building block view (story, Must; parent FR-006).
 - [FR-008](../wiki/functional-requirements/FR-008-use-architecture-information-in-code-generation-and-planning.md) — Use architecture information in code generation and planning (story, Could; parent FR-006).
@@ -83,15 +83,15 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [FR-016](../wiki/functional-requirements/FR-016-spec-inspection.md) — Spec inspection (feature, Should).
 - [FR-017](../wiki/functional-requirements/FR-017-define-consistency-rules-as-checkable-guardrails.md) — Define consistency rules as checkable guardrails (story, Could; parent FR-016).
 - [FR-018](../wiki/functional-requirements/FR-018-suggest-related-requirements.md) — Suggest related requirements (story, Could; parent FR-016).
-- [FR-019](../wiki/functional-requirements/FR-019-choose-a-hierarchy-per-building-block.md) — Choose a hierarchy per building block (story, Could; parent FR-003).
+- [FR-019](../wiki/functional-requirements/FR-019-choose-a-hierarchy-per-building-block.md) — Choose a notation per Building Block; ask when multiple defaults conflict (story, Could; parent FR-003).
 - [FR-020](../wiki/functional-requirements/FR-020-block-scoped-requirement-ids.md) — Block-scoped requirement IDs, `FR-DASH-001` (feature, Should).
 - [FR-021](../wiki/functional-requirements/FR-021-move-a-requirement-to-another-building-block.md) — Move a requirement to another building block, atomic and deterministic (story, Should; parent FR-020).
 - [FR-022](../wiki/functional-requirements/FR-022-hierarchical-sub-indexes.md) — Hierarchical sub-indexes, generated from frontmatter (feature, Should).
-- [FR-023](../wiki/functional-requirements/FR-023-requirements-schemas.md) — Requirements schemas: agile, use case, EARS, prose, data; one per project, overridable per building block (feature, Should).
-- [FR-024](../wiki/functional-requirements/FR-024-write-requirements-as-cockburn-style-use-cases.md) — Write requirements as Cockburn-style use cases (story, Should; parent FR-023).
-- [FR-025](../wiki/functional-requirements/FR-025-write-requirements-as-ears-sentences.md) — Write requirements as EARS sentences (story, Should; parent FR-023).
-- [FR-026](../wiki/functional-requirements/FR-026-write-requirements-in-prose-with-acceptance-criteria.md) — Write requirements in prose with acceptance criteria (story, Could; parent FR-023).
-- [FR-027](../wiki/functional-requirements/FR-027-specify-an-information-need-as-report-brief-and-metric-definitions.md) — Specify an information need as report brief and metric definitions (story, Could; parent FR-023).
+- [FR-023](../wiki/functional-requirements/FR-023-requirements-schemas.md) — Requirement notations: Agile, use-case, EARS, prose, report brief; each defines levels and form, with explicit per-FR override (feature, Should).
+- [FR-024](../wiki/functional-requirements/FR-024-write-requirements-as-cockburn-style-use-cases.md) — Write requirements in Cockburn use-case notation (`kite`, `sea`, `fish`; new IDs use FR prefix; story, Should).
+- [FR-025](../wiki/functional-requirements/FR-025-write-requirements-as-ears-sentences.md) — Write requirements in EARS notation (story, Should; parent FR-023).
+- [FR-026](../wiki/functional-requirements/FR-026-write-requirements-in-prose-with-acceptance-criteria.md) — Write requirements in prose notation with acceptance criteria (story, Could; parent FR-023).
+- [FR-027](../wiki/functional-requirements/FR-027-specify-an-information-need-as-report-brief-and-metric-definitions.md) — Specify information needs in report-brief notation, with metric definitions (story, Could; parent FR-023).
 - [FR-028](../wiki/functional-requirements/FR-028-clarify-open-issues-with-the-ai.md) — Clarify open Issues with the AI (feature, Should).
 
 ## Quality requirements
@@ -140,6 +140,10 @@ Former ADRs keep their number (ADR-NNNN → DR-NNN, see DR-034); gaps are record
 - [DR-032](../wiki/decisions/DR-032-dashboard-short-nav-and-command-k-search.md) — Amends [[DR-025-dashboard-req42-home-and-visual-identity|DR-025]]: five-entry nav (Goals · Stakeholders · Backlog · Quality · Issues), brand shown once on the home page, ⌘K/Ctrl K focuses search; Scope, Glossary, ADRs, req42 via tiles and footer.
 - [DR-033](../wiki/decisions/DR-033-dashboard-three-areas-two-levels-hide-list.md) — Dashboard follows the Systems42 sections diagram: three areas (Requirements · Architecture · Commons), two-level home with the valley, hide-list settings in `_system/dashboard.yaml` written by the dashboard, hamburger menu, /help, area colours; amends [[DR-025-dashboard-req42-home-and-visual-identity|DR-025]], [[DR-022-dashboard-self-shutdown-lifecycle|DR-022]].
 - [DR-034](../wiki/decisions/DR-034-decisions-as-madr-records-in-the-wiki.md) — Decisions are MADR records in `wiki/decisions/`; only cross-cutting, hard-to-reverse choices among named alternatives qualify; decisions do not ship to new projects. draft.
+- [DR-035](../wiki/decisions/DR-035-explicit-metamodel.md) — The metamodel is explicit: one page per type, relation, framework section and projection in `_system/metamodel/`, enforced by `metamodel-lint.py`; harvested from isaqb-atrium. draft.
+- [DR-036](../wiki/decisions/DR-036-arc42-building-blocks-and-drivers.md) — arc42 enters the metamodel with building blocks (A2) and a typed `drivers:` link from decisions and blocks to requirements; harvested from isaqb-atrium. draft.
+- [DR-037](../wiki/decisions/DR-037-agents-md-and-agents-skills-as-canonical-locations.md) — The schema lives in `AGENTS.md` and skills in `.agents/skills/`; Claude Code reaches both through `CLAUDE.md` (`@AGENTS.md`) and per-skill symlinks in `.claude/skills/`; amends [[DR-031-product-export-via-allow-list-script|DR-031]]. draft.
+- [DR-038](../wiki/decisions/DR-038-functional-requirement-notations-and-levels.md) — Model functional requirements through notation-specific levels, with one FR type, notation-defined levels and use cases as a notation; amends DR-012 and DR-035. draft.
 
 ## Issues
 
@@ -154,7 +158,7 @@ Former ADRs keep their number (ADR-NNNN → DR-NNN, see DR-034); gaps are record
 - [ISS-009](../wiki/issues/ISS-009-inspect-vocabulary-collides-with-constraint-type.md) — Inspect's "rules/guardrails/constraints" collides with the Constraint content type. open, minor, ambiguity.
 - [ISS-017](../wiki/issues/ISS-017-id-allocation-across-parallel-branches.md) — How are IDs allocated when pages are created on parallel branches? open, major, gap; "no IDs for requirements" recorded as an idea (2026-10-12 meeting); option 7 block-scoped IDs (FR-020); second collision 2026-10-13 recorded.
 - [ISS-018](../wiki/issues/ISS-018-several-adrs-are-requirements-in-disguise.md) — Several ADRs are requirements or conventions in disguise, and the ADR rule is too soft. resolved 2026-10-17 by DR-034 (FR-009 built), major, gap.
-- [ISS-019](../wiki/issues/ISS-019-use-cases-folder-redundant.md) — Are separate use-case and activity-model types redundant? Incl. the meaning of "Activity" levels. open, major, question (for the human with Hruschka/Starke); SRC-009 evidence recorded.
+- [ISS-019](../wiki/issues/ISS-019-use-cases-folder-redundant.md) — Are Activity Models stored pages or should Activity Diagrams be projections? open, major, question (for Hruschka/Starke); use-case notation decision recorded.
 - [ISS-020](../wiki/issues/ISS-020-metric-definition-versus-glossary-term.md) — How does a metric definition relate to a glossary term of the same name? open, minor, question.
 
 ## Sources
@@ -170,3 +174,4 @@ Former ADRs keep their number (ADR-NNNN → DR-NNN, see DR-034); gaps are record
 - [SRC-009](../raw/sources/SRC-009-additional-requirement-types.md) — Additional requirement types. Origin: `raw/ingested/requirement-types.md`.
 - [SRC-010](../raw/sources/SRC-010-clarify-loop-definition.md) — Clarify, the third loop. Origin: `raw/ingested/Clarify - the third loop.md`.
 - [SRC-011](../raw/sources/SRC-011-dashboard-firefox-shutdown.md) — Dashboard shut down in Firefox although the page was open. Origin: `raw/ingested/dashboard-firefox-shutdown.md`.
+- [SRC-012](../raw/sources/SRC-012-functional-requirement-level-and-notation.md) — Functional requirements: separate level and notation. Origin: `raw/ingested/functional-requirement-level-and-notation.md`.
