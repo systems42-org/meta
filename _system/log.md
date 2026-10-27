@@ -274,3 +274,7 @@ greppable: `grep '^## \[' _system/log.md | tail -5`.
 - The human chose to allow the edge (sea/fish use cases only, never from an epic) while preferring a use case's own flows as slices. Recorded as an amendment in [[DR-038-functional-requirement-notations-and-levels|DR-038]].
 - Method follow-up in the same PR: rel-parent, type-functional-requirement, proj-story-map, notation-use-case, rule-fr-traces-to-goal, AGENTS.md, CHANGELOG; dashboard places such use cases as roots and shows "Realized by".
 - Also in the PR: `aliases` is an optional universal field, so the stricter FR lint accepts it (isaqb-atrium carries it on every page).
+
+## [2026-10-27] implement | Implement loop review verification
+- The Implement-skill references now live on the delivery branch, where the skill and workflow are installed.
+- Verified on `implement-delivery-loop`: the complete dashboard script suite, metamodel lint and `test-new-project.sh` pass; `delivery.py --dry-run FR-007 FR-011` reports no drift.
