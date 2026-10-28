@@ -5,7 +5,7 @@ title: Link a requirement to a building block
 status: draft
 created: 2026-10-13
 updated: 2026-10-28
-sources: ["[[SRC-007-team-meeting-2026-10-12]]", "[[SRC-008-backlog-structuring-requirements]]", "[[SRC-012-functional-requirement-level-and-notation]]", "[[SRC-013-implement-loop-definition]]", "[[SRC-014-dashboard-building-block]]"]
+sources: ["[[SRC-007-team-meeting-2026-10-12]]", "[[SRC-008-backlog-structuring-requirements]]", "[[SRC-012-functional-requirement-level-and-notation]]", "[[SRC-013-implement-loop-definition]]", "[[SRC-014-dashboard-building-block]]", "[[SRC-015-dashboard-scope-and-traceability-review]]"]
 related: ["[[STK-002-requirements-engineers]]", "[[STK-004-software-system-architects]]", "[[FR-007-record-the-level-1-building-block-view]]", "[[GLO-006-building-block]]", "[[GLO-010-scope-building-block]]", "[[CON-004-architecture-documented-with-arc42]]", "[[FR-029-implement-requirements]]"]
 tags: [functional-requirement]
 notation: agile
@@ -41,10 +41,11 @@ requirement applies from the rationale a building block answers**.
   activity), when I link it, then the link works the same way at every level.
 - Given a requirement linked to several building blocks, then all of them are
   shown.
-- Given a use case, then it names **exactly one**
-  [[GLO-010-scope-building-block|scope building block]] (its system under
-  discussion, at any building-block level); further building blocks that take
-  part in or realize it are additional links (human, 2026-10-13).
+- Given a use case, then its `scope-building-block:` names **exactly one**
+  [[GLO-010-scope-building-block|system under discussion]]: a building block
+  at any level, or the context for a whole-system use case. These are alternative
+  targets for one scope; further building blocks that take part in or realize
+  it are additional links (refined by the human during review, 2026-10-28).
 - Given two sea-level use cases, one scoped to [[CTX-001-systems42-scope|Systems42]]
   and one to [[BB-001-dashboard|the Dashboard]], then both are valid: scope and
   [[GLO-009-goal-level|goal level]] are independent. The Dashboard is a top-level

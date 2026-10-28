@@ -253,3 +253,13 @@ greppable: `grep '^## \[' _system/log.md | tail -5`.
 - Closing round: the human chose to leave the Dashboard block code unset. All closing questions were answered; no Issues were needed. Block-scoped numbering remains separate work under [[FR-020-block-scoped-requirement-ids|FR-020]], noted on BB-001 and GLO-006.
 - Verified: metamodel lint, building-block dashboard tests, live-wiki route rendering, top-level placement, four assignment/driver pairs and their Addressed by panels, link/provenance consistency, and the archived source hash.
 - Delivery: captured on `fr-type-consolidation`, alongside the schema changes that provide the relations being exercised; nothing pushed.
+
+## [2026-10-28] inspect | Dashboard capture review follow-up
+- The human adopted the review suggestions: a whole-system use case may scope to the context, [[BB-001-dashboard|Dashboard]] keeps only [[FR-010-requirements-dashboard|FR-010]] as its driver, and new-project indexes need a Building blocks heading.
+- Updated `scope-building-block` to allow either one building block or one context, with exactly one target in total. `building-blocks` assignments remain building-block-only. Aligned the use-case notation, [[FR-005-link-a-requirement-to-a-building-block|FR-005]], [[GLO-007-building-block-level|GLO-007]] and [[GLO-010-scope-building-block|GLO-010]].
+- Amended draft [[DR-038-functional-requirement-notations-and-levels|DR-038]] with the context-versus-whole-system-block choice and its rationale; updated [[SRC-014-dashboard-building-block|SRC-014]] provenance links and the changelog.
+- [[BB-001-dashboard|BB-001]] now lists only [[FR-010-requirements-dashboard|FR-010]] in `drivers`; FR-010–FR-013 retain their `building-blocks` assignments. Updated the block explanation and index. The block code remains unset.
+- Added the Building blocks heading to the new-project index generator and its existing check; extended the metamodel graph check to cover context scope while retaining building-block-only assignments.
+- No Issues were needed: the human supplied the choices in the review request. The original source and earlier log entries were left unchanged.
+- Provenance: [[SRC-015-dashboard-scope-and-traceability-review|SRC-015]] records the human-approved review from this chat; there is no separate source file to archive. All review choices were settled by the request, so no further questions or Issues were needed.
+- Verification: all 36 dashboard test scripts, metamodel lint, the new-project/sync suite, whole-system and component scope rendering, one-driver/four-assignment checks, original source hash, append-only log and diff checks passed.

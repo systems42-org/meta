@@ -66,6 +66,17 @@ def test_graph_is_a_projection_of_types_and_relations():
                 if e["data"]["source"] == "data-model" == e["data"]["target"]]
     assert len(dm_loops) == len(set(dm_loops)) >= 2, dm_loops
 
+    # Whole-system use cases need a scope target without introducing a dummy
+    # system block; component use cases and assignments keep their own edges.
+    scope_targets = {e["data"]["target"] for e in g["edges"]
+                     if e["data"]["source"] == "functional-requirement"
+                     and e["data"]["label"] == "scope-building-block"}
+    assert scope_targets == {"context", "building-block"}, scope_targets
+    concern_targets = {e["data"]["target"] for e in g["edges"]
+                       if e["data"]["source"] == "functional-requirement"
+                       and e["data"]["label"] == "building-blocks"}
+    assert concern_targets == {"building-block"}, concern_targets
+
 
 def test_page_renders_tables_graph_and_examples():
     with app.app.test_request_context("/metamodel"):

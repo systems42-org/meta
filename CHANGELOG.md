@@ -22,7 +22,9 @@ Unreleased changes sit at the top until the next Starter Kit release.
   overwrites and `make harvest` never carries back. `default_notation` in
   `wiki.yaml` sets the notation for new requirements (default `agile`).
 - New FR field `building-blocks` (the `concerns` relation, FR-005); use cases
-  carry `primary-actor` and exactly one `scope-building-block`.
+  carry `primary-actor` and exactly one `scope-building-block`: either a
+  building block or the context for a whole-system use case (DR-038).
+- New-project indexes include a **Building blocks** heading.
 - `make migrate-requirements TARGET=<dir>` upgrades an older project's FRs and
   use cases to `notation:` + `level:`; `make sync` refuses until it has run.
 - req42 block 04 is now named **Functional Requirements** everywhere (the 2026

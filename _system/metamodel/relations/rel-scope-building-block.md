@@ -10,12 +10,19 @@ inverse: use-cases-scoped
 inverse_stored: false
 reciprocity: none
 edges:
-  - {from: functional-requirement, to: building-block, cardinality: "1", note: "for notation: use-case; the system under discussion"}
+  - {from: functional-requirement, to: building-block, cardinality: "0..1", note: "for notation: use-case; alternative to context, exactly one scope target in total"}
+  - {from: functional-requirement, to: context, cardinality: "0..1", note: "for notation: use-case; the whole system, alternative to building-block"}
 ---
 
 # Relation: scope building block
 
-The one building block a Cockburn use-case requirement treats as its system
-under discussion, at any building-block level. Further blocks that take part
-in or realise the use case are [[rel-concerns|concerns]] links
+The one system under discussion of a Cockburn use-case requirement: either
+a [[type-building-block|building block]] at any level, or the
+[[type-context|context]] when the use case covers the whole system. The field
+is required and carries exactly one link in total; the two target types are
+alternatives, not two separate scopes. No whole-system building-block page
+is needed merely to provide a scope target.
+
+Further blocks that take part in or realise the use case are
+[[rel-concerns|concerns]] links
 ([[FR-005-link-a-requirement-to-a-building-block|FR-005]]).

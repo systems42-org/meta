@@ -14,7 +14,7 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [GLO-007](../wiki/glossary/GLO-007-building-block-level.md) — Building-block level: arc42 tree depth; distinct from notation-defined requirement levels. draft.
 - [GLO-008](../wiki/glossary/GLO-008-req42-section.md) — req42 section: one of req42's 12 chapters; never called "building block". draft.
 - [GLO-009](../wiki/glossary/GLO-009-goal-level.md) — Goal level: Cockburn's cloud/kite/sea/fish/clam; use-case notation currently uses kite/sea/fish. draft.
-- [GLO-010](../wiki/glossary/GLO-010-scope-building-block.md) — Scope building block: the one building block forming a use case's system under discussion. draft.
+- [GLO-010](../wiki/glossary/GLO-010-scope-building-block.md) — Use-case scope: exactly one building block or the context for the whole system. draft.
 - [GLO-011](../wiki/glossary/GLO-011-backlog-axis.md) — Backlog axis: FR refinement through `parent:` links; notation supplies the ordered level vocabulary. draft.
 - [GLO-012](../wiki/glossary/GLO-012-sub-index.md) — Sub-index: generated per-building-block catalog nested under the root index. draft.
 - [GLO-013](../wiki/glossary/GLO-013-requirement-notation.md) — Requirement notation: writing form and ordered levels for an FR; canonical term, with “requirements schema” as synonym. draft.
@@ -120,7 +120,7 @@ every capture (`_system/workflows/capture.md`, step 7).
 
 ## Building blocks
 
-- [BB-001](../wiki/building-blocks/BB-001-dashboard.md) — Dashboard: a top-level block directly under CTX-001; FR-010–FR-013 are assigned to it and listed as drivers. Block code unset. draft.
+- [BB-001](../wiki/building-blocks/BB-001-dashboard.md) — Dashboard: a top-level block directly under CTX-001; FR-010–FR-013 concern it, and FR-010 is its driver. Block code unset. draft.
 
 ## Decisions
 
@@ -156,7 +156,7 @@ Former ADRs keep their number (ADR-NNNN → DR-NNN, see DR-034); gaps are record
 - [DR-035](../wiki/decisions/DR-035-explicit-metamodel.md) — The metamodel is explicit: one page per type, relation, framework section and projection in `_system/metamodel/`, enforced by `metamodel-lint.py`; harvested from isaqb-atrium. draft.
 - [DR-036](../wiki/decisions/DR-036-arc42-building-blocks-and-drivers.md) — arc42 enters the metamodel with building blocks (A2) and a typed `drivers:` link from decisions and blocks to requirements; harvested from isaqb-atrium. draft.
 - [DR-037](../wiki/decisions/DR-037-agents-md-and-agents-skills-as-canonical-locations.md) — The schema lives in `AGENTS.md` and skills in `.agents/skills/`; Claude Code reaches both through `CLAUDE.md` (`@AGENTS.md`) and per-skill symlinks in `.claude/skills/`; amends [[DR-031-product-export-via-allow-list-script|DR-031]]. draft.
-- [DR-038](../wiki/decisions/DR-038-functional-requirement-notations-and-levels.md) — Model functional requirements through notation-specific levels, with one FR type, notation-defined levels and use cases as a notation; amends DR-012 and DR-035. draft.
+- [DR-038](../wiki/decisions/DR-038-functional-requirement-notations-and-levels.md) — Model functional requirements through notation-specific levels, with one FR type and use cases as a notation; whole-system scope may name the context; amends DR-012 and DR-035. draft.
 
 ## Issues
 
@@ -190,3 +190,4 @@ Former ADRs keep their number (ADR-NNNN → DR-NNN, see DR-034); gaps are record
 - [SRC-012](../raw/sources/SRC-012-functional-requirement-level-and-notation.md) — Functional requirements: separate level and notation. Origin: `raw/ingested/functional-requirement-level-and-notation.md`.
 - [SRC-013](../raw/sources/SRC-013-implement-loop-definition.md) — Implement — the fourth loop (v1). Origin: `raw/ingested/Implement - the fourth loop.md`.
 - [SRC-014](../raw/sources/SRC-014-dashboard-building-block.md) — Dashboard building block. Origin: `raw/ingested/dashboard-building-block.md`.
+- [SRC-015](../raw/sources/SRC-015-dashboard-scope-and-traceability-review.md) — Human-approved Dashboard scope and traceability review, recorded from the Codex chat.

@@ -133,6 +133,8 @@ every capture (`_system/workflows/capture.md`, step 7).
 
 ## Constraints
 
+## Building blocks
+
 ## Decisions
 
 ## Issues

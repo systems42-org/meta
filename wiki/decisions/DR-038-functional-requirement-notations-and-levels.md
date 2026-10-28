@@ -5,7 +5,7 @@ title: Model functional requirements through notation-specific levels
 status: draft
 created: 2026-10-27
 updated: 2026-10-28
-sources: ["[[SRC-012-functional-requirement-level-and-notation]]"]
+sources: ["[[SRC-012-functional-requirement-level-and-notation]]", "[[SRC-014-dashboard-building-block]]", "[[SRC-015-dashboard-scope-and-traceability-review]]"]
 related: ["[[FR-003-configurable-requirements-hierarchy]]", "[[FR-005-link-a-requirement-to-a-building-block]]", "[[FR-023-requirements-schemas]]", "[[GLO-013-requirement-notation]]", "[[ISS-019-use-cases-folder-redundant]]"]
 tags: [decision-record]
 aliases: []
@@ -44,6 +44,15 @@ The current functional-requirement type uses `stereotype: epic | feature | story
 Chosen option: **one functional-requirement type with notation-specific levels**. Each FR records its `notation:` and one of that notation's `level:` values. A requirement's level is stored, not derived from the `parent:` graph, which stays a graph and can skip levels. One notation file defines the levels, extra fields, anchors and page body; there is no separate template copy.
 
 Use cases become the `use-case` notation of this type, with the levels `kite`, `sea` and `fish`. The `altitude-scale` construct is removed. The canonical term is **requirement notation**; **requirements schema** is a synonym.
+
+**Whole-system use-case scope (review refinement, 2026-10-28).** The
+`scope-building-block:` field names exactly one building block, or the existing
+context for a whole-system use case. The alternative was to require an
+additional whole-system building-block page solely as a scope target. Reusing
+the context keeps one system boundary and supports the chosen direct placement
+of [[BB-001-dashboard|Dashboard]] under [[CTX-001-systems42-scope]]. Component
+use cases still scope to a building block; the `building-blocks:` assignment
+continues to target building blocks only.
 
 Rules that follow from this are requirements, not part of this decision: the choice of notation per project, building block and requirement and the custom notation files in [[FR-023-requirements-schemas|FR-023]] and [[FR-019-choose-a-hierarchy-per-building-block|FR-019]], the levels per project in [[FR-003-configurable-requirements-hierarchy|FR-003]] and [[FR-004-choose-the-hierarchy-vocabulary-per-project|FR-004]], and the assignment of requirements to building blocks (`concerns`) next to the building blocks' `drivers:` in [[FR-005-link-a-requirement-to-a-building-block|FR-005]].
 

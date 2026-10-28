@@ -5,11 +5,11 @@ title: Dashboard
 status: draft
 created: 2026-10-28
 updated: 2026-10-28
-sources: ["[[SRC-014-dashboard-building-block]]", "[[SRC-007-team-meeting-2026-10-12]]"]
+sources: ["[[SRC-014-dashboard-building-block]]", "[[SRC-007-team-meeting-2026-10-12]]", "[[SRC-015-dashboard-scope-and-traceability-review]]"]
 related: ["[[GLO-006-building-block]]", "[[GLO-007-building-block-level]]", "[[GLO-010-scope-building-block]]"]
 tags: [building-block]
 parent: "[[CTX-001-systems42-scope]]"
-drivers: ["[[FR-010-requirements-dashboard]]", "[[FR-011-configure-what-the-dashboard-shows]]", "[[FR-012-visualise-the-requirements-hierarchy]]", "[[FR-013-hide-cross-references-and-metadata]]"]
+drivers: ["[[FR-010-requirements-dashboard]]"]
 decisions: ["[[DR-022-dashboard-self-shutdown-lifecycle]]", "[[DR-025-dashboard-req42-home-and-visual-identity]]", "[[DR-032-dashboard-short-nav-and-command-k-search]]", "[[DR-033-dashboard-three-areas-two-levels-hide-list]]"]
 uses: []
 location: _system/apps/dashboard/
@@ -46,6 +46,10 @@ requirements retain their existing IDs.
 - Requirement content is maintained in the wiki, outside the Dashboard
   ([[FR-010-requirements-dashboard]]).
 
-The requirements' `building-blocks:` assignments say they concern this block;
-the block's `drivers:` say which requirements shape its responsibility. These
-links do not establish a verified delivery state.
+The `building-blocks:` assignments on the feature and its three stories say
+they concern this block. The block's `drivers:` names
+[[FR-010-requirements-dashboard]] as the feature it exists to answer;
+[[FR-011-configure-what-the-dashboard-shows]],
+[[FR-012-visualise-the-requirements-hierarchy]] and
+[[FR-013-hide-cross-references-and-metadata]] remain assigned concerns.
+These links do not establish a verified delivery state.

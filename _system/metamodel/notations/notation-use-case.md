@@ -9,7 +9,7 @@ extends: functional-requirement
 levels: [kite, sea, fish]
 fields:
   - {name: primary-actor, kind: link, relation: primary-actor, required: true, doc: "stakeholder whose goal the use case is"}
-  - {name: scope-building-block, kind: link, relation: scope-building-block, required: true, doc: "exactly one system under discussion, at any building-block level (FR-005)"}
+  - {name: scope-building-block, kind: link, relation: scope-building-block, required: true, doc: "exactly one building block, or the context for a whole-system use case (FR-005)"}
 anchors:
   - {name: acceptance-criteria, levels: [sea, fish]}
 ---
