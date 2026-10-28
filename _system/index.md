@@ -190,4 +190,4 @@ Former ADRs keep their number (ADR-NNNN → DR-NNN, see DR-034); gaps are record
 - [SRC-012](../raw/sources/SRC-012-functional-requirement-level-and-notation.md) — Functional requirements: separate level and notation. Origin: `raw/ingested/functional-requirement-level-and-notation.md`.
 - [SRC-013](../raw/sources/SRC-013-implement-loop-definition.md) — Implement — the fourth loop (v1). Origin: `raw/ingested/Implement - the fourth loop.md`.
 - [SRC-014](../raw/sources/SRC-014-dashboard-building-block.md) — Dashboard building block. Origin: `raw/ingested/dashboard-building-block.md`.
-- [SRC-015](../raw/sources/SRC-015-dashboard-scope-and-traceability-review.md) — Human-approved Dashboard scope and traceability review, recorded from the Codex chat.
+- [SRC-015](../raw/sources/SRC-015-dashboard-scope-and-traceability-review.md) — Human-approved Dashboard scope and traceability review. Origin: `raw/ingested/dashboard-scope-and-traceability-review.md`.

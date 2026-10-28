@@ -263,3 +263,8 @@ greppable: `grep '^## \[' _system/log.md | tail -5`.
 - No Issues were needed: the human supplied the choices in the review request. The original source and earlier log entries were left unchanged.
 - Provenance: [[SRC-015-dashboard-scope-and-traceability-review|SRC-015]] records the human-approved review from this chat; there is no separate source file to archive. All review choices were settled by the request, so no further questions or Issues were needed.
 - Verification: all 36 dashboard test scripts, metamodel lint, the new-project/sync suite, whole-system and component scope rendering, one-driver/four-assignment checks, original source hash, append-only log and diff checks passed.
+
+## [2026-10-28] inspect | Archive Dashboard review provenance
+- At the human's request, wrote `raw/ingested/dashboard-scope-and-traceability-review.md` to archive the three choices already approved in the chat. No requirements or scope choices changed.
+- Updated [[SRC-015-dashboard-scope-and-traceability-review|SRC-015]] to point to that file with sha256 `0ced74fc53e69808e317b457453cb82a39f1159cfab5545ef77eb4b5d6769673`; updated its index entry. This supersedes the earlier note that no separate source file existed.
+- Verified that the origin file exists, its hash matches, the source record renders, and prior log entries remain unchanged.
