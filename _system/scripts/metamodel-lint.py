@@ -384,6 +384,9 @@ def main() -> int:
         for level in notation.get("implementable_levels", []):
             if level not in levels:
                 fail(f"{where}: implementable level {level} is not in levels")
+        for dstate in notation.get("delivery_states") or []:
+            if dstate not in (fr_fields.get("delivery", {}).get("values") or []):
+                fail(f"{where}: delivery state {dstate} is not a functional-requirement delivery value")
     wiki_yaml = ROOT / "_system" / "wiki.yaml"
     try:
         cfg = yaml.safe_load(wiki_yaml.read_text(encoding="utf-8")) if wiki_yaml.is_file() else {}
@@ -422,6 +425,9 @@ def main() -> int:
         if state is not None:
             if state not in (fr_fields.get("delivery", {}).get("values") or []):
                 fail(f"{where}: invalid delivery state {state}")
+            elif state not in (notation.get("delivery_states")
+                               or fr_fields.get("delivery", {}).get("values") or []):
+                fail(f"{where}: delivery {state} is not allowed in notation {notation_name}")
             if level not in (notation.get("implementable_levels") or []):
                 fail(f"{where}: delivery is not allowed at {notation_name} level {level}")
             if checked is None:
@@ -429,10 +435,14 @@ def main() -> int:
         elif checked is not None:
             fail(f"{where}: delivery-checked without delivery")
         if checked is not None:
+            # YAML turns these into date/datetime objects; str() gives ISO back.
+            # A date alone, or a time without a zone, cannot order same-day checks.
             try:
-                datetime.fromisoformat(str(checked).replace("Z", "+00:00"))
+                stamp = datetime.fromisoformat(str(checked).replace("Z", "+00:00"))
             except ValueError:
-                fail(f"{where}: delivery-checked must be an ISO 8601 timestamp")
+                stamp = None
+            if stamp is None or stamp.tzinfo is None:  # a bare date parses as naive midnight
+                fail(f"{where}: delivery-checked must be an ISO 8601 timestamp with time and timezone")
     for name, ru in rules.items():
         where = ru["_path"].relative_to(ROOT)
         tn = (ru.get("applies_to") or {}).get("type")

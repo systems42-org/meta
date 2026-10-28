@@ -8,6 +8,7 @@ summary: "Multi-step interactions with failure paths, written as Cockburn-style 
 extends: functional-requirement
 levels: [kite, sea, fish]
 implementable_levels: [sea, fish]
+delivery_states: [partial, implemented, outdated, removed]
 fields:
   - {name: primary-actor, kind: link, relation: primary-actor, required: true, doc: "stakeholder whose goal the use case is"}
   - {name: scope-building-block, kind: link, relation: scope-building-block, required: true, doc: "exactly one building block, or the context for a whole-system use case (FR-005)"}

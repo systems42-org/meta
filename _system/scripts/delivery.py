@@ -5,7 +5,7 @@ The baseline is the newest commit that changed either `delivery` or
 `delivery-checked` and whose resulting delivery state is `implemented` or
 `partial`. An automatic transition to `outdated` does not replace that baseline.
 The script compares the current page with its baseline version while ignoring
-the two delivery metadata lines. Detected drift marks active delivery `outdated`
+the two delivery frontmatter fields. Detected drift marks active delivery `outdated`
 and prints a unified diff for human review.
 
 Run from the vault root:
@@ -53,37 +53,71 @@ def metadata(text: str) -> dict:
 
 
 def strip_delivery_lines(text: str) -> str:
-    """Remove only the two delivery metadata lines, retaining all other bytes."""
-    return "".join(line for line in text.splitlines(keepends=True)
-                   if not TRACKED_FIELDS.match(line))
+    """Remove the two delivery fields from the frontmatter only. The same text
+    in the body (an example, a quoted rule) is requirement content (FR-032)."""
+    match = FM.match(text)
+    if not match:
+        return text
+    kept = "".join(line for line in match.group(1).splitlines(keepends=True)
+                   if not TRACKED_FIELDS.match(line)).rstrip("\n")
+    return text[:match.start(1)] + kept + text[match.end(1):]
 
 
-def baseline_commit(path: Path, root: Path) -> str | None:
-    """Return the latest commit that recorded a checked active delivery.
+def lenient_metadata(text: str) -> dict:
+    """Frontmatter of one historical version, or {} if it has none (e.g. the
+    page did not exist before the commit)."""
+    try:
+        return metadata(text)
+    except (ValueError, yaml.YAMLError):
+        return {}
+
+
+def delivery_history(relative: str, root: Path) -> list[tuple[str, str, str]]:
+    """Commits that touched a delivery line, newest first, as (commit, path
+    before, path after). Paths are per commit, so a renamed page is read under
+    the name it had then."""
+    out = git("log", "--follow", "--format=commit %H", "--name-status", "-G",
+              r"^delivery(-checked)?:", "--", relative, root=root)
+    history: list[tuple[str, str, str]] = []
+    commit = None
+    for line in out.splitlines():
+        if line.startswith("commit "):
+            commit = line.split()[1]
+        elif line.strip() and commit:
+            parts = line.split("\t")
+            if parts[0].startswith(("R", "C")) and len(parts) == 3:
+                history.append((commit, parts[1], parts[2]))
+            else:
+                history.append((commit, parts[-1], parts[-1]))
+            commit = None
+    return history
+
+
+def baseline_commit(path: Path, root: Path) -> tuple[str, str] | None:
+    """Return the latest commit that recorded a checked active delivery, and
+    the page's path in that commit.
 
     A drift finding may write ``delivery: outdated``. That transition must not
     become a new implementation baseline, or the next run would hide the drift.
     Only commits whose resulting state is ``implemented`` or ``partial`` count.
     """
     relative = path.relative_to(root).as_posix()
-    commits = git("log", "--follow", "--format=%H", "-G",
-                  r"^delivery(-checked)?:", "--", relative, root=root).splitlines()
-    for commit in commits:
-        # `-G` can include a patch where a context line matches; verify the
+    for commit, before_path, after_path in delivery_history(relative, root):
+        # `-G` can include a patch where a body line matches; verify the
         # frontmatter values themselves changed in this commit.
         try:
-            before = git("show", f"{commit}^:{relative}", root=root)
+            before = git("show", f"{commit}^:{before_path}", root=root)
         except RuntimeError:
-            before = ""
-        after = git("show", f"{commit}:{relative}", root=root)
+            before = ""  # the page was added in this commit
         try:
-            before_meta, after_meta = metadata(before), metadata(after)
-        except ValueError:
-            before_meta, after_meta = {}, {}
+            after = git("show", f"{commit}:{after_path}", root=root)
+        except RuntimeError:
+            continue
+        before_meta, after_meta = lenient_metadata(before), lenient_metadata(after)
         fields_changed = any(before_meta.get(key) != after_meta.get(key)
                              for key in ("delivery", "delivery-checked"))
         if fields_changed and after_meta.get("delivery") in {"implemented", "partial"}:
-            return commit
+            return commit, after_path
     return None
 
 
@@ -120,13 +154,13 @@ def inspect_page(path: Path, dry_run: bool, root: Path) -> tuple[bool, str]:
     if not data.get("delivery-checked"):
         return True, f"ERROR {requirement_id}: delivery has no delivery-checked timestamp"
 
-    baseline = baseline_commit(path, root)
-    if not baseline:
+    found = baseline_commit(path, root)
+    if not found:
         return True, (f"ERROR {requirement_id}: no committed change to delivery or "
                       "delivery-checked found; commit the delivery record first")
-    relative = path.relative_to(root).as_posix()
+    baseline, baseline_path = found
     try:
-        baseline_text = git("show", f"{baseline}:{relative}", root=root)
+        baseline_text = git("show", f"{baseline}:{baseline_path}", root=root)
     except RuntimeError as exc:
         return True, f"ERROR {requirement_id}: cannot read baseline {baseline[:12]}: {exc}"
 

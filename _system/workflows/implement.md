@@ -31,10 +31,13 @@ source of intent; the implementation PR records the plan and evidence.
    `delivery-checked`: those whose `level:` is in their notation's
    `implementable_levels` (Agile `story`, use-case `sea`/`fish`, EARS and prose
    `requirement`; the lint enforces it). Omit both fields on other levels, such
-   as epics and features, and derive their progress from children. For an Agile story, set `implemented` only when all
-   acceptance criteria pass; there is no `partial` story state. For a use-case
-   slice, set `partial` until all selected use-case behaviour is implemented,
-   naming the slice in commit trailers. Use `outdated` when requirement content
+   as epics and features, and derive their progress from children. The values
+   allowed are the notation's `delivery_states`. For an Agile story, set
+   `implemented` only when all acceptance criteria pass; there is no `partial`
+   story state. A use case is built in slices: set `partial` while any slice of
+   the **whole use case** is still unbuilt, even when the selected slice is
+   complete, and `implemented` only once every slice is (FR-031). Name the
+   slice in commit trailers. Use `outdated` when requirement content
    changed since its last checked baseline. Use `removed` only after its
    implementation has actually been removed. The timestamp is ISO 8601 with
    timezone. Git identifies the baseline as the latest committed change to a

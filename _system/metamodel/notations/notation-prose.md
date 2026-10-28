@@ -8,6 +8,7 @@ summary: "Rules with exceptions or context that do not fit one EARS sentence, wr
 extends: functional-requirement
 levels: [feature, requirement]
 implementable_levels: [requirement]
+delivery_states: [implemented, outdated, removed]
 fields: []
 anchors:
   - {name: acceptance-criteria, levels: [requirement]}

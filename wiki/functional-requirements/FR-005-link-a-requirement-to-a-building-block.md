@@ -69,4 +69,4 @@ requirement applies from the rationale a building block answers**.
 > - `concerns` is assignment/structure; `drives` is traceability. Both may link
 >   the same requirement and block, but they make different statements
 >   ([[SRC-012-functional-requirement-level-and-notation|SRC-012]]).
-> - The Implement proposal identified this requirement for delivery backfill after the arc42 building-block implementation (PR #23), which is merged. The backfill remains pending: the current metamodel and dashboard support `drivers` (traceability), but not the distinct `concerns` assignment required by this story.
+> - The Implement proposal identified this requirement for delivery backfill after the arc42 building-block implementation (PR #23), which is merged. The `concerns` assignment (`building-blocks:` on a requirement) now exists next to `drivers`, and [[BB-001-dashboard|BB-001]] uses both ([[DR-038-functional-requirement-notations-and-levels|DR-038]]). No delivery is recorded yet: that needs an Implement check of every acceptance criterion, including how the Dashboard lists the assignments.

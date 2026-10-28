@@ -318,3 +318,11 @@ greppable: `grep '^## \[' _system/log.md | tail -5`.
 - Adapted to the consolidation: the FR template now carries only frontmatter plus a note that only Implement sets delivery; `implementable_levels` is documented in the meta-metamodel; the Implement workflow defines directly implementable levels through it; `primary-actor` stays a use-case notation field.
 - Delivery note: since its 2026-10-27 check, FR-011 gained `building-blocks: [[BB-001-dashboard]]`, a source and a new `updated:` date; its story and acceptance criteria are unchanged. The restore commit becomes its new delivery baseline, so the human is asked to confirm this as a non-functional change. FR-007 is unchanged.
 - Metamodel lint, all dashboard test scripts and `test-new-project.sh` pass.
+
+## [2026-10-28] implement | Delivery checker and lint review fixes
+- Acted on an external review of `implement-delivery-loop` at `47ae9ab`; all seven findings held.
+- `delivery.py`: strips `delivery` / `delivery-checked` only from the frontmatter, so body text that looks like them is compared as content (FR-032); a page added with delivery fields is its own baseline; a renamed page is read under the path it had at its baseline commit. New `tests/test_delivery.py` covers all three plus outdated marking, in a throwaway Git repository; all four tests fail against the previous script.
+- Lint: each notation lists its `delivery_states` (`partial` only for use case), and `delivery-checked` needs a time and a timezone. New lint tests cover both.
+- `implement.md`: a use case stays `partial` while any slice of the whole use case is unbuilt (FR-031).
+- [[FR-005-link-a-requirement-to-a-building-block|FR-005]], [[FR-029-implement-requirements|FR-029]] and the index no longer say the `concerns` relation is missing; FR-005 still has no delivery record.
+- Metamodel lint, all dashboard test scripts (now 37) and `test-new-project.sh` pass; `delivery.py --dry-run` reports FR-007 and FR-011 clean.
