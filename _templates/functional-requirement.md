@@ -17,6 +17,8 @@ release: unscheduled
 lane: backbone
 order:
 goal: []
+delivery:             # optional; partial | implemented | outdated | removed
+delivery-checked:     # optional ISO 8601 timestamp with timezone
 ---
 
 <!-- The body comes from the notation, not from this file: the shared
@@ -26,4 +28,6 @@ goal: []
      marker comment names this page's level, and drop the markers.
      The notation also adds its own frontmatter fields (e.g. `primary-actor`
      and `scope-building-block` for use-case). `parent:` is a graph and may
-     skip levels. Title language: the wiki's ubiquitous language (AGENTS.md). -->
+     skip levels. Title language: the wiki's ubiquitous language (AGENTS.md).
+     Leave `delivery` and `delivery-checked` blank: only an Implement run sets
+     them, and only on levels the notation lists in `implementable_levels`. -->

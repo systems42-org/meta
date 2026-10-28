@@ -84,6 +84,11 @@ typed page (per its template and anchors) — don't batch. Append the session's
 touches to `_system/log.md`. Keep pages free of implementation detail; record only what is
 meaningful at the requirements level.
 
+Before editing a functional requirement with `delivery: implemented` or
+`partial`, tell the human the edit will trigger an implementation drift warning.
+Do not restore the old delivery state after a typo-only edit unless the human has
+reviewed the diff and explicitly confirmed that the meaning is unchanged.
+
 ### Offer a decision record sparingly
 Only offer a decision record (`wiki/decisions/`, `DR-NNN`, follows [[MADR]]) when
 all three tests of the **Decisions** convention in `AGENTS.md` hold:

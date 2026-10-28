@@ -311,3 +311,10 @@ greppable: `grep '^## \[' _system/log.md | tail -5`.
 ## [2026-10-27] implement | Implement loop review verification
 - The Implement-skill references now live on the delivery branch, where the skill and workflow are installed.
 - Verified on `implement-delivery-loop`: the complete dashboard script suite, metamodel lint and `test-new-project.sh` pass; `delivery.py --dry-run FR-007 FR-011` reports no drift.
+
+## [2026-10-28] implement | Implement loop rebased onto the FR consolidation
+- Rebased `implement-delivery-loop` onto `fr-type-consolidation` at `2b17aae` (PR #29 with its review fixes and the Dashboard building block). The only conflict was this log; both histories were kept.
+- Restored delivery tracking by reverting `5a4c111`: the `delivery` / `delivery-checked` fields and lint checks, `implementable_levels` on the notation files, the dashboard delivery badges and filter, the Capture/Inspect/grill delivery steps, and the delivery records on [[FR-007-record-the-level-1-building-block-view|FR-007]] and [[FR-011-configure-what-the-dashboard-shows|FR-011]].
+- Adapted to the consolidation: the FR template now carries only frontmatter plus a note that only Implement sets delivery; `implementable_levels` is documented in the meta-metamodel; the Implement workflow defines directly implementable levels through it; `primary-actor` stays a use-case notation field.
+- Delivery note: since its 2026-10-27 check, FR-011 gained `building-blocks: [[BB-001-dashboard]]`, a source and a new `updated:` date; its story and acceptance criteria are unchanged. The restore commit becomes its new delivery baseline, so the human is asked to confirm this as a non-functional change. FR-007 is unchanged.
+- Metamodel lint, all dashboard test scripts and `test-new-project.sh` pass.
