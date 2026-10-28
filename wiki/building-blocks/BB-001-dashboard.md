@@ -1,0 +1,51 @@
+---
+id: BB-001
+type: building-block
+title: Dashboard
+status: draft
+created: 2026-10-28
+updated: 2026-10-28
+sources: ["[[SRC-014-dashboard-building-block]]", "[[SRC-007-team-meeting-2026-10-12]]"]
+related: ["[[GLO-006-building-block]]", "[[GLO-007-building-block-level]]", "[[GLO-010-scope-building-block]]"]
+tags: [building-block]
+parent: "[[CTX-001-systems42-scope]]"
+drivers: ["[[FR-010-requirements-dashboard]]", "[[FR-011-configure-what-the-dashboard-shows]]", "[[FR-012-visualise-the-requirements-hierarchy]]", "[[FR-013-hide-cross-references-and-metadata]]"]
+decisions: ["[[DR-022-dashboard-self-shutdown-lifecycle]]", "[[DR-025-dashboard-req42-home-and-visual-identity]]", "[[DR-032-dashboard-short-nav-and-command-k-search]]", "[[DR-033-dashboard-three-areas-two-levels-hide-list]]"]
+uses: []
+location: _system/apps/dashboard/
+---
+
+# Dashboard
+
+> follows [[arc42]] (section 5, black box)
+
+## Purpose / Responsibility
+
+Present a readable, browsable view of the Systems42 specification for people
+without Obsidian. Support review through requirement hierarchies, shared
+visibility settings and per-viewer presentation controls
+([[FR-010-requirements-dashboard]], [[FR-011-configure-what-the-dashboard-shows]],
+[[FR-012-visualise-the-requirements-hierarchy]],
+[[FR-013-hide-cross-references-and-metadata]]).
+
+The Dashboard sits directly within [[CTX-001-systems42-scope]], as a top-level
+block in the Building Block View. No enclosing Systems42 building-block page
+is required.
+
+No block code is assigned in this capture. Block-scoped numbering remains
+separate work under [[FR-020-block-scoped-requirement-ids]]; the linked
+requirements retain their existing IDs.
+
+## Interfaces
+
+- Offers [[STK-007-subject-matter-experts|reviewers]] browser views of the
+  specification and its requirement hierarchy.
+- Lets the [[STK-009-workshop-facilitator|workshop facilitator]] choose which
+  areas and sections are visible; readers control their own presentation of
+  cross-references and metadata.
+- Requirement content is maintained in the wiki, outside the Dashboard
+  ([[FR-010-requirements-dashboard]]).
+
+The requirements' `building-blocks:` assignments say they concern this block;
+the block's `drivers:` say which requirements shape its responsibility. These
+links do not establish a verified delivery state.

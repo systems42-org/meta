@@ -4,12 +4,13 @@ type: functional-requirement
 title: Visualise the requirements hierarchy
 status: draft
 created: 2026-10-13
-updated: 2026-10-13
-sources: ["[[SRC-007-team-meeting-2026-10-12]]"]
+updated: 2026-10-28
+sources: ["[[SRC-007-team-meeting-2026-10-12]]", "[[SRC-014-dashboard-building-block]]"]
 related: ["[[FR-003-configurable-requirements-hierarchy]]", "[[DR-018-projections-from-typed-edges]]", "[[STK-001-business-analysts]]"]
 tags: [functional-requirement]
 notation: agile
 level: story
+building-blocks: ["[[BB-001-dashboard]]"]
 parent: ["[[FR-010-requirements-dashboard]]"]
 priority: Should
 release: backlog

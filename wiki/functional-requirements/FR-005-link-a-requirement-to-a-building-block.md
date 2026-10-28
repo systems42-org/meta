@@ -4,8 +4,8 @@ type: functional-requirement
 title: Link a requirement to a building block
 status: draft
 created: 2026-10-13
-updated: 2026-10-27
-sources: ["[[SRC-007-team-meeting-2026-10-12]]", "[[SRC-008-backlog-structuring-requirements]]", "[[SRC-012-functional-requirement-level-and-notation]]", "[[SRC-013-implement-loop-definition]]"]
+updated: 2026-10-28
+sources: ["[[SRC-007-team-meeting-2026-10-12]]", "[[SRC-008-backlog-structuring-requirements]]", "[[SRC-012-functional-requirement-level-and-notation]]", "[[SRC-013-implement-loop-definition]]", "[[SRC-014-dashboard-building-block]]"]
 related: ["[[STK-002-requirements-engineers]]", "[[STK-004-software-system-architects]]", "[[FR-007-record-the-level-1-building-block-view]]", "[[GLO-006-building-block]]", "[[GLO-010-scope-building-block]]", "[[CON-004-architecture-documented-with-arc42]]", "[[FR-029-implement-requirements]]"]
 tags: [functional-requirement]
 notation: agile
@@ -45,9 +45,10 @@ requirement applies from the rationale a building block answers**.
   [[GLO-010-scope-building-block|scope building block]] (its system under
   discussion, at any building-block level); further building blocks that take
   part in or realize it are additional links (human, 2026-10-13).
-- Given two sea-level use cases, one scoped to Systems42 (Level 1) and one to
-  the Dashboard (Level 2), then both are valid: scope and
-  [[GLO-009-goal-level|goal level]] are independent.
+- Given two sea-level use cases, one scoped to [[CTX-001-systems42-scope|Systems42]]
+  and one to [[BB-001-dashboard|the Dashboard]], then both are valid: scope and
+  [[GLO-009-goal-level|goal level]] are independent. The Dashboard is a top-level
+  building block directly within the Systems42 context.
 
 ## Hierarchy
 

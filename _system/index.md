@@ -10,7 +10,7 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [GLO-003](../wiki/glossary/GLO-003-capture.md) — Capture: the loop in which humans supply raw input and the AI fills the spec. draft.
 - [GLO-004](../wiki/glossary/GLO-004-inspect.md) — Inspect: the loop in which the AI checks the spec against its guardrails and files findings as Issues. draft.
 - [GLO-005](../wiki/glossary/GLO-005-decision-record.md) — Decision record: a recorded decision of kind architecture, business or undefined. draft.
-- [GLO-006](../wiki/glossary/GLO-006-building-block.md) — Building block: arc42 static structural unit (section 5), refined level by level; carries a block code. draft.
+- [GLO-006](../wiki/glossary/GLO-006-building-block.md) — Building block: arc42 static structural unit (section 5), refined level by level; block codes belong to the proposed numbering scheme and are currently unset on Dashboard. draft.
 - [GLO-007](../wiki/glossary/GLO-007-building-block-level.md) — Building-block level: arc42 tree depth; distinct from notation-defined requirement levels. draft.
 - [GLO-008](../wiki/glossary/GLO-008-req42-section.md) — req42 section: one of req42's 12 chapters; never called "building block". draft.
 - [GLO-009](../wiki/glossary/GLO-009-goal-level.md) — Goal level: Cockburn's cloud/kite/sea/fish/clam; use-case notation currently uses kite/sea/fish. draft.
@@ -77,10 +77,10 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [FR-007](../wiki/functional-requirements/FR-007-record-the-level-1-building-block-view.md) — Record the level-1 building block view (story, Must; parent FR-006).
 - [FR-008](../wiki/functional-requirements/FR-008-use-architecture-information-in-code-generation-and-planning.md) — Use architecture information in code generation and planning (story, Could; parent FR-006).
 - [FR-009](../wiki/functional-requirements/FR-009-decision-records.md) — Decision records: one type, kind architecture/business/undefined, in Commons; hardens the ADR rule (feature, Should; **built** 2026-10-17, DR-034).
-- [FR-010](../wiki/functional-requirements/FR-010-requirements-dashboard.md) — Requirements dashboard (feature, Must; grouping parent; Must confirmed).
-- [FR-011](../wiki/functional-requirements/FR-011-configure-what-the-dashboard-shows.md) — Configure what the dashboard shows (story, Should; legacy implementation marker; verify through Implement).
-- [FR-012](../wiki/functional-requirements/FR-012-visualise-the-requirements-hierarchy.md) — Visualise the requirements hierarchy (story, Should; parent FR-010).
-- [FR-013](../wiki/functional-requirements/FR-013-hide-cross-references-and-metadata.md) — Hide cross-references and metadata, setting stored in the browser (story, Should; parent FR-010).
+- [FR-010](../wiki/functional-requirements/FR-010-requirements-dashboard.md) — Requirements dashboard (feature, Must; grouping parent; assigned to BB-001 Dashboard).
+- [FR-011](../wiki/functional-requirements/FR-011-configure-what-the-dashboard-shows.md) — Configure what the dashboard shows (story, Should; assigned to BB-001; legacy implementation marker, verify through Implement).
+- [FR-012](../wiki/functional-requirements/FR-012-visualise-the-requirements-hierarchy.md) — Visualise the requirements hierarchy (story, Should; parent FR-010; assigned to BB-001).
+- [FR-013](../wiki/functional-requirements/FR-013-hide-cross-references-and-metadata.md) — Hide cross-references and metadata, setting stored in the browser (story, Should; parent FR-010; assigned to BB-001).
 - [FR-014](../wiki/functional-requirements/FR-014-capture-a-meeting-transcript.md) — Capture a meeting transcript (story, Should; parent FR-002).
 - [FR-015](../wiki/functional-requirements/FR-015-prepare-and-redact-a-meeting-source-before-it-enters-raw.md) — Prepare and redact a meeting source before it enters raw (story, Won't; idea).
 - [FR-016](../wiki/functional-requirements/FR-016-spec-inspection.md) — Spec inspection (feature, Should).
@@ -117,6 +117,10 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [CON-003](../wiki/constraints/CON-003-systems42-is-built-with-systems42.md) — Systems42 is built with Systems42; product is a by-product (organizational).
 - [CON-004](../wiki/constraints/CON-004-architecture-documented-with-arc42.md) — Architecture is documented with the full arc42 template (technical).
 - [CON-005](../wiki/constraints/CON-005-ubiquitous-language-is-english.md) — The ubiquitous language of this wiki is English; a per-project choice (organizational; formerly ADR-0005).
+
+## Building blocks
+
+- [BB-001](../wiki/building-blocks/BB-001-dashboard.md) — Dashboard: a top-level block directly under CTX-001; FR-010–FR-013 are assigned to it and listed as drivers. Block code unset. draft.
 
 ## Decisions
 
@@ -185,3 +189,4 @@ Former ADRs keep their number (ADR-NNNN → DR-NNN, see DR-034); gaps are record
 - [SRC-011](../raw/sources/SRC-011-dashboard-firefox-shutdown.md) — Dashboard shut down in Firefox although the page was open. Origin: `raw/ingested/dashboard-firefox-shutdown.md`.
 - [SRC-012](../raw/sources/SRC-012-functional-requirement-level-and-notation.md) — Functional requirements: separate level and notation. Origin: `raw/ingested/functional-requirement-level-and-notation.md`.
 - [SRC-013](../raw/sources/SRC-013-implement-loop-definition.md) — Implement — the fourth loop (v1). Origin: `raw/ingested/Implement - the fourth loop.md`.
+- [SRC-014](../raw/sources/SRC-014-dashboard-building-block.md) — Dashboard building block. Origin: `raw/ingested/dashboard-building-block.md`.

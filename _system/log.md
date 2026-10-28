@@ -244,3 +244,12 @@ greppable: `grep '^## \[' _system/log.md | tail -5`.
 - Updated [[DR-038-functional-requirement-notations-and-levels|DR-038]] and [[ISS-019-use-cases-folder-redundant|ISS-019]]; FR-029 and FR-031 notes no longer call the consolidation pending.
 - Not covered: building-block notation defaults ([[FR-019-choose-a-hierarchy-per-building-block|FR-019]]) and the report-brief notation ([[FR-027-specify-an-information-need-as-report-brief-and-metric-definitions|FR-027]]).
 - Metamodel lint, all dashboard test scripts and `test-new-project.sh` pass.
+
+## [2026-10-28] capture | Dashboard building block
+- Source: [[SRC-014-dashboard-building-block|SRC-014]]; the original note committed as `ea6abe3` was archived unchanged to `raw/ingested/dashboard-building-block.md`, sha256 `367bbd9bd434ba22afb88b6586efb90ec982d155c4ff47d43082d9e8071fa1bd`.
+- Grill gate: the human confirmed Dashboard sits directly under [[CTX-001-systems42-scope|the Systems42 context]], with no enclosing Systems42 building-block page. Related level examples were aligned with this placement.
+- Created: draft [[BB-001-dashboard|BB-001 Dashboard]] and the source record. FR-010–FR-013 each record a `building-blocks` assignment; BB-001 lists them as `drivers`. These links express responsibility, not verified delivery.
+- Updated: [[FR-005-link-a-requirement-to-a-building-block|FR-005]], [[FR-010-requirements-dashboard|FR-010]], [[FR-011-configure-what-the-dashboard-shows|FR-011]], [[FR-012-visualise-the-requirements-hierarchy|FR-012]], [[FR-013-hide-cross-references-and-metadata|FR-013]], [[GLO-006-building-block|GLO-006]], [[GLO-007-building-block-level|GLO-007]], [[GLO-010-scope-building-block|GLO-010]], and the index. Existing requirement IDs and maturity statuses were retained.
+- Closing round: the human chose to leave the Dashboard block code unset. All closing questions were answered; no Issues were needed. Block-scoped numbering remains separate work under [[FR-020-block-scoped-requirement-ids|FR-020]], noted on BB-001 and GLO-006.
+- Verified: metamodel lint, building-block dashboard tests, live-wiki route rendering, top-level placement, four assignment/driver pairs and their Addressed by panels, link/provenance consistency, and the archived source hash.
+- Delivery: captured on `fr-type-consolidation`, alongside the schema changes that provide the relations being exercised; nothing pushed.

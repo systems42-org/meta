@@ -4,12 +4,13 @@ type: functional-requirement
 title: Configure what the dashboard shows
 status: draft
 created: 2026-10-13
-updated: 2026-10-13
-sources: ["[[SRC-007-team-meeting-2026-10-12]]", "[[SRC-013-implement-loop-definition]]"]
+updated: 2026-10-28
+sources: ["[[SRC-007-team-meeting-2026-10-12]]", "[[SRC-013-implement-loop-definition]]", "[[SRC-014-dashboard-building-block]]"]
 related: ["[[DR-033-dashboard-three-areas-two-levels-hide-list]]", "[[STK-009-workshop-facilitator]]", "[[FR-029-implement-requirements]]", "[[FR-034-show-delivery-status-on-the-dashboard]]"]
 tags: [functional-requirement, implemented]
 notation: agile
 level: story
+building-blocks: ["[[BB-001-dashboard]]"]
 parent: ["[[FR-010-requirements-dashboard]]"]
 priority: Should
 release: backlog
