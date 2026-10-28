@@ -18,7 +18,7 @@ lifecycles:
   content: [draft, review, accepted, deprecated]
   issue:   [open, in-progress, resolved, wontfix]
   source:  [ingested]
-field_kinds: [scalar, enum, bool, int, date, timestamp, list, link, link-list, structured-list]
+field_kinds: [scalar, enum, bool, int, date, list, link, link-list, structured-list]
 constructs: [type, relation, framework, projection, anchor, notation, rule]
 ---
 

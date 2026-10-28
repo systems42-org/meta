@@ -4,7 +4,7 @@ type: functional-requirement
 title: Implement requirements
 status: draft
 created: 2026-10-27
-updated: 2026-10-27
+updated: 2026-10-28
 sources: ["[[SRC-013-implement-loop-definition]]"]
 related: ["[[GLO-021-implement-loop]]", "[[GLO-022-delivery-status]]", "[[ACT-004-implement]]", "[[FR-003-configurable-requirements-hierarchy]]", "[[FR-005-link-a-requirement-to-a-building-block]]", "[[FR-007-record-the-level-1-building-block-view]]", "[[FR-010-requirements-dashboard]]", "[[FR-011-configure-what-the-dashboard-shows]]", "[[FR-016-spec-inspection]]", "[[FR-023-requirements-schemas]]", "[[FR-024-write-requirements-as-cockburn-style-use-cases]]", "[[GOAL-004-spec-and-code-in-sync]]", "[[GOAL-007-faster-product-delivery-with-ai]]", "[[CON-001-human-decides-agent-proposes]]", "[[CON-003-systems42-is-built-with-systems42]]"]
 tags: [functional-requirement]
@@ -39,8 +39,8 @@ As a [[STK-002-requirements-engineers|requirements engineer]] I want **an AI age
 
 > [!note] Open points
 > - The success measure's baseline has not yet been measured.
-> - Delivery has been backfilled for [[FR-007-record-the-level-1-building-block-view|FR-007]] and [[FR-011-configure-what-the-dashboard-shows|FR-011]]. [[FR-005-link-a-requirement-to-a-building-block|FR-005]] remains unbackfilled because its `concerns` relation is not implemented; the existing `drivers` relation covers a distinct traceability claim. PR #23, which delivered the arc42 building blocks, is already merged.
+> - The existing ad-hoc implementation marker on FR-011 and the backfill of FR-005 and FR-007 are starting points for the first real run. PR #23, which delivered the arc42 building blocks, is already merged.
 > - The source says FR-011's test checks navigation and footer behaviour but may not cover the criterion that routes and search hits remain available. Keep this as a backfill verification note; the human declined to file an Issue (2026-10-27).
-> - The requirement fields belong on directly implementable FR units, including use-case notation; this implementation adopts the unified FR type in [[DR-038-functional-requirement-notations-and-levels]].
+> - The requirement fields belong on directly implementable FR units, including use-case notation; the FR type is the unified one of [[DR-038-functional-requirement-notations-and-levels]].
 > - Branch protection is not configured on `main`; the human requested no follow-up action (2026-10-27). Human review and merge remain part of the Implement workflow.
 > - Revisit the full design when a real Implement run needs acceptance-criterion-level tracking beyond the page-level status.

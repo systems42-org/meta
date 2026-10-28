@@ -21,8 +21,6 @@ fields:
   - {name: lane, kind: enum, values: [backbone, platform, display], doc: "story-map lane"}
   - {name: order, kind: int, doc: "narrative order within the lane"}
   - {name: goal, kind: link-list, relation: goal, doc: "goals served; [] = explicit enabler"}
-  - {name: delivery, kind: enum, values: [partial, implemented, outdated, removed], doc: "optional implementation state on directly implementable levels; absent means no delivery record"}
-  - {name: delivery-checked, kind: timestamp, doc: "optional ISO 8601 check timestamp; Git derives the implementation baseline from the commit that changes either delivery field"}
   - {name: primary-actor, kind: link, relation: primary-actor, template: false, doc: "notation-specific primary actor for Cockburn use-case requirements"}
 anchors: [MoSCoW, req42]
 projections: [story-map, backlog-ranking, goal-coverage]
@@ -38,9 +36,5 @@ Backlog item" in the 2026 edition of req42.
 
 - Each notation defines its writing form, levels, optional fields, anchors and
   body sections; the Agile default carries the existing epic/feature/story form.
-- Direct delivery fields are optional and may appear only on levels declared
-  implementable by their notation. Git history derives the latest baseline from
-  a committed `implemented` or `partial` record; an `outdated` state preserves
-  that prior baseline.
 - `goal: []` is a statement, not an omission: the item is an enabler
   ([[proj-goal-coverage]]).

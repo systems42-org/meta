@@ -61,10 +61,6 @@ language, but every page you write below is captured **in English.**
    in `sources:` and add the page to the source's `ingested-pages:`. Apply the relevant
    `_system/anchors/` standard (goal frame, story format/quality, priority) and
    cite it; flag conformance gaps as Issues per step 6.
-   Before changing an FR with `delivery: implemented` or `partial`, tell the
-   human that this edit makes its implementation claim subject to a drift check.
-   After the edit, Inspect marks it `outdated`; do not restore its former value
-   without the human's explicit confirmation that the meaning did not change.
 6. **Ask first, then flag.** Every contradiction with existing content, gap,
    ambiguity, untestable quality goal or missing stakeholder is a **question
    before it is an Issue.** Collect them all and put them to the human in a

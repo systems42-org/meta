@@ -6,7 +6,6 @@ aliases: [Agile]
 title: Agile
 default: true
 levels: [epic, feature, story]
-implementable_levels: [story]
 fields: []
 anchors: [user-story-format, acceptance-criteria, INVEST, MoSCoW, story-mapping]
 body:

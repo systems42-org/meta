@@ -12,17 +12,10 @@ Unreleased changes sit at the top until the next Starter Kit release.
 
 ## [Unreleased]
 
-### Added
-- Implement loop v1: the harness-neutral `implement` skill and
-  `_system/workflows/implement.md`, Git-based delivery drift checker, delivery
-  fields, warnings in Capture/Clarify, and delivery status badge/filter in the
-  dashboard (FR-029–FR-034).
-
 ### Changed
 - Functional requirements now use one `notation:` + `level:` model; use cases
   are FRs written in Cockburn notation. The Agile story map remains a projection
-  over Agile FRs. Delivery tracking is optional and applies only to directly
-  implementable levels. (`delivery`, `delivery-checked`; DR-038.)
+  over Agile FRs. (DR-038.)
 - Project-specific requirement notation files under `_system/notations/` are
   preserved by `make sync` and excluded from `make harvest`.
 - req42 block 04 is now named **Functional Requirements** everywhere (the 2026

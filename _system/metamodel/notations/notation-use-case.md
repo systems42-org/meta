@@ -6,7 +6,6 @@ aliases: [Cockburn, "Use case"]
 title: Cockburn use case
 default: false
 levels: [kite, sea, fish]
-implementable_levels: [sea, fish]
 fields:
   - {name: primary-actor, kind: link, relation: primary-actor, required: true, doc: "stakeholder whose goal the use case is"}
 anchors: [MoSCoW]

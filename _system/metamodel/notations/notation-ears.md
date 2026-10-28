@@ -6,7 +6,6 @@ aliases: [EARS]
 title: EARS
 default: false
 levels: [feature, requirement]
-implementable_levels: [requirement]
 fields: []
 anchors: []
 body:
