@@ -64,14 +64,17 @@ If it is unclear, ask. Don't guess from the presence of a directory.
    wiki pages): run `_system/scripts/new-project.sh migrate-decisions
    <target-dir>` (or `make migrate-decisions TARGET=<dir>`) first, have the
    user set each new record's `kind`, review and commit in the target, then
-   sync.
+   sync. Likewise it refuses a project whose functional requirements still
+   carry `stereotype:` or that still has `wiki/use-cases/` pages: run
+   `_system/scripts/new-project.sh migrate-requirements <target-dir>` (or
+   `make migrate-requirements TARGET=<dir>`) first, have the user fill in each
+   migrated use case's `scope-building-block:`, review and commit, then sync.
 2. **Warn once** that `sync` overwrites `AGENTS.md`, `CLAUDE.md`, `_templates/`,
    the product's skills (turning old real `.claude/skills/` folders into links),
    `_system/anchors/`, `_system/workflows/`, `_system/scripts/`,
    `_system/apps/`, `README.md`, `Makefile`, `dashboard.sh`, `.gitignore` and
-   `_system/README.md` in the target. Project-specific notation definitions in
-   `_system/notations/` are preserved and merged; only the product README is
-   refreshed. Skills and docs the project added are
+   `_system/README.md` in the target. Of `_system/notations/` only the README is
+   refreshed; the project's own notation files there are never touched. Skills and docs the project added are
    kept; its `wiki/` (decision records included), `raw/`, `wiki.yaml`,
    `index.md` and `log.md` are never touched. If the user edited any of the overwritten
    files in the target, those edits are lost — the fix belongs here, then sync.

@@ -143,8 +143,29 @@ def test_every_type_has_a_colour_token_in_both_themes():
         assert f".mm-dot-{t['prefix'].lower()} {{" in css, t["prefix"]
 
 
+def test_notations_are_templates_and_project_notations_load():
+    mm = metamodel.load()
+    uc = next(n for n in mm["notations"] if n["name"] == "use-case")
+    sections = {s["heading"]: s["levels"] for s in uc["_sections"]}
+    assert sections["Extensions"] == ["sea", "fish"], sections
+    assert sections["Minimal guarantee"] == ["kite", "sea", "fish"], sections
+    assert "Rationale" in sections, sections
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        Path(tmp, "custom-theme-story.md").write_text(
+            "---\ntype: metamodel\nconstruct: notation\nname: custom-theme-story\n"
+            "levels: [theme, story]\n---\n\n<!-- levels: theme, story -->\n## Story\n", encoding="utf-8")
+        old, metamodel.NOTATIONS_DIR = metamodel.NOTATIONS_DIR, Path(tmp)
+        try:
+            names = [n["name"] for n in metamodel.load()["notations"]]
+        finally:
+            metamodel.NOTATIONS_DIR = old
+    assert "custom-theme-story" in names, names
+
+
 if __name__ == "__main__":
     test_loader_reads_every_construct()
+    test_notations_are_templates_and_project_notations_load()
     test_graph_is_a_projection_of_types_and_relations()
     test_page_renders_tables_graph_and_examples()
     test_non_universal_type_shows_all_its_fields()

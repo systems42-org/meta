@@ -8,9 +8,10 @@ updated: {{date}}
 sources: []
 related: []
 tags: [functional-requirement]
-notation: agile       # selected notation; defaults to `agile`
+notation: agile       # explicit choice, else `default_notation` in wiki.yaml, else agile
 level: story          # one of the notation's ordered levels
 parent: []            # [[FR-...]]; graph edge independent of notation level
+building-blocks: []   # [[BB-...]] the blocks this requirement concerns (assignment, FR-005)
 priority: Should      # Must | Should | Could | Won't ([[MoSCoW]])
 release: unscheduled
 lane: backbone
@@ -18,43 +19,11 @@ order:
 goal: []
 ---
 
-# {{title}}
-
-<!-- `notation` selects the writing form and `level` selects one of its ordered
-     levels. Read `_system/metamodel/notations/<notation>.md` for the body
-     sections, extra fields and anchors. A project-specific notation can live in
-     `_system/notations/`. `parent:` is a graph and may skip notation levels. -->
-
-## Requirement
-
-<!-- Agile default: a user-story sentence plus acceptance criteria; epic/feature
-     levels also carry problem, success metric and scope. Other notations use
-     the body form specified by their notation page. -->
-
-As a [[STK-...]] **&lt;role&gt;** I want **&lt;goal&gt;**, so that **&lt;benefit&gt;**.
-
-**Acceptance criteria.** — when required by the Agile level (> follows [[acceptance-criteria]])
-
-- **Given** &lt;context&gt; **when** &lt;action&gt; **then** &lt;observable outcome&gt;.
-
-**PROBLEM / GOAL** — for Agile epic/feature levels
-
-<the user + business problem this addresses>
-
-**Success metric(s).**
-
-<how we'll know it worked — frame via [[PAM]] / [[SMART]]>
-
-**Scope.** in: <…> · out: <…>
-
-## Hierarchy
-
-- **Parent:** see `parent:`.
-- **Children:** <finer items, or rely on `parent:` backlinks>
-
-> [!note] Open points
-> <ambiguities, missing children, untestable criteria → raise as [[ISS-...]]>
-
-## History
-
-<!-- Optional, always LAST: provenance / reframing notes as blockquotes. -->
+<!-- The body comes from the notation, not from this file: the shared
+     frontmatter above plus the body of `_system/metamodel/notations/notation-<notation>.md`
+     (or `_system/notations/<notation>.md` for a project notation). Copy that
+     file's body from `# {{title}}` on, keep only the blocks whose `levels:`
+     marker comment names this page's level, and drop the markers.
+     The notation also adds its own frontmatter fields (e.g. `primary-actor`
+     and `scope-building-block` for use-case). `parent:` is a graph and may
+     skip levels. Title language: the wiki's ubiquitous language (AGENTS.md). -->

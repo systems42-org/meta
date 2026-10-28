@@ -16,12 +16,12 @@ fields:
   - {name: notation, kind: scalar, required: true, doc: "writing form and level vocabulary; default is agile"}
   - {name: level, kind: scalar, required: true, doc: "one of the selected notation's levels; independent of graph depth"}
   - {name: parent, kind: link-list, relation: parent, doc: "coarser item(s); several allowed, so the hierarchy is a graph"}
+  - {name: building-blocks, kind: link-list, relation: concerns, doc: "building blocks this requirement concerns; assignment, set at capture (FR-005)"}
   - {name: priority, kind: enum, values: [Must, Should, Could, "Won't"], doc: "MoSCoW"}
   - {name: release, kind: scalar, doc: "release/milestone tag; `unscheduled` = not planned"}
   - {name: lane, kind: enum, values: [backbone, platform, display], doc: "story-map lane"}
   - {name: order, kind: int, doc: "narrative order within the lane"}
   - {name: goal, kind: link-list, relation: goal, doc: "goals served; [] = explicit enabler"}
-  - {name: primary-actor, kind: link, relation: primary-actor, template: false, doc: "notation-specific primary actor for Cockburn use-case requirements"}
 anchors: [MoSCoW, req42]
 projections: [story-map, backlog-ranking, goal-coverage]
 ---

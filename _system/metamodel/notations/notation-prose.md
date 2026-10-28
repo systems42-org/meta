@@ -4,18 +4,46 @@ construct: notation
 name: prose
 aliases: [Prose]
 title: Prose with acceptance criteria
-default: false
+summary: "Rules with exceptions or context that do not fit one EARS sentence, written as prose followed by acceptance criteria."
+extends: functional-requirement
 levels: [feature, requirement]
 fields: []
-anchors: [acceptance-criteria]
-body:
-  - {heading: Rationale, levels: [feature, requirement], purpose: "why the requirement exists"}
-  - {heading: Requirement, levels: [feature, requirement], purpose: "prose with context and exceptions"}
-  - {heading: Acceptance criteria, levels: [requirement], purpose: "checklist or Given/When/Then outcomes with concrete examples"}
+anchors:
+  - {name: acceptance-criteria, levels: [requirement]}
 ---
 
-# Notation: Prose
+<!-- Capture: this file is the page template for `notation: prose`. Keep only the
+     blocks whose `levels:` marker names the page's level, and drop the markers.
+     Acceptance criteria are a checklist or Given/When/Then scenarios with
+     concrete example data (FR-026). Prefer EARS where a rule fits one sentence. -->
 
-Use for requirements with exceptions or context that do not fit a single
-EARS sentence. Prefer EARS where it fits. Write measurable acceptance criteria
-as a checklist or Given/When/Then examples.
+# {{title}}
+
+<!-- levels: feature, requirement -->
+## Rationale
+
+<why the requirement exists>
+
+<!-- levels: feature, requirement -->
+## Requirement
+
+<the rule, with its context and exceptions>
+
+<!-- levels: requirement -->
+## Acceptance criteria
+
+- [ ] <observable outcome with a concrete example>
+
+<!-- levels: feature, requirement -->
+## Hierarchy
+
+- **Parent:** see `parent:`.
+- **Children:** <finer requirements, or rely on `parent:` backlinks>
+
+> [!note] Open points
+> <ambiguities → raise as [[ISS-...]]>
+
+<!-- levels: feature, requirement -->
+## History
+
+<!-- Optional, always last. -->

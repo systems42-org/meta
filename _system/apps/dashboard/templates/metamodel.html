@@ -189,16 +189,17 @@ got persisted would have become a type.</p>
 {# --------------------------------------------------------- FR notations #}
 <section class="mm-section" id="notations">
 <h2 class="mm-h2">Requirement notations <span class="count-pill">{{ notations|length }}</span></h2>
-<p class="mm-lead">Each notation defines its ordered levels, optional fields, anchors and
-body form. `parent:` remains a separate graph and may skip levels.</p>
+<p class="mm-lead">Each notation file defines its ordered levels, extra fields and anchors,
+and is the page template itself. <code>parent:</code> stays a separate graph and may skip levels.
+Project notations live in <code>_system/notations/</code>.</p>
 <div class="table-card mm-table">
-<table><thead><tr><th>Notation</th><th>Levels</th><th>Extra fields</th><th>Body sections</th></tr></thead><tbody>
+<table><thead><tr><th>Notation</th><th>Levels</th><th>Extra fields</th><th>Sections (levels)</th></tr></thead><tbody>
 {% for n in notations %}
 <tr id="{{ n.anchor }}" class="mm-row">
   <td class="c-term"><span class="term">{{ n.title }}</span>{% if n.default %}<span class="badge">default</span>{% endif %}<span class="aliases"><code>{{ n.name }}</code></span>{{ n.summary_html|safe }}</td>
   <td>{{ n.levels|join(' → ') }}</td>
   <td>{% for f in n.fields %}<code>{{ f.name }}</code>{% if f.required %} *{% endif %}{% if not loop.last %}, {% endif %}{% else %}—{% endfor %}</td>
-  <td>{% for b in n.get('body', []) %}<code>{{ b.heading }}</code>{% if not loop.last %}, {% endif %}{% else %}—{% endfor %}</td>
+  <td>{% for s in n.sections %}<code>{{ s.heading }}</code>{% if s.levels|length < n.levels|length %} <span class="aliases">{{ s.levels|join(', ') }}</span>{% endif %}{% if not loop.last %}, {% endif %}{% else %}—{% endfor %}</td>
 </tr>
 {% endfor %}
 </tbody></table>

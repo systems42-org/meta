@@ -46,7 +46,80 @@ def test_broken_input_is_a_finding_not_a_crash():
     assert "block R3 is declared by both" in r.stdout, r.stdout
 
 
+def _lint_copy(setup) -> subprocess.CompletedProcess:
+    """Run the lint on a copy of the schema plus whatever `setup(root)` adds."""
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        for rel in ("_system/metamodel", "_system/anchors", "_templates"):
+            shutil.copytree(REPO / rel, root / rel)
+        for rel in (LINT, Path("_system/apps/dashboard/catalog.py")):
+            (root / rel).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(REPO / rel, root / rel)
+        (root / "wiki" / "functional-requirements").mkdir(parents=True)
+        (root / "_system" / "notations").mkdir()
+        setup(root)
+        return subprocess.run([sys.executable, str(root / LINT)], capture_output=True, text=True, cwd=root)
+
+
+def _fr(root: Path, name: str, extra: str) -> None:
+    (root / "wiki" / "functional-requirements" / f"{name}.md").write_text(
+        f"---\nid: {name[:6]}\ntype: functional-requirement\ntitle: x\n{extra}---\n", encoding="utf-8")
+
+
+def test_fr_pages_need_notation_level_and_filled_required_fields():
+    def setup(root):
+        _fr(root, "FR-001-no-notation", "level: story\n")
+        _fr(root, "FR-002-empty-actor",
+            "notation: use-case\nlevel: sea\nprimary-actor:\nscope-building-block: \"[[BB-001-x]]\"\n")
+        _fr(root, "FR-003-actor-on-agile", "notation: agile\nlevel: story\nprimary-actor: \"[[STK-001-x]]\"\n")
+        _fr(root, "FR-004-ok", "notation: use-case\nlevel: sea\nprimary-actor: \"[[STK-001-x]]\"\n"
+                               "scope-building-block: \"[[BB-001-x]]\"\nbuilding-blocks: [\"[[BB-002-y]]\"]\n")
+    r = _lint_copy(setup)
+    assert "Traceback" not in r.stderr, r.stderr
+    out = r.stdout
+    assert "FR-001-no-notation.md: notation (missing) is not a notation" in out, out
+    assert "FR-002-empty-actor.md: required field primary-actor is missing or empty" in out, out
+    assert "FR-003-actor-on-agile.md: field primary-actor is not declared" in out, out
+    assert "FR-004-ok" not in out, out
+
+
+def test_custom_notation_with_level_scoped_anchors():
+    custom = """---
+type: metamodel
+construct: notation
+name: custom-theme-story
+title: Theme and story
+extends: functional-requirement
+levels: [theme, story]
+fields: []
+anchors:
+  - user-story-format
+  - {name: INVEST, levels: [story]}
+  - {name: acceptance-criteria, levels: [epic]}
+---
+
+# {{title}}
+
+<!-- levels: theme, story -->
+## Story
+
+<!-- levels: feature -->
+**Scope.**
+"""
+
+    def setup(root):
+        (root / "_system" / "notations" / "custom-theme-story.md").write_text(custom, encoding="utf-8")
+        _fr(root, "FR-001-story-under-theme", "notation: custom-theme-story\nlevel: story\n")
+    r = _lint_copy(setup)
+    assert "Traceback" not in r.stderr, r.stderr
+    assert "anchor acceptance-criteria names unknown level epic" in r.stdout, r.stdout
+    assert "body marker names unknown level feature" in r.stdout, r.stdout
+    assert "FR-001-story-under-theme" not in r.stdout, r.stdout
+
+
 if __name__ == "__main__":
     test_metamodel_lint_passes()
     test_broken_input_is_a_finding_not_a_crash()
+    test_fr_pages_need_notation_level_and_filled_required_fields()
+    test_custom_notation_with_level_scoped_anchors()
     print("ALL PASSED")

@@ -208,6 +208,8 @@ def wiki_config() -> dict:
         "about_href": "/about" if about else "",
         "about_label": str(data.get("about_label") or "").strip()
                        or f"About {name or DEFAULT_SYSTEM_NAME}",
+        # the notation new functional requirements get (FR-004); agile when unset
+        "default_notation": str(data.get("default_notation") or "").strip() or "agile",
     }
 
 
@@ -1360,6 +1362,11 @@ def _fr_level(p: "Page") -> str:
     return str(p.meta.get("level") or "").strip().lower()
 
 
+def _fr_notation(p: "Page") -> str:
+    # No fallback: a page without `notation:` is unplaced, not silently Agile.
+    return str(p.meta.get("notation") or "").strip().lower()
+
+
 def _fr_sort_key(p: "Page"):
     """Hierarchy order: numeric `order:` field, then id as a stable tiebreak."""
     try:
@@ -1374,7 +1381,7 @@ def _fr_node(p: "Page") -> dict:
     return {
         "id": p.id, "title": p.title, "stem": p.stem,
         "priority": str(p.meta.get("priority") or "").strip(),
-        "level": _fr_level(p), "notation": str(p.meta.get("notation") or "agile").strip(),
+        "level": _fr_level(p), "notation": _fr_notation(p),
         "status": p.status,
     }
 
@@ -1399,7 +1406,7 @@ def build_fr_hierarchy() -> dict:
     # interface. A live child of a retired parent correctly becomes an orphan.
     all_pages = [p for p in load_folder("functional-requirements") if p.status != "deprecated"]
     pages = [p for p in all_pages
-             if str(p.meta.get("notation") or "agile").strip() == "agile"]
+             if _fr_notation(p) == "agile" and _fr_level(p) in ("epic", "feature", "story")]
     by_stem = {p.stem: p for p in pages}
 
     def parent_stem(p: "Page") -> str | None:
@@ -1464,8 +1471,9 @@ def build_fr_hierarchy() -> dict:
         "total_features": total_features,
         "total_stories": total_stories,
         "orphans": orphans,
-        "other_notations": sorted((_fr_node(p) for p in all_pages
-                                   if str(p.meta.get("notation") or "agile").strip() != "agile"),
+        # everything the Agile projection cannot place: other notations, and
+        # pages with a missing or unknown notation or level (still visible)
+        "other_notations": sorted((_fr_node(p) for p in all_pages if p.stem not in by_stem),
                                   key=lambda r: r["id"]),
     }
 
@@ -2724,7 +2732,7 @@ def fr_view(stem):
     node, kind = _fr_hierarchy_node(hierarchy, stem)
     fr = {
         "id": page.id, "title": page.title, "stem": stem,
-        "notation": str(page.meta.get("notation") or "agile").strip(),
+        "notation": _fr_notation(page),
         "level": kind or _fr_level(page) or "story",
         "priority": str(page.meta.get("priority") or "").strip(),
         "release": str(page.meta.get("release") or "").strip(),
@@ -3469,15 +3477,16 @@ def metamodel_view():
             "summary_html": _mm_inline(pr.get("_summary") or "", anchors),
         })
 
+    default_notation = wiki_config()["default_notation"]
     notations = []
-    for n in mm["notations"]:
+    for n in sorted(mm["notations"], key=lambda n: (n["name"] != default_notation, n["name"])):
         notations.append({
             "name": n["name"], "anchor": f"notation-{n['name']}",
-            "title": n.get("title") or n["name"], "default": bool(n.get("default")),
+            "title": n.get("title") or n["name"], "default": n["name"] == default_notation,
             "levels": n.get("levels") or [],
-            "body": n.get("body") or [],
-            "fields": n.get("fields") or [], "anchors": n.get("anchors") or [],
-            "summary_html": _mm_inline(n.get("_summary") or "", anchors),
+            "sections": n.get("_sections") or [],
+            "fields": n.get("fields") or [],
+            "summary_html": _mm_inline(str(n.get("summary") or ""), anchors),
         })
 
     rules = []

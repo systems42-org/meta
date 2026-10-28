@@ -11,6 +11,7 @@ tags: [functional-requirement]
 notation: use-case
 level: kite
 primary-actor: "[[STK-001-business-analysts]]"
+scope-building-block: "[[BB-001-booking]]"
 ---
 
 # Kurs finden

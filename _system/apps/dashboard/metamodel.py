@@ -20,10 +20,18 @@ import yaml
 _env = os.environ.get("METAMODEL_DIR")
 METAMODEL_DIR = (Path(_env) if _env
                  else Path(__file__).resolve().parents[2] / "metamodel")
+# The project's own requirement notations (`_system/notations/`, FR-023). Its
+# own variable, because in Docker it is a mount of its own, not a sibling.
+_env_n = os.environ.get("NOTATIONS_DIR")
+NOTATIONS_DIR = Path(_env_n) if _env_n else METAMODEL_DIR.parent / "notations"
 
 _FM = re.compile(r"^---\s*\n(.*?)\n---\s*\n?(.*)$", re.DOTALL)
 _H1 = re.compile(r"^#\s+.*$", re.MULTILINE)
 _H2 = re.compile(r"^##\s+(.*)$", re.MULTILINE)
+# A notation body is a page template cut into blocks by `<!-- levels: a, b -->`
+# markers; a block is named by its first `## heading` or `**Label.**`.
+_LEVELS = re.compile(r"^<!--\s*levels:\s*(.*?)\s*-->\s*$", re.MULTILINE)
+_BLOCK_NAME = re.compile(r"^(?:##\s+(.+?)|\*\*(.+?)\*\*.*)$", re.MULTILINE)
 
 # Framework order on the page and in the graph: the problem space first, then
 # what both peaks share, then the planned solution space.
@@ -60,6 +68,21 @@ def summary_of(body: str) -> str:
     if head.lstrip().startswith(("-", "*", "|", "#")):
         return ""
     return " ".join(line.strip() for line in head.splitlines())
+
+
+def notation_sections(body: str) -> list[dict]:
+    """The level-marked blocks of a notation body, in order: `{heading,
+    levels}`. Text before the first marker (the Capture comment, the title)
+    belongs to every level and is not a section."""
+    marks = list(_LEVELS.finditer(body))
+    out = []
+    for i, m in enumerate(marks):
+        end = marks[i + 1].start() if i + 1 < len(marks) else len(body)
+        name = _BLOCK_NAME.search(body, m.end(), end)
+        heading = (name.group(1) or name.group(2)).strip().rstrip(".") if name else ""
+        out.append({"heading": heading,
+                    "levels": [s.strip() for s in m.group(1).split(",") if s.strip()]})
+    return out
 
 
 def _load(folder: str, construct: str) -> list[dict]:
@@ -106,13 +129,14 @@ def load() -> dict:
     types.sort(key=lambda t: (block_pos.get(t.get("block"), len(blocks)), t.get("name", "")))
 
     notations = _load("notations", "notation")
-    project_notations = METAMODEL_DIR.parent / "notations"
-    if project_notations.is_dir():
-        for p in sorted(project_notations.glob("*.md")):
+    if NOTATIONS_DIR.is_dir():
+        for p in sorted(NOTATIONS_DIR.glob("*.md")):
             notation = _read(p)
             if notation and notation.get("construct") == "notation":
                 notations.append(notation)
-    notations.sort(key=lambda n: (not n.get("default", False), n.get("name", "")))
+    for n in notations:
+        n["_sections"] = notation_sections(n["_body"])
+    notations.sort(key=lambda n: n.get("name", ""))
 
     return {
         "meta": meta,

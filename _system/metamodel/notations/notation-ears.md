@@ -4,17 +4,45 @@ construct: notation
 name: ears
 aliases: [EARS]
 title: EARS
-default: false
+summary: "Single functions or rules, each one sentence in one of the five EARS patterns."
+extends: functional-requirement
 levels: [feature, requirement]
 fields: []
 anchors: []
-body:
-  - {heading: Requirement, levels: [feature, requirement], purpose: "one EARS sentence using the applicable pattern and an explicit shall/should/may obligation"}
-  - {heading: Rationale, levels: [feature, requirement], purpose: "why the requirement exists"}
 ---
 
-# Notation: EARS
+<!-- Capture: this file is the page template for `notation: ears`. Keep only the
+     blocks whose `levels:` marker names the page's level, and drop the markers.
+     The obligation (shall / should / may) is in the sentence; the priority stays
+     in the separate MoSCoW field (FR-025). Prefer EARS over prose where it fits. -->
 
-Use for a single function or rule that fits one of the five EARS sentence
-patterns. Keep the obligation in the sentence and priority in the separate
-MoSCoW field.
+# {{title}}
+
+<!-- levels: feature -->
+## Summary
+
+<the capability this group of EARS requirements covers>
+
+<!-- levels: requirement -->
+## Requirement
+
+<While <precondition>, when <trigger>, the <system> shall <response>.>
+
+<!-- levels: feature, requirement -->
+## Rationale
+
+<why the requirement exists>
+
+<!-- levels: feature, requirement -->
+## Hierarchy
+
+- **Parent:** see `parent:`.
+- **Children:** <finer requirements, or rely on `parent:` backlinks>
+
+> [!note] Open points
+> <ambiguities → raise as [[ISS-...]]>
+
+<!-- levels: feature, requirement -->
+## History
+
+<!-- Optional, always last. -->

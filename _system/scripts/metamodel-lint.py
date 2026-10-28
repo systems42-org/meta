@@ -15,7 +15,11 @@ raises when they drift, so this script diffs them:
   * every `framework`: block types exist, every wiki folder sits in exactly
     one block, and the dashboard catalog agrees on id, title and folders;
   * every `projection`: the types and fields it reads exist;
-  * notation definitions: levels, extra fields, relations and anchors exist.
+  * notation definitions: `extends` names a type; levels, extra fields,
+    relations, level-scoped anchors and `<!-- levels: … -->` body markers agree;
+    `default_notation` in wiki.yaml names one of them;
+  * functional-requirement pages: a known notation, one of its levels, only
+    declared fields, required fields present and not empty.
 
 Run from the repo root:  python3 _system/scripts/metamodel-lint.py
 Exit status 1 on any finding. Requires PyYAML.
@@ -113,6 +117,13 @@ def load_notations() -> dict[str, dict]:
     return out
 
 
+_LEVEL_MARK = re.compile(r"^<!--\s*levels:\s*(.*?)\s*-->\s*$", re.M)
+
+
+def empty(value: object) -> bool:
+    return value is None or (isinstance(value, (str, list, dict)) and not value)
+
+
 def main() -> int:
     meta = frontmatter(MM / "meta-metamodel.md")
     universal = [f["name"] for f in meta.get("universal_fields", [])]
@@ -149,7 +160,7 @@ def main() -> int:
             fail(f"{where}: template id prefix is not {t.get('prefix')}-NNN")
         if not re.search(rf"^type:\s*{re.escape(name)}\s*$", tfm_text, re.M):
             fail(f"{where}: template `type:` is not {name}")
-        declared = [f["name"] for f in t.get("fields", []) if f.get("template", True)]
+        declared = [f["name"] for f in t.get("fields", [])]
         expected = set(declared) | (set(universal) if t.get("universal", True) else set())
         actual = template_keys(tpl)
         if expected != actual:
@@ -260,19 +271,34 @@ def main() -> int:
                     fail(f"{where}: reads {tn}.{fld}, which is not declared")
 
     # --- notations & rules -------------------------------------------------
-    if "functional-requirement" not in types:
+    fr_type = types.get("functional-requirement")
+    if not fr_type:
         fail("no functional-requirement type for notation definitions")
-    fr_fields = {f["name"]: f for f in types.get("functional-requirement", {}).get("fields", [])}
+        fr_type = {}
+    fr_fields = {f["name"]: f for f in fr_type.get("fields", [])}
     for name, notation in notations.items():
         where = notation["_path"].relative_to(ROOT)
+        if notation.get("extends") not in types:
+            fail(f"{where}: extends names no type ({notation.get('extends')})")
         levels = notation.get("levels") or []
         if not levels or not all(isinstance(level, str) and level for level in levels):
             fail(f"{where}: levels must be a non-empty list of names")
-        for anchor in notation.get("anchors", []):
-            if anchor not in anchors:
-                fail(f"{where}: anchor {anchor} not in _system/anchors/")
+        for anchor in notation.get("anchors") or []:
+            scoped = anchor if isinstance(anchor, dict) else {"name": anchor}
+            if str(scoped.get("name")) not in anchors:
+                fail(f"{where}: anchor {scoped.get('name')} not in _system/anchors/")
+            for level in scoped.get("levels") or []:
+                if level not in levels:
+                    fail(f"{where}: anchor {scoped.get('name')} names unknown level {level}")
+        marks = _LEVEL_MARK.findall(notation["_path"].read_text(encoding="utf-8"))
+        if not marks:
+            fail(f"{where}: body has no <!-- levels: … --> markers")
+        for mark in marks:
+            for level in (x.strip() for x in mark.split(",") if x.strip()):
+                if level not in levels:
+                    fail(f"{where}: body marker names unknown level {level}")
         seen_fields: set[str] = set()
-        for field in notation.get("fields", []):
+        for field in notation.get("fields") or []:
             if not isinstance(field, dict) or not field.get("name"):
                 fail(f"{where}: each notation field needs a name")
                 continue
@@ -280,6 +306,8 @@ def main() -> int:
             if field_name in seen_fields:
                 fail(f"{where}: duplicate field {field_name}")
             seen_fields.add(field_name)
+            if field_name in fr_fields or field_name in universal:
+                fail(f"{where}: field {field_name} is already declared by functional-requirement")
             if field.get("kind") not in kinds:
                 fail(f"{where}: field {field_name} has unknown kind {field.get('kind')}")
             rel = field.get("relation")
@@ -291,35 +319,50 @@ def main() -> int:
                     fail(f"{where}: relation {rel} has no edge from functional-requirement")
                 if field.get("kind") not in ("link", "link-list"):
                     fail(f"{where}: relation field {field_name} must use link or link-list")
-            if field_name in fr_fields and field.get("kind") != fr_fields[field_name].get("kind"):
-                fail(f"{where}: field {field_name} kind differs from functional-requirement metamodel")
+    wiki_yaml = ROOT / "_system" / "wiki.yaml"
+    try:
+        cfg = yaml.safe_load(wiki_yaml.read_text(encoding="utf-8")) if wiki_yaml.is_file() else {}
+    except yaml.YAMLError:
+        cfg = {}
+    default = str((cfg or {}).get("default_notation") or "").strip()
+    if default and default not in notations:
+        fail(f"_system/wiki.yaml: default_notation {default} is not a notation")
+
     # --- functional-requirement instances -------------------------------
-    fr_type = types.get("functional-requirement", {})
     fr_dir = ROOT / str(fr_type.get("folder") or "wiki/functional-requirements")
-    common = set(universal) | {f["name"] for f in fr_type.get("fields", [])}
+    common = set(universal) | set(fr_fields)
     for page in sorted(fr_dir.glob("*.md")) if fr_dir.is_dir() else []:
         where = page.relative_to(ROOT)
         data = frontmatter(page)
-        notation_name = str(data.get("notation") or "agile")
+        notation_name = str(data.get("notation") or "")
         notation = notations.get(notation_name)
         if not notation:
-            fail(f"{where}: unknown notation {notation_name}")
+            fail(f"{where}: notation {notation_name or '(missing)'} is not a notation")
             continue
         level = str(data.get("level") or "")
         if level not in (notation.get("levels") or []):
             fail(f"{where}: level {level or '(missing)'} is not in notation {notation_name}")
-        extra = notation.get("fields") or []
-        allowed = common | {str(f.get("name")) for f in extra if isinstance(f, dict)}
+        extra = [f for f in notation.get("fields") or [] if isinstance(f, dict)]
+        allowed = common | {str(f.get("name")) for f in extra}
         for key in sorted(set(data) - allowed):
             fail(f"{where}: field {key} is not declared by functional-requirement or notation {notation_name}")
-        for field in extra:
-            if isinstance(field, dict) and field.get("required") and field.get("name") not in data:
-                fail(f"{where}: notation {notation_name} requires field {field['name']}")
+        for field in list(fr_fields.values()) + extra:
+            if field.get("required") and empty(data.get(field["name"])):
+                fail(f"{where}: required field {field['name']} is missing or empty")
     for name, ru in rules.items():
         where = ru["_path"].relative_to(ROOT)
         tn = (ru.get("applies_to") or {}).get("type")
         if tn not in types and tn != "any":
             fail(f"{where}: applies_to unknown type {tn}")
+        ap = ru.get("applies_to") or {}
+        if ap.get("notation"):
+            if ap["notation"] not in notations:
+                fail(f"{where}: applies_to unknown notation {ap['notation']}")
+            else:
+                lv = ap.get("level") or []
+                for level in lv if isinstance(lv, list) else [lv]:
+                    if level not in notations[ap["notation"]].get("levels", []):
+                        fail(f"{where}: applies_to unknown level {level} of {ap['notation']}")
         if ru.get("action") not in ("auto-fix", "ask", "issue"):
             fail(f"{where}: action must be auto-fix | ask | issue")
 

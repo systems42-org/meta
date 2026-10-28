@@ -95,17 +95,24 @@ Already exists as `_system/anchors/` (frontmatter `type: anchor`, `applies-to`).
 The metamodel does not duplicate anchors; type pages reference them by alias.
 
 ## 6. `notation` — a writing form and its levels
-A functional-requirement notation defines its ordered levels, notation-specific
-fields, anchors, and page-body form. Built-in definitions ship in
-`_system/metamodel/notations/`; project-specific definitions live in
-`_system/notations/` and survive sync.
+A subclass of a type: it adds fields and defines the page body. One file per
+notation is both the definition and the page template, so there is no second
+copy. Built-in notations ship in `_system/metamodel/notations/`; a project's
+own live in `_system/notations/`, which sync never overwrites and harvest never
+carries back. A new notation needs no change to the metamodel (DR-038).
 
 | key | meaning |
 |-----|---------|
-| `levels` | ordered names, coarse → fine |
-| `fields` | notation-specific field declarations using the field kinds above |
-| `anchors` | standards applied to instances written in this notation |
-| `body` | the required page sections and their purpose |
+| `name` | the value pages carry in `notation:`; unique across both folders |
+| `extends` | the type it specializes, e.g. `functional-requirement` |
+| `levels` | ordered list, coarse → fine; the values pages carry in `level:`; not the depth in the `parent:` graph |
+| `fields` | extra frontmatter fields, same shape as a type's `fields`; never one the type already declares |
+| `anchors` | checklists: a name for every level, or `{name, levels}` for some |
+| `summary` | one line for the `/metamodel` page |
+| body | the page template; each block starts with `<!-- levels: … -->`, and a page keeps only the blocks naming its level |
+
+`default_notation` in `_system/wiki.yaml` names the notation new requirements
+get; unset, it is `agile`.
 
 ## 7. `rule` — a check as data
 What `inspect.md` and `relations.md` describe in prose: where it applies, what it
@@ -113,7 +120,7 @@ tests, how sure the check is, and what the agent may do about it.
 
 | key | meaning |
 |-----|---------|
-| `applies_to` | `{type, stereotype?}` |
+| `applies_to` | `{type, notation?, level?}` |
 | `check` | the condition, in words precise enough to implement |
 | `confidence` | `high`, `medium`, `low` |
 | `action` | `auto-fix`, `ask`, `issue` — advisory enforcement, the human decides |

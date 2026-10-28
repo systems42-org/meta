@@ -176,8 +176,30 @@ def test_old_backlog_route_redirects():
     assert client.get("/req42/functional-requirements").status_code == 200
 
 
+def test_unplaced_requirements_stay_visible():
+    """A page the Agile projection cannot place (other notation, no notation,
+    an unmigrated `stereotype:` page) is listed, never silently dropped."""
+    extra = [
+        app.Page("UC-009-find", {"id": "UC-009", "title": "Find", "notation": "use-case",
+                                 "level": "sea"}, "", "functional-requirements"),
+        app.Page("FR-090-legacy", {"id": "FR-090", "title": "Legacy", "stereotype": "epic"},
+                 "", "functional-requirements"),
+    ]
+    real = app.load_folder
+    app.load_folder = lambda folder: real(folder) + (extra if folder == "functional-requirements" else [])
+    try:
+        bl = app.build_fr_hierarchy()
+    finally:
+        app.load_folder = real
+    other = {o["id"]: o for o in bl["other_notations"]}
+    assert set(other) == {"UC-009", "FR-090"}, other
+    assert other["FR-090"]["notation"] == "", other["FR-090"]
+    assert "FR-090" not in {e["id"] for e in bl["epics"]}
+
+
 if __name__ == "__main__":
     test_build_fr_hierarchy_counts_and_shape()
+    test_unplaced_requirements_stay_visible()
     test_goal_epic_diagram_string()
     test_fr_subtree_diagram_string()
     test_fr_ancestors()

@@ -5,7 +5,7 @@
 
 .DEFAULT_GOAL := help
 
-.PHONY: help dev down rebuild logs local new sync harvest migrate-decisions
+.PHONY: help dev down rebuild logs local new sync harvest migrate-decisions migrate-requirements
 
 help:
 	@echo "make dev      build + start the dashboard (Docker), opens your browser"
@@ -21,6 +21,8 @@ help:
 	@echo "              bring method changes made in that wiki back here as a patch to review"
 	@echo "make migrate-decisions TARGET=../foo"
 	@echo "              move an older wiki's _system/adr/ into wiki/decisions/ (needed before sync)"
+	@echo "make migrate-requirements TARGET=../foo"
+	@echo "              give an older wiki's FRs and use cases notation + level (needed before sync)"
 
 # `new` / `sync` wrap _system/scripts/new-project.sh; see that file's header and
 # the new-project skill. TARGET is a directory, NAME the system whose
@@ -56,3 +58,7 @@ local:
 migrate-decisions:
 	@test -n "$(TARGET)" || { echo "usage: make migrate-decisions TARGET=<dir>"; exit 2; }
 	./_system/scripts/new-project.sh migrate-decisions "$(TARGET)"
+
+migrate-requirements:
+	@test -n "$(TARGET)" || { echo "usage: make migrate-requirements TARGET=<dir>"; exit 2; }
+	./_system/scripts/new-project.sh migrate-requirements "$(TARGET)"
