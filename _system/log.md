@@ -293,3 +293,7 @@ greppable: `grep '^## \[' _system/log.md | tail -5`.
 - `implement.md`: a use case stays `partial` while any slice of the whole use case is unbuilt (FR-031).
 - [[FR-005-link-a-requirement-to-a-building-block|FR-005]], [[FR-029-implement-requirements|FR-029]] and the index no longer say the `concerns` relation is missing; FR-005 still has no delivery record.
 - Metamodel lint, all dashboard test scripts (now 37) and `test-new-project.sh` pass; `delivery.py --dry-run` reports FR-007 and FR-011 clean.
+
+## [2026-10-28] implement | FR-011 delivery recheck
+- The human confirmed that [[FR-011-configure-what-the-dashboard-shows|FR-011]]'s changes since its 2026-10-27 check (the `building-blocks:` assignment to [[BB-001-dashboard|BB-001]], source SRC-014, `updated:` date) are non-functional.
+- FR-011 keeps `delivery: implemented`; `delivery-checked` is now 2026-10-28T22:47:00+01:00, and its delivery evidence note records the recheck. This commit is its new delivery baseline (FR-031).

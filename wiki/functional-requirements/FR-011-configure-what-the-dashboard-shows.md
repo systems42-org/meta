@@ -18,7 +18,7 @@ lane: display
 order:
 goal: ["[[GOAL-005-fast-adoption]]"]
 delivery: implemented
-delivery-checked: 2026-10-27T21:44:55+01:00
+delivery-checked: 2026-10-28T22:47:00+01:00
 ---
 
 # Configure what the dashboard shows
@@ -46,7 +46,7 @@ use**.
 > dialog. Recorded so the backlog reflects it.
 
 > [!note] Delivery evidence
-> The facilitator-only Configure dialog persists hidden sections in `_system/dashboard.yaml`. Routes remain addressable, and global search indexes all wiki pages without consulting the hidden-section list. Existing tests cover hidden-area routes; the route/search behavior was also reviewed in the dashboard route and search implementation. The possible test-coverage gap remains a hint, not an Issue, as the human decided (2026-10-27; [[SRC-013-implement-loop-definition|SRC-013]]).
+> The facilitator-only Configure dialog persists hidden sections in `_system/dashboard.yaml`. Routes remain addressable, and global search indexes all wiki pages without consulting the hidden-section list. Existing tests cover hidden-area routes; the route/search behavior was also reviewed in the dashboard route and search implementation. The possible test-coverage gap remains a hint, not an Issue, as the human decided (2026-10-27; [[SRC-013-implement-loop-definition|SRC-013]]). Rechecked 2026-10-28: the later `building-blocks:` assignment to [[BB-001-dashboard|BB-001]], the added source and the new `updated:` date change no story text or acceptance criterion; the human confirmed this as a non-functional change, so delivery stays `implemented`.
 
 ## History
 
