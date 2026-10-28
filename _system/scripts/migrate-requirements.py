@@ -16,6 +16,9 @@ functional requirements carried `notation:` and `level:`:
   (summary -> kite, user-goal -> sea, subfunction -> fish), its priority in
   MoSCoW spelling, and an empty `scope-building-block:` for the project to fill
   (the notation requires exactly one, FR-005); wiki/use-cases/ goes;
+- links that name a moved page by path (`[[wiki/use-cases/UC-001-…]]`,
+  `](../use-cases/UC-001-….md)`) in wiki/ pages and the index follow it; bare
+  [[UC-001-…]] links need no change. raw/ and the log are history, left as is;
 - the index's "## Use cases" entries move under "## Functional requirements".
 
 Body text is never rewritten. Nothing is committed: review with `git status` /
@@ -99,6 +102,24 @@ def migrate_uc(p: Path, dest: Path) -> list[str]:
     return notes
 
 
+def migrate_links(root: Path, stems: list[str]) -> list[Path]:
+    """Point path-qualified links to moved use cases at their new folder."""
+    if not stems:
+        return []
+    pattern = re.compile(r"\buse-cases/(" + "|".join(re.escape(s) for s in stems) + r")\b")
+    files = sorted((root / "wiki").rglob("*.md")) + [root / "_system" / "index.md"]
+    changed = []
+    for f in files:
+        if not f.is_file():
+            continue
+        text = f.read_text(encoding="utf-8")
+        new = pattern.sub(r"functional-requirements/\1", text)
+        if new != text:
+            f.write_text(new, encoding="utf-8")
+            changed.append(f)
+    return changed
+
+
 def migrate_index(root: Path) -> None:
     index = root / "_system" / "index.md"
     if not index.is_file():
@@ -173,6 +194,8 @@ def main() -> None:
         if not any(uc_dir.iterdir()):
             uc_dir.rmdir()
     migrate_index(root)
+    for f in migrate_links(root, [p.stem for p in ucs]):
+        print(f"relinked {f.relative_to(root)}")
     if todo:
         print("\nTo do in the project:")
         for t in todo:

@@ -227,6 +227,8 @@ printf -- '---\nid: FR-001\ntype: functional-requirement\ntitle: Lending\nstereo
 mkdir -p "$OLDFR/wiki/use-cases"
 printf -- '---\nid: UC-001\ntype: use-case\ntitle: Find course\ntags: [use-case]\nprimary-actor: "[[STK-001-learner]]"\nlevel: user-goal\npriority: should\n---\n\n# Find course\n' \
   > "$OLDFR/wiki/use-cases/UC-001-find-course.md"
+printf -- '---\nid: STK-001\ntitle: Learner\n---\nSee [[wiki/use-cases/UC-001-find-course|Find course]], [[UC-001-find-course]] and [it](../use-cases/UC-001-find-course.md).\n' \
+  > "$OLDFR/wiki/stakeholders/STK-001-learner.md"
 printf '# Index\n\n## Use cases\n\n- [UC-001](../wiki/use-cases/UC-001-find-course.md) — Find course.\n\n## Functional requirements\n\n- [FR-001](../wiki/functional-requirements/FR-001-lending.md) — Lending.\n\n## Issues\n' \
   > "$OLDFR/_system/index.md"
 ! "$SCRIPT" sync "$OLDFR" >"$TMP/oldfr-sync.out" 2>&1; check $? "sync refuses a project with pre-notation requirements"
@@ -244,6 +246,11 @@ grep -q '^priority: Should$' "$uc" && grep -q '^scope-building-block:' "$uc"; ch
 grep -q 'scope-building-block' "$TMP/migrate-fr.out"; check $? "the migration lists the scope building block as a to-do"
 ! grep -q '^## Use cases' "$OLDFR/_system/index.md" && grep -q 'functional-requirements/UC-001-find-course.md' "$OLDFR/_system/index.md"
 check $? "the index lists the use case under Functional requirements"
+stk="$OLDFR/wiki/stakeholders/STK-001-learner.md"
+grep -qF '[[wiki/functional-requirements/UC-001-find-course|Find course]]' "$stk" \
+  && grep -qF '](../functional-requirements/UC-001-find-course.md)' "$stk" && grep -qF '[[UC-001-find-course]]' "$stk"
+check $? "path-qualified links follow the moved use case; bare links stay"
+! grep -q 'use-cases/' "$stk"; check $? "no link into wiki/use-cases/ is left"
 "$SCRIPT" sync "$OLDFR" >/dev/null 2>&1; check $? "sync succeeds after the migration"
 
 echo "== harvest refuses a non-project directory"

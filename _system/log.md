@@ -226,9 +226,10 @@ greppable: `grep '^## \[' _system/log.md | tail -5`.
 - Closing round: priorities confirmed (FR-029–FR-033 Should; FR-034 Could). FR-011 test-coverage concern retained as a verification hint, not an Issue. Human confirmed branch protection is not configured and requested no follow-up; Implement PRs still require human review and merge by workflow.
 - Issues raised: none.
 
-## [2026-10-27] schema | Functional requirement type consolidation (DR-038)
+## [2026-10-27] implement | Implement Loop v1
 - Implemented one FR type with notation-defined levels, migrated the 34 existing FR pages, moved use-case support into Cockburn notation, and removed the standalone use-case type/template and altitude construct.
-- Added project-specific notation sync behavior. Delivery tracking (FR-029–FR-034) is not part of this change; it follows in the Implement loop PR.
+- Added the harness-neutral implement skill and workflow, Git-based active-delivery drift checker, delivery warnings in Capture/Clarify/Inspect, dashboard badges/filter, and project-specific notation sync behavior.
+- Backfilled [[FR-007-record-the-level-1-building-block-view|FR-007]] and [[FR-011-configure-what-the-dashboard-shows|FR-011]] as implemented after code review. Left [[FR-005-link-a-requirement-to-a-building-block|FR-005]] without a delivery record because its `concerns` relation is missing; `drivers` is not equivalent.
 - Updated [[DR-038-functional-requirement-notations-and-levels|DR-038]] implementation status. Schema linter, Python syntax compilation, and `git diff --check` passed. Dashboard test suites were not run.
 
 ## [2026-10-27] schema | Functional requirement type consolidation review
@@ -237,8 +238,9 @@ greppable: `grep '^## \[' _system/log.md | tail -5`.
 
 ## [2026-10-28] schema | FR type consolidation: review fixes
 - Acted on two reviews of PR #29. Moved delivery tracking (fields, lint, dashboard filter and badges, Capture/Inspect steps, FR-007/FR-011 delivery records) back to the Implement loop work; Inspect no longer calls a script this PR lacks.
-- Sync refuses projects with `stereotype:` FRs or `wiki/use-cases/` pages; the new `migrate-requirements` command upgrades them. `_system/notations/` ships only its README, so sync no longer overwrites project notations. Docker mounts the folder.
+- Sync refuses projects with `stereotype:` FRs or `wiki/use-cases/` pages; the new `migrate-requirements` command upgrades them and repoints path-qualified links to moved use cases. `_system/notations/` ships only its README, so sync no longer overwrites project notations. Docker mounts the folder.
 - Notation files are now page templates with level markers; the use-case notation gained `scope-building-block`, Rationale, Extensions and Minimal guarantee. FRs gained `building-blocks:`. Lint requires notation, level and non-empty required fields, and checks scoped anchors and markers.
+- Correction to the `implement | Implement Loop v1` entry above: this branch does not contain the implement skill, workflow, drift checker, delivery warnings, dashboard delivery badges or the FR-007/FR-011 backfill; those stay with the Implement loop PR.
 - Updated [[DR-038-functional-requirement-notations-and-levels|DR-038]] and [[ISS-019-use-cases-folder-redundant|ISS-019]]; FR-029 and FR-031 notes no longer call the consolidation pending.
 - Not covered: building-block notation defaults ([[FR-019-choose-a-hierarchy-per-building-block|FR-019]]) and the report-brief notation ([[FR-027-specify-an-information-need-as-report-brief-and-metric-definitions|FR-027]]).
 - Metamodel lint, all dashboard test scripts and `test-new-project.sh` pass.
