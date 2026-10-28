@@ -4,7 +4,7 @@ type: issue
 title: Are separate use-case and activity-model types redundant in a configurable requirements hierarchy?
 status: open
 created: 2026-10-13
-updated: 2026-10-27
+updated: 2026-10-28
 sources: ["[[SRC-008-backlog-structuring-requirements]]", "[[SRC-007-team-meeting-2026-10-12]]", "[[SRC-009-additional-requirement-types]]", "[[SRC-012-functional-requirement-level-and-notation]]"]
 related: ["[[FR-003-configurable-requirements-hierarchy]]", "[[FR-004-choose-the-hierarchy-vocabulary-per-project]]", "[[FR-012-visualise-the-requirements-hierarchy]]", "[[GLO-011-backlog-axis]]", "[[GLO-009-goal-level]]", "[[GLO-008-req42-section]]", "[[ACT-001-capture]]", "[[ACT-002-inspect]]", "[[DR-012-functional-requirement-stereotypes]]", "[[DR-018-projections-from-typed-edges]]", "[[DR-038-functional-requirement-notations-and-levels]]", "[[STK-008-founders-and-maintainers]]", "[[FR-023-requirements-schemas]]", "[[FR-024-write-requirements-as-cockburn-style-use-cases]]", "[[GLO-013-requirement-notation]]"]
 tags: [issue]
@@ -25,7 +25,7 @@ resolved: null
 - [[SRC-007-team-meeting-2026-10-12|SRC-007]] lists "Use Case → Activity → Subactivity" without defining whether the lower levels are requirements or flow steps.
 - [[SRC-009-additional-requirement-types|SRC-009]] treats use cases as one requirement notation among user story, EARS, prose and report brief.
 - During capture of [[SRC-012-functional-requirement-level-and-notation|SRC-012]] on 2026-10-27, the human confirmed that use cases are functional requirements written in use-case notation, with levels `kite`, `sea`, `fish`. The human confirmed that the Activity Model versus Activity Diagram choice remains open.
-- Use-case requirements are stored as functional-requirement pages; two `ACT-` pages describe the Capture and Inspect loops.
+- No use-case requirements exist yet; when written they are functional-requirement pages with `notation: use-case`. Two `ACT-` pages describe the Capture and Inspect loops.
 
 **Options.**
 1. **Keep Activity Models as stored content.** They remain linked to use-case requirements as supporting models.

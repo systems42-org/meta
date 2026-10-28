@@ -54,7 +54,7 @@ examples: `docs/methods/story-mapping.md`.
       (`goal: []` with `lane: platform`/`display`). Goal-Coverage projects from
       this field; missing goals on a backbone/feature item ⇒ flag as
       `[[ISS-...]]`.
-- [ ] Naming grammar — epics/features noun phrases, stories/use-cases verb+object (convention A)?
+- [ ] Naming grammar — epics/features noun phrases, stories verb+object (convention A)?
 
 A set of functional requirements that is a flat list with no backbone → suggest mapping it; raise an `ISS-NNN`
 if scope-completeness is in doubt.

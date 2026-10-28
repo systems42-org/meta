@@ -4,7 +4,7 @@ type: decision-record
 title: Model functional requirements through notation-specific levels
 status: draft
 created: 2026-10-27
-updated: 2026-10-27
+updated: 2026-10-28
 sources: ["[[SRC-012-functional-requirement-level-and-notation]]"]
 related: ["[[FR-003-configurable-requirements-hierarchy]]", "[[FR-005-link-a-requirement-to-a-building-block]]", "[[FR-023-requirements-schemas]]", "[[GLO-013-requirement-notation]]", "[[ISS-019-use-cases-folder-redundant]]"]
 tags: [decision-record]
@@ -56,7 +56,7 @@ Rules that follow from this are requirements, not part of this decision: the cho
 
 ## Implementation status
 
-Implemented on branch `implement-loop`: functional requirements now carry `notation:` and notation-specific `level:`; existing FR pages were migrated, use cases are represented by the Cockburn notation, and the `altitude-scale` construct and separate use-case template/type were removed. The metamodel linter and dashboard consume notation definitions. The implementation is awaiting human review and merge.
+Implemented on branch `fr-type-consolidation` (PR #29), awaiting human review and merge. Functional requirements carry `notation:` and notation-specific `level:`, and the existing FR pages were migrated. Use cases are the `use-case` notation, and the `altitude-scale` construct and the separate use-case type and template are gone. Each notation is one file in `_system/metamodel/notations/` (a project's own in `_system/notations/`) that is both definition and page template. The metamodel lint and the dashboard read these files, and `new-project.sh migrate-requirements` upgrades older projects. Not implemented yet: building-block notation defaults ([[FR-019-choose-a-hierarchy-per-building-block|FR-019]]) and the report-brief notation ([[FR-027-specify-an-information-need-as-report-brief-and-metric-definitions|FR-027]]).
 
 ## More Information
 

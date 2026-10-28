@@ -13,7 +13,7 @@ lifecycle: content
 stereotypes: []
 naming: "Defined by notation; Agile defaults to epic/feature nouns and story verbs; Cockburn use cases express actor goals"
 fields:
-  - {name: notation, kind: scalar, required: true, doc: "writing form and level vocabulary; default is agile"}
+  - {name: notation, kind: scalar, required: true, doc: "writing form and level vocabulary: an explicit choice, else default_notation in wiki.yaml, else agile"}
   - {name: level, kind: scalar, required: true, doc: "one of the selected notation's levels; independent of graph depth"}
   - {name: parent, kind: link-list, relation: parent, doc: "coarser item(s); several allowed, so the hierarchy is a graph"}
   - {name: building-blocks, kind: link-list, relation: concerns, doc: "building blocks this requirement concerns; assignment, set at capture (FR-005)"}

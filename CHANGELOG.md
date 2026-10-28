@@ -16,8 +16,15 @@ Unreleased changes sit at the top until the next Starter Kit release.
 - Functional requirements now use one `notation:` + `level:` model; use cases
   are FRs written in Cockburn notation. The Agile story map remains a projection
   over Agile FRs. (DR-038.)
-- Project-specific requirement notation files under `_system/notations/` are
-  preserved by `make sync` and excluded from `make harvest`.
+- Each requirement notation is one file, definition and page template at once:
+  `_system/metamodel/notations/` ships Agile, Cockburn use case, EARS and prose;
+  a project adds its own in `_system/notations/`, which `make sync` never
+  overwrites and `make harvest` never carries back. `default_notation` in
+  `wiki.yaml` sets the notation for new requirements (default `agile`).
+- New FR field `building-blocks` (the `concerns` relation, FR-005); use cases
+  carry `primary-actor` and exactly one `scope-building-block`.
+- `make migrate-requirements TARGET=<dir>` upgrades an older project's FRs and
+  use cases to `notation:` + `level:`; `make sync` refuses until it has run.
 - req42 block 04 is now named **Functional Requirements** everywhere (the 2026
   edition of req42 renamed it from "Product Backlog"; "backlog" is reserved for
   a ranked projection over the hierarchy, never stored). Touches `CLAUDE.md`,
