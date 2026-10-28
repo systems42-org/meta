@@ -1,0 +1,121 @@
+"""`_system/scripts/delivery.py` (FR-031, FR-032) against a throwaway Git
+repository: the baseline is found and the right content is compared. No pytest
+dependency.
+
+Run from the dashboard dir:
+    .venv/bin/python tests/test_delivery.py
+"""
+import os
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[4]
+SCRIPT = REPO / "_system" / "scripts" / "delivery.py"
+ENV = {**os.environ, "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@localhost",
+       "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@localhost"}
+
+PAGE = """---
+id: FR-001
+type: functional-requirement
+title: Ship orders
+notation: agile
+level: story
+delivery: implemented
+delivery-checked: 2026-10-28T10:00:00+01:00
+---
+
+# Ship orders
+
+As a customer I want my order shipped.
+
+Example rule:
+delivery: next-day
+"""
+
+
+class Vault:
+    def __init__(self, root: Path):
+        self.root = root
+        self.wiki = root / "wiki" / "functional-requirements"
+        self.wiki.mkdir(parents=True)
+        self.git("init", "-q")
+
+    def git(self, *args):
+        subprocess.run(["git", "-C", str(self.root), *args], check=True, env=ENV,
+                       capture_output=True)
+
+    def commit(self, msg):
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", msg)
+
+    def check(self, *args):
+        r = subprocess.run([sys.executable, str(SCRIPT), "--root", str(self.root), *args],
+                           capture_output=True, text=True)
+        assert "Traceback" not in r.stderr, r.stderr
+        return r.stdout
+
+
+def _vault(fn):
+    with tempfile.TemporaryDirectory() as tmp:
+        fn(Vault(Path(tmp)))
+
+
+def test_page_added_with_delivery_is_its_own_baseline():
+    def run(v):
+        (v.wiki / "FR-001-ship-orders.md").write_text(PAGE, encoding="utf-8")
+        v.commit("add FR-001 already delivered")
+        out = v.check("--dry-run")
+        assert out.startswith("OK FR-001"), out
+    _vault(run)
+
+
+def test_body_lines_that_look_like_delivery_fields_are_content():
+    def run(v):
+        page = v.wiki / "FR-001-ship-orders.md"
+        page.write_text(PAGE, encoding="utf-8")
+        v.commit("add")
+        page.write_text(PAGE.replace("delivery: next-day", "delivery: same-day"), encoding="utf-8")
+        out = v.check("--dry-run")
+        assert out.startswith("DRIFT FR-001"), out
+        assert "+delivery: same-day" in out, out
+    _vault(run)
+
+
+def test_drift_marks_outdated_and_keeps_the_baseline():
+    def run(v):
+        page = v.wiki / "FR-001-ship-orders.md"
+        page.write_text(PAGE, encoding="utf-8")
+        v.commit("add")
+        page.write_text(PAGE.replace("shipped.", "shipped today."), encoding="utf-8")
+        assert v.check().startswith("DRIFT FR-001"), "first run"
+        assert "delivery: outdated" in page.read_text(encoding="utf-8")
+        v.commit("inspect marks outdated")
+        out = v.check()
+        assert "already outdated" in out, out
+    _vault(run)
+
+
+def test_renamed_page_keeps_its_baseline():
+    def run(v):
+        old = v.wiki / "FR-001-ship-orders.md"
+        old.write_text(PAGE, encoding="utf-8")
+        v.commit("add")
+        v.git("mv", str(old), str(v.wiki / "FR-001-ship-all-orders.md"))
+        v.commit("rename only")
+        out = v.check("--dry-run")
+        assert out.startswith("OK FR-001"), out
+        new = v.wiki / "FR-001-ship-all-orders.md"
+        new.write_text(PAGE.replace("shipped.", "shipped fast."), encoding="utf-8")
+        out = v.check("--dry-run")
+        assert out.startswith("DRIFT FR-001"), out
+    _vault(run)
+
+
+if __name__ == "__main__":
+    test_page_added_with_delivery_is_its_own_baseline()
+    test_body_lines_that_look_like_delivery_fields_are_content()
+    test_drift_marks_outdated_and_keeps_the_baseline()
+    test_renamed_page_keeps_its_baseline()
+    print("ALL PASSED")

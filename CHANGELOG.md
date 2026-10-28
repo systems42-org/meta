@@ -32,7 +32,9 @@ Unreleased changes sit at the top until the next Starter Kit release.
 - Functional requirements now use one `notation:` + `level:` model; use cases
   are FRs written in Cockburn notation. The Agile story map remains a projection
   over Agile FRs. Delivery tracking is optional and applies only to levels a
-  notation marks as directly implementable. (`delivery`, `delivery-checked`; DR-038.)
+  notation marks as directly implementable (`implementable_levels`), with the
+  values it allows (`delivery_states`; `partial` only for use cases).
+  (`delivery`, `delivery-checked` with time and timezone; DR-038.)
 - Each requirement notation is one file, definition and page template at once:
   `_system/metamodel/notations/` ships Agile, Cockburn use case, EARS and prose;
   a project adds its own in `_system/notations/`, which `make sync` never

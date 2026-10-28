@@ -110,6 +110,7 @@ carries back. A new notation needs no change to the metamodel (DR-038).
 | `fields` | extra frontmatter fields, same shape as a type's `fields`; never one the type already declares |
 | `anchors` | checklists: a name for every level, or `{name, levels}` for some |
 | `implementable_levels` | the levels that are implemented directly and may carry `delivery` (FR-031) |
+| `delivery_states` | the `delivery` values this notation allows; `partial` only where a requirement is built in slices (use case) |
 | `summary` | one line for the `/metamodel` page |
 | body | the page template; each block starts with `<!-- levels: … -->`, and a page keeps only the blocks naming its level |
 

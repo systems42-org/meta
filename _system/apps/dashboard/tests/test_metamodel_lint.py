@@ -120,9 +120,31 @@ anchors:
     assert "FR-001-story-under-theme" not in r.stdout, r.stdout
 
 
+def test_delivery_states_per_notation_and_strict_timestamps():
+    ok = "delivery-checked: 2026-10-28T10:00:00+01:00\n"
+    def setup(root):
+        _fr(root, "FR-001-partial-story", "notation: agile\nlevel: story\ndelivery: partial\n" + ok)
+        _fr(root, "FR-002-partial-use-case", "notation: use-case\nlevel: sea\nprimary-actor: \"[[STK-001-x]]\"\n"
+                                            "scope-building-block: \"[[BB-001-x]]\"\ndelivery: partial\n" + ok)
+        _fr(root, "FR-003-date-only", "notation: agile\nlevel: story\ndelivery: implemented\n"
+                                     "delivery-checked: 2026-10-28\n")
+        _fr(root, "FR-004-no-zone", "notation: agile\nlevel: story\ndelivery: implemented\n"
+                                   "delivery-checked: 2026-10-28T12:00:00\n")
+        _fr(root, "FR-005-epic", "notation: agile\nlevel: epic\ndelivery: implemented\n" + ok)
+    r = _lint_copy(setup)
+    assert "Traceback" not in r.stderr, r.stderr
+    out = r.stdout
+    assert "FR-001-partial-story.md: delivery partial is not allowed in notation agile" in out, out
+    assert "FR-002-partial-use-case" not in out, out
+    assert "FR-003-date-only.md: delivery-checked must be an ISO 8601 timestamp with time and timezone" in out, out
+    assert "FR-004-no-zone.md: delivery-checked must be an ISO 8601 timestamp with time and timezone" in out, out
+    assert "FR-005-epic.md: delivery is not allowed at agile level epic" in out, out
+
+
 if __name__ == "__main__":
     test_metamodel_lint_passes()
     test_broken_input_is_a_finding_not_a_crash()
     test_fr_pages_need_notation_level_and_filled_required_fields()
     test_custom_notation_with_level_scoped_anchors()
+    test_delivery_states_per_notation_and_strict_timestamps()
     print("ALL PASSED")
