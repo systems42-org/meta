@@ -71,6 +71,7 @@ done
 [ -d "$TARGET/raw/sources" ]  && only_gitkeep "$TARGET/raw/sources";  check $? "raw/sources exists and is empty"
 [ -d "$TARGET/raw/assets" ]   && only_gitkeep "$TARGET/raw/assets";   check $? "raw/assets exists and is empty"
 [ -z "$(find "$TARGET/raw" -maxdepth 1 -type f ! -name .gitkeep -print -quit)" ]; check $? "raw/ inbox is empty"
+[ "$(ls -A "$TARGET/_system/notations")" = "README.md" ]; check $? "_system/notations ships only its README"
 [ -z "$(grep -rl -E '\[\[(GOAL|STK|GLO|SRC|ISS|FR|QR|CON|CTX|EIF|DM|AM|UC|DR)-[0-9]{3}' "$TARGET/_system/index.md" "$TARGET/_system/log.md" 2>/dev/null)" ]
 check $? "index/log carry no page links from the source project"
 
@@ -113,6 +114,9 @@ mkdir -p "$TARGET/.agents/skills/own-agent-skill" && echo "mine" > "$TARGET/.age
 cp "$TARGET/_system/wiki.yaml" "$TMP/wiki.yaml.before"
 cp "$TARGET/_system/log.md" "$TMP/log.md.before"
 printf 'hidden: [C6]\n' > "$TARGET/_system/dashboard.yaml"
+# project-specific notations (FR-023): one new, one shadowing a name the product might ship
+echo "mine" > "$TARGET/_system/notations/custom-theme-story.md"
+echo "mine" > "$TARGET/_system/notations/agile.md"
 "$SCRIPT" sync "$TARGET" >"$TMP/sync.out" 2>&1 || { cat "$TMP/sync.out"; echo "sync failed"; exit 1; }
 
 [ "$(cat "$TARGET/wiki/goals/GOAL-001-foo.md")" = "planted" ]; check $? "sync keeps wiki pages"
@@ -127,6 +131,8 @@ grep -q '^hidden: \[C6\]' "$TARGET/_system/dashboard.yaml"; check $? "sync leave
 [ -e "$TARGET/.claude/skills/own-skill/SKILL.md" ]; check $? "sync keeps the project's own skills"
 [ -e "$TARGET/.agents/skills/own-agent-skill/SKILL.md" ]; check $? "sync keeps the project's own .agents skills"
 [ ! -e "$TARGET/docs/superpowers" ]; check $? "sync still excludes docs/superpowers"
+[ "$(cat "$TARGET/_system/notations/custom-theme-story.md")" = "mine" ]; check $? "sync keeps the project's own notation"
+[ "$(cat "$TARGET/_system/notations/agile.md")" = "mine" ]; check $? "sync never overwrites a project notation file"
 
 echo "== harvest"
 tmpl="$(ls "$TARGET/_templates"/*.md | head -1)"
@@ -172,6 +178,7 @@ grep -q 'DR-002-runtime-scenarios — Runtime scenarios as a content type' "$TMP
 ! grep -q 'DR-001-record-architecture-decisions' "$TMP/harvest.out"; check $? "does not list this repository's decision records"
 grep -q 'as DR-[0-9][0-9][0-9] onward' "$TMP/harvest.out"; check $? "names the next free DR number here"
 ! grep -q 'decisions/DR-' "$TMP/h.patch"; check $? "patch carries no decision record"
+! grep -q '_system/notations/' "$TMP/h.patch"; check $? "patch carries no project notation"
 "$SCRIPT" harvest "$TARGET" >"$TMP/harvest2.out" 2>&1; check $? "harvest without --out succeeds"
 ls "$SRC_ROOT"/harvest-foo-shop-[0-9]*.patch >/dev/null 2>&1; check $? "default patch lands in the source root, named after the project (no yaml comment in the name)"
 rm -f "$SRC_ROOT"/harvest-foo-shop-*.patch
@@ -211,6 +218,33 @@ grep -q '\[\[DR-004-use-postgres-for-orders|DR-004\]\]' "$LEGACY/wiki/constraint
 grep -q '^## Decisions' "$LEGACY/_system/index.md" && grep -q 'DR-004-use-postgres-for-orders.md' "$LEGACY/_system/index.md"; check $? "index lists DR-004 under Decisions"
 ! grep -q 'Architecture Decisions' "$LEGACY/_system/index.md"; check $? "index lost its ADR section"
 "$SCRIPT" sync "$LEGACY" >/dev/null 2>&1; check $? "sync succeeds after the migration"
+
+echo "== legacy project: functional requirements before notation + level"
+OLDFR="$TMP/oldfr"
+"$SCRIPT" new "$OLDFR" --name "Old FR" --no-git >/dev/null 2>&1 || { echo "new (oldfr) failed"; exit 1; }
+printf -- '---\nid: FR-001\ntype: functional-requirement\ntitle: Lending\nstereotype: epic    # epic | feature | story\nparent: []\n---\n\n# Lending\n' \
+  > "$OLDFR/wiki/functional-requirements/FR-001-lending.md"
+mkdir -p "$OLDFR/wiki/use-cases"
+printf -- '---\nid: UC-001\ntype: use-case\ntitle: Find course\ntags: [use-case]\nprimary-actor: "[[STK-001-learner]]"\nlevel: user-goal\npriority: should\n---\n\n# Find course\n' \
+  > "$OLDFR/wiki/use-cases/UC-001-find-course.md"
+printf '# Index\n\n## Use cases\n\n- [UC-001](../wiki/use-cases/UC-001-find-course.md) — Find course.\n\n## Functional requirements\n\n- [FR-001](../wiki/functional-requirements/FR-001-lending.md) — Lending.\n\n## Issues\n' \
+  > "$OLDFR/_system/index.md"
+! "$SCRIPT" sync "$OLDFR" >"$TMP/oldfr-sync.out" 2>&1; check $? "sync refuses a project with pre-notation requirements"
+grep -q 'migrate-requirements' "$TMP/oldfr-sync.out" && grep -q 'FR-001-lending.md' "$TMP/oldfr-sync.out"
+check $? "the refusal names the migrate-requirements command and the pages"
+grep -q '^stereotype: epic' "$OLDFR/wiki/functional-requirements/FR-001-lending.md"; check $? "the refused sync left the pages alone"
+"$SCRIPT" migrate-requirements "$OLDFR" >"$TMP/migrate-fr.out" 2>&1; check $? "migrate-requirements succeeds"
+fr="$OLDFR/wiki/functional-requirements/FR-001-lending.md"
+grep -q '^notation: agile$' "$fr" && grep -q '^level: epic$' "$fr" && ! grep -q '^stereotype:' "$fr"; check $? "stereotype became notation agile + level"
+uc="$OLDFR/wiki/functional-requirements/UC-001-find-course.md"
+[ -f "$uc" ] && [ ! -e "$OLDFR/wiki/use-cases" ]; check $? "the use case moved into functional-requirements, keeping its ID; use-cases/ gone"
+grep -q '^type: functional-requirement$' "$uc" && grep -q '^notation: use-case$' "$uc" && grep -q '^level: sea$' "$uc"
+check $? "the use case is an FR in use-case notation, user-goal mapped to sea"
+grep -q '^priority: Should$' "$uc" && grep -q '^scope-building-block:' "$uc"; check $? "priority in MoSCoW spelling, scope building block left to fill"
+grep -q 'scope-building-block' "$TMP/migrate-fr.out"; check $? "the migration lists the scope building block as a to-do"
+! grep -q '^## Use cases' "$OLDFR/_system/index.md" && grep -q 'functional-requirements/UC-001-find-course.md' "$OLDFR/_system/index.md"
+check $? "the index lists the use case under Functional requirements"
+"$SCRIPT" sync "$OLDFR" >/dev/null 2>&1; check $? "sync succeeds after the migration"
 
 echo "== harvest refuses a non-project directory"
 mkdir -p "$TMP/not-a-project"
