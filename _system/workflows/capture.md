@@ -71,6 +71,10 @@ language, but every page you write below is captured **in English.**
    `_system/notations/<name>.md` for a project notation), keeping only the
    blocks whose `levels:` marker names the page's `level:`. Set
    `building-blocks:` to the blocks the requirement concerns (FR-005).
+   Before changing an FR with `delivery: implemented` or `partial`, tell the
+   human that this edit makes its implementation claim subject to a drift check.
+   After the edit, Inspect marks it `outdated`; do not restore its former value
+   without the human's explicit confirmation that the meaning did not change.
 6. **Ask first, then flag.** Every contradiction with existing content, gap,
    ambiguity, untestable quality goal or missing stakeholder is a **question
    before it is an Issue.** Collect them all and put them to the human in a

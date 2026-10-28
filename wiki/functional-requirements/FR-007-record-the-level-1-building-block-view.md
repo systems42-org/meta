@@ -4,7 +4,7 @@ type: functional-requirement
 title: Record the level-1 building block view
 status: draft
 created: 2026-10-13
-updated: 2026-10-13
+updated: 2026-10-27
 sources: ["[[SRC-007-team-meeting-2026-10-12]]", "[[SRC-013-implement-loop-definition]]"]
 related: ["[[STK-004-software-system-architects]]", "[[FR-005-link-a-requirement-to-a-building-block]]", "[[CON-004-architecture-documented-with-arc42]]", "[[GLO-006-building-block]]", "[[FR-029-implement-requirements]]"]
 tags: [functional-requirement]
@@ -16,6 +16,8 @@ release: backlog
 lane: backbone
 order:
 goal: ["[[GOAL-004-spec-and-code-in-sync]]"]
+delivery: implemented
+delivery-checked: 2026-10-27T21:44:55+01:00
 ---
 
 # Record the level-1 building block view
@@ -45,4 +47,4 @@ system's main parts**.
 >   **Must** because the Must story
 >   [[FR-005-link-a-requirement-to-a-building-block|FR-005]] has nothing to link
 >   to without it (2026-10-13).
-> - The Implement proposal identifies this requirement for a delivery backfill after the arc42 building-block implementation (PR #23); that PR is now merged. Backfill belongs to the implementation work, not this capture.
+> - Delivery backfilled after reviewing the merged building-block implementation (PR #23): A2 lists the Building Block View, and the building-block template and detail page provide responsibility and linked drivers.

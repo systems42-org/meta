@@ -7,6 +7,7 @@ title: Agile
 summary: "Planning units for a team: epics and features name an outcome, stories are user stories with acceptance criteria. The fallback notation when nothing else is chosen."
 extends: functional-requirement
 levels: [epic, feature, story]
+implementable_levels: [story]
 fields: []
 anchors:
   - user-story-format

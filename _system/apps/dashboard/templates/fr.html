@@ -15,6 +15,8 @@
   {% if fr.notation == 'agile' and fr.level in ('epic', 'feature') and (fr.n_stories or fr.n_features) %}
   <span class="fr-counter">{{ plural(fr.n_stories, 'story', 'stories') }}{% if fr.level == 'epic' %} · {{ plural(fr.n_features, 'feature') }}{% endif %}</span>
   {% endif %}
+  {% if fr.delivery %}<span class="badge delivery delivery-{{ fr.delivery }}">{{ fr.delivery }}</span>{% endif %}
+  {% if fr.delivery_checked %}<span class="badge">checked {{ fr.delivery_checked }}</span>{% endif %}
 </div>
 {% if sources is not none %}{{ provenance_chips(sources) }}{% endif %}
 <h1 class="page-h1">{{ fr.title }}</h1>

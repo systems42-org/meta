@@ -28,8 +28,10 @@ source of intent; the implementation PR records the plan and evidence.
    Passing a test suite alone does not prove each criterion. Check prose,
    templates, workflows and other deliverables as deliberately as code.
 6. **Record delivery.** Directly implementable pages may carry `delivery` and
-   `delivery-checked`; omit both fields on epics/features and derive their
-   progress from children. For an Agile story, set `implemented` only when all
+   `delivery-checked`: those whose `level:` is in their notation's
+   `implementable_levels` (Agile `story`, use-case `sea`/`fish`, EARS and prose
+   `requirement`; the lint enforces it). Omit both fields on other levels, such
+   as epics and features, and derive their progress from children. For an Agile story, set `implemented` only when all
    acceptance criteria pass; there is no `partial` story state. For a use-case
    slice, set `partial` until all selected use-case behaviour is implemented,
    naming the slice in commit trailers. Use `outdated` when requirement content

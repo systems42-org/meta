@@ -103,7 +103,7 @@ def test_page_renders_tables_graph_and_examples():
         assert 'href="/page/decisions/DR-001-carts-expire-after-a-day">DR-001</a>' in app._mm_wikilinks(
             "[[DR-001-carts-expire-after-a-day|DR-001]]", {})
     assert '<span class="mm-anchor">PAM</span>' in body
-    # notation levels are shown from their definitions
+    # notation levels and implementable levels are shown from their definitions
     assert 'id="notation-agile"' in body and "kite → sea → fish" in body
     # the graph script and data are on the page
     assert "metamodel-graph.js" in body and 'id="mm-graph-data"' in body

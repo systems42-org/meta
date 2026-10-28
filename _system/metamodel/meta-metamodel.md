@@ -19,7 +19,7 @@ lifecycles:
   content: [draft, review, accepted, deprecated]
   issue:   [open, in-progress, resolved, wontfix]
   source:  [ingested]
-field_kinds: [scalar, enum, bool, int, date, list, link, link-list, structured-list]
+field_kinds: [scalar, enum, bool, int, date, timestamp, list, link, link-list, structured-list]
 constructs: [type, relation, framework, projection, anchor, notation, rule]
 ---
 
@@ -109,6 +109,7 @@ carries back. A new notation needs no change to the metamodel (DR-038).
 | `levels` | ordered list, coarse → fine; the values pages carry in `level:`; not the depth in the `parent:` graph |
 | `fields` | extra frontmatter fields, same shape as a type's `fields`; never one the type already declares |
 | `anchors` | checklists: a name for every level, or `{name, levels}` for some |
+| `implementable_levels` | the levels that are implemented directly and may carry `delivery` (FR-031) |
 | `summary` | one line for the `/metamodel` page |
 | body | the page template; each block starts with `<!-- levels: … -->`, and a page keeps only the blocks naming its level |
 

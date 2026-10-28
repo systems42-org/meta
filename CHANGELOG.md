@@ -12,6 +12,12 @@ Unreleased changes sit at the top until the next Starter Kit release.
 
 ## [Unreleased]
 
+### Added
+- Implement loop v1: the harness-neutral `implement` skill and
+  `_system/workflows/implement.md`, Git-based delivery drift checker, delivery
+  fields, warnings in Capture/Clarify, and delivery status badge/filter in the
+  dashboard (FR-029–FR-034).
+
 ### Changed
 - An Agile feature or story may name a use case (level `sea` or `fish`) as
   `parent:`. The Functional Requirements page shows such use cases as roots
@@ -25,7 +31,8 @@ Unreleased changes sit at the top until the next Starter Kit release.
   carry it.
 - Functional requirements now use one `notation:` + `level:` model; use cases
   are FRs written in Cockburn notation. The Agile story map remains a projection
-  over Agile FRs. (DR-038.)
+  over Agile FRs. Delivery tracking is optional and applies only to levels a
+  notation marks as directly implementable. (`delivery`, `delivery-checked`; DR-038.)
 - Each requirement notation is one file, definition and page template at once:
   `_system/metamodel/notations/` ships Agile, Cockburn use case, EARS and prose;
   a project adds its own in `_system/notations/`, which `make sync` never

@@ -911,7 +911,20 @@ html.systems42-disconnected {
 .fr-stories a { color: var(--ink); text-decoration: none; }
 .fr-stories a:hover { color: var(--accent); }
 
+.fr-delivery-filter { display: flex; align-items: center; flex-wrap: wrap;
+  gap: .55rem; margin: .8rem 0 1rem; color: var(--ink-soft); }
+.fr-delivery-filter select, .fr-delivery-filter button {
+  color: var(--ink); background: var(--card); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: .35rem .6rem; font: inherit; }
+.fr-delivery-filter button { cursor: pointer; }
+.fr-filtered-results { background: var(--card); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: .35rem .9rem; }
 .fr-other-notations, .fr-use-case-roots { margin-top: 1.4rem; }
+.delivery { display: inline-block; padding: .08rem .42rem; border: 1px solid var(--line);
+  border-radius: 999px; color: var(--ink-soft); font-size: .75rem; }
+.delivery-implemented { color: var(--accent-2); border-color: var(--accent-2); }
+.delivery-partial { color: var(--warn); border-color: var(--warn); }
+.delivery-outdated, .delivery-removed { color: var(--danger); border-color: var(--danger); }
 
 .fr-empty { color: var(--ink-dim); font-style: italic; font-size: .9rem; margin: .6rem 0 0; }
 .fr-orphans { border-color: rgba(255,180,84,.4); }

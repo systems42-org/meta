@@ -1382,6 +1382,8 @@ def _fr_node(p: "Page") -> dict:
         "id": p.id, "title": p.title, "stem": p.stem,
         "priority": str(p.meta.get("priority") or "").strip(),
         "level": _fr_level(p), "notation": _fr_notation(p),
+        "delivery": str(p.meta.get("delivery") or "").strip(),
+        "delivery_checked": str(p.meta.get("delivery-checked") or "").strip(),
         "status": p.status,
     }
 
@@ -2712,10 +2714,23 @@ def functional_requirements_view():
     use the generic list). Flask matches this static rule ahead of the dynamic
     /req42/<slug>. Doubles as the home `functional-requirements` tile's click-target."""
     hierarchy = build_fr_hierarchy()
-    diagram = _mermaid_goal_epic_tree(load_goals(), hierarchy)
+    delivery_filter = request.args.get("delivery", "")
+    allowed_delivery_filters = {"none", "partial", "implemented", "outdated", "removed"}
+    if delivery_filter not in allowed_delivery_filters:
+        delivery_filter = ""
+    all_frs = sorted(load_folder("functional-requirements"), key=lambda p: p.id)
+    filtered_frs = []
+    if delivery_filter:
+        for page in all_frs:
+            state = str(page.meta.get("delivery") or "").strip()
+            if ((delivery_filter == "none" and not state)
+                    or (delivery_filter != "none" and state == delivery_filter)):
+                filtered_frs.append(_fr_node(page))
+    diagram = None if delivery_filter else _mermaid_goal_epic_tree(load_goals(), hierarchy)
     block = REQ42_BY_SLUG.get("functional-requirements")
     return render_template(
         "functional-requirements.html", hierarchy=hierarchy, diagram=diagram,
+        delivery_filter=delivery_filter, filtered_frs=filtered_frs,
         block=block, needs_mermaid=bool(diagram),
     )
 
@@ -2751,6 +2766,8 @@ def fr_view(stem):
         "level": kind or _fr_level(page) or "story",
         "priority": str(page.meta.get("priority") or "").strip(),
         "release": str(page.meta.get("release") or "").strip(),
+        "delivery": str(page.meta.get("delivery") or "").strip(),
+        "delivery_checked": str(page.meta.get("delivery-checked") or "").strip(),
         "status": page.status,
         "features": (node or {}).get("features") or [],
         "direct_stories": (node or {}).get("direct_stories") or [],
@@ -3499,6 +3516,7 @@ def metamodel_view():
             "name": n["name"], "anchor": f"notation-{n['name']}",
             "title": n.get("title") or n["name"], "default": n["name"] == default_notation,
             "levels": n.get("levels") or [],
+            "implementable_levels": n.get("implementable_levels") or [],
             "sections": n.get("_sections") or [],
             "fields": n.get("fields") or [],
             "summary_html": _mm_inline(str(n.get("summary") or ""), anchors),

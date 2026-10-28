@@ -193,11 +193,12 @@ got persisted would have become a type.</p>
 and is the page template itself. <code>parent:</code> stays a separate graph and may skip levels.
 Project notations live in <code>_system/notations/</code>.</p>
 <div class="table-card mm-table">
-<table><thead><tr><th>Notation</th><th>Levels</th><th>Extra fields</th><th>Sections (levels)</th></tr></thead><tbody>
+<table><thead><tr><th>Notation</th><th>Levels</th><th>Implementable</th><th>Extra fields</th><th>Sections (levels)</th></tr></thead><tbody>
 {% for n in notations %}
 <tr id="{{ n.anchor }}" class="mm-row">
   <td class="c-term"><span class="term">{{ n.title }}</span>{% if n.default %}<span class="badge">default</span>{% endif %}<span class="aliases"><code>{{ n.name }}</code></span>{{ n.summary_html|safe }}</td>
   <td>{{ n.levels|join(' → ') }}</td>
+  <td>{{ n.implementable_levels|join(', ') if n.implementable_levels else '—' }}</td>
   <td>{% for f in n.fields %}<code>{{ f.name }}</code>{% if f.required %} *{% endif %}{% if not loop.last %}, {% endif %}{% else %}—{% endfor %}</td>
   <td>{% for s in n.sections %}<code>{{ s.heading }}</code>{% if s.levels|length < n.levels|length %} <span class="aliases">{{ s.levels|join(', ') }}</span>{% endif %}{% if not loop.last %}, {% endif %}{% else %}—{% endfor %}</td>
 </tr>

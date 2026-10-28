@@ -7,6 +7,7 @@ title: Prose with acceptance criteria
 summary: "Rules with exceptions or context that do not fit one EARS sentence, written as prose followed by acceptance criteria."
 extends: functional-requirement
 levels: [feature, requirement]
+implementable_levels: [requirement]
 fields: []
 anchors:
   - {name: acceptance-criteria, levels: [requirement]}
