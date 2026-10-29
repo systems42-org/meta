@@ -326,3 +326,8 @@ greppable: `grep '^## \[' _system/log.md | tail -5`.
 - `implement.md`: a use case stays `partial` while any slice of the whole use case is unbuilt (FR-031).
 - [[FR-005-link-a-requirement-to-a-building-block|FR-005]], [[FR-029-implement-requirements|FR-029]] and the index no longer say the `concerns` relation is missing; FR-005 still has no delivery record.
 - Metamodel lint, all dashboard test scripts (now 37) and `test-new-project.sh` pass; `delivery.py --dry-run` reports FR-007 and FR-011 clean.
+
+## [2026-10-29] implement | Use-case delivery follows its refining stories
+- The human decided (2026-10-29) that a use case refined by Agile features or stories cannot be `implemented` while a refining story is not; the reverse does not hold.
+- [[FR-031-track-requirement-delivery|FR-031]] gained two acceptance criteria; `implement.md` and `inspect.md` state the rule. Lint reports a use case at `implemented` whose refining stories (also under a refining feature) are not all `implemented`, or whose refining feature has no stories. `delivery.py` lists a use case for a human recheck when a refining story is or becomes `outdated`, also in a dry run, and never changes the use case.
+- New tests in `test_metamodel_lint.py` and `test_delivery.py`. Metamodel lint, all 37 dashboard test scripts and `test-new-project.sh` pass.

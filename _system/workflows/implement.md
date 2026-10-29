@@ -37,7 +37,11 @@ source of intent; the implementation PR records the plan and evidence.
    story state. A use case is built in slices: set `partial` while any slice of
    the **whole use case** is still unbuilt, even when the selected slice is
    complete, and `implemented` only once every slice is (FR-031). Name the
-   slice in commit trailers. Use `outdated` when requirement content
+   slice in commit trailers. Agile features and stories that refine a use case
+   are part of its behaviour: the use case is `implemented` only when every
+   refining story (also those under a refining feature) is `implemented`, so a
+   run on the use case checks and records those stories too. The reverse does
+   not hold: all stories done does not make the use case done. Use `outdated` when requirement content
    changed since its last checked baseline. Use `removed` only after its
    implementation has actually been removed. The timestamp is ISO 8601 with
    timezone. Git identifies the baseline as the latest committed change to a

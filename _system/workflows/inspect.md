@@ -43,6 +43,8 @@ realises loop step 2. Run after a capture, periodically, or on request.
   Content changes set `delivery: outdated` and print a diff. Even a likely typo
   requires human review; only the human may confirm no functional change before
   the prior delivery value and a new check timestamp are restored.
+  When a story that refines a use case is `outdated`, the check also lists the
+  use case for a human recheck; it never changes the use case itself.
 - **Notation conformance** — run `python3 _system/scripts/metamodel-lint.py`
   (known notation and level, declared and filled-in fields). Then compare each
   FR body with its notation file: every block marked for the page's level is

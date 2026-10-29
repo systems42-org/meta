@@ -184,6 +184,51 @@ def inspect_page(path: Path, dry_run: bool, root: Path) -> tuple[bool, str]:
     return True, "\n".join(lines)
 
 
+WIKILINK = re.compile(r"\[\[([^\]|#]+)")
+
+
+def use_cases_to_recheck(wiki: Path, drifted: set[str]) -> list[str]:
+    """Use cases with active delivery that an `outdated` Agile story refines,
+    directly or through a refining feature (FR-031, DR-038 amendment). They are
+    reported for a human recheck; their delivery is never changed here.
+    `drifted` holds stems found drifting in this run, so a dry run reports them
+    as if they had been marked."""
+    pages: dict[str, dict] = {}
+    for path in sorted(wiki.glob("*.md")):
+        try:
+            pages[path.stem] = metadata(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError, yaml.YAMLError):
+            continue
+    children: dict[str, list[str]] = {}
+    for stem, data in pages.items():
+        if str(data.get("notation") or "") != "agile":
+            continue
+        refs = data.get("parent") or []
+        for ref in refs if isinstance(refs, list) else [refs]:
+            match = WIKILINK.search(str(ref))
+            if match:
+                children.setdefault(match.group(1).strip(), []).append(stem)
+    out = []
+    for stem, data in pages.items():
+        if (str(data.get("notation") or "") != "use-case"
+                or data.get("delivery") not in {"implemented", "partial"}):
+            continue
+        stories = []
+        for kid in children.get(stem, []):
+            if str(pages[kid].get("level") or "") == "story":
+                stories.append(kid)
+            else:
+                stories += [g for g in children.get(kid, [])
+                            if str(pages[g].get("level") or "") == "story"]
+        for story in stories:
+            if pages[story].get("delivery") == "outdated" or story in drifted:
+                use_case_id = str(data.get("id") or stem)
+                story_id = str(pages[story].get("id") or story)
+                out.append(f"REVIEW {use_case_id}: refining story {story_id} is outdated; "
+                           f"recheck the use case (its delivery is unchanged)")
+    return out
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("requirements", nargs="*", help="FR IDs; default checks all delivered pages")
@@ -207,6 +252,7 @@ def main() -> int:
         paths = sorted(wiki.glob("*.md"))
 
     drift_or_error = False
+    drifted: set[str] = set()
     for path in paths:
         try:
             finding, output = inspect_page(path, args.dry_run, root)
@@ -214,6 +260,11 @@ def main() -> int:
             finding, output = True, f"ERROR {path.name}: {exc}"
         print(output)
         drift_or_error |= finding
+        if output.startswith("DRIFT"):
+            drifted.add(path.stem)
+    for line in use_cases_to_recheck(wiki, drifted):
+        print(line)
+        drift_or_error = True
     return 1 if drift_or_error else 0
 
 

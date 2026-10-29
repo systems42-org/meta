@@ -164,6 +164,28 @@ def test_delivery_states_per_notation_and_strict_timestamps():
     assert "FR-005-epic.md: delivery is not allowed at agile level epic" in out, out
 
 
+def test_use_case_implemented_only_with_its_refining_stories():
+    ok = "delivery-checked: 2026-10-28T10:00:00+01:00\n"
+    uc = ("notation: use-case\nlevel: sea\nprimary-actor: \"[[STK-001-x]]\"\n"
+          "scope-building-block: \"[[BB-001-x]]\"\n")
+    def setup(root):
+        _fr(root, "UC-001-done", uc + "delivery: implemented\n" + ok)
+        _fr(root, "FR-001-story-done", "notation: agile\nlevel: story\nparent: [\"[[UC-001-done]]\"]\n"
+                                      "delivery: implemented\n" + ok)
+        _fr(root, "UC-002-claims-done", uc + "delivery: implemented\n" + ok)
+        _fr(root, "FR-002-story-unchecked", "notation: agile\nlevel: story\nparent: [\"[[UC-002-claims-done]]\"]\n")
+        _fr(root, "FR-003-feature-empty", "notation: agile\nlevel: feature\nparent: [\"[[UC-002-claims-done]]\"]\n")
+        _fr(root, "UC-003-partial", uc + "delivery: partial\n" + ok)
+        _fr(root, "FR-004-story-open", "notation: agile\nlevel: story\nparent: [\"[[UC-003-partial]]\"]\n")
+    r = _lint_copy(setup)
+    assert "Traceback" not in r.stderr, r.stderr
+    out = r.stdout
+    assert "UC-001-done" not in out, out
+    assert "UC-002-claims-done.md: delivery implemented, but refining story FR-002-story-unchecked is without delivery" in out, out
+    assert "UC-002-claims-done.md: delivery implemented, but refining FR-003-feature-empty has no stories" in out, out
+    assert "UC-003-partial" not in out, out
+
+
 if __name__ == "__main__":
     test_domain_terms_enforce_the_structure_contract()
     test_metamodel_lint_passes()
@@ -171,4 +193,5 @@ if __name__ == "__main__":
     test_fr_pages_need_notation_level_and_filled_required_fields()
     test_custom_notation_with_level_scoped_anchors()
     test_delivery_states_per_notation_and_strict_timestamps()
+    test_use_case_implemented_only_with_its_refining_stories()
     print("ALL PASSED")
