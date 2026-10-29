@@ -173,12 +173,16 @@ def test_use_case_delivery_ignores_withdrawn_stories_and_resolves_path_links():
                                       "delivery: implemented\n" + ok)
         _fr(root, "FR-002-story-withdrawn", "notation: agile\nlevel: story\nstatus: deprecated\n"
                                           "parent: [\"[[UC-001-done]]\"]\ndelivery: removed\n" + ok)
+        _fr(root, "UC-003-live-removed", uc + "delivery: implemented\n" + ok)
+        _fr(root, "FR-004-story-removed-but-valid", "notation: agile\nlevel: story\nstatus: accepted\n"
+                                                    "parent: [\"[[UC-003-live-removed]]\"]\ndelivery: removed\n" + ok)
         _fr(root, "UC-002-pathy", uc + "delivery: implemented\n" + ok)
         _fr(root, "FR-003-story-unchecked", "notation: agile\nlevel: story\n"
                                            "parent: [\"[[wiki/functional-requirements/UC-002-pathy|x]]\"]\n")
     r = _lint_copy(setup)
     assert "Traceback" not in r.stderr, r.stderr
     assert "UC-001-done" not in r.stdout, r.stdout
+    assert "UC-003-live-removed.md: delivery implemented, but refining story FR-004-story-removed-but-valid is removed" in r.stdout, r.stdout
     assert "UC-002-pathy.md: delivery implemented, but refining story FR-003-story-unchecked" in r.stdout, r.stdout
 
 

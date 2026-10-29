@@ -310,6 +310,6 @@ greppable: `grep '^## \[' _system/log.md | tail -5`.
 - New tests in `test_metamodel_lint.py` and `test_delivery.py`. Metamodel lint, all 37 dashboard test scripts and `test-new-project.sh` pass.
 
 ## [2026-10-29] implement | Delivery check review fixes
-- `metamodel-lint.py` and `delivery.py` now share `_system/scripts/fr_hierarchy.py`: parent links resolve to the page stem (path-qualified links work), and deprecated or `removed` stories no longer count towards a use case.
+- `metamodel-lint.py` and `delivery.py` now share `_system/scripts/fr_hierarchy.py`: parent links resolve to the page stem (path-qualified links work), and deprecated stories no longer count towards a use case (maturity and delivery stay independent: an accepted story with `delivery: removed` still counts).
 - A targeted `delivery.py` check of a use case includes its refining stories; a targeted check reports only use cases it selects or that a selected story refines.
 - Verified: dashboard test scripts, metamodel lint and `test-new-project.sh` pass; new tests cover the four cases.
