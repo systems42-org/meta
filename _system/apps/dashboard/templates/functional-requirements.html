@@ -74,6 +74,7 @@
         <span class="stereo">Use case · {{ u.level }}</span>
         {% if u.priority %}<span class="badge badge-prio">{{ u.priority }}</span>{% endif %}
         {% if u.status %}<span class="badge">{{ u.status }}</span>{% endif %}
+        {% if u.delivery %}<span class="badge delivery delivery-{{ u.delivery }}">{{ u.delivery }}</span>{% endif %}
         <span class="fr-counter">{{ plural(u.n_stories, 'story', 'stories') }} · {{ plural(u.n_features, 'feature') }}</span>
       </header>
       <p class="fr-card-sub">{{ plural(u.n_features, 'feature') }} · {{ plural(u.n_stories, 'story', 'stories') }} — View breakdown →</p>

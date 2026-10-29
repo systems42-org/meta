@@ -297,3 +297,9 @@ greppable: `grep '^## \[' _system/log.md | tail -5`.
 ## [2026-10-28] implement | FR-011 delivery recheck
 - The human confirmed that [[FR-011-configure-what-the-dashboard-shows|FR-011]]'s changes since its 2026-10-27 check (the `building-blocks:` assignment to [[BB-001-dashboard|BB-001]], source SRC-014, `updated:` date) are non-functional.
 - FR-011 keeps `delivery: implemented`; `delivery-checked` is now 2026-10-28T22:47:00+01:00, and its delivery evidence note records the recheck. This commit is its new delivery baseline (FR-031).
+
+## [2026-10-29] implement | Implement loop rebased onto the use-case amendment
+- Rebased `implement-delivery-loop` onto `fr-type-consolidation` at `6e82127` (optional universal `aliases`; DR-038 amendment letting Agile features and stories refine a sea- or fish-level use case). Conflicts in this log, `AGENTS.md` and the dashboard stylesheet; both sides were kept in each.
+- The use-case root cards on the Functional Requirements page now show the delivery badge too, since sea- and fish-level use cases may carry delivery.
+- Open for the Implement loop: a use case's own `delivery` and the delivery of Agile stories that refine it are recorded independently; how one informs the other is not yet decided.
+- Metamodel lint, all 37 dashboard test scripts and `test-new-project.sh` pass; `delivery.py --dry-run` reports FR-007 and FR-011 clean.
