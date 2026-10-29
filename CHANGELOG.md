@@ -13,6 +13,12 @@ Unreleased changes sit at the top until the next Starter Kit release.
 ## [Unreleased]
 
 ### Changed
+- An Agile feature or story may name a use case (level `sea` or `fish`) as
+  `parent:`. The Functional Requirements page shows such use cases as roots
+  beside the epics, a use case's page lists what realizes it, and the children
+  are no longer reported as orphans. Epics never name a use case; kite-level
+  use cases take no Agile children. (DR-038 amendment, from isaqb-atrium's
+  DR-011.)
 - `aliases` is an optional universal field: any page may carry it, and the
   stricter FR lint no longer rejects it. Projects that list alternative names on
   every page (e.g. a former English title) stay lint-clean; templates need not

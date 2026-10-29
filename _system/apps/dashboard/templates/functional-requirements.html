@@ -35,8 +35,29 @@
   </a>
   {% endfor %}
 </div>
-{% elif not hierarchy.other_notations %}
+{% elif not hierarchy.other_notations and not hierarchy.use_cases %}
 {{ empty_state("functional requirements") }}
+{% endif %}
+
+{% if hierarchy.use_cases %}
+<section class="fr-use-case-roots">
+  <h2>Use cases refined by features and stories</h2>
+  <div class="fr-epics">
+    {% for u in hierarchy.use_cases %}
+    <a class="fr-card fr-card-link" href="/functional-requirements/{{ u.stem }}">
+      <header class="fr-card-head">
+        <code class="ml-id">{{ u.id }}</code>
+        <h2>{{ u.title }}</h2>
+        <span class="stereo">Use case · {{ u.level }}</span>
+        {% if u.priority %}<span class="badge badge-prio">{{ u.priority }}</span>{% endif %}
+        {% if u.status %}<span class="badge">{{ u.status }}</span>{% endif %}
+        <span class="fr-counter">{{ plural(u.n_stories, 'story', 'stories') }} · {{ plural(u.n_features, 'feature') }}</span>
+      </header>
+      <p class="fr-card-sub">{{ plural(u.n_features, 'feature') }} · {{ plural(u.n_stories, 'story', 'stories') }} — View breakdown →</p>
+    </a>
+    {% endfor %}
+  </div>
+</section>
 {% endif %}
 
 {% if hierarchy.orphans %}

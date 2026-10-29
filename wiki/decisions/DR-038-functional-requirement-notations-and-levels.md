@@ -4,7 +4,7 @@ type: decision-record
 title: Model functional requirements through notation-specific levels
 status: draft
 created: 2026-10-27
-updated: 2026-10-28
+updated: 2026-10-29
 sources: ["[[SRC-012-functional-requirement-level-and-notation]]", "[[SRC-014-dashboard-building-block]]", "[[SRC-015-dashboard-scope-and-traceability-review]]"]
 related: ["[[FR-003-configurable-requirements-hierarchy]]", "[[FR-005-link-a-requirement-to-a-building-block]]", "[[FR-023-requirements-schemas]]", "[[GLO-013-requirement-notation]]", "[[ISS-019-use-cases-folder-redundant]]"]
 tags: [decision-record]
@@ -54,12 +54,32 @@ of [[BB-001-dashboard|Dashboard]] under [[CTX-001-systems42-scope]]. Component
 use cases still scope to a building block; the `building-blocks:` assignment
 continues to target building blocks only.
 
+**Amendment (2026-10-29): Agile features and stories under a use case.**
+*Context.* Syncing this PR into isaqb-atrium showed that its DR-011 (amended
+2026-10-19) lets a feature or story name a use case as `parent:`, for special
+cases of one use case's alternate flow. Under this decision as first
+implemented, those pages became orphans in the Agile projection, and the use
+case lost its "Realized by" view.
+*Options.* (1) Allow the cross-notation edge: an Agile feature or story may
+name a use case at level `sea` or `fish`. (2) Keep `parent:` within one
+notation and link such stories through `related:` only. (3) Require an
+artificial feature that repeats the use case.
+*Decision.* Option 1. An epic never names a use case, and a kite-level use case
+takes no Agile children, so the use-case/epic granularity question stays open.
+The use case appears as a root beside the epics in the Agile projection, its
+page lists what realizes it (projected, never stored), and a feature under it
+with `goal: []` serves the use case's goals rather than counting as an enabler.
+The preferred way to slice a use case remains its own flows (main success
+scenario, extensions); the edge is permitted, not recommended. Decided by
+Peter Gerstbach in a review session on 2026-10-29; no source note in `raw/`.
+
 Rules that follow from this are requirements, not part of this decision: the choice of notation per project, building block and requirement and the custom notation files in [[FR-023-requirements-schemas|FR-023]] and [[FR-019-choose-a-hierarchy-per-building-block|FR-019]], the levels per project in [[FR-003-configurable-requirements-hierarchy|FR-003]] and [[FR-004-choose-the-hierarchy-vocabulary-per-project|FR-004]], and the assignment of requirements to building blocks (`concerns`) next to the building blocks' `drivers:` in [[FR-005-link-a-requirement-to-a-building-block|FR-005]].
 
 ### Consequences
 
 - Good: Use cases join the FR type and all notations participate in the same FR projections.
 - Good: each notation may define levels and sections that fit its writing form.
+- Good: a project may refine a use case with Agile features and stories; the dashboard places them under it (amendment 2026-10-29).
 - Bad: the FR type, templates, metamodel readers, lint and projections require coordinated implementation and migration.
 - Open: whether Activity Models remain stored or Activity Diagrams become projections stays on [[ISS-019-use-cases-folder-redundant|ISS-019]].
 

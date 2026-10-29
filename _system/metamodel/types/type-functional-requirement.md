@@ -38,3 +38,8 @@ Backlog item" in the 2026 edition of req42.
   body sections; the Agile default carries the existing epic/feature/story form.
 - `goal: []` is a statement, not an omission: the item is an enabler
   ([[proj-goal-coverage]]).
+- `parent:` may cross notations in one case: an Agile feature or story may
+  refine a use case at level `sea` or `fish` (a slice of its flows). An epic
+  never names a use case, and a kite-level use case takes no Agile children.
+  The use case's page shows what realizes it; it is projected, never stored
+  (DR-038 amendment).

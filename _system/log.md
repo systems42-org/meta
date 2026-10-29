@@ -268,3 +268,9 @@ greppable: `grep '^## \[' _system/log.md | tail -5`.
 - At the human's request, wrote `raw/ingested/dashboard-scope-and-traceability-review.md` to archive the three choices already approved in the chat. No requirements or scope choices changed.
 - Updated [[SRC-015-dashboard-scope-and-traceability-review|SRC-015]] to point to that file with sha256 `0ced74fc53e69808e317b457453cb82a39f1159cfab5545ef77eb4b5d6769673`; updated its index entry. This supersedes the earlier note that no separate source file existed.
 - Verified that the origin file exists, its hash matches, the source record renders, and prior log entries remain unchanged.
+
+## [2026-10-29] decision | DR-038 amendment: Agile features and stories under a use case
+- Trigger: testing the sync of PR #29 into isaqb-atrium. Its DR-011 amendment lets features and stories refine a use case; under PR #29 they became orphans.
+- The human chose to allow the edge (sea/fish use cases only, never from an epic) while preferring a use case's own flows as slices. Recorded as an amendment in [[DR-038-functional-requirement-notations-and-levels|DR-038]].
+- Method follow-up in the same PR: rel-parent, type-functional-requirement, proj-story-map, notation-use-case, rule-fr-traces-to-goal, AGENTS.md, CHANGELOG; dashboard places such use cases as roots and shows "Realized by".
+- Also in the PR: `aliases` is an optional universal field, so the stricter FR lint accepts it (isaqb-atrium carries it on every page).

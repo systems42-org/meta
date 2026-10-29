@@ -80,7 +80,7 @@ anchors:
 ## Hierarchy
 
 - **Parent:** see `parent:`.
-- **Children:** <lower-level use cases, or rely on `parent:` backlinks>
+- **Children:** <lower-level use cases, or rely on `parent:` backlinks; at sea and fish level, Agile features and stories may also refine this use case (the dashboard lists them under "Realized by")>
 
 > [!note] Open points
 > <ambiguities, steps without extensions → raise as [[ISS-...]]>

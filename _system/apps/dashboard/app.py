@@ -1397,6 +1397,10 @@ def build_fr_hierarchy() -> dict:
                        stories plus the stories of its direct features — exactly
                        what the page renders), plus priority/release/status.
       total_epics / total_features / total_stories — aggregate counters.
+      use_cases      — use cases (use-case notation, level sea or fish) that
+                       Agile features or stories name as `parent:` (DR-038
+                       amendment), shaped like an epic row; a use case without
+                       such children stays under other_notations only.
       orphans        — feature/story pages whose parent does not resolve to a
                        known FR (normally empty; surfaced for visibility).
     """
@@ -1408,6 +1412,11 @@ def build_fr_hierarchy() -> dict:
     pages = [p for p in all_pages
              if _fr_notation(p) == "agile" and _fr_level(p) in ("epic", "feature", "story")]
     by_stem = {p.stem: p for p in pages}
+    # A feature or story may refine a use case (DR-038 amendment): the use case
+    # is then a root beside the epics. Kite-level use cases summarise others and
+    # take no Agile children; an epic never names a use case.
+    uc_by_stem = {p.stem: p for p in all_pages
+                  if _fr_notation(p) == "use-case" and _fr_level(p) in ("sea", "fish")}
 
     def parent_stem(p: "Page") -> str | None:
         # The hierarchy is a tree: we take the first parent only. A page with
@@ -1430,9 +1439,11 @@ def build_fr_hierarchy() -> dict:
                       key=_fr_sort_key)
 
     epics = sorted((p for p in pages if _fr_level(p) == "epic"), key=_fr_sort_key)
-    epic_rows = []
+    use_cases = sorted((u for u in uc_by_stem.values()
+                        if kids(u.stem, "feature") or kids(u.stem, "story")), key=_fr_sort_key)
+    epic_rows, uc_rows = [], []
     total_features = total_stories = 0
-    for e in epics:
+    for e in epics + use_cases:
         feats = kids(e.stem, "feature")
         feature_rows = [
             {**_fr_node(f), "stories": [_fr_node(s) for s in kids(f.stem, "story")]}
@@ -1448,7 +1459,7 @@ def build_fr_hierarchy() -> dict:
         n_stories = len(direct_stories) + sum(len(f["stories"]) for f in feature_rows)
         total_features += n_features
         total_stories += n_stories
-        epic_rows.append({
+        (epic_rows if e in epics else uc_rows).append({
             **_fr_node(e),
             "release": str(e.meta.get("release") or "").strip(),
             "n_features": n_features,
@@ -1462,18 +1473,21 @@ def build_fr_hierarchy() -> dict:
         st = _fr_level(p)
         if st in ("feature", "story"):
             ps = parent_stem(p)
-            if ps is None or ps not in by_stem:
+            if ps is None or (ps not in by_stem and ps not in uc_by_stem):
                 orphans.append({**_fr_node(p), "level": st})
 
+    placed = set(by_stem) | {u.stem for u in use_cases}
     return {
         "epics": epic_rows,
+        "use_cases": uc_rows,
         "total_epics": len(epics),
         "total_features": total_features,
         "total_stories": total_stories,
         "orphans": orphans,
         # everything the Agile projection cannot place: other notations, and
-        # pages with a missing or unknown notation or level (still visible)
-        "other_notations": sorted((_fr_node(p) for p in all_pages if p.stem not in by_stem),
+        # pages with a missing or unknown notation or level (still visible);
+        # use cases with Agile children are drawn as roots instead
+        "other_notations": sorted((_fr_node(p) for p in all_pages if p.stem not in placed),
                                   key=lambda r: r["id"]),
     }
 
@@ -1575,11 +1589,12 @@ def _mermaid_fr_subtree(node: dict | None) -> str | None:
 
 def _fr_hierarchy_node(hierarchy: dict, stem: str) -> tuple[dict | None, str | None]:
     """Locate the built hierarchy node for a stem within build_fr_hierarchy()'s tree.
-    Returns (node, level) with level ∈ {epic, feature, story}; (None, None) if the
-    stem is not an FR in the hierarchy (e.g. an orphan or unknown page)."""
-    for e in hierarchy["epics"]:
+    Returns (node, level) with level ∈ {epic, feature, story}, or the use case's
+    own level (sea, fish) for a use case that roots Agile children; (None, None)
+    if the stem is not an FR in the hierarchy (e.g. an orphan or unknown page)."""
+    for e in hierarchy["epics"] + hierarchy.get("use_cases", []):
         if e["stem"] == stem:
-            return e, "epic"
+            return e, e["level"] if e in hierarchy.get("use_cases", []) else "epic"
         for f in e["features"]:
             if f["stem"] == stem:
                 return f, "feature"

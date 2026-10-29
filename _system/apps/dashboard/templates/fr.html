@@ -31,7 +31,7 @@
 
 {% if fr.features or fr.direct_stories or fr.stories %}
 <section class="fr-breakdown">
-  <h2 class="fr-breakdown-head">Breakdown</h2>
+  <h2 class="fr-breakdown-head">{{ 'Realized by' if fr.notation == 'use-case' else 'Breakdown' }}</h2>
 
   {% if fr.features or fr.direct_stories %}
   {# epic: feature blocks, each with its stories, plus any epic-direct stories #}
@@ -62,7 +62,7 @@
 
     {% if fr.direct_stories %}
     <div class="fr-feature">
-      <div class="fr-feature-head"><span class="stereo stereo-feature">Direct on epic</span></div>
+      <div class="fr-feature-head"><span class="stereo stereo-feature">Direct on {{ 'use case' if fr.notation == 'use-case' else 'epic' }}</span></div>
       <ul class="fr-stories">
         {% for s in fr.direct_stories %}
         <li>
