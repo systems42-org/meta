@@ -14,6 +14,7 @@ universal_fields:
   - {name: sources, kind: link-list, relation: sources}
   - {name: related, kind: link-list, relation: related}
   - {name: tags,    kind: list}
+  - {name: aliases, kind: list, optional: true, doc: "other names for the page (Obsidian aliases); any page may carry it, a template need not"}
 lifecycles:
   content: [draft, review, accepted, deprecated]
   issue:   [open, in-progress, resolved, wontfix]
@@ -45,7 +46,7 @@ A kind of page the wiki stores: one folder, one template, one ID prefix.
 | `lifecycle` | which status list applies: `content`, `issue`, `source` |
 | `stereotypes` | closed list of sub-kinds inside the one type, or `[]` |
 | `naming` | title grammar, in words |
-| `universal` | `true` (default) ⇒ carries the universal fields; `false` ⇒ lists every field itself |
+| `universal` | `true` (default) ⇒ carries the universal fields (an `optional` one, like `aliases`, may be left out of the template); `false` ⇒ lists every field itself |
 | `fields` | the type-specific frontmatter fields: `{name, kind, values?, required?, relation?, doc}` |
 | `anchors` | the `_system/anchors/` standards applied to instances |
 | `projections` | the projections that read this type |

@@ -6,7 +6,8 @@ wiki folders, anchors and the dashboard catalog are its consumers. Nothing
 raises when they drift, so this script diffs them:
 
   * every template has a type page; every `type` page: template exists, its `id:` prefix and `type:` value
-    match, its frontmatter keys equal universal + declared fields (exactly),
+    match, its frontmatter keys equal universal + declared fields (exactly;
+    an `optional` universal field may be left out),
     the wiki folder exists, its block is declared by some framework, its
     anchors exist, its projections exist, every link field names a relation
     whose edges allow this type as `from`;
@@ -127,6 +128,8 @@ def empty(value: object) -> bool:
 def main() -> int:
     meta = frontmatter(MM / "meta-metamodel.md")
     universal = [f["name"] for f in meta.get("universal_fields", [])]
+    # An optional universal field may sit on any page but need not be in a template.
+    optional_universal = {f["name"] for f in meta.get("universal_fields", []) if f.get("optional")}
     kinds = set(meta.get("field_kinds", []))
     lifecycles = meta.get("lifecycles", {})
 
@@ -163,6 +166,8 @@ def main() -> int:
         declared = [f["name"] for f in t.get("fields", [])]
         expected = set(declared) | (set(universal) if t.get("universal", True) else set())
         actual = template_keys(tpl)
+        if t.get("universal", True):
+            expected -= optional_universal - actual
         if expected != actual:
             fail(f"{where}: fields differ from template — only in metamodel: "
                  f"{sorted(expected - actual)}; only in template: {sorted(actual - expected)}")

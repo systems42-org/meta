@@ -87,7 +87,8 @@ never block or silently rewrite. The human decides.
 - **Links**: use Obsidian wikilinks `[[FEAT-002-checkout]]`. Every cross-reference
   is a real link so the graph view works. No bare prose references.
 - **Frontmatter**: YAML, every page. `id, type, title, status, created, updated,
-  sources, related, tags` are universal; type-specific fields per template.
+  sources, related, tags` are universal; `aliases` (other names, Obsidian
+  aliases) is optional on any page; type-specific fields per template.
 - **Status lifecycle**: `draft → review → accepted → deprecated`. Issues use
   `open → in-progress → resolved → wontfix`.
 - **Provenance**: every claim derived from a source links that source in

@@ -46,6 +46,8 @@ block list — the meta-meta level does not change.
   that Obsidian basenames never collide with `_templates/` or `_system/anchors/`.
 - Frontmatter keys are the contract (`meta-metamodel.md` lists them); the body is
   explanation and may cite decision records and anchors with wikilinks.
-- Universal fields (`id, type, title, status, created, updated, sources, related, tags`)
-  are declared once in `meta-metamodel.md`, not repeated on every type page.
+- Universal fields (`id, type, title, status, created, updated, sources, related, tags`,
+  and the optional `aliases`) are declared once in `meta-metamodel.md`, not repeated
+  on every type page. An `optional: true` universal field may sit on any page; a
+  template need not carry it.
 - English throughout, like the rest of `_system/`.

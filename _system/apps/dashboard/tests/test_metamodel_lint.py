@@ -74,6 +74,8 @@ def test_fr_pages_need_notation_level_and_filled_required_fields():
         _fr(root, "FR-003-actor-on-agile", "notation: agile\nlevel: story\nprimary-actor: \"[[STK-001-x]]\"\n")
         _fr(root, "FR-004-ok", "notation: use-case\nlevel: sea\nprimary-actor: \"[[STK-001-x]]\"\n"
                                "scope-building-block: \"[[BB-001-x]]\"\nbuilding-blocks: [\"[[BB-002-y]]\"]\n")
+        # `aliases` is an optional universal field: allowed on any page.
+        _fr(root, "FR-005-aliases-ok", "notation: agile\nlevel: story\naliases: [Old title]\n")
     r = _lint_copy(setup)
     assert "Traceback" not in r.stderr, r.stderr
     out = r.stdout
@@ -81,6 +83,7 @@ def test_fr_pages_need_notation_level_and_filled_required_fields():
     assert "FR-002-empty-actor.md: required field primary-actor is missing or empty" in out, out
     assert "FR-003-actor-on-agile.md: field primary-actor is not declared" in out, out
     assert "FR-004-ok" not in out, out
+    assert "FR-005-aliases-ok" not in out, out
 
 
 def test_custom_notation_with_level_scoped_anchors():

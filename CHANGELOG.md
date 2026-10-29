@@ -13,6 +13,10 @@ Unreleased changes sit at the top until the next Starter Kit release.
 ## [Unreleased]
 
 ### Changed
+- `aliases` is an optional universal field: any page may carry it, and the
+  stricter FR lint no longer rejects it. Projects that list alternative names on
+  every page (e.g. a former English title) stay lint-clean; templates need not
+  carry it.
 - Functional requirements now use one `notation:` + `level:` model; use cases
   are FRs written in Cockburn notation. The Agile story map remains a projection
   over Agile FRs. (DR-038.)
