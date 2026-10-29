@@ -8,7 +8,8 @@ updated: 2026-10-13
 sources: ["[[SRC-004-additional-requirements]]", "[[SRC-007-team-meeting-2026-10-12]]"]
 related: ["[[STK-001-business-analysts]]", "[[STK-002-requirements-engineers]]", "[[GLO-002-starter-kit]]", "[[FR-014-capture-a-meeting-transcript]]", "[[FR-015-prepare-and-redact-a-meeting-source-before-it-enters-raw]]"]
 tags: [functional-requirement]
-stereotype: feature
+notation: agile
+level: feature
 parent: []
 priority: Must
 release: backlog

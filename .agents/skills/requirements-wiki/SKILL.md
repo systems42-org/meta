@@ -11,8 +11,8 @@ description: >
   coverage", mentions of glossary/ubiquitous language, stakeholders/personas, use
   cases, epics/features/stories, quality requirements, constraints, building blocks, traceability from requirements to architecture. Content types:
   glossary term, goal, stakeholder, context, external interface, data model,
-  activity model, use case, functional requirement (stereotype epic | feature |
-  story), quality requirement, constraint, decision record, building block (arc42
+  activity model, functional requirement (notation-specific levels; Agile and
+  Cockburn use-case forms), quality requirement, constraint, decision record, building block (arc42
   section 5; `drivers:` traces it to requirements), and issue (a first-class meta-type).
 ---
 

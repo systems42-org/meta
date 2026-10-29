@@ -37,7 +37,7 @@ individual persona.
   source code.
 - Acceptance criteria that aren't actually testable.
 
-**Interactions.** None captured yet — no [[UC-...]] or [[FR-...]] pages exist in
+**Interactions.** None captured yet — no direct requirement links are recorded in
 this vault yet.
 
 > [!assumption] Goals/concerns above are inferred from the role's standard

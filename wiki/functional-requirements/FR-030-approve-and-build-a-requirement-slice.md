@@ -8,7 +8,8 @@ updated: 2026-10-27
 sources: ["[[SRC-013-implement-loop-definition]]"]
 related: ["[[FR-029-implement-requirements]]", "[[ACT-004-implement]]", "[[GLO-024-use-case-slice]]", "[[CON-001-human-decides-agent-proposes]]", "[[STK-002-requirements-engineers]]", "[[STK-005-development-teams]]"]
 tags: [functional-requirement]
-stereotype: story
+notation: agile
+level: story
 parent: ["[[FR-029-implement-requirements]]"]
 priority: Should
 release: backlog

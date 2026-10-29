@@ -208,6 +208,8 @@ def wiki_config() -> dict:
         "about_href": "/about" if about else "",
         "about_label": str(data.get("about_label") or "").strip()
                        or f"About {name or DEFAULT_SYSTEM_NAME}",
+        # the notation new functional requirements get (FR-004); agile when unset
+        "default_notation": str(data.get("default_notation") or "").strip() or "agile",
     }
 
 
@@ -779,7 +781,6 @@ FOLDER_LABELS = {
     "context": "Context",
     "external-interfaces": "External interface",
     "functional-requirements": "Functional requirement",
-    "use-cases": "Use case",
     "activity-models": "Activity model",
     "data-models": "Data model",
     "quality-requirements": "Quality requirement",
@@ -1036,7 +1037,7 @@ _TYPE_FOLDER = {
     "GLO": "glossary", "DM": "data-models", "STK": "stakeholders",
     "EIF": "external-interfaces", "GOAL": "goals", "CTX": "context",
     "FR": "functional-requirements", "CON": "constraints", "ISS": "issues",
-    "UC": "use-cases", "ACT": "activity-models", "QR": "quality-requirements",
+    "UC": "functional-requirements", "ACT": "activity-models", "QR": "quality-requirements",
     "DR": "decisions", "BB": "building-blocks",
 }
 
@@ -1344,12 +1345,10 @@ def build_vision_tile(data: dict, titles: dict[str, str]) -> dict:
     }
 
 
-# --- functional requirements (req42 block 04: Epic→Feature→Story hierarchy) ---
+# --- functional requirements (req42 block 04) ----------------------------
 #
-# One content type `functional-requirement` with stereotype epic|feature|story
-# (DR-012). The hierarchy edge is the `parent:` wikilink field; build_fr_hierarchy
-# is a pure projection over those edges — the single source for both the home
-# tile and the /req42/functional-requirements page (cf. load_goals / _mermaid_goal_tree).
+# All notation-specific FRs live in one folder. The story-map projection below
+# includes only Agile FRs; `parent:` remains a graph independent of notation.
 
 def _fr_stem_from_ref(ref: object) -> str:
     """From '[[FR-009-foo]]' / 'FR-009-foo' / a bare stem, return the page stem
@@ -1359,8 +1358,13 @@ def _fr_stem_from_ref(ref: object) -> str:
     return (m.group(1) if m else s).split("/")[-1].strip()
 
 
-def _fr_stereotype(p: "Page") -> str:
-    return str(p.meta.get("stereotype") or "").strip().lower()
+def _fr_level(p: "Page") -> str:
+    return str(p.meta.get("level") or "").strip().lower()
+
+
+def _fr_notation(p: "Page") -> str:
+    # No fallback: a page without `notation:` is unplaced, not silently Agile.
+    return str(p.meta.get("notation") or "").strip().lower()
 
 
 def _fr_sort_key(p: "Page"):
@@ -1377,6 +1381,7 @@ def _fr_node(p: "Page") -> dict:
     return {
         "id": p.id, "title": p.title, "stem": p.stem,
         "priority": str(p.meta.get("priority") or "").strip(),
+        "level": _fr_level(p), "notation": _fr_notation(p),
         "status": p.status,
     }
 
@@ -1392,6 +1397,10 @@ def build_fr_hierarchy() -> dict:
                        stories plus the stories of its direct features — exactly
                        what the page renders), plus priority/release/status.
       total_epics / total_features / total_stories — aggregate counters.
+      use_cases      — use cases (use-case notation, level sea or fish) that
+                       Agile features or stories name as `parent:` (DR-038
+                       amendment), shaped like an epic row; a use case without
+                       such children stays under other_notations only.
       orphans        — feature/story pages whose parent does not resolve to a
                        known FR (normally empty; surfaced for visibility).
     """
@@ -1399,9 +1408,15 @@ def build_fr_hierarchy() -> dict:
     # is not part of the live hierarchy and must not be counted, drawn, or listed as
     # an orphan. Same rule as the context projection applies to a deprecated
     # interface. A live child of a retired parent correctly becomes an orphan.
-    pages = [p for p in load_folder("functional-requirements")
-             if p.status != "deprecated"]
+    all_pages = [p for p in load_folder("functional-requirements") if p.status != "deprecated"]
+    pages = [p for p in all_pages
+             if _fr_notation(p) == "agile" and _fr_level(p) in ("epic", "feature", "story")]
     by_stem = {p.stem: p for p in pages}
+    # A feature or story may refine a use case (DR-038 amendment): the use case
+    # is then a root beside the epics. Kite-level use cases summarise others and
+    # take no Agile children; an epic never names a use case.
+    uc_by_stem = {p.stem: p for p in all_pages
+                  if _fr_notation(p) == "use-case" and _fr_level(p) in ("sea", "fish")}
 
     def parent_stem(p: "Page") -> str | None:
         # The hierarchy is a tree: we take the first parent only. A page with
@@ -1419,14 +1434,16 @@ def build_fr_hierarchy() -> dict:
         if ps:
             children.setdefault(ps, []).append(p)
 
-    def kids(stem: str, stereo: str) -> list["Page"]:
-        return sorted((c for c in children.get(stem, []) if _fr_stereotype(c) == stereo),
+    def kids(stem: str, level: str) -> list["Page"]:
+        return sorted((c for c in children.get(stem, []) if _fr_level(c) == level),
                       key=_fr_sort_key)
 
-    epics = sorted((p for p in pages if _fr_stereotype(p) == "epic"), key=_fr_sort_key)
-    epic_rows = []
+    epics = sorted((p for p in pages if _fr_level(p) == "epic"), key=_fr_sort_key)
+    use_cases = sorted((u for u in uc_by_stem.values()
+                        if kids(u.stem, "feature") or kids(u.stem, "story")), key=_fr_sort_key)
+    epic_rows, uc_rows = [], []
     total_features = total_stories = 0
-    for e in epics:
+    for e in epics + use_cases:
         feats = kids(e.stem, "feature")
         feature_rows = [
             {**_fr_node(f), "stories": [_fr_node(s) for s in kids(f.stem, "story")]}
@@ -1442,7 +1459,7 @@ def build_fr_hierarchy() -> dict:
         n_stories = len(direct_stories) + sum(len(f["stories"]) for f in feature_rows)
         total_features += n_features
         total_stories += n_stories
-        epic_rows.append({
+        (epic_rows if e in epics else uc_rows).append({
             **_fr_node(e),
             "release": str(e.meta.get("release") or "").strip(),
             "n_features": n_features,
@@ -1453,18 +1470,25 @@ def build_fr_hierarchy() -> dict:
 
     orphans = []
     for p in pages:
-        st = _fr_stereotype(p)
+        st = _fr_level(p)
         if st in ("feature", "story"):
             ps = parent_stem(p)
-            if ps is None or ps not in by_stem:
-                orphans.append({**_fr_node(p), "stereotype": st})
+            if ps is None or (ps not in by_stem and ps not in uc_by_stem):
+                orphans.append({**_fr_node(p), "level": st})
 
+    placed = set(by_stem) | {u.stem for u in use_cases}
     return {
         "epics": epic_rows,
+        "use_cases": uc_rows,
         "total_epics": len(epics),
         "total_features": total_features,
         "total_stories": total_stories,
         "orphans": orphans,
+        # everything the Agile projection cannot place: other notations, and
+        # pages with a missing or unknown notation or level (still visible);
+        # use cases with Agile children are drawn as roots instead
+        "other_notations": sorted((_fr_node(p) for p in all_pages if p.stem not in placed),
+                                  key=lambda r: r["id"]),
     }
 
 
@@ -1565,11 +1589,12 @@ def _mermaid_fr_subtree(node: dict | None) -> str | None:
 
 def _fr_hierarchy_node(hierarchy: dict, stem: str) -> tuple[dict | None, str | None]:
     """Locate the built hierarchy node for a stem within build_fr_hierarchy()'s tree.
-    Returns (node, kind) with kind ∈ {epic, feature, story}; (None, None) if the
-    stem is not an FR in the hierarchy (e.g. an orphan or unknown page)."""
-    for e in hierarchy["epics"]:
+    Returns (node, level) with level ∈ {epic, feature, story}, or the use case's
+    own level (sea, fish) for a use case that roots Agile children; (None, None)
+    if the stem is not an FR in the hierarchy (e.g. an orphan or unknown page)."""
+    for e in hierarchy["epics"] + hierarchy.get("use_cases", []):
         if e["stem"] == stem:
-            return e, "epic"
+            return e, e["level"] if e in hierarchy.get("use_cases", []) else "epic"
         for f in e["features"]:
             if f["stem"] == stem:
                 return f, "feature"
@@ -1748,7 +1773,7 @@ def build_addressed_by(stem: str) -> list[dict]:
 
 
 # Requirement folders a `drivers:` link may point at (rel-drivers).
-_ADDRESSABLE = {"goals", "use-cases", "functional-requirements", "quality-requirements", "constraints"}
+_ADDRESSABLE = {"goals", "functional-requirements", "quality-requirements", "constraints"}
 
 
 def build_trace(stem: str, folder: str) -> dict:
@@ -2504,12 +2529,11 @@ def data_model_entities() -> list[dict]:
     return out
 
 
-# Block 05 collapses the underlying entity pages (data-models/, use-cases/,
+# Block 05 collapses the underlying entity pages (data-models/,
 # activity-models/) into one row per *model type*. Each row links to its own
 # overview page; types with no content yet are skipped from the listing.
 SUPPORTING_MODEL_TYPES = [
     {"folder": "data-models", "label": "Data model", "code": "DM", "href": "/data-model"},
-    {"folder": "use-cases", "label": "Use Cases", "code": "UC", "href": None},
     {"folder": "activity-models", "label": "Activity models", "code": "ACT", "href": None},
 ]
 
@@ -2683,7 +2707,7 @@ def area_view(area_key):
 
 @app.route("/req42/functional-requirements")
 def functional_requirements_view():
-    """req42 block 04 — Functional Requirements as the Epic→Feature→Story hierarchy.
+    """req42 block 04 — Functional Requirements across notation-specific levels.
     A dedicated rich view for the `functional-requirements` slug (the other /req42/<slug> blocks
     use the generic list). Flask matches this static rule ahead of the dynamic
     /req42/<slug>. Doubles as the home `functional-requirements` tile's click-target."""
@@ -2704,8 +2728,8 @@ def backlog_redirect():
 
 @app.route("/functional-requirements/<stem>")
 def fr_view(stem):
-    """Rich detail page for one functional requirement of any stereotype
-    (epic/feature/story), mirroring the wiki/functional-requirements/ folder.
+    """Rich detail page for a functional requirement of any notation and level,
+    mirroring the wiki/functional-requirements/ folder.
     Shows the FR's full text plus — for non-leaf FRs — its own Feature→Story
     breakdown (mermaid + cards). Every FR node in the hierarchy diagrams clicks
     here, so the whole hierarchy lives under one sprechenden path with a
@@ -2723,7 +2747,8 @@ def fr_view(stem):
     node, kind = _fr_hierarchy_node(hierarchy, stem)
     fr = {
         "id": page.id, "title": page.title, "stem": stem,
-        "stereotype": kind or _fr_stereotype(page) or "story",
+        "notation": _fr_notation(page),
+        "level": kind or _fr_level(page) or "story",
         "priority": str(page.meta.get("priority") or "").strip(),
         "release": str(page.meta.get("release") or "").strip(),
         "status": page.status,
@@ -3345,7 +3370,8 @@ def _mm_example(t: dict) -> dict:
         return {"count": 0}
     best = min(pages, key=lambda p: (_MM_EXAMPLE_RANK.get(p.status, 9), p.id))
     return {"count": len(pages), "id": best.id, "title": best.title, "url": url(best),
-            "status": best.status, "stereotype": best.meta.get("stereotype") or ""}
+            "status": best.status, "notation": best.meta.get("notation") or "",
+            "level": best.meta.get("level") or ""}
 
 
 def build_metamodel_graph(mm: dict) -> dict:
@@ -3466,28 +3492,32 @@ def metamodel_view():
             "summary_html": _mm_inline(pr.get("_summary") or "", anchors),
         })
 
-    alt = mm["altitude"]
-    altitude = None
-    if alt:
-        altitude = {
-            "rungs": alt.get("rungs") or [],
-            "assignments": [{"type": _mm_type_label(a.get("type"), by_name),
-                             "type_anchor": anchors.get(str(a.get("type")), ""),
-                             "stereotype": a.get("stereotype") or "", "field": a.get("field") or "",
-                             "rung": a.get("rung") or "", "status": a.get("status") or "",
-                             "note": a.get("note") or ""} for a in alt.get("assignments") or []],
-            "body_html": _mm_html(_MM_BODY_H1_RE.sub("", alt.get("_body") or "", count=1), anchors),
-        }
+    default_notation = wiki_config()["default_notation"]
+    notations = []
+    for n in sorted(mm["notations"], key=lambda n: (n["name"] != default_notation, n["name"])):
+        notations.append({
+            "name": n["name"], "anchor": f"notation-{n['name']}",
+            "title": n.get("title") or n["name"], "default": n["name"] == default_notation,
+            "levels": n.get("levels") or [],
+            "sections": n.get("_sections") or [],
+            "fields": n.get("fields") or [],
+            "summary_html": _mm_inline(str(n.get("summary") or ""), anchors),
+        })
 
     rules = []
     for ru in mm["rules"]:
         ap = ru.get("applies_to") or {}
-        st = ap.get("stereotype")
+        applies_to = []
+        if ap.get("notation"):
+            applies_to.append(f"notation {ap['notation']}")
+        level = ap.get("level")
+        if level:
+            applies_to.append("level " + ", ".join(level if isinstance(level, list) else [str(level)]))
         rules.append({
             "name": ru["name"], "anchor": f"rule-{ru['name']}",
             "applies_type": _mm_type_label(ap.get("type"), by_name),
             "applies_anchor": anchors.get(str(ap.get("type")), ""),
-            "applies_stereotype": ", ".join(st) if isinstance(st, list) else (st or ""),
+            "applies_qualifier": "; ".join(applies_to),
             "check": _mm_inline(str(ru.get("check") or ""), anchors),
             "confidence": ru.get("confidence") or "", "action": ru.get("action") or "",
             "source": ru.get("source") or "",
@@ -3498,7 +3528,7 @@ def metamodel_view():
     n_in = sum(1 for b in mm["blocks"] if b.get("scope") == "in")
     return render_template(
         "metamodel.html", present=mm["present"], types=types, relations=relations,
-        projections=projections, altitude=altitude, rules=rules, graph=graph,
+        projections=projections, notations=notations, rules=rules, graph=graph,
         universal=graph["universal"], universal_fields=universal_fields,
         lifecycles=meta.get("lifecycles") or {}, constructs=meta.get("constructs") or [],
         field_kinds=meta.get("field_kinds") or [], version=meta.get("version") or "",

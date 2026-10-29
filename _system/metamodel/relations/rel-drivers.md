@@ -11,12 +11,10 @@ inverse_stored: false
 reciprocity: none
 edges:
   - {from: decision-record, to: goal, cardinality: "0..*"}
-  - {from: decision-record, to: use-case, cardinality: "0..*"}
   - {from: decision-record, to: functional-requirement, cardinality: "0..*"}
   - {from: decision-record, to: quality-requirement, cardinality: "0..*"}
   - {from: decision-record, to: constraint, cardinality: "0..*"}
   - {from: building-block, to: goal, cardinality: "0..*"}
-  - {from: building-block, to: use-case, cardinality: "0..*"}
   - {from: building-block, to: functional-requirement, cardinality: "0..*"}
   - {from: building-block, to: quality-requirement, cardinality: "0..*"}
   - {from: building-block, to: constraint, cardinality: "0..*"}

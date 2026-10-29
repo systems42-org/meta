@@ -13,6 +13,30 @@ Unreleased changes sit at the top until the next Starter Kit release.
 ## [Unreleased]
 
 ### Changed
+- An Agile feature or story may name a use case (level `sea` or `fish`) as
+  `parent:`. The Functional Requirements page shows such use cases as roots
+  beside the epics, a use case's page lists what realizes it, and the children
+  are no longer reported as orphans. Epics never name a use case; kite-level
+  use cases take no Agile children. (DR-038 amendment, from isaqb-atrium's
+  DR-011.)
+- `aliases` is an optional universal field: any page may carry it, and the
+  stricter FR lint no longer rejects it. Projects that list alternative names on
+  every page (e.g. a former English title) stay lint-clean; templates need not
+  carry it.
+- Functional requirements now use one `notation:` + `level:` model; use cases
+  are FRs written in Cockburn notation. The Agile story map remains a projection
+  over Agile FRs. (DR-038.)
+- Each requirement notation is one file, definition and page template at once:
+  `_system/metamodel/notations/` ships Agile, Cockburn use case, EARS and prose;
+  a project adds its own in `_system/notations/`, which `make sync` never
+  overwrites and `make harvest` never carries back. `default_notation` in
+  `wiki.yaml` sets the notation for new requirements (default `agile`).
+- New FR field `building-blocks` (the `concerns` relation, FR-005); use cases
+  carry `primary-actor` and exactly one `scope-building-block`: either a
+  building block or the context for a whole-system use case (DR-038).
+- New-project indexes include a **Building blocks** heading.
+- `make migrate-requirements TARGET=<dir>` upgrades an older project's FRs and
+  use cases to `notation:` + `level:`; `make sync` refuses until it has run.
 - req42 block 04 is now named **Functional Requirements** everywhere (the 2026
   edition of req42 renamed it from "Product Backlog"; "backlog" is reserved for
   a ranked projection over the hierarchy, never stored). Touches `CLAUDE.md`,
@@ -36,7 +60,7 @@ Unreleased changes sit at the top until the next Starter Kit release.
   layer in the glossary term network.
 - `_system/metamodel/`: the wiki's metamodel made explicit (DR-035). A
   framework-agnostic meta-meta language (`meta-metamodel.md`: type, relation,
-  framework, projection, anchor, altitude-scale, rule) and its instances as one
+  framework, projection, anchor, notation, rule) and its instances as one
   markdown page each with machine-readable frontmatter: 14 types, 12 relations,
   3 frameworks (req42 / arc42 / commons, 18 sections), 6 projections, an
   altitude scale that records the open use-case ↔ epic question, 3 rules.

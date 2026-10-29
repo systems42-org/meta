@@ -5,7 +5,8 @@ ENV PYTHONUNBUFFERED=1 \
     WIKI_DIR=/wiki \
     RAW_SOURCES_DIR=/sources \
     DOCS_DIR=/docs \
-    METAMODEL_DIR=/metamodel
+    METAMODEL_DIR=/metamodel \
+    NOTATIONS_DIR=/notations
 
 WORKDIR /app
 

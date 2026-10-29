@@ -911,6 +911,8 @@ html.systems42-disconnected {
 .fr-stories a { color: var(--ink); text-decoration: none; }
 .fr-stories a:hover { color: var(--accent); }
 
+.fr-other-notations, .fr-use-case-roots { margin-top: 1.4rem; }
+
 .fr-empty { color: var(--ink-dim); font-style: italic; font-size: .9rem; margin: .6rem 0 0; }
 .fr-orphans { border-color: rgba(255,180,84,.4); }
 

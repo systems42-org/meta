@@ -39,7 +39,7 @@ modelled — [[ISS-005-req42-assets-and-teams-excluded-without-rationale|ISS-005
 **Concerns / pains.**
 - Ongoing maintenance is only possible if consulting and training succeed.
 
-**Interactions.** None captured yet — no [[UC-...]] or [[FR-...]] pages exist.
+**Interactions.** None captured yet — no direct requirement links are recorded.
 
 > [!note] Not a beneficiary
 > Deliberately absent from every goal's `beneficiary:` (human decision,

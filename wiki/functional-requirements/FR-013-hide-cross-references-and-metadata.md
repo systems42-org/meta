@@ -4,11 +4,13 @@ type: functional-requirement
 title: Hide cross-references and metadata
 status: draft
 created: 2026-10-13
-updated: 2026-10-13
-sources: ["[[SRC-007-team-meeting-2026-10-12]]"]
+updated: 2026-10-28
+sources: ["[[SRC-007-team-meeting-2026-10-12]]", "[[SRC-014-dashboard-building-block]]"]
 related: ["[[STK-007-subject-matter-experts]]", "[[FR-011-configure-what-the-dashboard-shows]]"]
 tags: [functional-requirement]
-stereotype: story
+notation: agile
+level: story
+building-blocks: ["[[BB-001-dashboard]]"]
 parent: ["[[FR-010-requirements-dashboard]]"]
 priority: Should
 release: backlog

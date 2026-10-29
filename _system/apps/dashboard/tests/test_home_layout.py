@@ -19,7 +19,7 @@ from pathlib import Path
 
 WIKI_FOLDERS = [
     "glossary", "goals", "stakeholders", "context", "external-interfaces",
-    "data-models", "activity-models", "use-cases", "functional-requirements",
+    "data-models", "activity-models", "functional-requirements",
     "quality-requirements", "constraints", "issues",
 ]
 
@@ -252,7 +252,7 @@ def test_scope_tile_counts_interfaces_not_the_context_page():
 def test_supporting_model_rows_say_pages_not_links():
     """`_supporting_model_entries()` reports pages per model type; only
     `len(page.link_targets())` may ever be labelled a link."""
-    f = _write("use-cases", "UC-001-borrow", id="UC-001", type="use-case", title="Borrow a book")
+    f = _write("activity-models", "ACT-001-borrow", id="ACT-001", type="activity-model", title="Borrow a book")
     try:
         body = _area("/req42")
         tile = body[body.index("tile-r4"):body.index("tile-r5")]

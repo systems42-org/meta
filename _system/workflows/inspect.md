@@ -34,8 +34,15 @@ realises loop step 2. Run after a capture, periodically, or on request.
   `origin:` path (archived sources live in `raw/ingested/`); mismatch means
   the raw file changed after capture → re-capture. A missing file at `origin:` is itself
   an Issue.
-- **Coverage gaps** — features with no stories/use-cases; stakeholders with no
-  linked use-cases; use-cases with no acceptance path.
+- **Notation conformance** — run `python3 _system/scripts/metamodel-lint.py`
+  (known notation and level, declared and filled-in fields). Then compare each
+  FR body with its notation file: every block marked for the page's level is
+  present and filled in, and the notation's anchors for that level hold. For
+  use cases: every main-flow step that can fail has an extension, and the
+  minimal guarantee is stated (FR-024). Missing content is a finding, never a
+  rewrite.
+- **Coverage gaps** — Agile features with no stories; Cockburn use-case
+  requirements with no acceptance path, primary actor or scope building block.
 - **Context edges & projection** — the edges the context diagram is projected from
   (`EIF.flows`, `STK.provides`/`receives`) are the single source of truth.
   Check: every flow names an existing partner/role, the flows are mutually

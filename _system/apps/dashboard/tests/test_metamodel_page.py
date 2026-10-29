@@ -28,8 +28,8 @@ ROOT = Path(__file__).resolve().parent.parent
 def test_loader_reads_every_construct():
     mm = metamodel.load()
     assert mm["present"]
-    assert len(mm["types"]) == 15, [t["name"] for t in mm["types"]]
-    assert mm["relations"] and mm["projections"] and mm["rules"] and mm["altitude"]
+    assert len(mm["types"]) == 14, [t["name"] for t in mm["types"]]
+    assert mm["relations"] and mm["projections"] and mm["rules"] and mm["notations"]
     assert [f["name"] for f in mm["frameworks"]] == ["req42", "commons", "arc42"]
     # types come in block order: goals (R1) first, the blockless source last
     assert mm["types"][0]["name"] == "goal" and mm["types"][-1]["name"] == "source"
@@ -66,6 +66,17 @@ def test_graph_is_a_projection_of_types_and_relations():
                 if e["data"]["source"] == "data-model" == e["data"]["target"]]
     assert len(dm_loops) == len(set(dm_loops)) >= 2, dm_loops
 
+    # Whole-system use cases need a scope target without introducing a dummy
+    # system block; component use cases and assignments keep their own edges.
+    scope_targets = {e["data"]["target"] for e in g["edges"]
+                     if e["data"]["source"] == "functional-requirement"
+                     and e["data"]["label"] == "scope-building-block"}
+    assert scope_targets == {"context", "building-block"}, scope_targets
+    concern_targets = {e["data"]["target"] for e in g["edges"]
+                       if e["data"]["source"] == "functional-requirement"
+                       and e["data"]["label"] == "building-blocks"}
+    assert concern_targets == {"building-block"}, concern_targets
+
 
 def test_page_renders_tables_graph_and_examples():
     with app.app.test_request_context("/metamodel"):
@@ -73,7 +84,7 @@ def test_page_renders_tables_graph_and_examples():
     assert r.status_code == 200
     body = r.get_data(as_text=True)
     for section in ("id=\"graph\"", "id=\"types\"", "id=\"relations\"", "id=\"projections\"",
-                    "id=\"altitude\"", "id=\"rules\"", "id=\"language\""):
+                    "id=\"notations\"", "id=\"rules\"", "id=\"language\""):
         assert section in body, section
     # one row per type, anchored by construct-prefixed ids
     for t in metamodel.load()["types"]:
@@ -92,8 +103,8 @@ def test_page_renders_tables_graph_and_examples():
         assert 'href="/page/decisions/DR-001-carts-expire-after-a-day">DR-001</a>' in app._mm_wikilinks(
             "[[DR-001-carts-expire-after-a-day|DR-001]]", {})
     assert '<span class="mm-anchor">PAM</span>' in body
-    # the open altitude question is shown as such
-    assert "mm-assign-open" in body and "use cases versus epics" in body.lower()
+    # notation levels are shown from their definitions
+    assert 'id="notation-agile"' in body and "kite → sea → fish" in body
     # the graph script and data are on the page
     assert "metamodel-graph.js" in body and 'id="mm-graph-data"' in body
 
@@ -143,8 +154,29 @@ def test_every_type_has_a_colour_token_in_both_themes():
         assert f".mm-dot-{t['prefix'].lower()} {{" in css, t["prefix"]
 
 
+def test_notations_are_templates_and_project_notations_load():
+    mm = metamodel.load()
+    uc = next(n for n in mm["notations"] if n["name"] == "use-case")
+    sections = {s["heading"]: s["levels"] for s in uc["_sections"]}
+    assert sections["Extensions"] == ["sea", "fish"], sections
+    assert sections["Minimal guarantee"] == ["kite", "sea", "fish"], sections
+    assert "Rationale" in sections, sections
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        Path(tmp, "custom-theme-story.md").write_text(
+            "---\ntype: metamodel\nconstruct: notation\nname: custom-theme-story\n"
+            "levels: [theme, story]\n---\n\n<!-- levels: theme, story -->\n## Story\n", encoding="utf-8")
+        old, metamodel.NOTATIONS_DIR = metamodel.NOTATIONS_DIR, Path(tmp)
+        try:
+            names = [n["name"] for n in metamodel.load()["notations"]]
+        finally:
+            metamodel.NOTATIONS_DIR = old
+    assert "custom-theme-story" in names, names
+
+
 if __name__ == "__main__":
     test_loader_reads_every_construct()
+    test_notations_are_templates_and_project_notations_load()
     test_graph_is_a_projection_of_types_and_relations()
     test_page_renders_tables_graph_and_examples()
     test_non_universal_type_shows_all_its_fields()

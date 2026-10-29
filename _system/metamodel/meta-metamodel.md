@@ -14,12 +14,13 @@ universal_fields:
   - {name: sources, kind: link-list, relation: sources}
   - {name: related, kind: link-list, relation: related}
   - {name: tags,    kind: list}
+  - {name: aliases, kind: list, optional: true, doc: "other names for the page (Obsidian aliases); any page may carry it, a template need not"}
 lifecycles:
   content: [draft, review, accepted, deprecated]
   issue:   [open, in-progress, resolved, wontfix]
   source:  [ingested]
 field_kinds: [scalar, enum, bool, int, date, list, link, link-list, structured-list]
-constructs: [type, relation, framework, projection, anchor, altitude-scale, rule]
+constructs: [type, relation, framework, projection, anchor, notation, rule]
 ---
 
 # The meta-metamodel — the language a metamodel is written in
@@ -45,7 +46,7 @@ A kind of page the wiki stores: one folder, one template, one ID prefix.
 | `lifecycle` | which status list applies: `content`, `issue`, `source` |
 | `stereotypes` | closed list of sub-kinds inside the one type, or `[]` |
 | `naming` | title grammar, in words |
-| `universal` | `true` (default) ⇒ carries the universal fields; `false` ⇒ lists every field itself |
+| `universal` | `true` (default) ⇒ carries the universal fields (an `optional` one, like `aliases`, may be left out of the template); `false` ⇒ lists every field itself |
 | `fields` | the type-specific frontmatter fields: `{name, kind, values?, required?, relation?, doc}` |
 | `anchors` | the `_system/anchors/` standards applied to instances |
 | `projections` | the projections that read this type |
@@ -94,16 +95,25 @@ coverage). Declaring what it **reads** is what makes "no drift by construction" 
 Already exists as `_system/anchors/` (frontmatter `type: anchor`, `applies-to`).
 The metamodel does not duplicate anchors; type pages reference them by alias.
 
-## 6. `altitude-scale` — comparable granularity across types
-An ordered list of rungs, coarse to fine, and assignments of types / stereotypes /
-field values to rungs, each with a `status` (`agreed`, `proposed`, `open`). This is
-what lets a check say "a story linked to a use case of the same altitude is
-suspicious" — once the assignments are agreed.
+## 6. `notation` — a writing form and its levels
+A subclass of a type: it adds fields and defines the page body. One file per
+notation is both the definition and the page template, so there is no second
+copy. Built-in notations ship in `_system/metamodel/notations/`; a project's
+own live in `_system/notations/`, which sync never overwrites and harvest never
+carries back. A new notation needs no change to the metamodel (DR-038).
 
 | key | meaning |
 |-----|---------|
-| `rungs` | ordered names, coarse → fine |
-| `assignments` | `{type, stereotype?, field?, rung, status, note?}` |
+| `name` | the value pages carry in `notation:`; unique across both folders |
+| `extends` | the type it specializes, e.g. `functional-requirement` |
+| `levels` | ordered list, coarse → fine; the values pages carry in `level:`; not the depth in the `parent:` graph |
+| `fields` | extra frontmatter fields, same shape as a type's `fields`; never one the type already declares |
+| `anchors` | checklists: a name for every level, or `{name, levels}` for some |
+| `summary` | one line for the `/metamodel` page |
+| body | the page template; each block starts with `<!-- levels: … -->`, and a page keeps only the blocks naming its level |
+
+`default_notation` in `_system/wiki.yaml` names the notation new requirements
+get; unset, it is `agile`.
 
 ## 7. `rule` — a check as data
 What `inspect.md` and `relations.md` describe in prose: where it applies, what it
@@ -111,7 +121,7 @@ tests, how sure the check is, and what the agent may do about it.
 
 | key | meaning |
 |-----|---------|
-| `applies_to` | `{type, stereotype?}` |
+| `applies_to` | `{type, notation?, level?}` |
 | `check` | the condition, in words precise enough to implement |
 | `confidence` | `high`, `medium`, `low` |
 | `action` | `auto-fix`, `ask`, `issue` — advisory enforcement, the human decides |

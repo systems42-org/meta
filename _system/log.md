@@ -225,3 +225,52 @@ greppable: `grep '^## \[' _system/log.md | tail -5`.
 - Updated: ACT-001–ACT-003; FR-005, FR-007, FR-010, FR-011, FR-016; index.
 - Closing round: priorities confirmed (FR-029–FR-033 Should; FR-034 Could). FR-011 test-coverage concern retained as a verification hint, not an Issue. Human confirmed branch protection is not configured and requested no follow-up; Implement PRs still require human review and merge by workflow.
 - Issues raised: none.
+
+## [2026-10-27] implement | Implement Loop v1
+- Implemented one FR type with notation-defined levels, migrated the 34 existing FR pages, moved use-case support into Cockburn notation, and removed the standalone use-case type/template and altitude construct.
+- Added the harness-neutral implement skill and workflow, Git-based active-delivery drift checker, delivery warnings in Capture/Clarify/Inspect, dashboard badges/filter, and project-specific notation sync behavior.
+- Backfilled [[FR-007-record-the-level-1-building-block-view|FR-007]] and [[FR-011-configure-what-the-dashboard-shows|FR-011]] as implemented after code review. Left [[FR-005-link-a-requirement-to-a-building-block|FR-005]] without a delivery record because its `concerns` relation is missing; `drivers` is not equivalent.
+- Updated [[DR-038-functional-requirement-notations-and-levels|DR-038]] implementation status. Schema linter, Python syntax compilation, and `git diff --check` passed. Dashboard test suites were not run.
+
+## [2026-10-27] schema | Functional requirement type consolidation review
+- Kept `UC-` mapped to functional requirements for migrated pages with stable legacy IDs; new requirements use the `FR-` template. The skill contract no longer points to the Implement skill before that skill is present.
+- Verified on `fr-type-consolidation`: dashboard test scripts, metamodel lint and `test-new-project.sh` all pass. The earlier implementation entry's test note records the state at its original commit; this review entry records the subsequent verification.
+
+## [2026-10-28] schema | FR type consolidation: review fixes
+- Acted on two reviews of PR #29. Moved delivery tracking (fields, lint, dashboard filter and badges, Capture/Inspect steps, FR-007/FR-011 delivery records) back to the Implement loop work; Inspect no longer calls a script this PR lacks.
+- Sync refuses projects with `stereotype:` FRs or `wiki/use-cases/` pages; the new `migrate-requirements` command upgrades them and repoints path-qualified links to moved use cases. `_system/notations/` ships only its README, so sync no longer overwrites project notations. Docker mounts the folder.
+- Notation files are now page templates with level markers; the use-case notation gained `scope-building-block`, Rationale, Extensions and Minimal guarantee. FRs gained `building-blocks:`. Lint requires notation, level and non-empty required fields, and checks scoped anchors and markers.
+- Correction to the `implement | Implement Loop v1` entry above: this branch does not contain the implement skill, workflow, drift checker, delivery warnings, dashboard delivery badges or the FR-007/FR-011 backfill; those stay with the Implement loop PR.
+- Updated [[DR-038-functional-requirement-notations-and-levels|DR-038]] and [[ISS-019-use-cases-folder-redundant|ISS-019]]; FR-029 and FR-031 notes no longer call the consolidation pending.
+- Not covered: building-block notation defaults ([[FR-019-choose-a-hierarchy-per-building-block|FR-019]]) and the report-brief notation ([[FR-027-specify-an-information-need-as-report-brief-and-metric-definitions|FR-027]]).
+- Metamodel lint, all dashboard test scripts and `test-new-project.sh` pass.
+
+## [2026-10-28] capture | Dashboard building block
+- Source: [[SRC-014-dashboard-building-block|SRC-014]]; the original note committed as `ea6abe3` was archived unchanged to `raw/ingested/dashboard-building-block.md`, sha256 `367bbd9bd434ba22afb88b6586efb90ec982d155c4ff47d43082d9e8071fa1bd`.
+- Grill gate: the human confirmed Dashboard sits directly under [[CTX-001-systems42-scope|the Systems42 context]], with no enclosing Systems42 building-block page. Related level examples were aligned with this placement.
+- Created: draft [[BB-001-dashboard|BB-001 Dashboard]] and the source record. FR-010–FR-013 each record a `building-blocks` assignment; BB-001 lists them as `drivers`. These links express responsibility, not verified delivery.
+- Updated: [[FR-005-link-a-requirement-to-a-building-block|FR-005]], [[FR-010-requirements-dashboard|FR-010]], [[FR-011-configure-what-the-dashboard-shows|FR-011]], [[FR-012-visualise-the-requirements-hierarchy|FR-012]], [[FR-013-hide-cross-references-and-metadata|FR-013]], [[GLO-006-building-block|GLO-006]], [[GLO-007-building-block-level|GLO-007]], [[GLO-010-scope-building-block|GLO-010]], and the index. Existing requirement IDs and maturity statuses were retained.
+- Closing round: the human chose to leave the Dashboard block code unset. All closing questions were answered; no Issues were needed. Block-scoped numbering remains separate work under [[FR-020-block-scoped-requirement-ids|FR-020]], noted on BB-001 and GLO-006.
+- Verified: metamodel lint, building-block dashboard tests, live-wiki route rendering, top-level placement, four assignment/driver pairs and their Addressed by panels, link/provenance consistency, and the archived source hash.
+- Delivery: captured on `fr-type-consolidation`, alongside the schema changes that provide the relations being exercised; nothing pushed.
+
+## [2026-10-28] inspect | Dashboard capture review follow-up
+- The human adopted the review suggestions: a whole-system use case may scope to the context, [[BB-001-dashboard|Dashboard]] keeps only [[FR-010-requirements-dashboard|FR-010]] as its driver, and new-project indexes need a Building blocks heading.
+- Updated `scope-building-block` to allow either one building block or one context, with exactly one target in total. `building-blocks` assignments remain building-block-only. Aligned the use-case notation, [[FR-005-link-a-requirement-to-a-building-block|FR-005]], [[GLO-007-building-block-level|GLO-007]] and [[GLO-010-scope-building-block|GLO-010]].
+- Amended draft [[DR-038-functional-requirement-notations-and-levels|DR-038]] with the context-versus-whole-system-block choice and its rationale; updated [[SRC-014-dashboard-building-block|SRC-014]] provenance links and the changelog.
+- [[BB-001-dashboard|BB-001]] now lists only [[FR-010-requirements-dashboard|FR-010]] in `drivers`; FR-010–FR-013 retain their `building-blocks` assignments. Updated the block explanation and index. The block code remains unset.
+- Added the Building blocks heading to the new-project index generator and its existing check; extended the metamodel graph check to cover context scope while retaining building-block-only assignments.
+- No Issues were needed: the human supplied the choices in the review request. The original source and earlier log entries were left unchanged.
+- Provenance: [[SRC-015-dashboard-scope-and-traceability-review|SRC-015]] records the human-approved review from this chat; there is no separate source file to archive. All review choices were settled by the request, so no further questions or Issues were needed.
+- Verification: all 36 dashboard test scripts, metamodel lint, the new-project/sync suite, whole-system and component scope rendering, one-driver/four-assignment checks, original source hash, append-only log and diff checks passed.
+
+## [2026-10-28] inspect | Archive Dashboard review provenance
+- At the human's request, wrote `raw/ingested/dashboard-scope-and-traceability-review.md` to archive the three choices already approved in the chat. No requirements or scope choices changed.
+- Updated [[SRC-015-dashboard-scope-and-traceability-review|SRC-015]] to point to that file with sha256 `0ced74fc53e69808e317b457453cb82a39f1159cfab5545ef77eb4b5d6769673`; updated its index entry. This supersedes the earlier note that no separate source file existed.
+- Verified that the origin file exists, its hash matches, the source record renders, and prior log entries remain unchanged.
+
+## [2026-10-29] decision | DR-038 amendment: Agile features and stories under a use case
+- Trigger: testing the sync of PR #29 into isaqb-atrium. Its DR-011 amendment lets features and stories refine a use case; under PR #29 they became orphans.
+- The human chose to allow the edge (sea/fish use cases only, never from an epic) while preferring a use case's own flows as slices. Recorded as an amendment in [[DR-038-functional-requirement-notations-and-levels|DR-038]].
+- Method follow-up in the same PR: rel-parent, type-functional-requirement, proj-story-map, notation-use-case, rule-fr-traces-to-goal, AGENTS.md, CHANGELOG; dashboard places such use cases as roots and shows "Realized by".
+- Also in the PR: `aliases` is an optional universal field, so the stricter FR lint accepts it (isaqb-atrium carries it on every page).

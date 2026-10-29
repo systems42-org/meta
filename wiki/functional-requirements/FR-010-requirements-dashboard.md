@@ -4,11 +4,13 @@ type: functional-requirement
 title: Requirements dashboard
 status: draft
 created: 2026-10-13
-updated: 2026-10-18
-sources: ["[[SRC-007-team-meeting-2026-10-12]]"]
+updated: 2026-10-28
+sources: ["[[SRC-007-team-meeting-2026-10-12]]", "[[SRC-014-dashboard-building-block]]"]
 related: ["[[GLO-002-starter-kit]]", "[[DR-033-dashboard-three-areas-two-levels-hide-list]]", "[[STK-001-business-analysts]]", "[[STK-007-subject-matter-experts]]", "[[STK-009-workshop-facilitator]]", "[[QR-004-current-browser-support]]", "[[FR-029-implement-requirements]]"]
 tags: [functional-requirement]
-stereotype: feature
+notation: agile
+level: feature
+building-blocks: ["[[BB-001-dashboard]]"]
 parent: []
 priority: Must
 release: backlog

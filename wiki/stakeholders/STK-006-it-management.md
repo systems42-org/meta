@@ -37,7 +37,7 @@ where the source gives an explicit interest, not just a title.
 - Measuring whether the method is actually being followed vs. nominally
   adopted.
 
-**Interactions.** None captured yet — no [[UC-...]] or [[FR-...]] pages exist in
+**Interactions.** None captured yet — no direct requirement links are recorded in
 this vault yet.
 
 > [!assumption] Concerns above are inferred — only the interest statement is

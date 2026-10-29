@@ -8,7 +8,8 @@ updated: 2026-10-27
 sources: ["[[SRC-009-additional-requirement-types]]", "[[SRC-012-functional-requirement-level-and-notation]]"]
 related: ["[[GLO-013-requirement-notation]]", "[[GLO-016-ears-requirement]]", "[[FR-025-write-requirements-as-ears-sentences]]", "[[acceptance-criteria]]", "[[STK-002-requirements-engineers]]"]
 tags: [functional-requirement]
-stereotype: story
+notation: agile
+level: story
 parent: ["[[FR-023-requirements-schemas]]"]
 priority: Could
 release: backlog

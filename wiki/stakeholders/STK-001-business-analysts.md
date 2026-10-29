@@ -36,7 +36,7 @@ and the engineering teams that implement it. One of the eight roles named in
 - Losing traceability from a wiki page back to the business conversation that
   produced it.
 
-**Interactions.** None captured yet — no [[UC-...]] or [[FR-...]] pages exist in
+**Interactions.** None captured yet — no direct requirement links are recorded in
 this vault yet.
 
 > [!assumption] Goals/concerns above are inferred from the role's standard

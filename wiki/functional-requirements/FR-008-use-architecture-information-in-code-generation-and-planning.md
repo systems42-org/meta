@@ -8,7 +8,8 @@ updated: 2026-10-13
 sources: ["[[SRC-007-team-meeting-2026-10-12]]"]
 related: ["[[STK-005-development-teams]]", "[[STK-004-software-system-architects]]", "[[GOAL-004-spec-and-code-in-sync]]"]
 tags: [functional-requirement]
-stereotype: story
+notation: agile
+level: story
 parent: ["[[FR-006-architecture-documentation-arc42]]"]
 priority: Could
 release: backlog

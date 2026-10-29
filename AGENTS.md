@@ -29,7 +29,7 @@ You own the `wiki/` layer entirely. The human owns `raw/`. You write; they curat
 Each lives in its own `wiki/<folder>/`, one file per unit, frontmatter per the
 matching `_templates/` file. Never invent fields not in the template without a
 `CHANGELOG.md` entry, and a decision record if the field changes a type's meaning
-or a projection built on it (see *Decisions* below). The fifteen types:
+or a projection built on it (see *Decisions* below). The fourteen types:
 
 | Type | Folder | Purpose |
 |------|--------|---------|
@@ -40,8 +40,7 @@ or a projection built on it (see *Decisions* below). The fifteen types:
 | External interface | `wiki/external-interfaces/` | Real external **systems** only, one neighbour per node: `partner` + a `flows:` list (data/direction/format/trigger). Human-actor channels live as `provides:`/`receives:` on the [[STK-...]] stakeholder, not as EIF. Referenced by the context node. |
 | Data model | `wiki/data-models/` | Entities, attributes, relationships, source-of-truth, bounded context. |
 | Activity model | `wiki/activity-models/` | Actor-driven process/workflow: trigger → steps → outcome. |
-| Use case | `wiki/use-cases/` | Actor goal: preconditions, main flow, alternates, postconditions. |
-| Functional requirement | `wiki/functional-requirements/` | req42 Product Backlog item; one type, `stereotype: epic \| feature \| story`. Epic→Feature→Story hierarchy via `parent:` wikilinks (graph-capable), projected as a [[story-mapping\|story map]]; carries `order` + `priority` ([[MoSCoW]]) + `release`. Stories use [[user-story-format]] + [[acceptance-criteria]] + [[INVEST]]. |
+| Functional requirement | `wiki/functional-requirements/` | req42 section 04; one type with `notation:` and notation-specific `level:`. Agile is the default; use cases are FRs in Cockburn notation. Hierarchy via `parent:` wikilinks (graph-capable); Agile features and stories may also refine a use case. The story map is a projection over Agile FRs. |
 | Quality requirement | `wiki/quality-requirements/` | ISO 25010 attribute + ATAM-style scenario (stimulus/response/measure). |
 | Constraint | `wiki/constraints/` | Technical/organizational/legal limit on the solution space. |
 | Building block | `wiki/building-blocks/` | arc42 section 5 (A2): one page per block as a black box; levels via `parent:` (empty or [[CTX-...]] = level 1), `uses:` dependencies, `drivers:` (the requirements it answers), `decisions:`. The white box is projected from the children, never drawn. |
@@ -83,12 +82,13 @@ never block or silently rewrite. The human decides.
   a **closing round** of numbered questions to the **human**, each with your
   recommended answer, so the questions the writing threw up are answered before
   any of them become Issues. See `_system/workflows/capture.md`, step 6.
-- **IDs**: `TYPE-NNN`, e.g. `GLO-001`, `STK-003`, `UC-012`, `QR-004`, `ISS-009`.
+- **IDs**: `TYPE-NNN`, e.g. `GLO-001`, `STK-003`, `FR-024`, `QR-004`, `ISS-009`.
   IDs are stable and never reused. Filenames: `TYPE-NNN-kebab-title.md`.
 - **Links**: use Obsidian wikilinks `[[FEAT-002-checkout]]`. Every cross-reference
   is a real link so the graph view works. No bare prose references.
 - **Frontmatter**: YAML, every page. `id, type, title, status, created, updated,
-  sources, related, tags` are universal; type-specific fields per template.
+  sources, related, tags` are universal; `aliases` (other names, Obsidian
+  aliases) is optional on any page; type-specific fields per template.
 - **Status lifecycle**: `draft → review → accepted → deprecated`. Issues use
   `open → in-progress → resolved → wontfix`.
 - **Provenance**: every claim derived from a source links that source in

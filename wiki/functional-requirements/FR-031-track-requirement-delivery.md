@@ -4,11 +4,12 @@ type: functional-requirement
 title: Track requirement delivery
 status: draft
 created: 2026-10-27
-updated: 2026-10-27
+updated: 2026-10-28
 sources: ["[[SRC-013-implement-loop-definition]]"]
 related: ["[[FR-029-implement-requirements]]", "[[GLO-022-delivery-status]]", "[[GLO-023-implementation-baseline]]", "[[GLO-024-use-case-slice]]", "[[DR-038-functional-requirement-notations-and-levels]]", "[[STK-002-requirements-engineers]]"]
 tags: [functional-requirement]
-stereotype: story
+notation: agile
+level: story
 parent: ["[[FR-029-implement-requirements]]"]
 priority: Should
 release: backlog
@@ -42,4 +43,4 @@ As a [[STK-002-requirements-engineers|requirements engineer]] I want **each dire
 - **Parent:** [[FR-029-implement-requirements|FR-029]].
 
 > [!note] Open points
-> The `delivery` field is separate from the page maturity `status`. Implementation must align with the unified FR type selected in [[DR-038-functional-requirement-notations-and-levels]], which is not implemented yet.
+> The `delivery` field is separate from the page maturity `status`. Implementation must align with the unified FR type selected in [[DR-038-functional-requirement-notations-and-levels]]. Delivery fields go only on levels the notation marks as directly implementable.

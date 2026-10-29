@@ -8,6 +8,7 @@
 #   _system/scripts/new-project.sh sync    <target-dir>
 #   _system/scripts/new-project.sh harvest <target-dir> [--out <patch-file>]
 #   _system/scripts/new-project.sh migrate-decisions <target-dir>
+#   _system/scripts/new-project.sh migrate-requirements <target-dir>
 #
 # `new`  copies the PRODUCT paths (schema, templates, anchors, workflows,
 #        skills, dashboard, docs) into an empty <target-dir>, resets the
@@ -28,6 +29,11 @@
 #        (same number), the inherited Systems42 ADRs are dropped, links and the
 #        index follow, _system/adr/ goes. Uncommitted, for review. `sync`
 #        refuses a project that still has _system/adr/.
+# `migrate-requirements` upgrades a project spawned before functional
+#        requirements carried `notation:` + `level:` (DR-038): `stereotype:`
+#        becomes `notation: agile` + `level:`, and wiki/use-cases/ pages move
+#        into wiki/functional-requirements/ in use-case notation, IDs kept.
+#        Uncommitted, for review. `sync` refuses a project that still needs it.
 #
 # Run it from the project you want to copy FROM: every Systems42 instance
 # carries this script, so a customised wiki can spawn another in its image.
@@ -38,8 +44,11 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SRC_ROOT="$(cd "$HERE/../.." && pwd)"
 
 # --- the product allow-list ---------------------------------------------------
-# Single files, copied as-is.
-PRODUCT_FILES=(AGENTS.md CLAUDE.md README.md CHANGELOG.md Makefile dashboard.sh .gitignore _system/README.md)
+# Single files, copied as-is. _system/notations/ itself belongs to the project
+# (its own requirement notations, FR-023): only the README there is product,
+# so the folder is neither mirrored, merged nor harvested.
+PRODUCT_FILES=(AGENTS.md CLAUDE.md README.md CHANGELOG.md Makefile dashboard.sh .gitignore _system/README.md
+               _system/notations/README.md)
 # Directories owned entirely by the product: mirrored, stale files removed on sync.
 PRODUCT_DIRS_MIRROR=(_templates _system/anchors _system/metamodel _system/workflows _system/scripts _system/apps raw/examples)
 # Directories the product ships but a project may add to: merged, nothing removed.
@@ -118,13 +127,13 @@ every capture (`_system/workflows/capture.md`, step 7).
 
 ## Activity models
 
-## Use cases
-
 ## Functional requirements
 
 ## Quality requirements
 
 ## Constraints
+
+## Building blocks
 
 ## Decisions
 
@@ -165,6 +174,7 @@ system_name: "$name"  # the system whose requirements this vault holds
 tagline: "$tagline"  # one line, shown under the name in the dashboard hero
 # about: docs/<folder>/README.md  # optional: a page under docs/ shown at /about (hero mark + link)
 # about_label: ""                  # optional: link text and page title; empty → "About <system_name>"
+# default_notation: agile          # optional: notation for new functional requirements (FR-004); empty → agile
 EOF
 }
 
@@ -244,6 +254,13 @@ cmd_sync() {
   if [ -d "$target/_system/adr" ]; then
     die "sync: $target still keeps decisions in _system/adr/, which the synced dashboard no longer reads.
 Migrate them first:  $0 migrate-decisions \"$target\"   (then review, commit, and sync again)"
+  fi
+  local legacy
+  if ! legacy="$(python3 "$HERE/migrate-requirements.py" --check "$target")"; then
+    die "sync: $target still has functional requirements or use cases in the pre-notation format,
+which the synced dashboard and lint no longer read:
+$legacy
+Migrate them first:  $0 migrate-requirements \"$target\"   (then review, commit, and sync again)"
   fi
 
   echo "Syncing product files from $SRC_ROOT into $target"
@@ -362,11 +379,24 @@ cmd_migrate_decisions() {  # migrate-decisions <target-dir>
   echo "Review with: git -C \"$target\" status   — then commit there and run sync."
 }
 
+cmd_migrate_requirements() {  # migrate-requirements <target-dir>
+  local target="${1:-}"
+  [ -n "$target" ] || die "migrate-requirements: missing <target-dir>"
+  [ -f "$target/_system/wiki.yaml" ] || die "migrate-requirements: $target is not a Systems42 project (no _system/wiki.yaml)"
+  target="$(cd "$target" && pwd)"
+  [ "$target" != "$SRC_ROOT" ] || die "migrate-requirements: target is this project"
+  command -v python3 >/dev/null || die "migrate-requirements: python3 is required"
+  python3 "$HERE/migrate-requirements.py" "$target"
+  echo
+  echo "Review with: git -C \"$target\" status   — then commit there and run sync."
+}
+
 case "${1:-}" in
   new)     shift; cmd_new "$@" ;;
   sync)    shift; cmd_sync "$@" ;;
   harvest) shift; cmd_harvest "$@" ;;
   migrate-decisions) shift; cmd_migrate_decisions "$@" ;;
+  migrate-requirements) shift; cmd_migrate_requirements "$@" ;;
   -h|--help|"") usage ;;
-  *) die "unknown command: $1 (expected new|sync|harvest|migrate-decisions)" ;;
+  *) die "unknown command: $1 (expected new|sync|harvest|migrate-decisions|migrate-requirements)" ;;
 esac

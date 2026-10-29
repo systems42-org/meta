@@ -8,7 +8,8 @@ updated: 2026-10-13
 sources: ["[[SRC-008-backlog-structuring-requirements]]"]
 related: ["[[ISS-017-id-allocation-across-parallel-branches]]", "[[GLO-006-building-block]]", "[[STK-001-business-analysts]]", "[[GLO-004-inspect]]", "[[FR-003-configurable-requirements-hierarchy]]", "[[FR-016-spec-inspection]]"]
 tags: [functional-requirement]
-stereotype: feature
+notation: agile
+level: feature
 parent: []
 priority: Should
 release: backlog
@@ -29,7 +30,7 @@ Global numbering caused ID collisions when several Git branches independently in
 
 **Behaviour (human-confirmed 2026-10-13).**
 - Applies to **functional requirements and use cases** only. All other types keep project-wide `TYPE-NNN`.
-- Format **`TYPE-BLOCK-NNN`**, type first, e.g. `FR-DASH-001`, `UC-CAP-003`. `BLOCK` is the [[GLO-006-building-block|building block]]'s short code; each block keeps its own counter. Type first keeps the existing prefix rule intact and sorts files by block within each type folder.
+- Format **`TYPE-BLOCK-NNN`**, type first, e.g. `FR-DASH-001`, `FR-CAP-003`. `BLOCK` is the [[GLO-006-building-block|building block]]'s short code; each block keeps its own counter. Type first keeps the existing prefix rule intact and sorts files by block within each type folder.
 - The block code is part of the ID because link targets resolve by filename and must be unique across the vault; bare per-block numbers would be ambiguous in prose, commits and the dashboard.
 - When an item moves to another building block it gets a new ID ([[FR-021-move-a-requirement-to-another-building-block|FR-021]]).
 - **Block code**: declared on the building block itself, 2–5 uppercase letters, unique per project, never reused.

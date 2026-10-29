@@ -7,8 +7,8 @@ requirements wiki. You curate and ask; the AI does the filing.
 ## The idea in one paragraph
 
 You drop sources into a folder. You tell the AI to "capture" them. It reads each
-one and builds interlinked pages — glossary terms, stakeholders, use cases, user
-stories, features, quality requirements, constraints — and flags every open
+one and builds interlinked pages — glossary terms, stakeholders, functional
+requirements (including use cases), quality requirements, constraints — and flags every open
 question as an **Issue**. Nothing is re-derived from scratch later: the knowledge
 is compiled once and kept current as you add more. You browse it in Obsidian.
 
@@ -86,7 +86,7 @@ don't meet the quality bar — and queues anything needing your judgment as an I
 ### 7. Report when you need a view
 Ask for what you need, e.g.:
 - *"Report open issues by severity."*
-- *"Show requirements coverage"* (which features lack stories/use-cases).
+- *"Show requirements coverage"* (which Agile features lack stories and which use-case requirements lack an acceptance path).
 - *"Give me the stakeholder matrix."*
 - *"Trace this stakeholder's goals down to the user stories."*
 
@@ -98,8 +98,7 @@ Ask for what you need, e.g.:
 | **Stakeholder** | A simplified persona: goals, concerns, influence/interest. |
 | **Data model** | Entities, attributes, relationships. |
 | **Activity model** | A process: trigger → steps → outcome. |
-| **Use case** | An actor's goal with main and alternate flows. |
-| **Functional requirement** | A req42 functional requirement, stereotyped **epic / feature / story**, in an Epic→Feature→Story hierarchy (story format + acceptance criteria for stories). |
+| **Functional requirement** | One req42 type with `notation:` and notation-specific `level:`; Agile defaults to Epic → Feature → Story, and Cockburn use cases are FRs too. |
 | **Quality requirement** | A measurable target (performance, security, …). |
 | **Constraint** | A fixed limit on the solution. |
 | **Issue** | An open question, contradiction, or gap — tracked until resolved. |

@@ -50,7 +50,7 @@ language, but every page you write below is captured **in English.**
    human *before* writing pages. Agree on emphasis.
 4. **Extract by type.** For each piece of requirements knowledge, decide its type
    (glossary / goal / stakeholder / context / external-interface / data-model /
-   activity-model / use-case / functional-requirement with `stereotype: epic | feature | story` /
+   activity-model / functional-requirement with `notation:` and `level:` /
    quality-requirement / constraint). Prefer extending an existing page
    over creating a near-duplicate — check `_system/index.md` first.
 5. **Write / update pages.** Use the matching template. Assign the next free
@@ -61,6 +61,16 @@ language, but every page you write below is captured **in English.**
    in `sources:` and add the page to the source's `ingested-pages:`. Apply the relevant
    `_system/anchors/` standard (goal frame, story format/quality, priority) and
    cite it; flag conformance gaps as Issues per step 6.
+   A **functional requirement** takes its notation in this order: one the human
+   chose explicitly for it; else `default_notation` in `_system/wiki.yaml`; else
+   `agile` (FR-004, FR-023). Building-block defaults (FR-019) are not configurable
+   yet; when the human names one, treat it as an explicit choice. Store the result
+   in `notation:` and never change it later without asking. The page is the shared
+   frontmatter of `_templates/functional-requirement.md` plus the body of the
+   notation file (`_system/metamodel/notations/notation-<name>.md`, or
+   `_system/notations/<name>.md` for a project notation), keeping only the
+   blocks whose `levels:` marker names the page's `level:`. Set
+   `building-blocks:` to the blocks the requirement concerns (FR-005).
 6. **Ask first, then flag.** Every contradiction with existing content, gap,
    ambiguity, untestable quality goal or missing stakeholder is a **question
    before it is an Issue.** Collect them all and put them to the human in a
