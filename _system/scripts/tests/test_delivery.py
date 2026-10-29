@@ -144,10 +144,59 @@ def test_outdated_refining_story_reports_the_use_case():
     _vault(run)
 
 
+def _uc_with_story(v, parent_link="[[UC-001-order-goods]]"):
+    (v.wiki / "UC-001-order-goods.md").write_text(USE_CASE, encoding="utf-8")
+    story = v.wiki / "FR-001-ship-orders.md"
+    story.write_text(PAGE.replace("level: story\n", f'level: story\nparent: ["{parent_link}"]\n'),
+                     encoding="utf-8")
+    v.commit("add use case and refining story")
+    return story
+
+
+def test_path_qualified_parent_link_still_finds_the_story():
+    def run(v):
+        story = _uc_with_story(v, "[[wiki/functional-requirements/UC-001-order-goods|order]]")
+        story.write_text(story.read_text(encoding="utf-8").replace("shipped.", "shipped today."),
+                         encoding="utf-8")
+        out = v.check("--dry-run", "FR-001")
+        assert "REVIEW UC-001: refining story FR-001 is outdated" in out, out
+    _vault(run)
+
+
+def test_targeted_use_case_check_includes_its_stories():
+    def run(v):
+        story = _uc_with_story(v)
+        story.write_text(story.read_text(encoding="utf-8").replace("shipped.", "shipped today."),
+                         encoding="utf-8")
+        out = v.check("--dry-run", "UC-001")
+        assert "DRIFT FR-001" in out, out
+        assert "REVIEW UC-001" in out, out
+    _vault(run)
+
+
+def test_targeted_check_ignores_unrelated_use_cases():
+    def run(v):
+        story = _uc_with_story(v)
+        other = v.wiki / "FR-002-other.md"
+        other.write_text(PAGE.replace("id: FR-001", "id: FR-002").replace("Ship orders", "Refund payments")
+                         .replace("my order shipped", "a refund paid out").replace("customer", "buyer")
+                         .replace("Example rule:\ndelivery: next-day", "Unrelated body text."),
+                         encoding="utf-8")
+        v.commit("add unrelated story")
+        story.write_text(story.read_text(encoding="utf-8").replace("shipped.", "shipped today."),
+                         encoding="utf-8")
+        out = v.check("--dry-run", "FR-002")
+        assert out.startswith("OK FR-002") and "REVIEW" not in out, out
+    _vault(run)
+
+
 if __name__ == "__main__":
     test_page_added_with_delivery_is_its_own_baseline()
     test_body_lines_that_look_like_delivery_fields_are_content()
     test_drift_marks_outdated_and_keeps_the_baseline()
     test_renamed_page_keeps_its_baseline()
     test_outdated_refining_story_reports_the_use_case()
+    test_path_qualified_parent_link_still_finds_the_story()
+    test_targeted_use_case_check_includes_its_stories()
+    test_targeted_check_ignores_unrelated_use_cases()
     print("ALL PASSED")

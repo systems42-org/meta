@@ -331,3 +331,8 @@ greppable: `grep '^## \[' _system/log.md | tail -5`.
 - The human decided (2026-10-29) that a use case refined by Agile features or stories cannot be `implemented` while a refining story is not; the reverse does not hold.
 - [[FR-031-track-requirement-delivery|FR-031]] gained two acceptance criteria; `implement.md` and `inspect.md` state the rule. Lint reports a use case at `implemented` whose refining stories (also under a refining feature) are not all `implemented`, or whose refining feature has no stories. `delivery.py` lists a use case for a human recheck when a refining story is or becomes `outdated`, also in a dry run, and never changes the use case.
 - New tests in `test_metamodel_lint.py` and `test_delivery.py`. Metamodel lint, all 37 dashboard test scripts and `test-new-project.sh` pass.
+
+## [2026-10-29] implement | Delivery check review fixes
+- `metamodel-lint.py` and `delivery.py` now share `_system/scripts/fr_hierarchy.py`: parent links resolve to the page stem (path-qualified links work), and deprecated or `removed` stories no longer count towards a use case.
+- A targeted `delivery.py` check of a use case includes its refining stories; a targeted check reports only use cases it selects or that a selected story refines.
+- Verified: dashboard test scripts, metamodel lint and `test-new-project.sh` pass; new tests cover the four cases.
