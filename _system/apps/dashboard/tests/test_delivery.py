@@ -185,6 +185,8 @@ def test_targeted_check_ignores_unrelated_use_cases():
         v.commit("add unrelated story")
         story.write_text(story.read_text(encoding="utf-8").replace("shipped.", "shipped today."),
                          encoding="utf-8")
+        assert "marked outdated" in v.check("FR-001")
+        v.commit("story drifted")
         out = v.check("--dry-run", "FR-002")
         assert out.startswith("OK FR-002") and "REVIEW" not in out, out
     _vault(run)
