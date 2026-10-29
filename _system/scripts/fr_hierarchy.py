@@ -26,8 +26,10 @@ def parent_stems(meta: dict) -> list[str]:
 
 
 def is_active(meta: dict) -> bool:
-    """A deprecated or removed page no longer counts towards a parent's delivery."""
-    return meta.get("status") != "deprecated" and meta.get("delivery") != "removed"
+    """A deprecated page no longer counts towards a parent's delivery. Maturity
+    and delivery are independent: a valid requirement whose implementation was
+    removed (`delivery: removed`) still counts, and keeps its parent from `implemented`."""
+    return meta.get("status") != "deprecated"
 
 
 def agile_children(pages: dict[str, dict]) -> dict[str, list[str]]:
