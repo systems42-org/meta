@@ -37,6 +37,9 @@ try:
 except ImportError:  # pragma: no cover
     sys.exit("metamodel-lint needs PyYAML:  pip install pyyaml")
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import fr_hierarchy  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[2]
 MM = ROOT / "_system" / "metamodel"
 TEMPLATES = ROOT / "_templates"
@@ -119,7 +122,6 @@ def load_notations() -> dict[str, dict]:
     return out
 
 
-_WIKILINK = re.compile(r"\[\[([^\]|#]+)")
 _LEVEL_MARK = re.compile(r"^<!--\s*levels:\s*(.*?)\s*-->\s*$", re.M)
 
 
@@ -389,28 +391,17 @@ def main() -> int:
                 fail(f"{where}: delivery-checked must be an ISO 8601 timestamp with time and timezone")
     # A use case refined by Agile features or stories (DR-038 amendment) is
     # `implemented` only when every refining story is (FR-031).
-    def parents(d: dict) -> list[str]:
-        refs = d.get("parent") or []
-        return [m.group(1).strip() for r in (refs if isinstance(refs, list) else [refs])
-                for m in [_WIKILINK.search(str(r))] if m]
-    children: dict[str, list[str]] = {}
-    for stem, d in fr_pages.items():
-        if str(d.get("notation") or "") == "agile":
-            for ps in parents(d):
-                children.setdefault(ps, []).append(stem)
+    children = fr_hierarchy.agile_children(fr_pages)
     for stem, d in fr_pages.items():
         if str(d.get("notation") or "") != "use-case" or d.get("delivery") != "implemented":
             continue
-        for kid in children.get(stem, []):
-            kd = fr_pages[kid]
-            stories = ([kid] if str(kd.get("level") or "") == "story" else
-                       [g for g in children.get(kid, []) if str(fr_pages[g].get("level") or "") == "story"])
-            if not stories:
-                fail(f"wiki/functional-requirements/{stem}.md: delivery implemented, but refining {kid} has no stories")
-            for st in stories:
-                if fr_pages[st].get("delivery") != "implemented":
-                    fail(f"wiki/functional-requirements/{stem}.md: delivery implemented, but refining story "
-                         f"{st} is {fr_pages[st].get('delivery') or 'without delivery'}; the use case is at most partial")
+        stories, no_stories = fr_hierarchy.refining_stories(stem, fr_pages, children)
+        for kid in no_stories:
+            fail(f"wiki/functional-requirements/{stem}.md: delivery implemented, but refining {kid} has no stories")
+        for st in stories:
+            if fr_pages[st].get("delivery") != "implemented":
+                fail(f"wiki/functional-requirements/{stem}.md: delivery implemented, but refining story "
+                     f"{st} is {fr_pages[st].get('delivery') or 'without delivery'}; the use case is at most partial")
 
     for name, ru in rules.items():
         where = ru["_path"].relative_to(ROOT)
