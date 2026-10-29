@@ -34,6 +34,9 @@ Unreleased changes sit at the top until the next Starter Kit release.
   over Agile FRs. Delivery tracking is optional and applies only to levels a
   notation marks as directly implementable (`implementable_levels`), with the
   values it allows (`delivery_states`; `partial` only for use cases).
+  A use case refined by Agile features or stories is `implemented` only when
+  all refining stories are; an `outdated` refining story flags the use case
+  for a recheck.
   (`delivery`, `delivery-checked` with time and timezone; DR-038.)
 - Each requirement notation is one file, definition and page template at once:
   `_system/metamodel/notations/` ships Agile, Cockburn use case, EARS and prose;

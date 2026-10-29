@@ -113,9 +113,41 @@ def test_renamed_page_keeps_its_baseline():
     _vault(run)
 
 
+USE_CASE = """---
+id: UC-001
+type: functional-requirement
+title: Order goods
+notation: use-case
+level: sea
+delivery: implemented
+delivery-checked: 2026-10-28T10:00:00+01:00
+---
+
+# Order goods
+"""
+
+
+def test_outdated_refining_story_reports_the_use_case():
+    def run(v):
+        (v.wiki / "UC-001-order-goods.md").write_text(USE_CASE, encoding="utf-8")
+        story = v.wiki / "FR-001-ship-orders.md"
+        story.write_text(PAGE.replace("level: story\n", "level: story\nparent: [\"[[UC-001-order-goods]]\"]\n"),
+                         encoding="utf-8")
+        v.commit("add use case and refining story")
+        assert "REVIEW" not in v.check("--dry-run")
+        story.write_text(story.read_text(encoding="utf-8").replace("shipped.", "shipped today."),
+                         encoding="utf-8")
+        out = v.check("--dry-run", "FR-001")
+        assert "DRIFT FR-001" in out, out
+        assert "REVIEW UC-001: refining story FR-001 is outdated" in out, out
+        assert "delivery: implemented" in (v.wiki / "UC-001-order-goods.md").read_text(encoding="utf-8")
+    _vault(run)
+
+
 if __name__ == "__main__":
     test_page_added_with_delivery_is_its_own_baseline()
     test_body_lines_that_look_like_delivery_fields_are_content()
     test_drift_marks_outdated_and_keeps_the_baseline()
     test_renamed_page_keeps_its_baseline()
+    test_outdated_refining_story_reports_the_use_case()
     print("ALL PASSED")

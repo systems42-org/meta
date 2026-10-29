@@ -119,6 +119,7 @@ def load_notations() -> dict[str, dict]:
     return out
 
 
+_WIKILINK = re.compile(r"\[\[([^\]|#]+)")
 _LEVEL_MARK = re.compile(r"^<!--\s*levels:\s*(.*?)\s*-->\s*$", re.M)
 
 
@@ -343,9 +344,11 @@ def main() -> int:
     # --- functional-requirement instances -------------------------------
     fr_dir = ROOT / str(fr_type.get("folder") or "wiki/functional-requirements")
     common = set(universal) | set(fr_fields)
+    fr_pages: dict[str, dict] = {}
     for page in sorted(fr_dir.glob("*.md")) if fr_dir.is_dir() else []:
         where = page.relative_to(ROOT)
         data = frontmatter(page)
+        fr_pages[page.stem] = data
         notation_name = str(data.get("notation") or "")
         notation = notations.get(notation_name)
         if not notation:
@@ -384,6 +387,31 @@ def main() -> int:
                 stamp = None
             if stamp is None or stamp.tzinfo is None:  # a bare date parses as naive midnight
                 fail(f"{where}: delivery-checked must be an ISO 8601 timestamp with time and timezone")
+    # A use case refined by Agile features or stories (DR-038 amendment) is
+    # `implemented` only when every refining story is (FR-031).
+    def parents(d: dict) -> list[str]:
+        refs = d.get("parent") or []
+        return [m.group(1).strip() for r in (refs if isinstance(refs, list) else [refs])
+                for m in [_WIKILINK.search(str(r))] if m]
+    children: dict[str, list[str]] = {}
+    for stem, d in fr_pages.items():
+        if str(d.get("notation") or "") == "agile":
+            for ps in parents(d):
+                children.setdefault(ps, []).append(stem)
+    for stem, d in fr_pages.items():
+        if str(d.get("notation") or "") != "use-case" or d.get("delivery") != "implemented":
+            continue
+        for kid in children.get(stem, []):
+            kd = fr_pages[kid]
+            stories = ([kid] if str(kd.get("level") or "") == "story" else
+                       [g for g in children.get(kid, []) if str(fr_pages[g].get("level") or "") == "story"])
+            if not stories:
+                fail(f"wiki/functional-requirements/{stem}.md: delivery implemented, but refining {kid} has no stories")
+            for st in stories:
+                if fr_pages[st].get("delivery") != "implemented":
+                    fail(f"wiki/functional-requirements/{stem}.md: delivery implemented, but refining story "
+                         f"{st} is {fr_pages[st].get('delivery') or 'without delivery'}; the use case is at most partial")
+
     for name, ru in rules.items():
         where = ru["_path"].relative_to(ROOT)
         tn = (ru.get("applies_to") or {}).get("type")
