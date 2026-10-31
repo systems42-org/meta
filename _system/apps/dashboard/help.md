@@ -33,6 +33,14 @@ Only the **facilitator** — the first connected client, "Yoda" — can save; th
 dialog writes `_system/dashboard.yaml`, which you can also edit by hand. It is
 the only file the dashboard ever writes; the wiki itself is read-only here.
 
+**Reading mode.** In the menu, switch *Reading mode* on for a cleaner
+functional-requirement page: references become plain wording, and technical
+badges, sources, hierarchy notes and relation panels are hidden. Story and
+acceptance criteria stay visible, as do navigation and diagrams. Switch it
+off to restore the complete view and its links. The setting is remembered in
+this browser; it does not change another viewer's settings. If browser storage
+is blocked, the switch still works for the current page.
+
 ## The Systems42 model in brief
 
 {{DIAGRAM}}

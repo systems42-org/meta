@@ -4,7 +4,7 @@ type: functional-requirement
 title: Hide cross-references and metadata
 status: draft
 created: 2026-10-13
-updated: 2026-10-28
+updated: 2026-10-31
 sources: ["[[SRC-007-team-meeting-2026-10-12]]", "[[SRC-014-dashboard-building-block]]"]
 related: ["[[STK-007-subject-matter-experts]]", "[[FR-011-configure-what-the-dashboard-shows]]"]
 tags: [functional-requirement]
@@ -17,6 +17,8 @@ release: backlog
 lane: display
 order:
 goal: ["[[GOAL-002-reliable-specifications-faster]]"]
+delivery: implemented
+delivery-checked: 2026-10-31T18:44:57+01:00
 ---
 
 # Hide cross-references and metadata

@@ -164,6 +164,14 @@ the file are replaced by the standard header on the next Configure save.
 
 ## Help
 
+The menu's **Reading mode** is personal to the browser. On functional-requirement
+detail pages it replaces references with plain labels and hides technical
+badges, sources, hierarchy notes and relation panels. The full view, including
+links, returns when switched off. Navigation, diagrams, requirement prose and
+acceptance criteria remain available. The preference survives reloads and
+later visits through browser storage; when storage is blocked, the control
+still works for the current page. It does not write shared dashboard settings.
+
 `/help` renders `help.md` together with the Systems42 sections diagram
 (`static/systems42-sections.svg`, shown as an image so it works offline). It
 explains how to read the dashboard and the area model; it is linked from the
@@ -273,6 +281,17 @@ Each script also runs on its own, which is what you want while working on one:
 ```sh
 .venv/bin/python tests/test_reload.py
 ```
+
+FR-013 also has an optional real-browser check. In one terminal start
+`.venv/bin/python tests/test_reading_mode.py --serve`, then in another run
+`node tests/reading_mode.browser.cjs`. This requires Playwright in the Node
+module search path and an installed Chromium browser. `READING_BROWSER_PATH`
+can select an existing Chromium executable; `READING_TEST_PORT` and
+`READING_TEST_URL` override the fixture server's default port 18763 and URL.
+The check uses independent browser contexts at the same origin, and covers
+plain labels, restoring links, reloads, later visits, tab synchronization,
+diagrams, blocked storage and a mobile viewport. It does not replace the
+manual release browser matrix in the wiki's browser-support requirement.
 
 The `|| echo` is not decoration. A `for` loop reports only its last iteration's
 status, so without it a test failing in the middle scrolls past and the shell

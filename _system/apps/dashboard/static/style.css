@@ -1279,3 +1279,15 @@ html.systems42-disconnected {
 .mm-dot-src { border-color: var(--layer-src-ink); border-style: dashed; }
 .mm-dot-dr { border-color: var(--layer-dr-ink); }
 .mm-dot-bb { border-color: var(--layer-bb-ink); }
+/* Personal reading mode on functional-requirement detail pages (FR-013). */
+.reading-plain { display: none; }
+:root[data-reading-mode="on"] .requirement-reading-page .reading-full,
+:root[data-reading-mode="on"] .requirement-reading-page .reading-metadata,
+:root[data-reading-mode="on"] .requirement-reading-page .detail-head,
+:root[data-reading-mode="on"] .requirement-reading-page .provenance,
+:root[data-reading-mode="on"] .requirement-reading-page .detail-relations,
+:root[data-reading-mode="on"] .requirement-reading-page .fr-breakdown {
+  display: none;
+}
+:root[data-reading-mode="on"] .requirement-reading-page .reading-plain { display: inline; }
+#reading-mode-toggle[aria-checked="true"]::after { content: " · On"; }

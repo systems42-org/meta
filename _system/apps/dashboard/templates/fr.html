@@ -5,6 +5,7 @@
 {% block title %}{{ fr.id }} · {{ fr.title }}{% endblock %}
 {% block crumbs %}<nav class="crumbs"><a href="/">Home</a> <span>/</span> {% if current_area %}<a href="{{ current_area.href }}">{{ current_area.label }}</a> <span>/</span> {% endif %}<a href="/req42/functional-requirements">Functional Requirements</a>{% for a in ancestors %} <span>/</span> <a href="/functional-requirements/{{ a.stem }}">{{ a.id }}</a>{% endfor %} <span>/</span> {{ fr.id }}</nav>{% endblock %}
 {% block content %}
+<div class="requirement-reading-page">
 
 <div class="detail-head">
   <span class="stereo">{{ fr.notation }} · {{ fr.level|capitalize }}</span>
@@ -93,5 +94,7 @@
 </section>
 {% endif %}
 
+</div>
+<script id="reading-labels" type="application/json">{{ reading_labels | tojson }}</script>
 {% endblock %}
 {% block scripts %}{% if needs_mermaid %}{% include "_mermaid.html" %}{% endif %}{% endblock %}

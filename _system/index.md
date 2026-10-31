@@ -80,7 +80,7 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [FR-010](../wiki/functional-requirements/FR-010-requirements-dashboard.md) — Requirements dashboard (feature, Must; grouping parent; assigned to BB-001 Dashboard).
 - [FR-011](../wiki/functional-requirements/FR-011-configure-what-the-dashboard-shows.md) — Configure what the dashboard shows (story, Should, implemented; assigned to BB-001).
 - [FR-012](../wiki/functional-requirements/FR-012-visualise-the-requirements-hierarchy.md) — Visualise the requirements hierarchy (story, Should; parent FR-010; assigned to BB-001).
-- [FR-013](../wiki/functional-requirements/FR-013-hide-cross-references-and-metadata.md) — Hide cross-references and metadata, setting stored in the browser (story, Should; parent FR-010; assigned to BB-001).
+- [FR-013](../wiki/functional-requirements/FR-013-hide-cross-references-and-metadata.md) — Hide cross-references and metadata, setting stored in the browser (story, Should, implemented; parent FR-010; assigned to BB-001).
 - [FR-014](../wiki/functional-requirements/FR-014-capture-a-meeting-transcript.md) — Capture a meeting transcript (story, Should; parent FR-002).
 - [FR-015](../wiki/functional-requirements/FR-015-prepare-and-redact-a-meeting-source-before-it-enters-raw.md) — Prepare and redact a meeting source before it enters raw (story, Won't; idea).
 - [FR-016](../wiki/functional-requirements/FR-016-spec-inspection.md) — Spec inspection (feature, Should).

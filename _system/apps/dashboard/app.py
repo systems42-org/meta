@@ -551,7 +551,8 @@ def open_issue_counts() -> dict[str, set[str]]:
 # --- rendering helpers -----------------------------------------------------
 
 def render_wikilinks(text: str, titles: dict[str, str],
-                     links: dict[str, tuple[str, str]] | None = None) -> str:
+                     links: dict[str, tuple[str, str]] | None = None,
+                     reading: bool = False) -> str:
     """Replace [[..]] with its alias (or resolved title). When `links` is given
     and the target resolves to a wiki page, emit a real hyperlink; otherwise
     (inline snippets, or an unresolved/raw target) keep the styled-text span."""
@@ -559,11 +560,22 @@ def render_wikilinks(text: str, titles: dict[str, str],
         target, alias = m.group(1).strip(), m.group(2)
         base = target.split("/")[-1]
         label = alias.strip() if alias else titles.get(base, base)
+        reading_attr = ""
+        if reading:
+            # An ID-only alias is useful in the full view; readers need its
+            # resolved title. Keep descriptive aliases, including their case.
+            dest = (links or {}).get(base)
+            title = titles.get(dest[1] if dest else base)
+            fallback = re.sub(r"^[A-Z][A-Z0-9]*(?:-[A-Z][A-Z0-9]*)*-\d+(?:-|$)", "", base).replace("-", " ")
+            plain = alias.strip() if alias else (title or fallback)
+            if not plain or re.fullmatch(r"[A-Z][A-Z0-9]*(?:-[A-Z][A-Z0-9]*)*-\d+", plain):
+                plain = title or fallback or "Unresolved reference"
+            reading_attr = f' data-reading-label="{escape(plain)}"'
         if links and not target.startswith("raw/") and not base.startswith("SRC-"):
             dest = links.get(base)
             if dest:
-                return f'<a class="wl" href="{_page_url(*dest)}">{label}</a>'
-        return f'<span class="wl">{label}</span>'
+                return f'<a class="wl" href="{_page_url(*dest)}"{reading_attr}>{label}</a>'
+        return f'<span class="wl"{reading_attr}>{label}</span>'
     return WIKILINK_RE.sub(repl, text)
 
 
@@ -653,12 +665,12 @@ def _unwrap_prose(body: str) -> str:
     return "\n".join(out)
 
 
-def render_markdown(body: str, titles: dict[str, str]) -> str:
+def render_markdown(body: str, titles: dict[str, str], reading: bool = False) -> str:
     # unwrap hard-wrapped prose first — before wikilinks turn a leading
     # [[...]] into an <a>, which would otherwise look like an HTML block start
     body = _unwrap_prose(body)
     # full-text bodies get real hyperlinks; inline-snippet helpers keep spans
-    body = render_wikilinks(body, titles, link_index())
+    body = render_wikilinks(body, titles, link_index(), reading=reading)
     # turn Obsidian callouts `> [!type] title` into a bold label line
     body = CALLOUT_RE.sub(lambda m: f"> **{m.group(2) or m.group(1).title()}**", body)
     return md.markdown(body, extensions=["extra", "sane_lists"])
@@ -2756,7 +2768,7 @@ def fr_view(stem):
         abort(404)
     titles = title_index()
     body = re.sub(r"^\s*#\s+.*(?:\n|$)", "", page.body, count=1)  # drop leading "# Title"
-    body_html = render_markdown(body, titles)
+    body_html = render_markdown(body, titles, reading=True)
 
     hierarchy = build_fr_hierarchy()
     node, kind = _fr_hierarchy_node(hierarchy, stem)
@@ -2785,6 +2797,7 @@ def fr_view(stem):
         trace=build_trace(stem, "functional-requirements"),
         needs_mermaid=bool(diagram) or "language-mermaid" in body_html,
         sources=provenance(page),
+        reading_labels={p.id: p.title for p in [*load_all_pages(), *load_sources()]},
     )
 
 

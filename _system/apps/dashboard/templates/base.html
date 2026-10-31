@@ -14,6 +14,9 @@
     try {
       var t = localStorage.getItem("systems42-theme");
       if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      if (localStorage.getItem("systems42-reading-mode") === "on") {
+        document.documentElement.setAttribute("data-reading-mode", "on");
+      }
     } catch (e) {}   // private mode or blocked storage: fall through to dark
   })();
   </script>
@@ -50,6 +53,7 @@
       <ul class="menu-list" role="menu">
         <li><button type="button" class="menu-item" id="open-settings" role="menuitem">Configure…</button></li>
         <li><button type="button" class="menu-item" id="theme-toggle" role="menuitem"><span class="theme-toggle-label">Light theme</span></button></li>
+        <li><button type="button" class="menu-item" id="reading-mode-toggle" role="menuitemcheckbox" aria-checked="false" hidden>Reading mode</button></li>
         <li><a class="menu-item" href="/who" role="menuitem">Who's here</a></li>
         <li><a class="menu-item" href="/help" role="menuitem">Help</a></li>
         <li><a class="menu-item" href="/metamodel" role="menuitem">Metamodel</a></li>
@@ -79,6 +83,7 @@
     </form>
   </dialog>
   <script src="{{ static_url('settings.js') }}" defer></script>
+  <script src="{{ static_url('reading-mode.js') }}" defer></script>
   <footer class="foot">
     <div class="foot-line">
       <span class="foot-title">Live view · {{ system_name }} wiki dashboard</span>
