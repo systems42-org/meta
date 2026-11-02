@@ -15,8 +15,9 @@ help:
 	@echo "make local    run Flask directly, no Docker (workshop-laptop fallback)"
 	@echo "make new TARGET=../foo NAME=\"Foo Shop\" [TAGLINE=\"...\"]"
 	@echo "              create a fresh wiki beside this one: method files, no content"
-	@echo "make sync TARGET=../foo"
+	@echo "make sync TARGET=../foo [FORCE=1]"
 	@echo "              refresh the method files in a wiki created with 'make new'"
+	@echo "              (refuses uncommitted changes to them there; FORCE=1 overwrites)"
 	@echo "make harvest TARGET=../foo [OUT=file.patch]"
 	@echo "              bring method changes made in that wiki back here as a patch to review"
 	@echo "make migrate-decisions TARGET=../foo"
@@ -33,8 +34,8 @@ new:
 	./_system/scripts/new-project.sh new "$(TARGET)" --name "$(NAME)" --tagline "$(TAGLINE)"
 
 sync:
-	@test -n "$(TARGET)" || { echo "usage: make sync TARGET=<dir>"; exit 2; }
-	./_system/scripts/new-project.sh sync "$(TARGET)"
+	@test -n "$(TARGET)" || { echo "usage: make sync TARGET=<dir> [FORCE=1]"; exit 2; }
+	./_system/scripts/new-project.sh sync "$(TARGET)" $(if $(FORCE),--force,)
 
 harvest:
 	@test -n "$(TARGET)" || { echo "usage: make harvest TARGET=<dir> [OUT=<patch-file>]"; exit 2; }

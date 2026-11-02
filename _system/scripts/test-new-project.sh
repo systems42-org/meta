@@ -117,6 +117,13 @@ printf 'hidden: [C6]\n' > "$TARGET/_system/dashboard.yaml"
 # project-specific notations (FR-023): one new, one shadowing a name the product might ship
 echo "mine" > "$TARGET/_system/notations/custom-theme-story.md"
 echo "mine" > "$TARGET/_system/notations/agile.md"
+# uncommitted edits to product files: sync would destroy them, so it refuses
+! "$SCRIPT" sync "$TARGET" >"$TMP/dirty-sync.out" 2>&1; check $? "sync refuses uncommitted changes to product files"
+grep -q 'CLAUDE.md' "$TMP/dirty-sync.out" && grep -q -- '--force' "$TMP/dirty-sync.out" && grep -q 'harvest' "$TMP/dirty-sync.out"
+check $? "the refusal names the dirty file, --force and harvest"
+grep -q 'project-specific edit' "$TARGET/CLAUDE.md"; check $? "the refused sync left the edit alone"
+git -C "$TARGET" add -A && git -C "$TARGET" -c user.name=test -c user.email=test@example.invalid \
+  commit -q -m "project edits"
 "$SCRIPT" sync "$TARGET" >"$TMP/sync.out" 2>&1 || { cat "$TMP/sync.out"; echo "sync failed"; exit 1; }
 
 [ "$(cat "$TARGET/wiki/goals/GOAL-001-foo.md")" = "planted" ]; check $? "sync keeps wiki pages"
@@ -217,7 +224,10 @@ grep -q '\[\[DR-004-use-postgres-for-orders|DR-004\]\]' "$LEGACY/wiki/constraint
 ! grep -q '\[\[0001-' "$LEGACY/wiki/constraints/CON-001-x.md"; check $? "links to inherited ADRs became plain text"
 grep -q '^## Decisions' "$LEGACY/_system/index.md" && grep -q 'DR-004-use-postgres-for-orders.md' "$LEGACY/_system/index.md"; check $? "index lists DR-004 under Decisions"
 ! grep -q 'Architecture Decisions' "$LEGACY/_system/index.md"; check $? "index lost its ADR section"
-"$SCRIPT" sync "$LEGACY" >/dev/null 2>&1; check $? "sync succeeds after the migration"
+! "$SCRIPT" sync "$LEGACY" >"$TMP/nogit-sync.out" 2>&1; check $? "sync refuses a project that is not a git repository"
+grep -q 'not a git repository' "$TMP/nogit-sync.out" && grep -q -- '--force' "$TMP/nogit-sync.out"
+check $? "the refusal says why and names --force"
+"$SCRIPT" sync "$LEGACY" --force >/dev/null 2>&1; check $? "sync --force succeeds after the migration"
 
 echo "== legacy project: functional requirements before notation + level"
 OLDFR="$TMP/oldfr"
@@ -251,7 +261,12 @@ grep -qF '[[wiki/functional-requirements/UC-001-find-course|Find course]]' "$stk
   && grep -qF '](../functional-requirements/UC-001-find-course.md)' "$stk" && grep -qF '[[UC-001-find-course]]' "$stk"
 check $? "path-qualified links follow the moved use case; bare links stay"
 ! grep -q 'use-cases/' "$stk"; check $? "no link into wiki/use-cases/ is left"
-"$SCRIPT" sync "$OLDFR" >/dev/null 2>&1; check $? "sync succeeds after the migration"
+"$SCRIPT" sync "$OLDFR" --force >/dev/null 2>&1; check $? "sync --force succeeds after the migration"
+
+echo "== harvest: --out into a missing directory"
+! "$SCRIPT" harvest "$TARGET" --out "$TMP/no/such/dir/h.patch" >"$TMP/harvest-badout.out" 2>&1
+check $? "harvest refuses an --out whose directory does not exist"
+grep -q 'does not exist' "$TMP/harvest-badout.out"; check $? "the refusal names the missing directory"
 
 echo "== harvest refuses a non-project directory"
 mkdir -p "$TMP/not-a-project"
