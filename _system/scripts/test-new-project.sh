@@ -141,6 +141,13 @@ grep -q '^hidden: \[C6\]' "$TARGET/_system/dashboard.yaml"; check $? "sync leave
 [ "$(cat "$TARGET/_system/notations/custom-theme-story.md")" = "mine" ]; check $? "sync keeps the project's own notation"
 [ "$(cat "$TARGET/_system/notations/agile.md")" = "mine" ]; check $? "sync never overwrites a project notation file"
 
+# uncommitted files sync never touches: the project's own doc, an excluded folder
+echo "notes" > "$TARGET/docs/project-notes.md"
+mkdir -p "$TARGET/docs/superpowers" && echo "plan" > "$TARGET/docs/superpowers/private-plan.md"
+"$SCRIPT" sync "$TARGET" >"$TMP/sync-own.out" 2>&1; check $? "uncommitted files sync would keep do not block it"
+[ "$(cat "$TARGET/docs/project-notes.md")" = "notes" ] && [ "$(cat "$TARGET/docs/superpowers/private-plan.md")" = "plan" ]
+check $? "and sync keeps them"
+
 echo "== harvest"
 tmpl="$(ls "$TARGET/_templates"/*.md | head -1)"
 echo "# harvested tweak" >> "$tmpl"
@@ -224,9 +231,12 @@ grep -q '\[\[DR-004-use-postgres-for-orders|DR-004\]\]' "$LEGACY/wiki/constraint
 ! grep -q '\[\[0001-' "$LEGACY/wiki/constraints/CON-001-x.md"; check $? "links to inherited ADRs became plain text"
 grep -q '^## Decisions' "$LEGACY/_system/index.md" && grep -q 'DR-004-use-postgres-for-orders.md' "$LEGACY/_system/index.md"; check $? "index lists DR-004 under Decisions"
 ! grep -q 'Architecture Decisions' "$LEGACY/_system/index.md"; check $? "index lost its ADR section"
-! "$SCRIPT" sync "$LEGACY" >"$TMP/nogit-sync.out" 2>&1; check $? "sync refuses a project that is not a git repository"
-grep -q 'not a git repository' "$TMP/nogit-sync.out" && grep -q -- '--force' "$TMP/nogit-sync.out"
-check $? "the refusal says why and names --force"
+"$SCRIPT" sync "$LEGACY" >/dev/null 2>&1; check $? "sync without git succeeds while it would change nothing"
+echo "local edit" >> "$LEGACY/CLAUDE.md"
+! "$SCRIPT" sync "$LEGACY" >"$TMP/nogit-sync.out" 2>&1; check $? "sync refuses to overwrite files in a project that is not a git repository"
+grep -q 'not a git repository' "$TMP/nogit-sync.out" && grep -q 'CLAUDE.md' "$TMP/nogit-sync.out" && grep -q -- '--force' "$TMP/nogit-sync.out"
+check $? "the refusal says why, names the file and --force"
+grep -q 'local edit' "$LEGACY/CLAUDE.md"; check $? "the refused sync left the file alone"
 "$SCRIPT" sync "$LEGACY" --force >/dev/null 2>&1; check $? "sync --force succeeds after the migration"
 
 echo "== legacy project: functional requirements before notation + level"

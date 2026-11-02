@@ -19,10 +19,10 @@
 #        index.md or log.md (decision records are wiki content, so they never
 #        travel either way), and keeps skills and docs the project added.
 #        It overwrites (and, in the mirrored folders, deletes) the project's
-#        product files, so it refuses while any of them has uncommitted
-#        changes, or when the project is not a git repository at all — that
-#        work could not be got back. Commit it (or `harvest` it first), or
-#        pass --force to overwrite anyway.
+#        product files, so it refuses when a file it would change has
+#        uncommitted changes, or when it would change any file in a project
+#        that is not a git repository — that work could not be got back.
+#        Commit it (or `harvest` it first), or pass --force to overwrite anyway.
 # `harvest` is the way BACK: it diffs the product paths of a project against
 #        this repository and writes a patch you review and `git apply` here,
 #        then lists the project's new wiki/ folders (new content types need
@@ -74,34 +74,58 @@ RSYNC_EXCLUDES=(--exclude '/superpowers/' --exclude '.venv/' --exclude '__pycach
 usage() { sed -n '2,/^set -euo/p' "${BASH_SOURCE[0]}" | sed '$d' | sed 's/^# \{0,1\}//'; exit "${1:-0}"; }
 die()   { echo "new-project.sh: $*" >&2; exit 1; }
 
+# COPY_DRY=1 turns copy_product into a dry run: nothing is written, and every
+# file the real run would create, overwrite or delete is printed instead, one
+# path per line relative to the target root. sync uses it to find out which
+# uncommitted edits it would destroy — with the very same rsync calls and
+# excludes as the real copy, so the check can never drift from what sync does.
+COPY_DRY=0
+
+_rsync() {  # _rsync <prefix> <rsync args...>; <prefix> = the target-relative folder, with "/"
+  local prefix="$1" item name; shift
+  if [ "$COPY_DRY" != 1 ]; then rsync "$@"; return; fi
+  rsync --dry-run --out-format='%i|%n' "$@" | while IFS='|' read -r item name; do
+    [ -n "$name" ] || continue                  # "created directory …" and the like
+    case "$item" in cd*|.d*) continue ;; esac   # a folder itself: its files are listed
+    printf '%s%s\n' "$prefix" "${name%/}"
+  done
+}
+
 copy_product() {  # copy_product <target> <mirror|merge-only>
-  local target="$1" mode="$2" p
+  local target="$1" mode="$2" p dir
   for p in "${PRODUCT_FILES[@]}"; do
-    mkdir -p "$target/$(dirname "$p")"
-    rsync -a "$SRC_ROOT/$p" "$target/$p"
+    dir="$(dirname "$p")"; [ "$dir" = . ] && dir="" || dir="$dir/"
+    [ "$COPY_DRY" = 1 ] || mkdir -p "$target/$dir"
+    _rsync "$dir" -a "$SRC_ROOT/$p" "$target/$p"
   done
   for p in "${PRODUCT_DIRS_MIRROR[@]}"; do
     [ -d "$SRC_ROOT/$p" ] || continue
-    mkdir -p "$target/$p"
+    [ "$COPY_DRY" = 1 ] || mkdir -p "$target/$p"
     if [ "$mode" = mirror ]; then
-      rsync -a --delete "${RSYNC_EXCLUDES[@]}" "$SRC_ROOT/$p/" "$target/$p/"
+      _rsync "$p/" -a --delete "${RSYNC_EXCLUDES[@]}" "$SRC_ROOT/$p/" "$target/$p/"
     else
-      rsync -a "${RSYNC_EXCLUDES[@]}" "$SRC_ROOT/$p/" "$target/$p/"
+      _rsync "$p/" -a "${RSYNC_EXCLUDES[@]}" "$SRC_ROOT/$p/" "$target/$p/"
     fi
   done
   # A project from before DR-037 has real skill folders in .claude/skills where
   # the product now ships links; rsync cannot turn a folder into a link, so the
   # product's own copies go first. Skills the project added stay untouched.
-  local s
+  local s f
   for s in "$SRC_ROOT"/.claude/skills/*; do
     [ -L "$s" ] || continue
     s="$target/.claude/skills/$(basename "$s")"
-    if [ -d "$s" ] && [ ! -L "$s" ]; then rm -rf "$s"; fi
+    if [ -d "$s" ] && [ ! -L "$s" ]; then
+      if [ "$COPY_DRY" = 1 ]; then
+        find "$s" -type f -o -type l | while IFS= read -r f; do printf '%s\n' "${f#"$target"/}"; done
+      else
+        rm -rf "$s"
+      fi
+    fi
   done
   for p in "${PRODUCT_DIRS_MERGE[@]}"; do
     [ -d "$SRC_ROOT/$p" ] || continue
-    mkdir -p "$target/$p"
-    rsync -a "${RSYNC_EXCLUDES[@]}" "$SRC_ROOT/$p/" "$target/$p/"
+    [ "$COPY_DRY" = 1 ] || mkdir -p "$target/$p"
+    _rsync "$p/" -a "${RSYNC_EXCLUDES[@]}" "$SRC_ROOT/$p/" "$target/$p/"
   done
 }
 
@@ -250,14 +274,19 @@ Done. Next:
 EOF
 }
 
-# Product paths of <target> with uncommitted changes (modified, staged,
-# deleted or untracked), one per line; empty when clean. Exit 2 when <target>
-# is not a git work tree, so the caller can tell "clean" from "unknown".
-dirty_product_paths() {  # dirty_product_paths <target>
-  local target="$1"
+# Paths of <target> with uncommitted changes (modified, staged, deleted or
+# untracked), one per line, relative to <target>; empty when clean. Exit 2
+# when <target> is not inside a git work tree, so "clean" and "unknown" differ.
+dirty_paths() {  # dirty_paths <target>
+  local target="$1" prefix rec skip=0
   git -C "$target" rev-parse --is-inside-work-tree >/dev/null 2>&1 || return 2
-  git -C "$target" status --porcelain --untracked-files=all -- \
-    "${PRODUCT_FILES[@]}" "${PRODUCT_DIRS_MIRROR[@]}" "${PRODUCT_DIRS_MERGE[@]}"
+  prefix="$(git -C "$target" rev-parse --show-prefix)"   # target may sit below the repo root
+  git -C "$target" status --porcelain -z --untracked-files=all -- . | while IFS= read -r -d '' rec; do
+    if [ "$skip" = 1 ]; then skip=0; continue; fi          # a rename's old path: gone anyway
+    case "$rec" in R*|C*) skip=1 ;; esac
+    rec="${rec:3}"
+    printf '%s\n' "${rec#"$prefix"}"
+  done
 }
 
 cmd_sync() {  # sync <target-dir> [--force]
@@ -287,20 +316,30 @@ Migrate them first:  $0 migrate-requirements \"$target\"   (then review, commit,
 
   # sync overwrites the project's copies of the product files and deletes
   # stale ones in the mirrored folders. Method edits made there and not yet
-  # committed would be gone for good, so stop unless told otherwise.
+  # committed would be gone for good, so stop unless told otherwise — but only
+  # for files this sync would really change: a project's own docs, skills or
+  # excluded folders (docs/superpowers/) are never touched and never block.
   if [ "$force" -eq 0 ]; then
-    local dirty rc=0
-    dirty="$(dirty_product_paths "$target")" || rc=$?
+    local touched dirty at_risk rc=0
+    touched="$(COPY_DRY=1 copy_product "$target" mirror | LC_ALL=C sort -u)"
+    dirty="$(dirty_paths "$target")" || rc=$?
     if [ "$rc" -eq 2 ]; then
-      die "sync: $target is not a git repository, so the product files sync overwrites could not be restored.
-Put it under git and commit first, or run again with --force to overwrite anyway."
+      if [ -n "$touched" ]; then
+        die "sync: $target is not a git repository, and sync would overwrite or delete $(printf '%s\n' "$touched" | wc -l | tr -d ' ') file(s) there
+that could not be restored afterwards:
+$(printf '%s\n' "$touched" | head -20 | sed 's/^/  /')
+Put the project under git and commit first, or run again with --force to overwrite anyway."
+      fi
     elif [ "$rc" -ne 0 ]; then
       die "sync: git status failed in $target (exit $rc)"
-    elif [ -n "$dirty" ]; then
-      die "sync: $target has uncommitted changes in files sync would overwrite or delete:
-$(printf '%s\n' "$dirty" | sed 's/^/  /')
+    else
+      at_risk="$(LC_ALL=C comm -12 <(printf '%s\n' "$touched") <(printf '%s\n' "$dirty" | LC_ALL=C sort -u))"
+      if [ -n "$at_risk" ]; then
+        die "sync: $target has uncommitted changes in files sync would overwrite or delete:
+$(printf '%s\n' "$at_risk" | sed 's/^/  /')
 Commit them there first (method changes worth keeping: run \`$0 harvest \"$target\"\` before syncing),
 or run again with --force to overwrite them."
+      fi
     fi
   fi
 

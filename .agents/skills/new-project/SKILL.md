@@ -78,9 +78,10 @@ If it is unclear, ask. Don't guess from the presence of a directory.
    kept; its `wiki/` (decision records included), `raw/`, `wiki.yaml`,
    `index.md` and `log.md` are never touched. If the user edited any of the overwritten
    files in the target, those edits are lost — the fix belongs here, then sync.
-   The script therefore refuses while any of those files has uncommitted
-   changes in the target, or when the target is not a git repository: have
-   the user commit there (and `harvest` first if the edits are method changes
+   The script therefore refuses when a file it would overwrite or delete has
+   uncommitted changes in the target, or when it would change any file in a
+   target that is not a git repository (files it keeps, such as the project's
+   own docs, never block it): have the user commit there (and `harvest` first if the edits are method changes
    worth keeping). Pass `--force` (`make sync TARGET=<dir> FORCE=1`) only when
    the user says to overwrite them.
 3. **Run** `_system/scripts/new-project.sh sync <target-dir>`.
