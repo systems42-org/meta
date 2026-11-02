@@ -141,6 +141,21 @@ grep -q '^hidden: \[C6\]' "$TARGET/_system/dashboard.yaml"; check $? "sync leave
 [ "$(cat "$TARGET/_system/notations/custom-theme-story.md")" = "mine" ]; check $? "sync keeps the project's own notation"
 [ "$(cat "$TARGET/_system/notations/agile.md")" = "mine" ]; check $? "sync never overwrites a project notation file"
 
+# a second sync right after the first changes nothing, so the first one's
+# uncommitted result must not block it (openrsync lists unchanged files as transfers)
+"$SCRIPT" sync "$TARGET" >"$TMP/sync-again.out" 2>&1; check $? "a second sync with nothing to change is not blocked"
+# an uncommitted file only the project has, in a mirrored folder: sync would delete it
+echo "mine" > "$TARGET/_templates/local-only.md"
+! "$SCRIPT" sync "$TARGET" >"$TMP/sync-delete.out" 2>&1; check $? "sync refuses to delete an uncommitted file in a mirrored folder"
+grep -q '_templates/local-only.md' "$TMP/sync-delete.out"; check $? "the refusal names the file it would delete"
+[ -f "$TARGET/_templates/local-only.md" ]; check $? "the refused sync left it in place"
+rm "$TARGET/_templates/local-only.md"
+# an excluded path the source has too: rsync never touches it, so an edit there must not block
+plan="$(cd "$SRC_ROOT/docs/superpowers/plans" && ls | head -1)"
+mkdir -p "$TARGET/docs/superpowers/plans" && echo "my version" > "$TARGET/docs/superpowers/plans/$plan"
+"$SCRIPT" sync "$TARGET" >"$TMP/sync-excl.out" 2>&1; check $? "an edit in an excluded folder does not block sync"
+[ "$(cat "$TARGET/docs/superpowers/plans/$plan")" = "my version" ]; check $? "and sync leaves it alone"
+rm -rf "$TARGET/docs/superpowers"
 # uncommitted files sync never touches: the project's own doc, an excluded folder
 echo "notes" > "$TARGET/docs/project-notes.md"
 mkdir -p "$TARGET/docs/superpowers" && echo "plan" > "$TARGET/docs/superpowers/private-plan.md"

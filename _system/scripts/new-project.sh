@@ -74,58 +74,106 @@ RSYNC_EXCLUDES=(--exclude '/superpowers/' --exclude '.venv/' --exclude '__pycach
 usage() { sed -n '2,/^set -euo/p' "${BASH_SOURCE[0]}" | sed '$d' | sed 's/^# \{0,1\}//'; exit "${1:-0}"; }
 die()   { echo "new-project.sh: $*" >&2; exit 1; }
 
-# COPY_DRY=1 turns copy_product into a dry run: nothing is written, and every
-# file the real run would create, overwrite or delete is printed instead, one
-# path per line relative to the target root. sync uses it to find out which
-# uncommitted edits it would destroy — with the very same rsync calls and
-# excludes as the real copy, so the check can never drift from what sync does.
-COPY_DRY=0
-
-_rsync() {  # _rsync <prefix> <rsync args...>; <prefix> = the target-relative folder, with "/"
-  local prefix="$1" item name; shift
-  if [ "$COPY_DRY" != 1 ]; then rsync "$@"; return; fi
-  rsync --dry-run --out-format='%i|%n' "$@" | while IFS='|' read -r item name; do
-    [ -n "$name" ] || continue                  # "created directory …" and the like
-    case "$item" in cd*|.d*) continue ;; esac   # a folder itself: its files are listed
-    printf '%s%s\n' "$prefix" "${name%/}"
-  done
-}
-
 copy_product() {  # copy_product <target> <mirror|merge-only>
-  local target="$1" mode="$2" p dir
+  local target="$1" mode="$2" p
   for p in "${PRODUCT_FILES[@]}"; do
-    dir="$(dirname "$p")"; [ "$dir" = . ] && dir="" || dir="$dir/"
-    [ "$COPY_DRY" = 1 ] || mkdir -p "$target/$dir"
-    _rsync "$dir" -a "$SRC_ROOT/$p" "$target/$p"
+    mkdir -p "$target/$(dirname "$p")"
+    rsync -a "$SRC_ROOT/$p" "$target/$p"
   done
   for p in "${PRODUCT_DIRS_MIRROR[@]}"; do
     [ -d "$SRC_ROOT/$p" ] || continue
-    [ "$COPY_DRY" = 1 ] || mkdir -p "$target/$p"
+    mkdir -p "$target/$p"
     if [ "$mode" = mirror ]; then
-      _rsync "$p/" -a --delete "${RSYNC_EXCLUDES[@]}" "$SRC_ROOT/$p/" "$target/$p/"
+      rsync -a --delete "${RSYNC_EXCLUDES[@]}" "$SRC_ROOT/$p/" "$target/$p/"
     else
-      _rsync "$p/" -a "${RSYNC_EXCLUDES[@]}" "$SRC_ROOT/$p/" "$target/$p/"
+      rsync -a "${RSYNC_EXCLUDES[@]}" "$SRC_ROOT/$p/" "$target/$p/"
     fi
   done
   # A project from before DR-037 has real skill folders in .claude/skills where
   # the product now ships links; rsync cannot turn a folder into a link, so the
   # product's own copies go first. Skills the project added stay untouched.
-  local s f
+  local s
   for s in "$SRC_ROOT"/.claude/skills/*; do
     [ -L "$s" ] || continue
     s="$target/.claude/skills/$(basename "$s")"
-    if [ -d "$s" ] && [ ! -L "$s" ]; then
-      if [ "$COPY_DRY" = 1 ]; then
-        find "$s" -type f -o -type l | while IFS= read -r f; do printf '%s\n' "${f#"$target"/}"; done
-      else
-        rm -rf "$s"
-      fi
-    fi
+    if [ -d "$s" ] && [ ! -L "$s" ]; then rm -rf "$s"; fi
   done
   for p in "${PRODUCT_DIRS_MERGE[@]}"; do
     [ -d "$SRC_ROOT/$p" ] || continue
-    [ "$COPY_DRY" = 1 ] || mkdir -p "$target/$p"
-    _rsync "$p/" -a "${RSYNC_EXCLUDES[@]}" "$SRC_ROOT/$p/" "$target/$p/"
+    mkdir -p "$target/$p"
+    rsync -a "${RSYNC_EXCLUDES[@]}" "$SRC_ROOT/$p/" "$target/$p/"
+  done
+}
+
+# --- what a sync would change -------------------------------------------------
+# sync's safety check needs the files copy_product would create, overwrite or
+# delete. It compares contents itself instead of reading rsync's dry-run
+# output: that output differs between GNU rsync and Apple's openrsync (macOS
+# reports deletions without the itemize column and lists unchanged single
+# files as transfers), and a guard that misreads it either deletes unprotected
+# work or blocks a sync that would change nothing.
+
+# True when <path> (relative to a copied folder) matches RSYNC_EXCLUDES —
+# such files are neither copied nor deleted. Keep the two lists together.
+is_excluded() {  # is_excluded <path relative to the copied folder>
+  local rel="$1" part n i=0 IFS=/
+  case "$rel" in superpowers/*) return 0 ;; esac          # '/superpowers/' (anchored)
+  set -f; set -- $rel; set +f
+  n=$#
+  for part; do
+    i=$((i + 1))
+    case "$part" in .DS_Store|workspace.json|workspace-mobile.json|*.pyc) return 0 ;; esac
+    if [ "$i" -lt "$n" ]; then                             # folder patterns: '.venv/' …
+      case "$part" in .venv|__pycache__|.pytest_cache) return 0 ;; esac
+    fi
+  done
+  return 1
+}
+
+# Files and symlinks below <dir>, relative to it, without excluded ones.
+list_files() {  # list_files <dir>
+  local f
+  (cd "$1" && find . \( -type f -o -type l \) -print) | sed 's#^\./##' \
+    | while IFS= read -r f; do is_excluded "$f" || printf '%s\n' "$f"; done
+}
+
+# True when <dst> already is what rsync -a would make of <src>: the same
+# symlink target, or a regular file with the same content.
+same_entry() {  # same_entry <src> <dst>
+  if [ -L "$1" ] || [ -L "$2" ]; then
+    [ -L "$1" ] && [ -L "$2" ] && [ "$(readlink "$1")" = "$(readlink "$2")" ]
+  else
+    [ -f "$2" ] && cmp -s "$1" "$2"
+  fi
+}
+
+# Every file `sync` would create, overwrite or delete in <target>, one per
+# line, relative to <target>. Follows copy_product step by step.
+changed_paths() {  # changed_paths <target>
+  local target="$1" p f s name
+  for p in "${PRODUCT_FILES[@]}"; do
+    [ -e "$SRC_ROOT/$p" ] || continue
+    same_entry "$SRC_ROOT/$p" "$target/$p" || printf '%s\n' "$p"
+  done
+  for p in "${PRODUCT_DIRS_MIRROR[@]}" "${PRODUCT_DIRS_MERGE[@]}"; do
+    [ -d "$SRC_ROOT/$p" ] || continue
+    list_files "$SRC_ROOT/$p" | while IFS= read -r f; do
+      same_entry "$SRC_ROOT/$p/$f" "$target/$p/$f" || printf '%s\n' "$p/$f"
+    done
+  done
+  for p in "${PRODUCT_DIRS_MIRROR[@]}"; do                 # --delete: what the source lacks
+    [ -d "$SRC_ROOT/$p" ] && [ -d "$target/$p" ] || continue
+    list_files "$target/$p" | while IFS= read -r f; do
+      [ -e "$SRC_ROOT/$p/$f" ] || [ -L "$SRC_ROOT/$p/$f" ] || printf '%s\n' "$p/$f"
+    done
+  done
+  for s in "$SRC_ROOT"/.claude/skills/*; do                # real skill folders become links
+    [ -L "$s" ] || continue
+    name="$(basename "$s")"
+    f="$target/.claude/skills/$name"
+    if [ -d "$f" ] && [ ! -L "$f" ]; then
+      list_files "$f" | sed "s#^#.claude/skills/$name/#"
+    fi
   done
 }
 
@@ -321,7 +369,7 @@ Migrate them first:  $0 migrate-requirements \"$target\"   (then review, commit,
   # excluded folders (docs/superpowers/) are never touched and never block.
   if [ "$force" -eq 0 ]; then
     local touched dirty at_risk rc=0
-    touched="$(COPY_DRY=1 copy_product "$target" mirror | LC_ALL=C sort -u)"
+    touched="$(changed_paths "$target" | LC_ALL=C sort -u)"
     dirty="$(dirty_paths "$target")" || rc=$?
     if [ "$rc" -eq 2 ]; then
       if [ -n "$touched" ]; then
