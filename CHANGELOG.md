@@ -57,6 +57,11 @@ Unreleased changes sit at the top until the next Starter Kit release.
   corrected to the one-type model. (Harvested from isaqb-atrium.)
 
 ### Added
+- Dashboard browser test `tests/test_mermaid_browser.py`: checks in headless
+  Chromium that the vendored mermaid draws the context diagram and fenced
+  blocks, re-renders on a theme switch without JavaScript errors, and matches
+  the version in `static/vendor/README.md`. Its Playwright dependency is in the
+  new development-only `requirements-dev.txt`; without it the test skips.
 - arc42 Building Block View (A2): content type **building block** (`BB`,
   `wiki/building-blocks/`, `_templates/building-block.md`) — one page per block,
   levels via `parent:`, dependencies via `uses:`, `decisions:`, `location`;
