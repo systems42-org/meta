@@ -12,6 +12,15 @@ Unreleased changes sit at the top until the next Starter Kit release.
 
 ## [Unreleased]
 
+### Security
+- Dashboard dependencies updated past published advisories: Markdown 3.7 →
+  3.11.2 (CVE-2025-69534, parser crash on malformed HTML-like input), Flask
+  3.0.3 → 3.1.3 (CVE-2026-27205; the dashboard does not use `session`, so not
+  exploitable here), vendored mermaid 11.15.0 → 11.17.2 (five advisories fixed
+  in 11.16.1: CSS injection, prototype pollution, XY/radar DoS; bundled
+  DOMPurify 3.4.0 → 3.4.12). Also PyYAML 6.0.2 → 6.0.3 and gunicorn 23.0.0 →
+  26.2.0 (no advisories; the container now passes `--no-control-socket`).
+
 ### Changed
 - An Agile feature or story may name a use case (level `sea` or `fish`) as
   `parent:`. The Functional Requirements page shows such use cases as roots
