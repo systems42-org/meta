@@ -138,10 +138,21 @@ case "$cmd" in
     ;;
   local)
     cd "$ROOT/_system/apps/dashboard"
+    fresh_venv=0
     if [ ! -d .venv ]; then
       echo "→ First run: building the virtualenv and installing requirements (~20 s)…"
       python3 -m venv .venv
+      fresh_venv=1
+    fi
+    # Install again whenever requirements.txt changed since the last install
+    # (an update or a `make sync` can add a dependency), not only on the first
+    # run — otherwise an existing venv starts the new app without it. The
+    # stamp lives inside .venv, so deleting the venv resets it too.
+    req_sum="$(cksum < requirements.txt)"
+    if [ "$(cat .venv/.requirements.cksum 2>/dev/null)" != "$req_sum" ]; then
+      [ "$fresh_venv" = 1 ] || echo "→ requirements.txt changed: updating the virtualenv…"
       .venv/bin/pip install -q --disable-pip-version-check -r requirements.txt
+      printf '%s\n' "$req_sum" > .venv/.requirements.cksum
     fi
     export WIKI_DIR SOURCES_DIR DOCS_DIR METAMODEL_DIR NOTATIONS_DIR CONFIG_FILE DASHBOARD_CONFIG
     export WIKI_CONFIG="$CONFIG_FILE"
