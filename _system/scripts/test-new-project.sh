@@ -150,6 +150,31 @@ echo "mine" > "$TARGET/_templates/local-only.md"
 grep -q '_templates/local-only.md' "$TMP/sync-delete.out"; check $? "the refusal names the file it would delete"
 [ -f "$TARGET/_templates/local-only.md" ]; check $? "the refused sync left it in place"
 rm "$TARGET/_templates/local-only.md"
+# Type conflicts, each committed in the project and then edited locally, so
+# only the edited path itself shows in `git status`.
+commit_t() { git -C "$TARGET" add -A && git -C "$TARGET" -c user.name=test -c user.email=test@example.invalid commit -q -m "$1"; }
+# a file where the source has a folder: rsync replaces the file by the folder
+rm -rf "$TARGET/docs/req42" && echo "mine" > "$TARGET/docs/req42" && commit_t "req42 as a file"
+echo "edited" >> "$TARGET/docs/req42"
+! "$SCRIPT" sync "$TARGET" >"$TMP/sync-type1.out" 2>&1; check $? "sync refuses to replace an edited file by a folder"
+grep -q '^  docs/req42$' "$TMP/sync-type1.out" && grep -q 'edited' "$TARGET/docs/req42"
+check $? "the refusal names that file, which stays in place"
+git -C "$TARGET" reset -q --hard HEAD~1
+# a folder where the source has a file (merge folder, so no deletion pass covers it)
+rm "$TARGET/docs/GETTING-STARTED.md" && mkdir "$TARGET/docs/GETTING-STARTED.md" \
+  && echo "mine" > "$TARGET/docs/GETTING-STARTED.md/notes.md" && commit_t "a folder instead"
+echo "edited" >> "$TARGET/docs/GETTING-STARTED.md/notes.md"
+! "$SCRIPT" sync "$TARGET" >"$TMP/sync-type2.out" 2>&1; check $? "sync refuses to replace a folder holding an edited file by a file"
+grep -q '^  docs/GETTING-STARTED.md/notes.md$' "$TMP/sync-type2.out" && grep -q 'edited' "$TARGET/docs/GETTING-STARTED.md/notes.md"
+check $? "the refusal names the file inside, which stays in place"
+git -C "$TARGET" reset -q --hard HEAD~1
+# rsync -a copies the mode as well: an uncommitted chmod would be reset
+chmod -x "$TARGET/_system/scripts/metamodel-lint.py"
+! "$SCRIPT" sync "$TARGET" >"$TMP/sync-mode.out" 2>&1; check $? "sync refuses to reset an uncommitted executable-bit change"
+grep -q '_system/scripts/metamodel-lint.py' "$TMP/sync-mode.out" && [ ! -x "$TARGET/_system/scripts/metamodel-lint.py" ]
+check $? "the refusal names the file, whose mode stays as it was"
+chmod +x "$TARGET/_system/scripts/metamodel-lint.py"
+"$SCRIPT" sync "$TARGET" >/dev/null 2>&1; check $? "sync runs again once the project is back to its committed state"
 # an excluded path the source has too: rsync never touches it, so an edit there must not block
 plan="$(cd "$SRC_ROOT/docs/superpowers/plans" && ls | head -1)"
 mkdir -p "$TARGET/docs/superpowers/plans" && echo "my version" > "$TARGET/docs/superpowers/plans/$plan"

@@ -138,27 +138,51 @@ list_files() {  # list_files <dir>
 }
 
 # True when <dst> already is what rsync -a would make of <src>: the same
-# symlink target, or a regular file with the same content.
+# symlink target, or a regular file with the same content and the same
+# executable bit (rsync -a copies the mode too; git tracks only that bit).
 same_entry() {  # same_entry <src> <dst>
   if [ -L "$1" ] || [ -L "$2" ]; then
     [ -L "$1" ] && [ -L "$2" ] && [ "$(readlink "$1")" = "$(readlink "$2")" ]
   else
-    [ -f "$2" ] && cmp -s "$1" "$2"
+    [ -f "$2" ] && cmp -s "$1" "$2" || return 1
+    if [ -x "$1" ]; then [ -x "$2" ]; else [ ! -x "$2" ]; fi
   fi
 }
 
+# What copying the source entry <src> to <target>/<rel> would change, as
+# paths relative to <target>. rsync -a puts a real folder at every ancestor
+# of <rel>, so a file or symlink sitting at one of them is replaced; a folder
+# sitting at <rel> itself is replaced by the file, with everything in it.
+entry_changes() {  # entry_changes <src> <target> <rel>
+  local src="$1" target="$2" rel="$3" rest="$3" anc="" f
+  while [ "${rest#*/}" != "$rest" ]; do
+    anc="${anc:+$anc/}${rest%%/*}"
+    rest="${rest#*/}"
+    if [ -L "$target/$anc" ] || { [ -e "$target/$anc" ] && [ ! -d "$target/$anc" ]; }; then
+      printf '%s\n' "$anc"
+      return
+    fi
+  done
+  if [ -d "$target/$rel" ] && [ ! -L "$target/$rel" ]; then
+    list_files "$target/$rel" | while IFS= read -r f; do printf '%s\n' "$rel/$f"; done
+    return
+  fi
+  same_entry "$src" "$target/$rel" || printf '%s\n' "$rel"
+}
+
 # Every file `sync` would create, overwrite or delete in <target>, one per
-# line, relative to <target>. Follows copy_product step by step.
+# line, relative to <target> (duplicates possible). Follows copy_product
+# step by step.
 changed_paths() {  # changed_paths <target>
   local target="$1" p f s name
   for p in "${PRODUCT_FILES[@]}"; do
     [ -e "$SRC_ROOT/$p" ] || continue
-    same_entry "$SRC_ROOT/$p" "$target/$p" || printf '%s\n' "$p"
+    entry_changes "$SRC_ROOT/$p" "$target" "$p"
   done
   for p in "${PRODUCT_DIRS_MIRROR[@]}" "${PRODUCT_DIRS_MERGE[@]}"; do
     [ -d "$SRC_ROOT/$p" ] || continue
     list_files "$SRC_ROOT/$p" | while IFS= read -r f; do
-      same_entry "$SRC_ROOT/$p/$f" "$target/$p/$f" || printf '%s\n' "$p/$f"
+      entry_changes "$SRC_ROOT/$p/$f" "$target" "$p/$f"
     done
   done
   for p in "${PRODUCT_DIRS_MIRROR[@]}"; do                 # --delete: what the source lacks
