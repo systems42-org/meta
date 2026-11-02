@@ -30,10 +30,11 @@ Unreleased changes sit at the top until the next Starter Kit release.
   folders; `..` or `.` as folder used to reach a markdown file beside wiki/.
 
 ### Changed
-- `sync` refuses a project with uncommitted changes to the product files it
-  would overwrite or delete, and a project that is not a git repository; it
-  names the files and points to `harvest`. `--force` (`make sync FORCE=1`)
-  overwrites anyway. `harvest` checks the `--out` directory up front, no
+- `sync` refuses when a file it would overwrite or delete has uncommitted
+  changes, or when it would change any file in a project that is not a git
+  repository; it names the files and points to `harvest`. Files sync keeps (a
+  project's own docs and skills, `docs/superpowers/`) never block it. `--force`
+  (`make sync FORCE=1`) overwrites anyway. `harvest` checks the `--out` directory up front, no
   longer mistakes a failed write for "differences found", and removes its
   scratch copy when it stops early.
 - An Agile feature or story may name a use case (level `sea` or `fish`) as
@@ -198,6 +199,9 @@ Unreleased changes sit at the top until the next Starter Kit release.
   hover; no overlapping boxes after expanding a layer.
 
 ### Fixed
+- `dashboard.sh local` installs the requirements again whenever
+  `requirements.txt` changed, not only when it creates `.venv/` — an existing
+  venv would otherwise start the dashboard without a new dependency (`nh3`).
 - Dashboard: one broken page no longer takes every page down with a 500.
   Frontmatter that is not a mapping counts as empty, a blank `title:` falls
   back to the file name, a single value where a list belongs (`tags: x`,
