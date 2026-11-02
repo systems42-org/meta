@@ -278,6 +278,21 @@ The `|| echo` is not decoration. A `for` loop reports only its last iteration's
 status, so without it a test failing in the middle scrolls past and the shell
 still exits 0.
 
+One test needs a browser: `tests/test_mermaid_browser.py` starts the dashboard
+on a throwaway vault and checks in headless Chromium that the vendored mermaid
+actually draws the context diagram and fenced ```` ```mermaid ```` blocks,
+survives the theme re-render, logs no JavaScript errors, and is the version
+`static/vendor/README.md` names. Run it after every mermaid update. Its
+dependencies are development-only and stay out of the Docker image:
+
+```sh
+.venv/bin/pip install -r requirements-dev.txt
+.venv/bin/python -m playwright install chromium
+```
+
+Without them it prints `SKIP` and exits 0, so the loop above still passes;
+a SKIP is not a pass.
+
 They cover the empty vault (every route must render on day one), a populated
 fixture vault, the functional-requirements hierarchy and goal projections, the glossary graphs, the
 context diagram projection (one line per neighbour, short labels, `tier:` bands,
