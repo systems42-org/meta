@@ -278,6 +278,11 @@ The `|| echo` is not decoration. A `for` loop reports only its last iteration's
 status, so without it a test failing in the middle scrolls past and the shell
 still exits 0.
 
+pytest can run one script (`pytest tests/test_reload.py`), but not the whole
+folder: each script points the app at its own throwaway vault before
+`import app`, so in one shared process only the first one counts.
+`tests/conftest.py` stops such a run with this hint.
+
 One test needs a browser: `tests/test_mermaid_browser.py` starts the dashboard
 on a throwaway vault and checks in headless Chromium that the vendored mermaid
 actually draws the context diagram and fenced ```` ```mermaid ```` blocks,
