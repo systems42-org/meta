@@ -20,8 +20,22 @@ Unreleased changes sit at the top until the next Starter Kit release.
   in 11.16.1: CSS injection, prototype pollution, XY/radar DoS; bundled
   DOMPurify 3.4.0 → 3.4.12). Also PyYAML 6.0.2 → 6.0.3 and gunicorn 23.0.0 →
   26.2.0 (no advisories; the container now passes `--no-control-socket`).
+- Dashboard: wiki content can no longer run script in a viewer's browser.
+  Rendered markdown and snippets go through an allow-list sanitizer (new
+  dependency `nh3`), wikilink labels and plain-text frontmatter values are
+  escaped. Tables, footnotes, `<kbd>` and mermaid blocks render as before;
+  HTML comments and unknown tags (e.g. a bare `<open>` placeholder, which the
+  browser already hid) are dropped.
+- Dashboard: `/page/<folder>/<stem>` only serves the wiki's own content
+  folders; `..` or `.` as folder used to reach a markdown file beside wiki/.
 
 ### Changed
+- `sync` refuses a project with uncommitted changes to the product files it
+  would overwrite or delete, and a project that is not a git repository; it
+  names the files and points to `harvest`. `--force` (`make sync FORCE=1`)
+  overwrites anyway. `harvest` checks the `--out` directory up front, no
+  longer mistakes a failed write for "differences found", and removes its
+  scratch copy when it stops early.
 - An Agile feature or story may name a use case (level `sea` or `fish`) as
   `parent:`. The Functional Requirements page shows such use cases as roots
   beside the epics, a use case's page lists what realizes it, and the children
@@ -184,6 +198,15 @@ Unreleased changes sit at the top until the next Starter Kit release.
   hover; no overlapping boxes after expanding a layer.
 
 ### Fixed
+- Dashboard: one broken page no longer takes every page down with a 500.
+  Frontmatter that is not a mapping counts as empty, a blank `title:` falls
+  back to the file name, a single value where a list belongs (`tags: x`,
+  `parent: 7`) is a one-item list, and bytes that are not UTF-8 render as
+  U+FFFD.
+- Dashboard tests: `test_presence.py` no longer sends a real SIGTERM to its
+  parent process (under pytest or CI, the runner). `tests/conftest.py` stops
+  pytest from running several test scripts in one process, which only ever
+  tested the first script's vault.
 - Dashboard: the data-model class diagram drew a title with an umlaut as a
   broken identifier (`Durchführungsart` → `DurchfHrungsart`). Identifiers are
   now transliterated (ä→ae, ö→oe, ü→ue, ß→ss, other diacritics stripped) and
