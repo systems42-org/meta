@@ -25,14 +25,17 @@ Unreleased changes sit at the top until the next Starter Kit release.
   dependency `nh3`), wikilink labels and plain-text frontmatter values are
   escaped. Tables, footnotes, `<kbd>` and mermaid blocks render as before;
   HTML comments and unknown tags (e.g. a bare `<open>` placeholder, which the
-  browser already hid) are dropped.
+  browser already hid) are dropped. `id` and `class` keep only the values the
+  dashboard's own markup emits (footnote anchors, wikilinks, code blocks), so a
+  page cannot take over the settings dialog or filter buttons. A new test
+  renders every route against a vault whose every text field is hostile.
 - Dashboard: `/page/<folder>/<stem>` only serves the wiki's own content
   folders; `..` or `.` as folder used to reach a markdown file beside wiki/.
 
 ### Changed
 - `sync` refuses when a file it would overwrite or delete has uncommitted
-  changes, or when it would change any file in a project that is not a git
-  repository; it names the files and points to `harvest`. Files sync keeps (a
+  changes or is ignored by git, or when it would change any file in a project
+  that is not a git repository; it names the files and points to `harvest`. Files sync keeps (a
   project's own docs and skills, `docs/superpowers/`) never block it. `--force`
   (`make sync FORCE=1`) overwrites anyway. `harvest` checks the `--out` directory up front, no
   longer mistakes a failed write for "differences found", and removes its
@@ -205,7 +208,7 @@ Unreleased changes sit at the top until the next Starter Kit release.
 - Dashboard: one broken page no longer takes every page down with a 500.
   Frontmatter that is not a mapping counts as empty, a blank `title:` falls
   back to the file name, a single value where a list belongs (`tags: x`,
-  `parent: 7`) is a one-item list, and bytes that are not UTF-8 render as
+  `parent: 7`, `beneficiary: "[[STK-001]]"`) is a one-item list, and bytes that are not UTF-8 render as
   U+FFFD.
 - Dashboard tests: `test_presence.py` no longer sends a real SIGTERM to its
   parent process (under pytest or CI, the runner). `tests/conftest.py` stops
