@@ -345,6 +345,18 @@ echo "edited" >> "$SUBP/docs/req42/README.md"
 grep -q '^  docs/req42/README.md$' "$TMP/sub-dirty.out" && tail -1 "$SUBP/docs/req42/README.md" | grep -q edited
 check $? "the refusal names the edited file, which stays as it was"
 git -C "$SUBP/docs/req42" checkout -q -- README.md
+# git settings that hide a submodule's edits from `git status` must not
+# hide them from sync: an edited file and an untracked one, under each setting
+echo "edited" >> "$SUBP/docs/req42/README.md"
+for setting in "submodule.docs/req42.ignore=dirty" "submodule.docs/req42.ignore=untracked" \
+               "submodule.docs/req42.ignore=all" "diff.ignoreSubmodules=all"; do
+  git -C "$SUBP" config "${setting%%=*}" "${setting#*=}"
+  ! "$SCRIPT" sync "$SUBP" >"$TMP/sub-hidden.out" 2>&1 && grep -q '^  docs/req42/README.md$' "$TMP/sub-hidden.out" \
+    && tail -1 "$SUBP/docs/req42/README.md" | grep -q edited
+  check $? "with $setting, sync still refuses to overwrite the edit"
+  git -C "$SUBP" config --unset "${setting%%=*}"
+done
+git -C "$SUBP/docs/req42" checkout -q -- README.md
 # a file the submodule's own repository ignores: only that repository can say so
 sm_file="$(cd "$SUBP/docs/req42" && ls | grep -v '^README.md$' | head -1)"
 gitq -C "$SUBP/docs/req42" rm -q --cached -- "$sm_file" && gitq -C "$SUBP/docs/req42" commit -q -m untrack \

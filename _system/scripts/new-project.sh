@@ -414,7 +414,10 @@ dirty_paths() {  # dirty_paths <target>
   local target="$1" prefix rec skip=0
   git -C "$target" rev-parse --is-inside-work-tree >/dev/null 2>&1 || return 2
   prefix="$(git -C "$target" rev-parse --show-prefix)"   # target may sit below the repo root
-  git -C "$target" status --porcelain -z --untracked-files=all -- . | while IFS= read -r -d '' rec; do
+  # --ignore-submodules=none overrides `submodule.<name>.ignore` and
+  # `diff.ignoreSubmodules`, which would otherwise hide edits inside a submodule
+  git -C "$target" status --porcelain -z --untracked-files=all --ignore-submodules=none -- . \
+    | while IFS= read -r -d '' rec; do
     if [ "$skip" = 1 ]; then skip=0; continue; fi          # a rename's old path: gone anyway
     case "$rec" in R*|C*) skip=1 ;; esac
     rec="${rec:3}"
