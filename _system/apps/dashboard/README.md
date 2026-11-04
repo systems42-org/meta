@@ -20,7 +20,8 @@ From the repository root:
 The Docker path needs no local Python install — everything runs in the
 container. `local` is the escape hatch for machines where Docker will not
 start: it builds a `.venv/` here on first run (~20 s), installs the requirements
-again whenever `requirements.txt` has changed, and serves the same app.
+again whenever `requirements.txt` has changed, and serves the same app
+until you press Ctrl+C.
 
 Every vault runs its own Compose project, `systems42-<folder>-<hash>` (the
 vault folder's name plus a short hash of its path), so starting or stopping

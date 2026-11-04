@@ -206,6 +206,10 @@ Unreleased changes sit at the top until the next Starter Kit release.
 - `dashboard.sh local` installs the requirements again whenever
   `requirements.txt` changed, not only when it creates `.venv/` — an existing
   venv would otherwise start the dashboard without a new dependency (`nh3`).
+- `dashboard.sh local`: Ctrl+C now stops the server too (it kept running in the
+  background, kept alive by any open tab), and a port already in use is
+  reported as an error instead of "✓ Dashboard … on http://localhost:8000"
+  for a server that never started.
 - Dashboard: one broken page no longer takes every page down with a 500.
   Frontmatter that is not a mapping counts as empty, a blank `title:` falls
   back to the file name, a single value where a list belongs (`tags: x`,
