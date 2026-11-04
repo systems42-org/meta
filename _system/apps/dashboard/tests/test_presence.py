@@ -200,7 +200,7 @@ def test_disconnect_all_accepts_the_facilitator():
     # The real shutdown SIGTERMs this process *and its parent* 0.4 s later
     # (`_shutdown` → `_terminate`): under a test runner or a CI shell that
     # parent is the runner itself. Record the signals instead of sending
-    # them, and wait for the thread so it cannot fire after the restore.
+    # them, and wait for every one so none can fire after the restore.
     _reset_presence()
     client = app.app.test_client()
     _ping(client, "yoda")
@@ -213,10 +213,14 @@ def test_disconnect_all_accepts_the_facilitator():
         assert resp.status_code == 204
         with app._lifecycle_lock:
             assert app._shutting_down is True
+        # Outside the dev server `_terminate` signals the parent (gunicorn's
+        # master) and then this process: wait for BOTH, or the second could
+        # land after the restore below and hit the real os.kill.
+        expected = [(os.getppid(), signal.SIGTERM), (os.getpid(), signal.SIGTERM)]
         deadline = time.monotonic() + 3
-        while not sent and time.monotonic() < deadline:
+        while len(sent) < len(expected) and time.monotonic() < deadline:
             time.sleep(0.05)
-        assert sent and all(sig == signal.SIGTERM for _, sig in sent), sent
+        assert sent == expected, sent
     finally:
         app.os.kill = real_kill
         # undo, so later tests in this process aren't affected by the shutdown flag
