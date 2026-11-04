@@ -181,6 +181,22 @@ mkdir -p "$TARGET/docs/superpowers/plans" && echo "my version" > "$TARGET/docs/s
 "$SCRIPT" sync "$TARGET" >"$TMP/sync-excl.out" 2>&1; check $? "an edit in an excluded folder does not block sync"
 [ "$(cat "$TARGET/docs/superpowers/plans/$plan")" = "my version" ]; check $? "and sync leaves it alone"
 rm -rf "$TARGET/docs/superpowers"
+# a file git ignores, in a mirrored folder: git status hides it and git could not
+# restore it, so sync must not delete it unasked (pattern in .git/info/exclude,
+# since .gitignore itself is a product file sync would overwrite)
+echo '*.local.md' >> "$TARGET/.git/info/exclude"
+echo "mine" > "$TARGET/_templates/notes.local.md"
+echo "mine" > "$TARGET/docs/notes.local.md"
+! "$SCRIPT" sync "$TARGET" >"$TMP/sync-ignored.out" 2>&1; check $? "sync refuses to delete a git-ignored file in a mirrored folder"
+grep -q '^  _templates/notes.local.md$' "$TMP/sync-ignored.out" && ! grep -q 'docs/notes.local.md' "$TMP/sync-ignored.out" \
+  && [ -f "$TARGET/_templates/notes.local.md" ]
+check $? "the refusal names it (not the ignored file sync would keep), and it stays"
+rm "$TARGET/_templates/notes.local.md" "$TARGET/docs/notes.local.md"
+# a local virtualenv (excluded and ignored) neither blocks sync nor is touched by it
+mkdir -p "$TARGET/_system/apps/dashboard/.venv/bin" && echo "venv" > "$TARGET/_system/apps/dashboard/.venv/bin/python"
+"$SCRIPT" sync "$TARGET" >"$TMP/sync-venv.out" 2>&1; check $? "a local .venv does not block sync"
+[ "$(cat "$TARGET/_system/apps/dashboard/.venv/bin/python")" = "venv" ]; check $? "and sync leaves it alone"
+rm -rf "$TARGET/_system/apps/dashboard/.venv"
 # uncommitted files sync never touches: the project's own doc, an excluded folder
 echo "notes" > "$TARGET/docs/project-notes.md"
 mkdir -p "$TARGET/docs/superpowers" && echo "plan" > "$TARGET/docs/superpowers/private-plan.md"

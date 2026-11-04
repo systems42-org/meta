@@ -20,8 +20,9 @@
 #        travel either way), and keeps skills and docs the project added.
 #        It overwrites (and, in the mirrored folders, deletes) the project's
 #        product files, so it refuses when a file it would change has
-#        uncommitted changes, or when it would change any file in a project
-#        that is not a git repository — that work could not be got back.
+#        uncommitted changes or is ignored by git, or when it would change any
+#        file in a project that is not a git repository — that work could not
+#        be got back.
 #        Commit it (or `harvest` it first), or pass --force to overwrite anyway.
 # `harvest` is the way BACK: it diffs the product paths of a project against
 #        this repository and writes a patch you review and `git apply` here,
@@ -133,7 +134,10 @@ is_excluded() {  # is_excluded <path relative to the copied folder>
 # Files and symlinks below <dir>, relative to it, without excluded ones.
 list_files() {  # list_files <dir>
   local f
-  (cd "$1" && find . \( -type f -o -type l \) -print) | sed 's#^\./##' \
+  # prune the excluded folders instead of walking them (a local .venv holds
+  # thousands of files); is_excluded still has the final word on every path
+  (cd "$1" && find . \( -path ./superpowers -o -name .venv -o -name __pycache__ -o -name .pytest_cache \) \
+     -type d -prune -o \( -type f -o -type l \) -print) | sed 's#^\./##' \
     | while IFS= read -r f; do is_excluded "$f" || printf '%s\n' "$f"; done
 }
 
@@ -168,6 +172,16 @@ entry_changes() {  # entry_changes <src> <target> <rel>
     return
   fi
   same_entry "$src" "$target/$rel" || printf '%s\n' "$rel"
+}
+
+# Those of <path>s (relative to <target>, one per line on stdin) that exist
+# in <target> and that git ignores there: `git status` never shows them, and
+# git could not bring them back after sync overwrote or deleted them.
+ignored_existing() {  # ignored_existing <target>  < paths
+  local target="$1" f
+  while IFS= read -r f; do
+    [ -n "$f" ] && { [ -e "$target/$f" ] || [ -L "$target/$f" ]; } && printf '%s\n' "$f"
+  done | git -C "$target" check-ignore --stdin || true
 }
 
 # Every file `sync` would create, overwrite or delete in <target>, one per
@@ -391,6 +405,8 @@ Migrate them first:  $0 migrate-requirements \"$target\"   (then review, commit,
   # committed would be gone for good, so stop unless told otherwise — but only
   # for files this sync would really change: a project's own docs, skills or
   # excluded folders (docs/superpowers/) are never touched and never block.
+  # Files git ignores count as uncommitted: git status hides them, and git
+  # could not restore them either.
   if [ "$force" -eq 0 ]; then
     local touched dirty at_risk rc=0
     touched="$(changed_paths "$target" | LC_ALL=C sort -u)"
@@ -405,9 +421,10 @@ Put the project under git and commit first, or run again with --force to overwri
     elif [ "$rc" -ne 0 ]; then
       die "sync: git status failed in $target (exit $rc)"
     else
-      at_risk="$(LC_ALL=C comm -12 <(printf '%s\n' "$touched") <(printf '%s\n' "$dirty" | LC_ALL=C sort -u))"
+      at_risk="$({ LC_ALL=C comm -12 <(printf '%s\n' "$touched") <(printf '%s\n' "$dirty" | LC_ALL=C sort -u)
+                   printf '%s\n' "$touched" | ignored_existing "$target"; } | sed '/^$/d' | LC_ALL=C sort -u)"
       if [ -n "$at_risk" ]; then
-        die "sync: $target has uncommitted changes in files sync would overwrite or delete:
+        die "sync: $target has uncommitted (or git-ignored) files sync would overwrite or delete:
 $(printf '%s\n' "$at_risk" | sed 's/^/  /')
 Commit them there first (method changes worth keeping: run \`$0 harvest \"$target\"\` before syncing),
 or run again with --force to overwrite them."
