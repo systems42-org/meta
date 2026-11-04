@@ -34,8 +34,9 @@ Unreleased changes sit at the top until the next Starter Kit release.
 
 ### Changed
 - `sync` refuses when a file it would overwrite or delete has uncommitted
-  changes or is ignored by git, or when it would change any file in a project
-  that is not a git repository; it names the files and points to `harvest`. Files sync keeps (a
+  changes or is ignored by git (inside a submodule too), or when it would
+  change any file in a project that is not a git repository, and stops when
+  one of these checks cannot be completed; it names the files and points to `harvest`. Files sync keeps (a
   project's own docs and skills, `docs/superpowers/`) never block it. `--force`
   (`make sync FORCE=1`) overwrites anyway. `harvest` checks the `--out` directory up front, no
   longer mistakes a failed write for "differences found", and removes its

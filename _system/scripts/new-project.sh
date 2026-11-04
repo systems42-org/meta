@@ -20,9 +20,10 @@
 #        travel either way), and keeps skills and docs the project added.
 #        It overwrites (and, in the mirrored folders, deletes) the project's
 #        product files, so it refuses when a file it would change has
-#        uncommitted changes or is ignored by git, or when it would change any
-#        file in a project that is not a git repository — that work could not
-#        be got back.
+#        uncommitted changes or is ignored by git (inside a submodule too), or
+#        when it would change any file in a project that is not a git
+#        repository — that work could not be got back. If one of these checks
+#        cannot be completed, it stops rather than guess.
 #        Commit it (or `harvest` it first), or pass --force to overwrite anyway.
 # `harvest` is the way BACK: it diffs the product paths of a project against
 #        this repository and writes a patch you review and `git apply` here,
@@ -174,14 +175,60 @@ entry_changes() {  # entry_changes <src> <target> <rel>
   same_entry "$src" "$target/$rel" || printf '%s\n' "$rel"
 }
 
+# The paths on stdin that are one of the <dirty> paths or lie below one.
+# git reports a submodule with uncommitted changes as a single path
+# (`docs/req42`), not as the files inside it.
+under_dirty() {  # under_dirty <dirty paths, one per line>  < paths
+  DIRTY="$1" awk '
+    BEGIN { n = split(ENVIRON["DIRTY"], D, "\n"); for (i = 1; i <= n; i++) if (D[i] != "") dirty[D[i]] = 1 }
+    $0 != "" {
+      p = $0
+      while (1) {
+        if (p in dirty) { print $0; next }
+        if (index(p, "/") == 0) break
+        sub(/\/[^\/]*$/, "", p)
+      }
+    }'
+}
+
+# The paths on stdin (relative to <repo>) that git ignores in <repo>, printed
+# with <prefix> in front. Exit 2 when git cannot answer.
+check_ignored_in() {  # check_ignored_in <repo> <prefix>  < paths
+  local out rc=0 f
+  out="$(git -C "$1" -c core.quotePath=false check-ignore --stdin)" || rc=$?
+  [ "$rc" -le 1 ] || return 2                  # 0: some ignored, 1: none, else: failed
+  [ -z "$out" ] || printf '%s\n' "$out" | while IFS= read -r f; do printf '%s%s\n' "$2" "$f"; done
+}
+
 # Those of <path>s (relative to <target>, one per line on stdin) that exist
 # in <target> and that git ignores there: `git status` never shows them, and
-# git could not bring them back after sync overwrote or deleted them.
+# git could not bring them back after sync overwrote or deleted them. A path
+# inside a submodule is asked of that submodule's repository (the outer one
+# refuses to answer for it). Exit 2 when a check cannot be completed.
 ignored_existing() {  # ignored_existing <target>  < paths
-  local target="$1" f
-  while IFS= read -r f; do
-    [ -n "$f" ] && { [ -e "$target/$f" ] || [ -L "$target/$f" ]; } && printf '%s\n' "$f"
-  done | git -C "$target" check-ignore --stdin || true
+  local target="$1" f s existing subs pairs
+  existing="$(while IFS= read -r f; do
+                if [ -n "$f" ] && { [ -e "$target/$f" ] || [ -L "$target/$f" ]; }; then printf '%s\n' "$f"; fi
+              done)"
+  [ -n "$existing" ] || return 0
+  # registered submodules (gitlinks, mode 160000), relative to <target>
+  subs="$(git -C "$target" -c core.quotePath=false ls-files --stage -- . \
+          | awk -F'\t' '{ split($1, m, " ") } m[1] == "160000" { print $2 }')" || return 2
+  # "<submodule>\t<path inside it>", or "\t<path>" outside any submodule
+  pairs="$(printf '%s\n' "$existing" | SUBS="$subs" awk '
+    BEGIN { n = split(ENVIRON["SUBS"], S, "\n") }
+    {
+      best = ""
+      for (i = 1; i <= n; i++)
+        if (S[i] != "" && index($0, S[i] "/") == 1 && length(S[i]) > length(best)) best = S[i]
+      print best "\t" (best == "" ? $0 : substr($0, length(best) + 2))
+    }')"
+  while IFS= read -r s; do
+    printf '%s\n' "$pairs" | awk -F'\t' -v s="$s" '$1 == s { print $2 }' \
+      | check_ignored_in "$target${s:+/$s}" "${s:+$s/}" || return 2
+  done <<EOF
+$(printf '%s\n' "$pairs" | cut -f1 | LC_ALL=C sort -u)
+EOF
 }
 
 # Every file `sync` would create, overwrite or delete in <target>, one per
@@ -409,7 +456,8 @@ Migrate them first:  $0 migrate-requirements \"$target\"   (then review, commit,
   # could not restore them either.
   if [ "$force" -eq 0 ]; then
     local touched dirty at_risk rc=0
-    touched="$(changed_paths "$target" | LC_ALL=C sort -u)"
+    touched="$(changed_paths "$target" | LC_ALL=C sort -u)" \
+      || die "sync: could not work out which files sync would change in $target"
     dirty="$(dirty_paths "$target")" || rc=$?
     if [ "$rc" -eq 2 ]; then
       if [ -n "$touched" ]; then
@@ -421,8 +469,12 @@ Put the project under git and commit first, or run again with --force to overwri
     elif [ "$rc" -ne 0 ]; then
       die "sync: git status failed in $target (exit $rc)"
     else
-      at_risk="$({ LC_ALL=C comm -12 <(printf '%s\n' "$touched") <(printf '%s\n' "$dirty" | LC_ALL=C sort -u)
-                   printf '%s\n' "$touched" | ignored_existing "$target"; } | sed '/^$/d' | LC_ALL=C sort -u)"
+      local ignored
+      ignored="$(printf '%s\n' "$touched" | ignored_existing "$target")" \
+        || die "sync: could not check which files in $target git ignores, so sync cannot tell what it would destroy.
+Run again with --force to sync anyway."
+      at_risk="$({ printf '%s\n' "$touched" | under_dirty "$dirty"; printf '%s\n' "$ignored"; } \
+                 | sed '/^$/d' | LC_ALL=C sort -u)"
       if [ -n "$at_risk" ]; then
         die "sync: $target has uncommitted (or git-ignored) files sync would overwrite or delete:
 $(printf '%s\n' "$at_risk" | sed 's/^/  /')

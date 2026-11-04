@@ -329,6 +329,41 @@ check $? "path-qualified links follow the moved use case; bare links stay"
 ! grep -q 'use-cases/' "$stk"; check $? "no link into wiki/use-cases/ is left"
 "$SCRIPT" sync "$OLDFR" --force >/dev/null 2>&1; check $? "sync --force succeeds after the migration"
 
+echo "== sync: a product folder held in a git submodule"
+SUBP="$TMP/subproj"
+"$SCRIPT" new "$SUBP" --name "Sub" >/dev/null 2>&1 || { echo "new (subproj) failed"; exit 1; }
+gitq() { git -c user.name=test -c user.email=test@example.invalid -c protocol.file.allow=always "$@"; }
+mkdir -p "$TMP/req42-repo" && cp -R "$SRC_ROOT/docs/req42/." "$TMP/req42-repo/"
+git -C "$TMP/req42-repo" init -q && gitq -C "$TMP/req42-repo" add -A && gitq -C "$TMP/req42-repo" commit -q -m init
+git -C "$SUBP" rm -rq docs/req42 && gitq -C "$SUBP" submodule add -q "$TMP/req42-repo" docs/req42 \
+  && gitq -C "$SUBP" commit -q -m "req42 as a submodule"
+"$SCRIPT" sync "$SUBP" >"$TMP/sub-clean.out" 2>&1; check $? "sync runs over a clean submodule"
+! grep -q 'fatal:' "$TMP/sub-clean.out"; check $? "and no git check fails on its paths"
+# git reports a dirty submodule as one path (docs/req42), not as the edited file
+echo "edited" >> "$SUBP/docs/req42/README.md"
+! "$SCRIPT" sync "$SUBP" >"$TMP/sub-dirty.out" 2>&1; check $? "sync refuses to overwrite an edit inside a submodule"
+grep -q '^  docs/req42/README.md$' "$TMP/sub-dirty.out" && tail -1 "$SUBP/docs/req42/README.md" | grep -q edited
+check $? "the refusal names the edited file, which stays as it was"
+git -C "$SUBP/docs/req42" checkout -q -- README.md
+# a file the submodule's own repository ignores: only that repository can say so
+sm_file="$(cd "$SUBP/docs/req42" && ls | grep -v '^README.md$' | head -1)"
+gitq -C "$SUBP/docs/req42" rm -q --cached -- "$sm_file" && gitq -C "$SUBP/docs/req42" commit -q -m untrack \
+  && gitq -C "$SUBP" commit -q -am "submodule moved"
+printf '%s\n' "$sm_file" >> "$(git -C "$SUBP/docs/req42" rev-parse --absolute-git-dir)/info/exclude"
+echo "mine" >> "$SUBP/docs/req42/$sm_file"
+! "$SCRIPT" sync "$SUBP" >"$TMP/sub-ignored.out" 2>&1; check $? "sync refuses to overwrite a file the submodule ignores"
+grep -q "^  docs/req42/$sm_file\$" "$TMP/sub-ignored.out"; check $? "the refusal names it"
+# when a safety check cannot be completed, sync stops instead of guessing
+mkdir -p "$TMP/badgit" && cat > "$TMP/badgit/git" <<EOF
+#!/bin/sh
+case " \$* " in *" check-ignore "*) echo "fatal: simulated failure" >&2; exit 128 ;; esac
+exec "$(command -v git)" "\$@"
+EOF
+chmod +x "$TMP/badgit/git"
+! PATH="$TMP/badgit:$PATH" "$SCRIPT" sync "$SUBP" >"$TMP/sub-fail.out" 2>&1; check $? "sync stops when the git-ignore check fails"
+grep -q 'could not check' "$TMP/sub-fail.out" && grep -q 'mine' "$SUBP/docs/req42/$sm_file"
+check $? "it says so and changes nothing"
+
 echo "== harvest: --out into a missing directory"
 ! "$SCRIPT" harvest "$TARGET" --out "$TMP/no/such/dir/h.patch" >"$TMP/harvest-badout.out" 2>&1
 check $? "harvest refuses an --out whose directory does not exist"
