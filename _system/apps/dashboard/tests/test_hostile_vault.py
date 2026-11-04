@@ -58,7 +58,9 @@ _page("goals", "GOAL-001-vision", "id: GOAL-001\ntitle: Vision\nstereotype: visi
       "# Vision\n\n## Vision\n\nA vision <script>alert(5)</script>.\n")
 _page("goals", "GOAL-002-hostile-metric",
       'id: GOAL-002\ntitle: Objective\nstereotype: objective\nparent: "[[GOAL-001-vision]]"\n'
-      'metric: "<b>bold</b> [[GLO-004-linker]]"')
+      'metric: "<b>bold</b> [[GLO-004-linker]]"\nbeneficiary: "[[STK-001-list-influence|The Beneficiary]]"')
+_page("goals", "GOAL-003-numeric-beneficiary",
+      'id: GOAL-003\ntitle: Numeric beneficiary\nstereotype: objective\nbeneficiary: 7')
 # a markdown file one level above wiki/, which /page/../ used to serve
 (_tmp / "outside.md").write_text("---\nid: OUT\ntitle: Outside\n---\nTOP SECRET\n", encoding="utf-8")
 
@@ -128,6 +130,14 @@ def test_frontmatter_strings_are_escaped():
     assert "<script>alert(5)" not in body, "the vision paragraph ran as markup"
 
 
+def test_a_single_beneficiary_is_shown():
+    # `beneficiary: "[[STK-…]]"` is one beneficiary (it used to be iterated
+    # letter by letter and vanish); `beneficiary: 7` must not crash /goals
+    status, body = _get("/goals")
+    assert status == 200
+    assert "The Beneficiary" in body, "a single-string beneficiary was dropped"
+
+
 def test_page_route_stays_inside_the_wiki():
     for folder in ("..", ".", ".obsidian"):
         status, body = _get(f"/page/{folder}/outside")
@@ -141,5 +151,6 @@ if __name__ == "__main__":
     test_bad_fields_fall_back_instead_of_crashing()
     test_titles_and_bodies_render_inert()
     test_frontmatter_strings_are_escaped()
+    test_a_single_beneficiary_is_shown()
     test_page_route_stays_inside_the_wiki()
     print("OK: broken, oddly typed and hostile pages render safely")

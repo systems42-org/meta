@@ -577,22 +577,43 @@ def open_issue_counts() -> dict[str, set[str]]:
 # wikilink's label is escaped where it is built; plain-text frontmatter values
 # are escaped outright (render_wikilinks_text).
 
-# Allow-list on top of nh3's defaults: the classes our own markup and
-# Python-Markdown emit (wikilinks, `language-mermaid`, footnotes), ids for
-# footnote anchors, titles for abbr/footnotes, and `text-align` only for the
-# alignment the tables extension writes as inline style. Comments (the
-# `<!-- levels: … -->` markers) are stripped, which they already were visually.
+# Allow-list on top of nh3's defaults: titles for abbr/footnotes, and
+# `text-align` only for the alignment the tables extension writes as inline
+# style. Comments (the `<!-- levels: … -->` markers) are stripped, which they
+# already were visually.
+#
+# `id` and `class` are allowed only with the values our own markup and
+# Python-Markdown emit. The content sits in the page *before* the settings
+# dialog and the footer, and the page scripts look elements up by id
+# (getElementById returns the first match) and by class across the whole
+# document (`.fbtn`, `.sresult`, `.layer-btn` …): a free `id="settings-dialog"`
+# or `class="fbtn"` in a wiki page would take over the page's own controls.
 _SANITIZE_ATTRIBUTES = {tag: set(attrs) for tag, attrs in nh3.ALLOWED_ATTRIBUTES.items()}
 _SANITIZE_ATTRIBUTES["*"] = {"class", "id", "title"}
 for _cell in ("th", "td"):
     _SANITIZE_ATTRIBUTES[_cell] = _SANITIZE_ATTRIBUTES.get(_cell, set()) | {"style"}
 _SANITIZE_TAGS = set(nh3.ALLOWED_TAGS) | {"tfoot"}
+# footnotes: fn:1, fnref:1, fnref2:1 (a second reference to the same note)
+_CONTENT_ID_RE = re.compile(r"fn(?:ref\d*)?:[\w.-]+")
+# wikilinks (render_wikilinks), fenced code incl. mermaid, footnotes
+_CONTENT_CLASS_RE = re.compile(r"wl|language-[\w+-]+|footnote(?:-ref|-backref)?")
+
+
+def _content_attribute(tag: str, attr: str, value: str) -> str | None:
+    if attr == "id":
+        return value if _CONTENT_ID_RE.fullmatch(value) else None
+    if attr == "class":
+        kept = [c for c in value.split() if _CONTENT_CLASS_RE.fullmatch(c)]
+        return " ".join(kept) or None
+    return value
 
 
 def sanitize_html(html: str) -> str:
-    """Strip scripts, event handlers, `javascript:` URLs and every tag or
-    attribute outside the allow-list from an HTML fragment."""
+    """Strip scripts, event handlers, `javascript:` URLs, every tag or
+    attribute outside the allow-list, and ids or classes the page's own
+    markup could collide with, from an HTML fragment."""
     return nh3.clean(html, tags=_SANITIZE_TAGS, attributes=_SANITIZE_ATTRIBUTES,
+                     attribute_filter=_content_attribute,
                      filter_style_properties={"text-align"}, link_rel=None)
 
 
@@ -2687,7 +2708,7 @@ def goals_view():
         "title": vision.title,
         "stereotype": "Vision",
         "maturity": None,
-        "beneficiary": _wikilink_list(vision.meta.get("beneficiary")),
+        "beneficiary": _wikilink_list(vision.as_list("beneficiary")),
         # Vision card shows just the Moore-style narrative paragraph — the
         # objectives list and impact block from the wiki page are projected
         # below as separate objective cards and the coverage matrix.
@@ -2711,7 +2732,7 @@ def goals_view():
             "metric": _inline(o.meta.get("metric")),
             "target": _inline(o.meta.get("target")),
             "baseline": _inline(o.meta.get("baseline")),
-            "beneficiary": _wikilink_list(o.meta.get("beneficiary")),
+            "beneficiary": _wikilink_list(o.as_list("beneficiary")),
             "epics": [{"id": fr.id, "title": fr.title, "stem": fr.stem}
                       for fr in coverage.get(o.id, [])],
         })
