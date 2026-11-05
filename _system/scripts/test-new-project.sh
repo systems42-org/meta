@@ -117,6 +117,13 @@ printf 'hidden: [C6]\n' > "$TARGET/_system/dashboard.yaml"
 # project-specific notations (FR-023): one new, one shadowing a name the product might ship
 echo "mine" > "$TARGET/_system/notations/custom-theme-story.md"
 echo "mine" > "$TARGET/_system/notations/agile.md"
+# uncommitted edits to product files: sync would destroy them, so it refuses
+! "$SCRIPT" sync "$TARGET" >"$TMP/dirty-sync.out" 2>&1; check $? "sync refuses uncommitted changes to product files"
+grep -q 'CLAUDE.md' "$TMP/dirty-sync.out" && grep -q -- '--force' "$TMP/dirty-sync.out" && grep -q 'harvest' "$TMP/dirty-sync.out"
+check $? "the refusal names the dirty file, --force and harvest"
+grep -q 'project-specific edit' "$TARGET/CLAUDE.md"; check $? "the refused sync left the edit alone"
+git -C "$TARGET" add -A && git -C "$TARGET" -c user.name=test -c user.email=test@example.invalid \
+  commit -q -m "project edits"
 "$SCRIPT" sync "$TARGET" >"$TMP/sync.out" 2>&1 || { cat "$TMP/sync.out"; echo "sync failed"; exit 1; }
 
 [ "$(cat "$TARGET/wiki/goals/GOAL-001-foo.md")" = "planted" ]; check $? "sync keeps wiki pages"
@@ -133,6 +140,69 @@ grep -q '^hidden: \[C6\]' "$TARGET/_system/dashboard.yaml"; check $? "sync leave
 [ ! -e "$TARGET/docs/superpowers" ]; check $? "sync still excludes docs/superpowers"
 [ "$(cat "$TARGET/_system/notations/custom-theme-story.md")" = "mine" ]; check $? "sync keeps the project's own notation"
 [ "$(cat "$TARGET/_system/notations/agile.md")" = "mine" ]; check $? "sync never overwrites a project notation file"
+
+# a second sync right after the first changes nothing, so the first one's
+# uncommitted result must not block it (openrsync lists unchanged files as transfers)
+"$SCRIPT" sync "$TARGET" >"$TMP/sync-again.out" 2>&1; check $? "a second sync with nothing to change is not blocked"
+# an uncommitted file only the project has, in a mirrored folder: sync would delete it
+echo "mine" > "$TARGET/_templates/local-only.md"
+! "$SCRIPT" sync "$TARGET" >"$TMP/sync-delete.out" 2>&1; check $? "sync refuses to delete an uncommitted file in a mirrored folder"
+grep -q '_templates/local-only.md' "$TMP/sync-delete.out"; check $? "the refusal names the file it would delete"
+[ -f "$TARGET/_templates/local-only.md" ]; check $? "the refused sync left it in place"
+rm "$TARGET/_templates/local-only.md"
+# Type conflicts, each committed in the project and then edited locally, so
+# only the edited path itself shows in `git status`.
+commit_t() { git -C "$TARGET" add -A && git -C "$TARGET" -c user.name=test -c user.email=test@example.invalid commit -q -m "$1"; }
+# a file where the source has a folder: rsync replaces the file by the folder
+rm -rf "$TARGET/docs/req42" && echo "mine" > "$TARGET/docs/req42" && commit_t "req42 as a file"
+echo "edited" >> "$TARGET/docs/req42"
+! "$SCRIPT" sync "$TARGET" >"$TMP/sync-type1.out" 2>&1; check $? "sync refuses to replace an edited file by a folder"
+grep -q '^  docs/req42$' "$TMP/sync-type1.out" && grep -q 'edited' "$TARGET/docs/req42"
+check $? "the refusal names that file, which stays in place"
+git -C "$TARGET" reset -q --hard HEAD~1
+# a folder where the source has a file (merge folder, so no deletion pass covers it)
+rm "$TARGET/docs/GETTING-STARTED.md" && mkdir "$TARGET/docs/GETTING-STARTED.md" \
+  && echo "mine" > "$TARGET/docs/GETTING-STARTED.md/notes.md" && commit_t "a folder instead"
+echo "edited" >> "$TARGET/docs/GETTING-STARTED.md/notes.md"
+! "$SCRIPT" sync "$TARGET" >"$TMP/sync-type2.out" 2>&1; check $? "sync refuses to replace a folder holding an edited file by a file"
+grep -q '^  docs/GETTING-STARTED.md/notes.md$' "$TMP/sync-type2.out" && grep -q 'edited' "$TARGET/docs/GETTING-STARTED.md/notes.md"
+check $? "the refusal names the file inside, which stays in place"
+git -C "$TARGET" reset -q --hard HEAD~1
+# rsync -a copies the mode as well: an uncommitted chmod would be reset
+chmod -x "$TARGET/_system/scripts/metamodel-lint.py"
+! "$SCRIPT" sync "$TARGET" >"$TMP/sync-mode.out" 2>&1; check $? "sync refuses to reset an uncommitted executable-bit change"
+grep -q '_system/scripts/metamodel-lint.py' "$TMP/sync-mode.out" && [ ! -x "$TARGET/_system/scripts/metamodel-lint.py" ]
+check $? "the refusal names the file, whose mode stays as it was"
+chmod +x "$TARGET/_system/scripts/metamodel-lint.py"
+"$SCRIPT" sync "$TARGET" >/dev/null 2>&1; check $? "sync runs again once the project is back to its committed state"
+# an excluded path the source has too: rsync never touches it, so an edit there must not block
+plan="$(cd "$SRC_ROOT/docs/superpowers/plans" && ls | head -1)"
+mkdir -p "$TARGET/docs/superpowers/plans" && echo "my version" > "$TARGET/docs/superpowers/plans/$plan"
+"$SCRIPT" sync "$TARGET" >"$TMP/sync-excl.out" 2>&1; check $? "an edit in an excluded folder does not block sync"
+[ "$(cat "$TARGET/docs/superpowers/plans/$plan")" = "my version" ]; check $? "and sync leaves it alone"
+rm -rf "$TARGET/docs/superpowers"
+# a file git ignores, in a mirrored folder: git status hides it and git could not
+# restore it, so sync must not delete it unasked (pattern in .git/info/exclude,
+# since .gitignore itself is a product file sync would overwrite)
+echo '*.local.md' >> "$TARGET/.git/info/exclude"
+echo "mine" > "$TARGET/_templates/notes.local.md"
+echo "mine" > "$TARGET/docs/notes.local.md"
+! "$SCRIPT" sync "$TARGET" >"$TMP/sync-ignored.out" 2>&1; check $? "sync refuses to delete a git-ignored file in a mirrored folder"
+grep -q '^  _templates/notes.local.md$' "$TMP/sync-ignored.out" && ! grep -q 'docs/notes.local.md' "$TMP/sync-ignored.out" \
+  && [ -f "$TARGET/_templates/notes.local.md" ]
+check $? "the refusal names it (not the ignored file sync would keep), and it stays"
+rm "$TARGET/_templates/notes.local.md" "$TARGET/docs/notes.local.md"
+# a local virtualenv (excluded and ignored) neither blocks sync nor is touched by it
+mkdir -p "$TARGET/_system/apps/dashboard/.venv/bin" && echo "venv" > "$TARGET/_system/apps/dashboard/.venv/bin/python"
+"$SCRIPT" sync "$TARGET" >"$TMP/sync-venv.out" 2>&1; check $? "a local .venv does not block sync"
+[ "$(cat "$TARGET/_system/apps/dashboard/.venv/bin/python")" = "venv" ]; check $? "and sync leaves it alone"
+rm -rf "$TARGET/_system/apps/dashboard/.venv"
+# uncommitted files sync never touches: the project's own doc, an excluded folder
+echo "notes" > "$TARGET/docs/project-notes.md"
+mkdir -p "$TARGET/docs/superpowers" && echo "plan" > "$TARGET/docs/superpowers/private-plan.md"
+"$SCRIPT" sync "$TARGET" >"$TMP/sync-own.out" 2>&1; check $? "uncommitted files sync would keep do not block it"
+[ "$(cat "$TARGET/docs/project-notes.md")" = "notes" ] && [ "$(cat "$TARGET/docs/superpowers/private-plan.md")" = "plan" ]
+check $? "and sync keeps them"
 
 echo "== harvest"
 tmpl="$(ls "$TARGET/_templates"/*.md | head -1)"
@@ -217,7 +287,13 @@ grep -q '\[\[DR-004-use-postgres-for-orders|DR-004\]\]' "$LEGACY/wiki/constraint
 ! grep -q '\[\[0001-' "$LEGACY/wiki/constraints/CON-001-x.md"; check $? "links to inherited ADRs became plain text"
 grep -q '^## Decisions' "$LEGACY/_system/index.md" && grep -q 'DR-004-use-postgres-for-orders.md' "$LEGACY/_system/index.md"; check $? "index lists DR-004 under Decisions"
 ! grep -q 'Architecture Decisions' "$LEGACY/_system/index.md"; check $? "index lost its ADR section"
-"$SCRIPT" sync "$LEGACY" >/dev/null 2>&1; check $? "sync succeeds after the migration"
+"$SCRIPT" sync "$LEGACY" >/dev/null 2>&1; check $? "sync without git succeeds while it would change nothing"
+echo "local edit" >> "$LEGACY/CLAUDE.md"
+! "$SCRIPT" sync "$LEGACY" >"$TMP/nogit-sync.out" 2>&1; check $? "sync refuses to overwrite files in a project that is not a git repository"
+grep -q 'not a git repository' "$TMP/nogit-sync.out" && grep -q 'CLAUDE.md' "$TMP/nogit-sync.out" && grep -q -- '--force' "$TMP/nogit-sync.out"
+check $? "the refusal says why, names the file and --force"
+grep -q 'local edit' "$LEGACY/CLAUDE.md"; check $? "the refused sync left the file alone"
+"$SCRIPT" sync "$LEGACY" --force >/dev/null 2>&1; check $? "sync --force succeeds after the migration"
 
 echo "== legacy project: functional requirements before notation + level"
 OLDFR="$TMP/oldfr"
@@ -251,7 +327,59 @@ grep -qF '[[wiki/functional-requirements/UC-001-find-course|Find course]]' "$stk
   && grep -qF '](../functional-requirements/UC-001-find-course.md)' "$stk" && grep -qF '[[UC-001-find-course]]' "$stk"
 check $? "path-qualified links follow the moved use case; bare links stay"
 ! grep -q 'use-cases/' "$stk"; check $? "no link into wiki/use-cases/ is left"
-"$SCRIPT" sync "$OLDFR" >/dev/null 2>&1; check $? "sync succeeds after the migration"
+"$SCRIPT" sync "$OLDFR" --force >/dev/null 2>&1; check $? "sync --force succeeds after the migration"
+
+echo "== sync: a product folder held in a git submodule"
+SUBP="$TMP/subproj"
+"$SCRIPT" new "$SUBP" --name "Sub" >/dev/null 2>&1 || { echo "new (subproj) failed"; exit 1; }
+gitq() { git -c user.name=test -c user.email=test@example.invalid -c protocol.file.allow=always "$@"; }
+mkdir -p "$TMP/req42-repo" && cp -R "$SRC_ROOT/docs/req42/." "$TMP/req42-repo/"
+git -C "$TMP/req42-repo" init -q && gitq -C "$TMP/req42-repo" add -A && gitq -C "$TMP/req42-repo" commit -q -m init
+git -C "$SUBP" rm -rq docs/req42 && gitq -C "$SUBP" submodule add -q "$TMP/req42-repo" docs/req42 \
+  && gitq -C "$SUBP" commit -q -m "req42 as a submodule"
+"$SCRIPT" sync "$SUBP" >"$TMP/sub-clean.out" 2>&1; check $? "sync runs over a clean submodule"
+! grep -q 'fatal:' "$TMP/sub-clean.out"; check $? "and no git check fails on its paths"
+# git reports a dirty submodule as one path (docs/req42), not as the edited file
+echo "edited" >> "$SUBP/docs/req42/README.md"
+! "$SCRIPT" sync "$SUBP" >"$TMP/sub-dirty.out" 2>&1; check $? "sync refuses to overwrite an edit inside a submodule"
+grep -q '^  docs/req42/README.md$' "$TMP/sub-dirty.out" && tail -1 "$SUBP/docs/req42/README.md" | grep -q edited
+check $? "the refusal names the edited file, which stays as it was"
+git -C "$SUBP/docs/req42" checkout -q -- README.md
+# git settings that hide a submodule's edits from `git status` must not
+# hide them from sync: an edited file and an untracked one, under each setting
+echo "edited" >> "$SUBP/docs/req42/README.md"
+for setting in "submodule.docs/req42.ignore=dirty" "submodule.docs/req42.ignore=untracked" \
+               "submodule.docs/req42.ignore=all" "diff.ignoreSubmodules=all"; do
+  git -C "$SUBP" config "${setting%%=*}" "${setting#*=}"
+  ! "$SCRIPT" sync "$SUBP" >"$TMP/sub-hidden.out" 2>&1 && grep -q '^  docs/req42/README.md$' "$TMP/sub-hidden.out" \
+    && tail -1 "$SUBP/docs/req42/README.md" | grep -q edited
+  check $? "with $setting, sync still refuses to overwrite the edit"
+  git -C "$SUBP" config --unset "${setting%%=*}"
+done
+git -C "$SUBP/docs/req42" checkout -q -- README.md
+# a file the submodule's own repository ignores: only that repository can say so
+sm_file="$(cd "$SUBP/docs/req42" && ls | grep -v '^README.md$' | head -1)"
+gitq -C "$SUBP/docs/req42" rm -q --cached -- "$sm_file" && gitq -C "$SUBP/docs/req42" commit -q -m untrack \
+  && gitq -C "$SUBP" commit -q -am "submodule moved"
+printf '%s\n' "$sm_file" >> "$(git -C "$SUBP/docs/req42" rev-parse --absolute-git-dir)/info/exclude"
+echo "mine" >> "$SUBP/docs/req42/$sm_file"
+! "$SCRIPT" sync "$SUBP" >"$TMP/sub-ignored.out" 2>&1; check $? "sync refuses to overwrite a file the submodule ignores"
+grep -q "^  docs/req42/$sm_file\$" "$TMP/sub-ignored.out"; check $? "the refusal names it"
+# when a safety check cannot be completed, sync stops instead of guessing
+mkdir -p "$TMP/badgit" && cat > "$TMP/badgit/git" <<EOF
+#!/bin/sh
+case " \$* " in *" check-ignore "*) echo "fatal: simulated failure" >&2; exit 128 ;; esac
+exec "$(command -v git)" "\$@"
+EOF
+chmod +x "$TMP/badgit/git"
+! PATH="$TMP/badgit:$PATH" "$SCRIPT" sync "$SUBP" >"$TMP/sub-fail.out" 2>&1; check $? "sync stops when the git-ignore check fails"
+grep -q 'could not check' "$TMP/sub-fail.out" && grep -q 'mine' "$SUBP/docs/req42/$sm_file"
+check $? "it says so and changes nothing"
+
+echo "== harvest: --out into a missing directory"
+! "$SCRIPT" harvest "$TARGET" --out "$TMP/no/such/dir/h.patch" >"$TMP/harvest-badout.out" 2>&1
+check $? "harvest refuses an --out whose directory does not exist"
+grep -q 'does not exist' "$TMP/harvest-badout.out"; check $? "the refusal names the missing directory"
 
 echo "== harvest refuses a non-project directory"
 mkdir -p "$TMP/not-a-project"

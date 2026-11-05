@@ -5,7 +5,7 @@
 # (DR-031, resolving ISS-006).
 #
 #   _system/scripts/new-project.sh new     <target-dir> --name "<System>" [--tagline "<one line>"] [--no-git]
-#   _system/scripts/new-project.sh sync    <target-dir>
+#   _system/scripts/new-project.sh sync    <target-dir> [--force]
 #   _system/scripts/new-project.sh harvest <target-dir> [--out <patch-file>]
 #   _system/scripts/new-project.sh migrate-decisions <target-dir>
 #   _system/scripts/new-project.sh migrate-requirements <target-dir>
@@ -18,6 +18,13 @@
 #        fixes made here flow forward. It never touches wiki/, raw/, wiki.yaml,
 #        index.md or log.md (decision records are wiki content, so they never
 #        travel either way), and keeps skills and docs the project added.
+#        It overwrites (and, in the mirrored folders, deletes) the project's
+#        product files, so it refuses when a file it would change has
+#        uncommitted changes or is ignored by git (inside a submodule too), or
+#        when it would change any file in a project that is not a git
+#        repository — that work could not be got back. If one of these checks
+#        cannot be completed, it stops rather than guess.
+#        Commit it (or `harvest` it first), or pass --force to overwrite anyway.
 # `harvest` is the way BACK: it diffs the product paths of a project against
 #        this repository and writes a patch you review and `git apply` here,
 #        then lists the project's new wiki/ folders (new content types need
@@ -97,6 +104,161 @@ copy_product() {  # copy_product <target> <mirror|merge-only>
     [ -d "$SRC_ROOT/$p" ] || continue
     mkdir -p "$target/$p"
     rsync -a "${RSYNC_EXCLUDES[@]}" "$SRC_ROOT/$p/" "$target/$p/"
+  done
+}
+
+# --- what a sync would change -------------------------------------------------
+# sync's safety check needs the files copy_product would create, overwrite or
+# delete. It compares contents itself instead of reading rsync's dry-run
+# output: that output differs between GNU rsync and Apple's openrsync (macOS
+# reports deletions without the itemize column and lists unchanged single
+# files as transfers), and a guard that misreads it either deletes unprotected
+# work or blocks a sync that would change nothing.
+
+# True when <path> (relative to a copied folder) matches RSYNC_EXCLUDES —
+# such files are neither copied nor deleted. Keep the two lists together.
+is_excluded() {  # is_excluded <path relative to the copied folder>
+  local rel="$1" part n i=0 IFS=/
+  case "$rel" in superpowers/*) return 0 ;; esac          # '/superpowers/' (anchored)
+  set -f; set -- $rel; set +f
+  n=$#
+  for part; do
+    i=$((i + 1))
+    case "$part" in .DS_Store|workspace.json|workspace-mobile.json|*.pyc) return 0 ;; esac
+    if [ "$i" -lt "$n" ]; then                             # folder patterns: '.venv/' …
+      case "$part" in .venv|__pycache__|.pytest_cache) return 0 ;; esac
+    fi
+  done
+  return 1
+}
+
+# Files and symlinks below <dir>, relative to it, without excluded ones.
+list_files() {  # list_files <dir>
+  local f
+  # prune the excluded folders instead of walking them (a local .venv holds
+  # thousands of files); is_excluded still has the final word on every path
+  (cd "$1" && find . \( -path ./superpowers -o -name .venv -o -name __pycache__ -o -name .pytest_cache \) \
+     -type d -prune -o \( -type f -o -type l \) -print) | sed 's#^\./##' \
+    | while IFS= read -r f; do is_excluded "$f" || printf '%s\n' "$f"; done
+}
+
+# True when <dst> already is what rsync -a would make of <src>: the same
+# symlink target, or a regular file with the same content and the same
+# executable bit (rsync -a copies the mode too; git tracks only that bit).
+same_entry() {  # same_entry <src> <dst>
+  if [ -L "$1" ] || [ -L "$2" ]; then
+    [ -L "$1" ] && [ -L "$2" ] && [ "$(readlink "$1")" = "$(readlink "$2")" ]
+  else
+    [ -f "$2" ] && cmp -s "$1" "$2" || return 1
+    if [ -x "$1" ]; then [ -x "$2" ]; else [ ! -x "$2" ]; fi
+  fi
+}
+
+# What copying the source entry <src> to <target>/<rel> would change, as
+# paths relative to <target>. rsync -a puts a real folder at every ancestor
+# of <rel>, so a file or symlink sitting at one of them is replaced; a folder
+# sitting at <rel> itself is replaced by the file, with everything in it.
+entry_changes() {  # entry_changes <src> <target> <rel>
+  local src="$1" target="$2" rel="$3" rest="$3" anc="" f
+  while [ "${rest#*/}" != "$rest" ]; do
+    anc="${anc:+$anc/}${rest%%/*}"
+    rest="${rest#*/}"
+    if [ -L "$target/$anc" ] || { [ -e "$target/$anc" ] && [ ! -d "$target/$anc" ]; }; then
+      printf '%s\n' "$anc"
+      return
+    fi
+  done
+  if [ -d "$target/$rel" ] && [ ! -L "$target/$rel" ]; then
+    list_files "$target/$rel" | while IFS= read -r f; do printf '%s\n' "$rel/$f"; done
+    return
+  fi
+  same_entry "$src" "$target/$rel" || printf '%s\n' "$rel"
+}
+
+# The paths on stdin that are one of the <dirty> paths or lie below one.
+# git reports a submodule with uncommitted changes as a single path
+# (`docs/req42`), not as the files inside it.
+under_dirty() {  # under_dirty <dirty paths, one per line>  < paths
+  DIRTY="$1" awk '
+    BEGIN { n = split(ENVIRON["DIRTY"], D, "\n"); for (i = 1; i <= n; i++) if (D[i] != "") dirty[D[i]] = 1 }
+    $0 != "" {
+      p = $0
+      while (1) {
+        if (p in dirty) { print $0; next }
+        if (index(p, "/") == 0) break
+        sub(/\/[^\/]*$/, "", p)
+      }
+    }'
+}
+
+# The paths on stdin (relative to <repo>) that git ignores in <repo>, printed
+# with <prefix> in front. Exit 2 when git cannot answer.
+check_ignored_in() {  # check_ignored_in <repo> <prefix>  < paths
+  local out rc=0 f
+  out="$(git -C "$1" -c core.quotePath=false check-ignore --stdin)" || rc=$?
+  [ "$rc" -le 1 ] || return 2                  # 0: some ignored, 1: none, else: failed
+  [ -z "$out" ] || printf '%s\n' "$out" | while IFS= read -r f; do printf '%s%s\n' "$2" "$f"; done
+}
+
+# Those of <path>s (relative to <target>, one per line on stdin) that exist
+# in <target> and that git ignores there: `git status` never shows them, and
+# git could not bring them back after sync overwrote or deleted them. A path
+# inside a submodule is asked of that submodule's repository (the outer one
+# refuses to answer for it). Exit 2 when a check cannot be completed.
+ignored_existing() {  # ignored_existing <target>  < paths
+  local target="$1" f s existing subs pairs
+  existing="$(while IFS= read -r f; do
+                if [ -n "$f" ] && { [ -e "$target/$f" ] || [ -L "$target/$f" ]; }; then printf '%s\n' "$f"; fi
+              done)"
+  [ -n "$existing" ] || return 0
+  # registered submodules (gitlinks, mode 160000), relative to <target>
+  subs="$(git -C "$target" -c core.quotePath=false ls-files --stage -- . \
+          | awk -F'\t' '{ split($1, m, " ") } m[1] == "160000" { print $2 }')" || return 2
+  # "<submodule>\t<path inside it>", or "\t<path>" outside any submodule
+  pairs="$(printf '%s\n' "$existing" | SUBS="$subs" awk '
+    BEGIN { n = split(ENVIRON["SUBS"], S, "\n") }
+    {
+      best = ""
+      for (i = 1; i <= n; i++)
+        if (S[i] != "" && index($0, S[i] "/") == 1 && length(S[i]) > length(best)) best = S[i]
+      print best "\t" (best == "" ? $0 : substr($0, length(best) + 2))
+    }')"
+  while IFS= read -r s; do
+    printf '%s\n' "$pairs" | awk -F'\t' -v s="$s" '$1 == s { print $2 }' \
+      | check_ignored_in "$target${s:+/$s}" "${s:+$s/}" || return 2
+  done <<EOF
+$(printf '%s\n' "$pairs" | cut -f1 | LC_ALL=C sort -u)
+EOF
+}
+
+# Every file `sync` would create, overwrite or delete in <target>, one per
+# line, relative to <target> (duplicates possible). Follows copy_product
+# step by step.
+changed_paths() {  # changed_paths <target>
+  local target="$1" p f s name
+  for p in "${PRODUCT_FILES[@]}"; do
+    [ -e "$SRC_ROOT/$p" ] || continue
+    entry_changes "$SRC_ROOT/$p" "$target" "$p"
+  done
+  for p in "${PRODUCT_DIRS_MIRROR[@]}" "${PRODUCT_DIRS_MERGE[@]}"; do
+    [ -d "$SRC_ROOT/$p" ] || continue
+    list_files "$SRC_ROOT/$p" | while IFS= read -r f; do
+      entry_changes "$SRC_ROOT/$p/$f" "$target" "$p/$f"
+    done
+  done
+  for p in "${PRODUCT_DIRS_MIRROR[@]}"; do                 # --delete: what the source lacks
+    [ -d "$SRC_ROOT/$p" ] && [ -d "$target/$p" ] || continue
+    list_files "$target/$p" | while IFS= read -r f; do
+      [ -e "$SRC_ROOT/$p/$f" ] || [ -L "$SRC_ROOT/$p/$f" ] || printf '%s\n' "$p/$f"
+    done
+  done
+  for s in "$SRC_ROOT"/.claude/skills/*; do                # real skill folders become links
+    [ -L "$s" ] || continue
+    name="$(basename "$s")"
+    f="$target/.claude/skills/$name"
+    if [ -d "$f" ] && [ ! -L "$f" ]; then
+      list_files "$f" | sed "s#^#.claude/skills/$name/#"
+    fi
   done
 }
 
@@ -245,9 +407,34 @@ Done. Next:
 EOF
 }
 
-cmd_sync() {
-  local target="${1:-}"
+# Paths of <target> with uncommitted changes (modified, staged, deleted or
+# untracked), one per line, relative to <target>; empty when clean. Exit 2
+# when <target> is not inside a git work tree, so "clean" and "unknown" differ.
+dirty_paths() {  # dirty_paths <target>
+  local target="$1" prefix rec skip=0
+  git -C "$target" rev-parse --is-inside-work-tree >/dev/null 2>&1 || return 2
+  prefix="$(git -C "$target" rev-parse --show-prefix)"   # target may sit below the repo root
+  # --ignore-submodules=none overrides `submodule.<name>.ignore` and
+  # `diff.ignoreSubmodules`, which would otherwise hide edits inside a submodule
+  git -C "$target" status --porcelain -z --untracked-files=all --ignore-submodules=none -- . \
+    | while IFS= read -r -d '' rec; do
+    if [ "$skip" = 1 ]; then skip=0; continue; fi          # a rename's old path: gone anyway
+    case "$rec" in R*|C*) skip=1 ;; esac
+    rec="${rec:3}"
+    printf '%s\n' "${rec#"$prefix"}"
+  done
+}
+
+cmd_sync() {  # sync <target-dir> [--force]
+  local target="${1:-}" force=0
   [ -n "$target" ] || die "sync: missing <target-dir>"
+  shift
+  while [ $# -gt 0 ]; do
+    case "$1" in
+      --force) force=1; shift ;;
+      *) die "sync: unknown option $1" ;;
+    esac
+  done
   [ -f "$target/_system/wiki.yaml" ] || die "sync: $target is not a Systems42 project (no _system/wiki.yaml)"
   target="$(cd "$target" && pwd)"
   [ "$target" != "$SRC_ROOT" ] || die "sync: target is this project"
@@ -261,6 +448,43 @@ Migrate them first:  $0 migrate-decisions \"$target\"   (then review, commit, an
 which the synced dashboard and lint no longer read:
 $legacy
 Migrate them first:  $0 migrate-requirements \"$target\"   (then review, commit, and sync again)"
+  fi
+
+  # sync overwrites the project's copies of the product files and deletes
+  # stale ones in the mirrored folders. Method edits made there and not yet
+  # committed would be gone for good, so stop unless told otherwise — but only
+  # for files this sync would really change: a project's own docs, skills or
+  # excluded folders (docs/superpowers/) are never touched and never block.
+  # Files git ignores count as uncommitted: git status hides them, and git
+  # could not restore them either.
+  if [ "$force" -eq 0 ]; then
+    local touched dirty at_risk rc=0
+    touched="$(changed_paths "$target" | LC_ALL=C sort -u)" \
+      || die "sync: could not work out which files sync would change in $target"
+    dirty="$(dirty_paths "$target")" || rc=$?
+    if [ "$rc" -eq 2 ]; then
+      if [ -n "$touched" ]; then
+        die "sync: $target is not a git repository, and sync would overwrite or delete $(printf '%s\n' "$touched" | wc -l | tr -d ' ') file(s) there
+that could not be restored afterwards:
+$(printf '%s\n' "$touched" | head -20 | sed 's/^/  /')
+Put the project under git and commit first, or run again with --force to overwrite anyway."
+      fi
+    elif [ "$rc" -ne 0 ]; then
+      die "sync: git status failed in $target (exit $rc)"
+    else
+      local ignored
+      ignored="$(printf '%s\n' "$touched" | ignored_existing "$target")" \
+        || die "sync: could not check which files in $target git ignores, so sync cannot tell what it would destroy.
+Run again with --force to sync anyway."
+      at_risk="$({ printf '%s\n' "$touched" | under_dirty "$dirty"; printf '%s\n' "$ignored"; } \
+                 | sed '/^$/d' | LC_ALL=C sort -u)"
+      if [ -n "$at_risk" ]; then
+        die "sync: $target has uncommitted (or git-ignored) files sync would overwrite or delete:
+$(printf '%s\n' "$at_risk" | sed 's/^/  /')
+Commit them there first (method changes worth keeping: run \`$0 harvest \"$target\"\` before syncing),
+or run again with --force to overwrite them."
+      fi
+    fi
   fi
 
   echo "Syncing product files from $SRC_ROOT into $target"
@@ -289,6 +513,7 @@ cmd_harvest() {  # harvest <target-dir> [--out <patch-file>]
   [ -n "$slug" ] || slug="$(basename "$target")"
   [ -n "$out" ] || out="$SRC_ROOT/harvest-$slug-$(date +%Y%m%d).patch"
   case "$out" in /*) ;; *) out="$PWD/$out" ;; esac
+  [ -d "$(dirname "$out")" ] || die "harvest: directory for --out does not exist: $(dirname "$out")"
 
   # Stage the product paths of both sides in a scratch dir — `a` this repository,
   # `b` the project — with the same excludes `new` and `sync` use, then let git
@@ -297,6 +522,9 @@ cmd_harvest() {  # harvest <target-dir> [--out <patch-file>]
   # .claude/skills links (DR-037) show up as links, never as a second copy of
   # the skill they point to, which `git apply` would refuse.
   local work; work="$(mktemp -d)"
+  # set -e can stop the script anywhere below (a failing rsync); the scratch
+  # copy of both sides must not be left behind in $TMPDIR when it does.
+  trap "rm -rf '$work'" EXIT
   local side src p rc
   for side in a b; do
     if [ "$side" = a ]; then src="$SRC_ROOT"; else src="$target"; fi
@@ -311,11 +539,16 @@ cmd_harvest() {  # harvest <target-dir> [--out <patch-file>]
       rsync -a "${RSYNC_EXCLUDES[@]}" "$src/$p/" "$work/$side/$p/"
     done
   done
+  # Diff into the scratch dir first: `git diff` exits 1 for "there are
+  # differences", which a failed redirect into an unwritable $out would also
+  # return, and a half-written patch must never look like a finished one.
   rc=0
   (cd "$work" && git diff --no-index --no-prefix --binary --no-renames --no-color \
-                  --no-ext-diff --no-textconv a b > "$out") || rc=$?
-  rm -rf "$work"
+                  --no-ext-diff --no-textconv a b > "$work/harvest.patch") || rc=$?
   [ "$rc" -le 1 ] || die "harvest: git diff failed (exit $rc)"
+  cp "$work/harvest.patch" "$out" || die "harvest: cannot write $out"
+  rm -rf "$work"
+  trap - EXIT
   local n_files; n_files="$(grep -c '^diff --git ' "$out" || true)"
 
   # New content types need their wiki/ folder here, or the next `new` lacks it.

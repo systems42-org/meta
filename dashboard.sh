@@ -7,7 +7,8 @@
 #   ./dashboard.sh down     stop and remove the container
 #   ./dashboard.sh logs     follow container logs
 #   ./dashboard.sh rebuild  force a clean rebuild, then start
-#   ./dashboard.sh local    run Flask directly (no Docker) at http://localhost:8000
+#   ./dashboard.sh local    run Flask directly (no Docker) at http://localhost:8000;
+#                           Ctrl+C stops it
 #
 # The dashboard stops itself a few seconds after you close its browser tab/window
 # (DR-022), so it won't linger as an orphan. `down` stays available to remove a
@@ -138,19 +139,55 @@ case "$cmd" in
     ;;
   local)
     cd "$ROOT/_system/apps/dashboard"
+    fresh_venv=0
     if [ ! -d .venv ]; then
       echo "→ First run: building the virtualenv and installing requirements (~20 s)…"
       python3 -m venv .venv
+      fresh_venv=1
+    fi
+    # Install again whenever requirements.txt changed since the last install
+    # (an update or a `make sync` can add a dependency), not only on the first
+    # run — otherwise an existing venv starts the new app without it. The
+    # stamp lives inside .venv, so deleting the venv resets it too.
+    req_sum="$(cksum < requirements.txt)"
+    if [ "$(cat .venv/.requirements.cksum 2>/dev/null)" != "$req_sum" ]; then
+      [ "$fresh_venv" = 1 ] || echo "→ requirements.txt changed: updating the virtualenv…"
       .venv/bin/pip install -q --disable-pip-version-check -r requirements.txt
+      printf '%s\n' "$req_sum" > .venv/.requirements.cksum
     fi
     export WIKI_DIR SOURCES_DIR DOCS_DIR METAMODEL_DIR NOTATIONS_DIR CONFIG_FILE DASHBOARD_CONFIG
     export WIKI_CONFIG="$CONFIG_FILE"
     export RAW_SOURCES_DIR="$SOURCES_DIR"
     export DASH_PUBLIC_URL="${DASH_PUBLIC_URL:-http://${LAN_IP:-localhost}:8000}"
+    # Something already answering on the port is most likely a dashboard left
+    # running by an earlier `local` run. Without this check the readiness poll
+    # below would get its answer and report success for a server that never
+    # started.
+    if command -v curl >/dev/null 2>&1 && curl -s --max-time 1 -o /dev/null "$LOCAL_URL/"; then
+      echo "✗ Port 8000 is already in use — another dashboard still running?" >&2
+      echo "  Close its browser tabs (it then stops by itself) or stop it: lsof -ti tcp:8000 | xargs kill" >&2
+      exit 1
+    fi
     # Start the server first, then open the browser once it actually answers.
     .venv/bin/python app.py &
     server_pid=$!
-    wait_for_url "$LOCAL_URL" || echo "… server did not answer yet; reload if the page fails."
+    # A job started with & in a script ignores Ctrl+C, so Ctrl+C would end only
+    # this script and leave the server running (kept alive by any open tab).
+    # Stop it whenever the script ends, and turn Ctrl+C into such an end.
+    trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+    trap 'exit 130' INT
+    trap 'exit 143' TERM
+    # Wait until it answers — or stop at once if it died, e.g. because a
+    # program that does not speak HTTP holds the port (Flask says why above).
+    tries=60
+    while :; do
+      kill -0 "$server_pid" 2>/dev/null || { echo "✗ The dashboard did not start (see the error above)." >&2; exit 1; }
+      command -v curl >/dev/null 2>&1 || break           # nothing to poll with; don't stall
+      curl -sf --max-time 1 -o /dev/null "$LOCAL_URL/" && break
+      tries=$((tries - 1))
+      if [ "$tries" -le 0 ]; then echo "… server did not answer yet; reload if the page fails."; break; fi
+      sleep 0.5
+    done
     echo "✓ Dashboard (local, no Docker) on $LOCAL_URL"
     echo "✓ Others in the room: $DASH_PUBLIC_URL (QR on the home page, /join to project it)"
     open_browser_at "$LOCAL_URL"

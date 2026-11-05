@@ -19,7 +19,9 @@ From the repository root:
 
 The Docker path needs no local Python install — everything runs in the
 container. `local` is the escape hatch for machines where Docker will not
-start: it builds a `.venv/` here on first run (~20 s) and serves the same app.
+start: it builds a `.venv/` here on first run (~20 s), installs the requirements
+again whenever `requirements.txt` has changed, and serves the same app
+until you press Ctrl+C.
 
 Every vault runs its own Compose project, `systems42-<folder>-<hash>` (the
 vault folder's name plus a short hash of its path), so starting or stopping
@@ -277,6 +279,11 @@ Each script also runs on its own, which is what you want while working on one:
 The `|| echo` is not decoration. A `for` loop reports only its last iteration's
 status, so without it a test failing in the middle scrolls past and the shell
 still exits 0.
+
+pytest can run one script (`pytest tests/test_reload.py`), but not the whole
+folder: each script points the app at its own throwaway vault before
+`import app`, so in one shared process only the first one counts.
+`tests/conftest.py` stops such a run with this hint.
 
 One test needs a browser: `tests/test_mermaid_browser.py` starts the dashboard
 on a throwaway vault and checks in headless Chromium that the vendored mermaid
