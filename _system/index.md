@@ -26,7 +26,7 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [GLO-020](../wiki/glossary/GLO-020-clarify.md) — Clarify: the human-driven third loop; pick an Issue, discuss with the AI, update the spec or its rules. draft.
 - [GLO-021](../wiki/glossary/GLO-021-implement-loop.md) — Implement loop: human-selected requirement → approved plan → deliverable with checked evidence. draft.
 - [GLO-022](../wiki/glossary/GLO-022-delivery-status.md) — Delivery status: direct implementation state of an FR, separate from page maturity. draft.
-- [GLO-023](../wiki/glossary/GLO-023-implementation-baseline.md) — Implementation baseline: Git commit for the requirement version used in the latest delivery check. draft.
+- [GLO-023](../wiki/glossary/GLO-023-implementation-baseline.md) — Implementation baseline: latest active-delivery Git baseline; an outdated transition preserves it. draft.
 - [GLO-024](../wiki/glossary/GLO-024-use-case-slice.md) — Use-case slice: part of a use-case flow implemented and checked in one run. draft.
 
 ## Goals
@@ -98,7 +98,7 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [FR-028](../wiki/functional-requirements/FR-028-clarify-open-issues-with-the-ai.md) — Clarify open Issues with the AI (feature, Should).
 - [FR-029](../wiki/functional-requirements/FR-029-implement-requirements.md) — Implement requirements (feature, Should; approved, traceable implementation loop).
 - [FR-030](../wiki/functional-requirements/FR-030-approve-and-build-a-requirement-slice.md) — Approve and build a requirement slice (story, Should; parent FR-029).
-- [FR-031](../wiki/functional-requirements/FR-031-track-requirement-delivery.md) — Track requirement delivery (story, Should; direct FR status, Git baseline; parent FR-029).
+- [FR-031](../wiki/functional-requirements/FR-031-track-requirement-delivery.md) — Track requirement delivery (story, Should; active Git baseline preserved through drift; use-case delivery checks refining stories; parent FR-029).
 - [FR-032](../wiki/functional-requirements/FR-032-detect-requirement-drift.md) — Detect requirement drift (story, Should; Inspect marks changed pages outdated; parent FR-029).
 - [FR-033](../wiki/functional-requirements/FR-033-warn-on-changes-to-delivered-requirements.md) — Warn on changes to delivered requirements (story, Should; Capture and Clarify; parent FR-029).
 - [FR-034](../wiki/functional-requirements/FR-034-show-delivery-status-on-the-dashboard.md) — Show delivery status on the dashboard (story, Could; parent FR-029 and FR-010).
