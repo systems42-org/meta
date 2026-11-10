@@ -134,7 +134,7 @@ Ask for what you need, e.g.:
 ├── CLAUDE.md           ← one line: imports AGENTS.md for Claude Code
 ├── README.md           ← repo overview
 ├── CHANGELOG.md        ← what changed in the method, templates, skills and dashboard
-├── Makefile            ← make dev / down / local (dashboard), make new / sync (projects)
+├── Makefile            ← make dev / down / clean (dashboard); the meta repo adds new / sync / harvest
 └── dashboard.sh        ← starts the live, browsable dashboard (Docker)
 ```
 
@@ -166,7 +166,9 @@ Don't wipe a vault to reuse it — spawn a fresh one next to it:
 make new TARGET=../foo-shop NAME="Foo Shop" TAGLINE="Buy foo, fast."
 ```
 
-(or tell the agent: *"start a new project"*). The new folder gets every method
+(or tell the agent: *"start a new project"*). Run this and the `sync` and
+`harvest` targets below in the Systems42 meta repository: its `meta.mk` defines
+them, and project wikis do not ship that file. The new folder gets every method
 file — `AGENTS.md`, templates, anchors, workflows, skills, dashboard, this guide
 — and an empty `wiki/` and `raw/`, with its own name in `wiki.yaml` and an
 initial git commit. It inherits no decision records: decisions are content, so
