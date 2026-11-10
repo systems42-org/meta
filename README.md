@@ -23,8 +23,8 @@ and evolves with you over time.
 3. Point your agentic harness at this same folder. It reads `AGENTS.md` and
    finds the bundled skills in `.agents/skills/` (OpenCode, Codex, Copilot);
    Claude Code reads them through `CLAUDE.md` and the links in `.claude/skills/`.
-4. Need a second wiki for another system? `make new TARGET=../foo NAME="Foo"`
-   creates one beside this folder with the method files and none of the content
+4. Need a second wiki for another system? `make new TARGET=../foo NAME="Foo"`,
+   run in the Systems42 meta repository, creates one beside that folder with the method files and none of the content
    (or ask the agent: "start a new project"). It starts with an empty
    `wiki/decisions/`: decisions are content, not method. `make sync
    TARGET=../foo` later pushes method fixes made here into it, never content.

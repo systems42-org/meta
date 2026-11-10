@@ -15,7 +15,12 @@ From the repository root:
 ./dashboard.sh logs     # follow logs
 ./dashboard.sh rebuild  # clean rebuild
 ./dashboard.sh local    # no Docker: run Flask directly on http://localhost:8000
+./dashboard.sh clean    # remove what can be rebuilt: container, image, .venv, caches
 ```
+
+`clean` (also `make clean`) never touches `wiki/`, `raw/`, `docs/`, `sandbox/`,
+the settings files or `harvest-*.patch`. Without a reachable Docker it says so,
+leaves the container and image in place and still removes the local files.
 
 The Docker path needs no local Python install — everything runs in the
 container. `local` is the escape hatch for machines where Docker will not

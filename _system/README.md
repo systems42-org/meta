@@ -17,7 +17,7 @@ Internal machinery for the wiki. Not requirements content — this is *about* th
 - `scripts/` — standalone maintenance scripts: `new-project.sh` (create a fresh
   wiki from this one, refresh its method files, or harvest method changes made
   there back here as a patch; `make new` / `make sync` / `make harvest`
-  wrap it, `test-new-project.sh` tests it) and `concept-cluster-audit.py`
+  wrap it in the meta repository only, via `meta.mk`, `test-new-project.sh` tests it) and `concept-cluster-audit.py`
   (deterministic support for `workflows/relations.md`).
 - `apps/` — auxiliary applications shipped with the wiki, e.g. `dashboard/`, the
   the Flask app started by `dashboard.sh` (read-only over the wiki; writes only its own settings file).

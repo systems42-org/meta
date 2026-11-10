@@ -33,6 +33,12 @@ Unreleased changes sit at the top until the next Starter Kit release.
   folders; `..` or `.` as folder used to reach a markdown file beside wiki/.
 
 ### Changed
+- The Makefile that ships to project wikis has four targets: `help`, `dev`,
+  `down`, `clean`. `new`, `sync`, `harvest` and the two `migrate-` targets
+  moved to `meta.mk`, which only the meta repository has, so a project no
+  longer offers commands that only make sense in the meta repository.
+  `rebuild`, `logs` and `local` lost their make targets; call
+  `./dashboard.sh rebuild|logs|local`.
 - `sync` refuses when a file it would overwrite or delete has uncommitted
   changes or is ignored by git (inside a submodule too), or when it would
   change any file in a project that is not a git repository, and stops when
@@ -76,6 +82,10 @@ Unreleased changes sit at the top until the next Starter Kit release.
   corrected to the one-type model. (Harvested from isaqb-atrium.)
 
 ### Added
+- `make clean` (`./dashboard.sh clean`) removes what can be rebuilt: this wiki's
+  dashboard container and image, `.venv`, `__pycache__` and `.DS_Store`. It never
+  touches `wiki/`, `raw/`, `docs/`, `sandbox/`, settings or harvest patches.
+  (Harvested from isaqb-atrium.)
 - Dashboard browser test `tests/test_mermaid_browser.py`: checks in headless
   Chromium that the vendored mermaid draws the context diagram and fenced
   blocks, re-renders on a theme switch without JavaScript errors, and matches

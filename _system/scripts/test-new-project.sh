@@ -49,6 +49,9 @@ for s in "$SRC_ROOT"/.agents/skills/*/; do
   check $? ".claude/skills/$s is a link to .agents/skills/$s"
 done
 [ -x "$TARGET/dashboard.sh" ]; check $? "dashboard.sh stays executable"
+[ ! -e "$TARGET/meta.mk" ]; check $? "no meta.mk (project wikis get no new/sync/harvest targets)"
+make -C "$TARGET" help 2>/dev/null | grep -q "make clean" && ! make -C "$TARGET" help 2>/dev/null | grep -q "make sync"
+check $? "project 'make help' lists clean, not sync"
 [ ! -e "$TARGET/_system/adr" ]; check $? "no _system/adr/ (decisions are wiki content, DR-034)"
 [ -d "$TARGET/wiki/decisions" ] && only_gitkeep "$TARGET/wiki/decisions"; check $? "wiki/decisions exists and is empty"
 [ -e "$TARGET/_templates/decision-record.md" ]; check $? "ships the decision-record template"

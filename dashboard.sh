@@ -9,6 +9,8 @@
 #   ./dashboard.sh rebuild  force a clean rebuild, then start
 #   ./dashboard.sh local    run Flask directly (no Docker) at http://localhost:8000;
 #                           Ctrl+C stops it
+#   ./dashboard.sh clean    remove what can be rebuilt: container, image, .venv,
+#                           __pycache__, .DS_Store. Never wiki/, raw/ or settings.
 #
 # The dashboard stops itself a few seconds after you close its browser tab/window
 # (DR-022), so it won't linger as an orphan. `down` stays available to remove a
@@ -106,8 +108,9 @@ port_hint() {
 cmd="${1:-up}"
 
 # Docker is required for every mode except `local`, which is the escape hatch
-# for machines where Docker will not start.
-if [ "$cmd" != "local" ] && ! command -v docker >/dev/null 2>&1; then
+# for machines where Docker will not start, and `clean`, which still has local
+# files to remove there.
+if [ "$cmd" != "local" ] && [ "$cmd" != "clean" ] && ! command -v docker >/dev/null 2>&1; then
   echo "✗ Docker is not installed or not on PATH." >&2
   exit 1
 fi
@@ -193,9 +196,24 @@ case "$cmd" in
     open_browser_at "$LOCAL_URL"
     wait "$server_pid" || true
     ;;
+  clean)
+    # Only what `up` and `local` rebuild. --rmi local takes this wiki's own
+    # compose-built image, no other wiki's; no --volumes, the mounts are the content.
+    if command -v docker >/dev/null 2>&1 && compose down --rmi local; then
+      echo "✓ Container and image removed."
+    else
+      echo "… Docker not reachable: container and image left in place." >&2
+    fi
+    rm -rf "$ROOT/_system/apps/dashboard/.venv"
+    # Human-owned content and git's own files are not searched at all.
+    (cd "$ROOT" && find . \( -path ./.git -o -path ./raw -o -path ./wiki \
+        -o -path ./docs -o -path ./sandbox \) -prune \
+        -o \( -type d -name __pycache__ -o -type f -name .DS_Store \) -exec rm -rf {} +)
+    echo "✓ Removed .venv, __pycache__ and .DS_Store. wiki/, raw/ and settings untouched."
+    ;;
   *)
     echo "Unknown command: $cmd" >&2
-    echo "Usage: ./dashboard.sh [up|down|logs|rebuild|local]" >&2
+    echo "Usage: ./dashboard.sh [up|down|logs|rebuild|local|clean]" >&2
     exit 2
     ;;
 esac
