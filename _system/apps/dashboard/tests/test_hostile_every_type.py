@@ -146,7 +146,7 @@ def _routes() -> list[str]:
             and str(r) not in ("/presence/count", "/presence/list", "/settings")]
     urls += [app._page_url(p.parent.name, p.stem) for p in _wiki.rglob("*.md")]
     urls += [f"/source/{p.stem}" for p in _sources.glob("*.md")]
-    urls += ["/data-model?focus=DT-001-hostile", "/data-model?context=" + PAYLOAD]
+    urls += ["/entity-diagram?focus=DT-001-hostile", "/entity-diagram?context=" + PAYLOAD]
     return urls
 
 

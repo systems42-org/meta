@@ -7,7 +7,7 @@ reads:
   - {type: domain-term, fields: [related, relationships, parent, stereotype, agreed, status, aliases]}
 output: graph
 stored: false
-implemented: "/graph/glossary"
+implemented: "/graph/domain-terms"
 anchor: req42
 decision: DR-023-glossary-term-network-force-graph, DR-039-one-domain-term-type
 ---

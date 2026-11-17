@@ -33,6 +33,10 @@ Unreleased changes sit at the top until the next Starter Kit release.
   folders; `..` or `.` as folder used to reach a markdown file beside wiki/.
 
 ### Changed
+- Domain-term routes now use "/domain-terms", "/graph/domain-terms" and
+  "/entity-diagram". The previous URLs redirect with HTTP 301 and preserve
+  query parameters. This brings the route rename forward from the later
+  dashboard work proposed in meta #36, as requested during implementation.
 - Domain terms replace glossary terms and data-model pages (DR-039, #36).
   New terms use `DT-`. C5 shows the terminology graph and R4 shows the entity
   diagram. Use `make migrate-domain-terms TARGET=<dir>` before syncing a

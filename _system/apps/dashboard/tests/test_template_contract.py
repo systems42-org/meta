@@ -9,7 +9,7 @@ Three instances of exactly that were found in this repo:
   * `tile_claim:` was read by app.py and declared by no template, so the Vision
     tile's claim line was permanently blank;
   * `_templates/data-model.md` prescribed `- <name> : <type>` while the parser
-    required the name in backticks, so /data-model's Attributes column was `—`
+    required the name in backticks, so /entity-diagram's Attributes column was `—`
     for every entity while the cards below it showed them;
   * `_templates/activity-model.md` emits `ACT-NNN` while app.py's type maps
     said `AM`, so the relations panel showed the raw code `ACT` as a group
