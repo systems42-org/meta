@@ -60,17 +60,25 @@ def stem(link):
     return str(link).strip("[]").split("|")[0].split("#")[0].rsplit("/", 1)[-1]
 
 
+def same_name(term, model):
+    title = term.meta.get("title")
+    other_title = model.meta.get("title")
+    return (bool(title and other_title and str(title).casefold() == str(other_title).casefold())
+            or term.path.stem.split("-", 2)[-1] == model.path.stem.split("-", 2)[-1])
+
+
 def pair_terms(glossary, models):
     pairs = {}
     for model in models:
         links = {stem(link) for link in values(model.meta, "related")}
         candidates = [term for term in glossary if {term.id, term.path.stem} & links]
+        if len(candidates) > 1:
+            candidates = [term for term in candidates if same_name(term, model)] or candidates
         if not candidates:
             candidates = [
                 term for term in glossary
                 if term.meta.get("bounded-context") == model.meta.get("bounded-context")
-                and (str(term.meta.get("title")).casefold() == str(model.meta.get("title")).casefold()
-                     or term.path.stem.split("-", 2)[-1] == model.path.stem.split("-", 2)[-1])
+                and same_name(term, model)
             ]
         if len(candidates) > 1 or any(term.path in pairs for term in candidates):
             raise ValueError(f"{model.path}: ambiguous GLO/DM pair; resolve it before migrating")
@@ -149,9 +157,14 @@ def merged(term, model):
             meta[key] = list(dict.fromkeys(values(meta, key) + values(structure, key)))
         meta["related"] = [link for link in meta["related"]
                            if stem(link) not in {term.id, term.path.stem, model.id, model.path.stem}]
-        if term.meta.get("title") != model.meta.get("title"):
-            meta["aliases"].append(model.meta["title"])
-        meta["created"] = min(str(meta["created"]), str(structure["created"]))
+        model_title = model.meta.get("title")
+        if model_title and not meta.get("title"):
+            meta["title"] = model_title
+        elif model_title and model_title != meta.get("title"):
+            meta["aliases"].append(model_title)
+        dates = [str(value) for value in (meta.get("created"), structure.get("created")) if value]
+        if dates:
+            meta["created"] = min(dates)
         meta["updated"] = date.today().isoformat()
         if "accepted" in (meta.get("status"), structure.get("status")):
             meta["status"] = "review"
@@ -291,6 +304,10 @@ def main():
     if args.check:
         for path in paths or old_folders:
             print(path.relative_to(root))
+        for folder in old_folders:
+            for entry in sorted(folder.iterdir()):
+                if entry.name != ".gitkeep" and entry not in paths:
+                    print(f"Review remaining entry: {entry.relative_to(root)}")
         return int(bool(paths or old_folders))
     if not (paths or old_folders):
         print("No legacy domain pages.")

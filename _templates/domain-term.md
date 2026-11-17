@@ -20,6 +20,7 @@ relationships: []      # structured terms only
 #  - {to: "[[DT-...]]", label: <contains>, kind: composition, multiplicity: "1..*"}
 # kind: association | aggregation | composition | generalization
 # multiplicity applies at the target end and is omitted for generalization
+# a structured term can refer to itself, except through generalization
 ---
 
 # {{title}}

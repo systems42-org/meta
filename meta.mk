@@ -16,8 +16,9 @@ help::
 	@echo "make migrate-decisions TARGET=../foo"
 	@echo "              move an older wiki's _system/adr/ into wiki/decisions/ (needed before sync)"
 	@echo "make migrate-requirements TARGET=../foo"
-	@echo "make migrate-domain-terms TARGET=../foo"
 	@echo "              give an older wiki's FRs and use cases notation + level (needed before sync)"
+	@echo "make migrate-domain-terms TARGET=../foo"
+	@echo "              move glossary and data-model pages into wiki/domain-terms/ before sync"
 
 # TARGET is a directory, NAME the system whose requirements the new wiki holds.
 new:

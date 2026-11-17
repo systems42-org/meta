@@ -403,15 +403,22 @@ related: ["[[DM-001-training]]"]
 ---
 **Definition.** A Training.
 EOF
+cat > "$OLDTERMS/wiki/glossary/GLO-003-provider.md" <<'EOF'
+---
+id: GLO-003
+type: glossary-term
+title: Provider
+status: draft
+---
+**Definition.** A Provider.
+EOF
 cat > "$OLDTERMS/wiki/data-models/DM-001-training.md" <<'EOF'
 ---
 id: DM-001
 type: data-model
-title: Training
 status: draft
-created: 2026-10-02
 stereotype: entity
-related: ["[[GLO-001-training]]"]
+related: ["[[GLO-001-training]]", "[[GLO-003-provider]]"]
 relationships:
 - {target: "[[DM-002-session]]", verb: holds, kind: composition, cardinality: "1..*"}
 ---

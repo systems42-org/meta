@@ -131,6 +131,10 @@ def lint_domain_terms(spec: dict, universal: list[str]) -> None:
     allowed = set(universal) | {field["name"] for field in spec["fields"]}
     stereotypes = spec.get("stereotypes", [])
     ids = set()
+    def resolve(reference):
+        match = re.fullmatch(r"\[\[([^\]#|]+)(?:[|#][^\]]*)?\]\]", str(reference))
+        return pages.get(match[1].rsplit("/", 1)[-1]) if match else None
+
     for stem, data in pages.items():
         where = folder.relative_to(ROOT) / f"{stem}.md"
         term_id = str(data.get("id") or "")
@@ -150,6 +154,16 @@ def lint_domain_terms(spec: dict, universal: list[str]) -> None:
             fail(f"{where}: structured fields require a stereotype")
         if kind != "entity" and data.get("source-of-truth"):
             fail(f"{where}: source-of-truth belongs on an entity")
+
+        parents = data.get("parent")
+        if parents is not None:
+            if not isinstance(parents, list) or len(parents) > 1:
+                fail(f"{where}: parent must list at most one sum type")
+            else:
+                for parent in parents:
+                    target = resolve(parent)
+                    if target is data or not target or target.get("stereotype") != "sum-type":
+                        fail(f"{where}: parent must resolve to another domain term with stereotype sum-type")
 
         for key, entry_keys in (
             ("attributes", {"name", "type", "multiplicity", "identifier"}),
@@ -173,8 +187,7 @@ def lint_domain_terms(spec: dict, universal: list[str]) -> None:
                     if entry.get("identifier") is True and kind != "entity":
                         fail(f"{where}: only entities can have identifier attributes")
                     continue
-                link = re.fullmatch(r"\[\[([^\]#|]+)(?:[|#][^\]]*)?\]\]", str(entry.get("to", "")))
-                target = pages.get(link[1].rsplit("/", 1)[-1]) if link else None
+                target = resolve(entry.get("to", ""))
                 if not target or target.get("stereotype") not in stereotypes:
                     fail(f"{where}: relationship target must resolve to a structured domain term")
                 relation_kind = entry.get("kind")

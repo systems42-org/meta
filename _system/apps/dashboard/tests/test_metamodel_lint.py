@@ -126,7 +126,7 @@ def test_domain_terms_enforce_the_structure_contract():
         folder.mkdir()
         for name, fields in {
             "DT-001-plain": "attributes: [{name: key}]\n",
-            "DT-002-model": 'stereotype: value-object\n'
+            "DT-002-model": 'stereotype: value-object\nparent: ["[[DT-001-plain]]"]\n'
                             'attributes: [{name: key, identifier: true}]\n'
                             'relationships: [{to: "[[DT-001-plain]]", kind: generalization, multiplicity: "1"}]\n',
         }.items():
@@ -138,6 +138,7 @@ def test_domain_terms_enforce_the_structure_contract():
     for message in ("structured fields require a stereotype",
                     "only entities can have identifier attributes",
                     "relationship target must resolve to a structured domain term",
+                    "parent must resolve to another domain term with stereotype sum-type",
                     "generalization does not carry multiplicity"):
         assert message in r.stdout, r.stdout
 
