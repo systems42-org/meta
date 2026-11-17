@@ -6,7 +6,7 @@ status: draft
 created: 2026-10-07
 updated: 2026-10-07
 sources: ["[[SRC-004-additional-requirements]]"]
-related: ["[[QR-002-harness-independence]]", "[[GLO-002-starter-kit]]", "[[ISS-003-standard-definition-for-review-ready-spec]]", "[[ISS-007-pass-thresholds-for-model-and-harness-independence]]"]
+related: ["[[QR-002-harness-independence]]", "[[DT-002-starter-kit]]", "[[ISS-003-standard-definition-for-review-ready-spec]]", "[[ISS-007-pass-thresholds-for-model-and-harness-independence]]"]
 tags: [quality-requirement]
 attribute: portability
 priority: should
@@ -22,7 +22,7 @@ bound to one LLM vendor.
 - **Source.** A team adopting Systems42.
 - **Stimulus.** The team runs Systems42 with a different LLM — another frontier
   model (e.g. Claude, Mistral, Gemini) or a locally hosted LLM.
-- **Environment.** Normal use of the [[GLO-002-starter-kit|Starter Kit]] in a
+- **Environment.** Normal use of the [[DT-002-starter-kit|Starter Kit]] in a
   supported harness ([[QR-002-harness-independence|QR-002]]).
 - **Response.** The reference capture (one example source → wiki pages)
   completes without changes to Systems42 beyond model configuration.

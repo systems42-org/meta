@@ -6,7 +6,7 @@ status: draft
 created: 2026-10-13
 updated: 2026-10-17
 sources: ["[[SRC-007-team-meeting-2026-10-12]]"]
-related: ["[[GLO-005-decision-record]]", "[[ISS-018-several-adrs-are-requirements-in-disguise]]", "[[DR-001-record-architecture-decisions]]", "[[DR-033-dashboard-three-areas-two-levels-hide-list]]", "[[STK-003-product-owners]]", "[[STK-004-software-system-architects]]", "[[FR-006-architecture-documentation-arc42]]", "[[DR-034-decisions-as-madr-records-in-the-wiki]]", "[[CON-005-ubiquitous-language-is-english]]"]
+related: ["[[DT-005-decision-record]]", "[[ISS-018-several-adrs-are-requirements-in-disguise]]", "[[DR-001-record-architecture-decisions]]", "[[DR-033-dashboard-three-areas-two-levels-hide-list]]", "[[STK-003-product-owners]]", "[[STK-004-software-system-architects]]", "[[FR-006-architecture-documentation-arc42]]", "[[DR-034-decisions-as-madr-records-in-the-wiki]]", "[[CON-005-ubiquitous-language-is-english]]"]
 tags: [functional-requirement]
 notation: agile
 level: feature
@@ -36,7 +36,7 @@ requirements and conventions slip into the ADR log
 ([[ISS-018-several-adrs-are-requirements-in-disguise|ISS-018]]).
 
 **Success metric(s).** Every decision in a vault is a
-[[GLO-005-decision-record|decision record]] with a kind; none is filed as an ADR
+[[DT-005-decision-record|decision record]] with a kind; none is filed as an ADR
 that would not pass the hardened ADR rule.
 
 **Scope.** in:

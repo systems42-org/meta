@@ -6,7 +6,7 @@ status: draft
 created: 2026-10-13
 updated: 2026-10-28
 sources: ["[[SRC-007-team-meeting-2026-10-12]]", "[[SRC-014-dashboard-building-block]]"]
-related: ["[[GLO-002-starter-kit]]", "[[DR-033-dashboard-three-areas-two-levels-hide-list]]", "[[STK-001-business-analysts]]", "[[STK-007-subject-matter-experts]]", "[[STK-009-workshop-facilitator]]", "[[QR-004-current-browser-support]]", "[[FR-029-implement-requirements]]"]
+related: ["[[DT-002-starter-kit]]", "[[DR-033-dashboard-three-areas-two-levels-hide-list]]", "[[STK-001-business-analysts]]", "[[STK-007-subject-matter-experts]]", "[[STK-009-workshop-facilitator]]", "[[QR-004-current-browser-support]]", "[[FR-029-implement-requirements]]"]
 tags: [functional-requirement]
 notation: agile
 level: feature
@@ -29,7 +29,7 @@ discuss requirements without knowing the vault's file structure**.
 
 **PROBLEM / GOAL**
 
-The dashboard is part of the shipped [[GLO-002-starter-kit|Starter Kit]] and
+The dashboard is part of the shipped [[DT-002-starter-kit|Starter Kit]] and
 exists ([[DR-022-dashboard-self-shutdown-lifecycle|DR-022]] to [[DR-033-dashboard-three-areas-two-levels-hide-list|DR-033]]). This feature groups the dashboard requirements
 from the meeting of 2026-10-12 so they have a parent.
 
@@ -50,5 +50,5 @@ filters noise. · out: editing requirements in the dashboard.
 > [!note] Open points
 > - Created during capture as the grouping parent for the meeting's
 >   "Dashboard" table. Priority Must — the dashboard is part of the Starter Kit
->   by definition ([[GLO-002-starter-kit|GLO-002]]); confirmed by the human
+>   by definition ([[DT-002-starter-kit|GLO-002]]); confirmed by the human
 >   (2026-10-13).

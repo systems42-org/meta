@@ -1,17 +1,27 @@
 ---
-id: GLO-002
-type: glossary-term
+id: DT-002
+type: domain-term
 title: Starter Kit
 status: draft
 created: 2026-10-06
 updated: 2026-10-07
-sources: ["[[SRC-004-additional-requirements]]"]
-related: ["[[GOAL-001-systems42-vision]]", "[[GLO-001-living-spec]]", "[[CTX-001-systems42-scope]]", "[[CON-002-open-source]]", "[[CON-003-systems42-is-built-with-systems42]]"]
-tags: [glossary]
-aliases: ["systems42 starter kit"]
+sources:
+- '[[SRC-004-additional-requirements]]'
+related:
+- '[[GOAL-001-systems42-vision]]'
+- '[[DT-001-living-spec]]'
+- '[[CTX-001-systems42-scope]]'
+- '[[CON-002-open-source]]'
+- '[[CON-003-systems42-is-built-with-systems42]]'
+tags:
+- domain-term
+aliases:
+- systems42 starter kit
+- GLO-002
+- GLO-002-starter-kit
 bounded-context: Systems42
 agreed: false
-stereotype:
+stereotype: null
 ---
 
 # Starter Kit

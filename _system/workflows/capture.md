@@ -2,7 +2,7 @@
 
 Turn one raw source into typed, interlinked wiki knowledge. This workflow was
 called **ingest** until 2026-10; "capture" is the Systems42 name for the same
-loop (see [[GLO-003-capture]] and [[ACT-001-capture]]).
+loop (see [[DT-003-capture]] and [[ACT-001-capture]]).
 
 ## The loop in one breath
 
@@ -49,14 +49,15 @@ language, but every page you write below is captured **in English.**
 3. **Read & discuss.** Read the source fully. Surface the key takeaways to the
    human *before* writing pages. Agree on emphasis.
 4. **Extract by type.** For each piece of requirements knowledge, decide its type
-   (glossary / goal / stakeholder / context / external-interface / data-model /
+   (domain-term / goal / stakeholder / context / external-interface /
    activity-model / functional-requirement with `notation:` and `level:` /
    quality-requirement / constraint). Prefer extending an existing page
    over creating a near-duplicate — check `_system/index.md` first.
 5. **Write / update pages.** Use the matching template. Assign the next free
-   `TYPE-NNN`. Wikilink every cross-reference. If the page is the *same domain concept*
-   as an existing page of another type (same slug/title — e.g. a `DM-` entity for an
-   existing `GLO-` term), add the reciprocal `related:` link on **both** pages now
+   `TYPE-NNN`. Wikilink every cross-reference. Add a stereotype and structure to an
+   existing domain term when needed. Keep one term page per meaning and context. If the page is the *same domain concept*
+   as an existing page of another type (same slug/title — e.g. a building block that implements an
+   existing domain term), add the reciprocal `related:` link on **both** pages now
    (Tier 1 of `relations.md`, so the relationship inspection stays cleanup). Link the source
    in `sources:` and add the page to the source's `ingested-pages:`. Apply the relevant
    `_system/anchors/` standard (goal frame, story format/quality, priority) and

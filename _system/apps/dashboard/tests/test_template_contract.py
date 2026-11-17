@@ -57,7 +57,7 @@ _KEY_RE = re.compile(r"^([a-zA-Z][a-zA-Z0-9_-]*)\s*:", re.MULTILINE)
 NON_WIKI_PREFIXES = {"SRC"}
 # Migrated use-case pages keep their stable `UC-` IDs, but new FRs (including
 # new use-case requirements) use the functional-requirement template and `FR-`.
-LEGACY_WIKI_PREFIXES = {"UC"}
+LEGACY_WIKI_PREFIXES = {"UC", "GLO", "DM"}
 
 
 def _templates() -> list[Path]:
@@ -117,7 +117,7 @@ def test_no_type_map_entry_is_dead():
         dead = sorted(keys - emitted - LEGACY_WIKI_PREFIXES)
         assert not dead, f"{name} maps prefixes no template emits: {dead}"
     codes = {m["code"] for m in app.SUPPORTING_MODEL_TYPES}
-    assert codes <= emitted, \
+    assert codes <= emitted | LEGACY_WIKI_PREFIXES, \
         f"SUPPORTING_MODEL_TYPES uses codes no template emits: {sorted(codes - emitted)}"
 
 
@@ -125,30 +125,22 @@ def test_legacy_use_case_ids_resolve_to_functional_requirements():
     assert app._TYPE_FOLDER["UC"] == "functional-requirements"
 
 
-def test_data_model_attribute_bullets_are_extractable():
-    """`/data-model`'s "Entity types at a glance" reads attribute names off the
-    `**Attributes.**` bullets. The template's own bullet shape must match."""
-    tpl = (TEMPLATES / "data-model.md").read_text(encoding="utf-8")
-    bullet = re.search(r"^- .*<name>.*$", tpl, re.MULTILINE)
-    assert bullet, "data-model.md no longer prescribes an attribute bullet"
-    line = (bullet.group(0)
-            .replace("<name>", "entity_key")
-            .replace("<type>", "string")
-            .replace("<mandatory?>", "mandatory")
-            .replace("<note>", "the key"))
-    page = tpl.replace(bullet.group(0), line)
-    page = (page.replace("DM-NNN", "DM-001")
-                .replace("<Entity / value-object / sum-type name>", "Entity A")
-                .replace("{{date}}", "2026-09-06")
-                .replace("{{title}}", "Entity A"))
-    target = _wiki / "data-models" / "DM-001-entity-a.md"
+def test_domain_term_structured_attributes_are_extractable():
+    tpl = (TEMPLATES / "domain-term.md").read_text(encoding="utf-8")
+    page = (tpl.replace("DT-NNN", "DT-001")
+               .replace("<Term>", "Entity A")
+               .replace("{{date}}", "2026-11-17")
+               .replace("{{title}}", "Entity A")
+               .replace("stereotype:", "stereotype: entity")
+               .replace("attributes: []", "attributes: [{name: entity_key, type: string}]"))
+    folder = _wiki / "domain-terms"
+    folder.mkdir(exist_ok=True)
+    target = folder / "DT-001-entity-a.md"
     target.write_text(page, encoding="utf-8")
     try:
         with app.app.app_context():
-            dm = app.load_folder("data-models")[0]
-            names = app._extract_dm_attribute_names(dm)
-        assert names == ["entity_key"], \
-            f"the template's own attribute bullet does not parse: {names}"
+            term = app.load_folder("domain-terms")[0]
+            assert app._extract_dm_attribute_names(term) == ["entity_key"]
     finally:
         target.unlink()
 
@@ -202,6 +194,6 @@ if __name__ == "__main__":
     test_every_key_app_reads_is_declared_by_some_template()
     test_every_template_id_prefix_is_known_to_the_type_maps()
     test_no_type_map_entry_is_dead()
-    test_data_model_attribute_bullets_are_extractable()
+    test_domain_term_structured_attributes_are_extractable()
     test_goal_template_body_markers_are_extractable()
     print(f"OK: {len(_templates())} templates match the parser contract")

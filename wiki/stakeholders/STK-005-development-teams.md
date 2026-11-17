@@ -6,7 +6,7 @@ status: draft
 created: 2026-10-06
 updated: 2026-10-06
 sources: ["[[SRC-001-stakeholder-initial-version]]"]
-related: ["[[GLO-001-living-spec]]"]
+related: ["[[DT-001-living-spec]]"]
 tags: [stakeholder]
 aliases: []
 role: Development Team
@@ -29,7 +29,7 @@ individual persona.
 - Implement from unambiguous, testable stories ([[INVEST]], [[acceptance-criteria]])
   without needing a clarifying meeting for every ticket.
 - Trust that the spec they're building against is current — the exact promise
-  of a [[GLO-001-living-spec|living spec]], not a stale document.
+  of a [[DT-001-living-spec|living spec]], not a stale document.
 
 **Concerns / pains.**
 - Specs going stale against the code — the anti-pattern the living spec exists

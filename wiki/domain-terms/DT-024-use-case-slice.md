@@ -1,17 +1,25 @@
 ---
-id: GLO-024
-type: glossary-term
+id: DT-024
+type: domain-term
 title: Use-case slice
 status: draft
 created: 2026-10-27
 updated: 2026-10-27
-sources: ["[[SRC-013-implement-loop-definition]]"]
-related: ["[[GLO-009-goal-level]]", "[[GLO-021-implement-loop]]", "[[GLO-022-delivery-status]]", "[[FR-024-write-requirements-as-cockburn-style-use-cases]]"]
-tags: [glossary]
-aliases: []
+sources:
+- '[[SRC-013-implement-loop-definition]]'
+related:
+- '[[DT-009-goal-level]]'
+- '[[DT-021-implement-loop]]'
+- '[[DT-022-delivery-status]]'
+- '[[FR-024-write-requirements-as-cockburn-style-use-cases]]'
+tags:
+- domain-term
+aliases:
+- GLO-024
+- GLO-024-use-case-slice
 bounded-context: Systems42 requirements workflow
 agreed: false
-stereotype:
+stereotype: null
 ---
 
 # Use-case slice

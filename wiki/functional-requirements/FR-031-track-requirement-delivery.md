@@ -6,7 +6,7 @@ status: draft
 created: 2026-10-27
 updated: 2026-10-29
 sources: ["[[SRC-013-implement-loop-definition]]"]
-related: ["[[FR-029-implement-requirements]]", "[[GLO-022-delivery-status]]", "[[GLO-023-implementation-baseline]]", "[[GLO-024-use-case-slice]]", "[[DR-038-functional-requirement-notations-and-levels]]", "[[STK-002-requirements-engineers]]"]
+related: ["[[FR-029-implement-requirements]]", "[[DT-022-delivery-status]]", "[[DT-023-implementation-baseline]]", "[[DT-024-use-case-slice]]", "[[DR-038-functional-requirement-notations-and-levels]]", "[[STK-002-requirements-engineers]]"]
 tags: [functional-requirement]
 notation: agile
 level: story

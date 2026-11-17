@@ -6,7 +6,7 @@ status: accepted
 created: 2026-09-06
 updated: 2026-10-17
 sources: []
-related: ["[[GLO-005-decision-record]]", "[[ISS-018-several-adrs-are-requirements-in-disguise]]", "[[DR-034-decisions-as-madr-records-in-the-wiki]]"]
+related: ["[[DT-005-decision-record]]", "[[ISS-018-several-adrs-are-requirements-in-disguise]]", "[[DR-034-decisions-as-madr-records-in-the-wiki]]"]
 tags: [constraint]
 category: organizational
 ---

@@ -1,17 +1,25 @@
 ---
-id: GLO-001
-type: glossary-term
+id: DT-001
+type: domain-term
 title: Living Spec
 status: draft
 created: 2026-10-06
 updated: 2026-10-07
-sources: ["[[SRC-002-visions-and-goals]]"]
-related: ["[[GOAL-001-systems42-vision]]", "[[GOAL-003-current-spec-at-near-zero-maintenance]]", "[[GOAL-004-spec-and-code-in-sync]]"]
-tags: [glossary]
-aliases: ["living specification"]
+sources:
+- '[[SRC-002-visions-and-goals]]'
+related:
+- '[[GOAL-001-systems42-vision]]'
+- '[[GOAL-003-current-spec-at-near-zero-maintenance]]'
+- '[[GOAL-004-spec-and-code-in-sync]]'
+tags:
+- domain-term
+aliases:
+- living specification
+- GLO-001
+- GLO-001-living-spec
 bounded-context: Systems42
 agreed: false
-stereotype:
+stereotype: null
 ---
 
 # Living Spec

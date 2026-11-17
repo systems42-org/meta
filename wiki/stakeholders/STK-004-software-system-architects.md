@@ -32,7 +32,7 @@ concern was given for either.
   enough to design against, instead of vague adjectives.
 - Keep architecture decisions traceable back to the goals and constraints that
   drove them, so the spec stays the single source of truth
-  ([[GLO-001-living-spec]]) instead of living only in diagrams or heads.
+  ([[DT-001-living-spec]]) instead of living only in diagrams or heads.
 
 **Concerns / pains.**
 - Quality requirements shipped with no measure (`testable: false`), forcing

@@ -10,7 +10,7 @@ source-type: document
 origin: raw/ingested/inspect - the new name for the former audit loop.md
 captured: 2026-10-06
 sha256: 04790ae0ed4831555d01ee1757fad1a2b3d2f883172564b9f001ec48018b35ab
-ingested-pages: ["[[GLO-004-inspect]]", "[[ACT-002-inspect]]", "[[ISS-009-inspect-vocabulary-collides-with-constraint-type]]", "[[ISS-008-clarify-loop-is-referenced-but-undefined]]"]
+ingested-pages: ["[[DT-004-inspect]]", "[[ACT-002-inspect]]", "[[ISS-009-inspect-vocabulary-collides-with-constraint-type]]", "[[ISS-008-clarify-loop-is-referenced-but-undefined]]"]
 ---
 
 # Inspect — the new name for the former audit loop

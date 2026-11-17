@@ -6,7 +6,7 @@ status: draft
 created: 2026-10-17
 updated: 2026-10-17
 sources: ["[[SRC-007-team-meeting-2026-10-12]]"]
-related: ["[[FR-009-decision-records]]", "[[GLO-005-decision-record]]", "[[ISS-018-several-adrs-are-requirements-in-disguise]]", "[[CON-003-systems42-is-built-with-systems42]]", "[[CON-005-ubiquitous-language-is-english]]", "[[DR-031-product-export-via-allow-list-script]]", "[[STK-006-it-management]]"]
+related: ["[[FR-009-decision-records]]", "[[DT-005-decision-record]]", "[[ISS-018-several-adrs-are-requirements-in-disguise]]", "[[CON-003-systems42-is-built-with-systems42]]", "[[CON-005-ubiquitous-language-is-english]]", "[[DR-031-product-export-via-allow-list-script]]", "[[STK-006-it-management]]"]
 tags: [decision-record]
 aliases: []
 kind: architecture

@@ -1,17 +1,28 @@
 ---
-id: GLO-005
-type: glossary-term
+id: DT-005
+type: domain-term
 title: Decision record
 status: draft
 created: 2026-10-13
 updated: 2026-10-17
-sources: ["[[SRC-007-team-meeting-2026-10-12]]"]
-related: ["[[FR-009-decision-records]]", "[[ISS-018-several-adrs-are-requirements-in-disguise]]", "[[DR-001-record-architecture-decisions]]"]
-tags: [glossary]
-aliases: [decision, decisions, business decision, architecture decision]
+sources:
+- '[[SRC-007-team-meeting-2026-10-12]]'
+related:
+- '[[FR-009-decision-records]]'
+- '[[ISS-018-several-adrs-are-requirements-in-disguise]]'
+- '[[DR-001-record-architecture-decisions]]'
+tags:
+- domain-term
+aliases:
+- decision
+- decisions
+- business decision
+- architecture decision
+- GLO-005
+- GLO-005-decision-record
 bounded-context: Systems42 method
 agreed: false
-stereotype:
+stereotype: null
 ---
 
 # Decision record

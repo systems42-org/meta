@@ -7,7 +7,7 @@ You bring the raw material; the AI agent files it.
 This vault follows the Karpathy three-layer LLM-wiki pattern. `raw/` holds your
 immutable sources — interview notes, transcripts, specs — which you drop in and
 never edit. `wiki/` holds the structured, interlinked requirements knowledge
-(glossary, stakeholders, use cases, stories, and more) that the AI agent reads
+(domain terms, stakeholders, use cases, stories, and more) that the AI agent reads
 sources into and keeps current. A schema layer — `AGENTS.md`, `_templates/`,
 `_system/anchors/` — defines the content types and conventions both layers share,
 and evolves with you over time.

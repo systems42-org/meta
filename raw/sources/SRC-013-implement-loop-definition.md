@@ -11,10 +11,10 @@ origin: raw/ingested/Implement - the fourth loop.md
 captured: 2026-10-27
 sha256: 78a927e00d2a77edabf1991d62bcfc8c88c810aa90b9c1898108a9d3bb2ea231
 ingested-pages:
-  - "[[GLO-021-implement-loop]]"
-  - "[[GLO-022-delivery-status]]"
-  - "[[GLO-023-implementation-baseline]]"
-  - "[[GLO-024-use-case-slice]]"
+  - "[[DT-021-implement-loop]]"
+  - "[[DT-022-delivery-status]]"
+  - "[[DT-023-implementation-baseline]]"
+  - "[[DT-024-use-case-slice]]"
   - "[[ACT-004-implement]]"
   - "[[FR-029-implement-requirements]]"
   - "[[FR-030-approve-and-build-a-requirement-slice]]"

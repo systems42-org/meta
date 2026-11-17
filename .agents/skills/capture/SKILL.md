@@ -11,7 +11,7 @@ argument-hint: "[source file in the raw/ inbox, or empty to pick one]"
 
 # /capture — run one Capture loop
 
-Run the wiki's Capture loop ([[GLO-003-capture]], [[ACT-001-capture]]) on **one**
+Run the wiki's Capture loop ([[DT-003-capture]], [[ACT-001-capture]]) on **one**
 source from the `raw/` inbox. The procedure is `_system/workflows/capture.md`; this
 skill only resolves the argument, enforces the gates, and hands over to it.
 

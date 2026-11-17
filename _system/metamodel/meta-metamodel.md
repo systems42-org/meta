@@ -75,7 +75,7 @@ types that live in it and whether it is captured.
 | key | meaning |
 |-----|---------|
 | `area` | the dashboard area key (`requirements`, `architecture`, `commons`) |
-| `blocks` | `{id, number?, title, title_de?, types, scope}` with `scope` ∈ `in` (captured), `out` (deliberately not), `planned` |
+| `blocks` | `{id, number?, title, title_de?, types, projections?, scope}` with `scope` ∈ `in` (captured), `out` (deliberately not), `planned` |
 
 Every wiki folder belongs to exactly one block across all frameworks.
 
@@ -86,7 +86,7 @@ coverage). Declaring what it **reads** is what makes "no drift by construction" 
 | key | meaning |
 |-----|---------|
 | `reads` | `{type, fields}` — the fields the projection depends on |
-| `output` | `mermaid`, `table`, `nested-list`, `matrix` |
+| `output` | `mermaid`, `table`, `nested-list`, `matrix`, `graph` |
 | `stored` | always `false`; a projection that gets persisted has become a type |
 | `implemented` | `none` or the dashboard route |
 | `anchor`, `decision` | method and decision-record references; `decision` names full stems (`DR-013-…`), never bare IDs, because projects number their own decisions |

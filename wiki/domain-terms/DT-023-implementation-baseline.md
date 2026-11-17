@@ -1,17 +1,26 @@
 ---
-id: GLO-023
-type: glossary-term
+id: DT-023
+type: domain-term
 title: Implementation baseline
 status: draft
 created: 2026-10-27
 updated: 2026-10-27
-sources: ["[[SRC-013-implement-loop-definition]]"]
-related: ["[[GLO-021-implement-loop]]", "[[GLO-022-delivery-status]]", "[[FR-031-track-requirement-delivery]]", "[[FR-032-detect-requirement-drift]]"]
-tags: [glossary]
-aliases: [baseline]
+sources:
+- '[[SRC-013-implement-loop-definition]]'
+related:
+- '[[DT-021-implement-loop]]'
+- '[[DT-022-delivery-status]]'
+- '[[FR-031-track-requirement-delivery]]'
+- '[[FR-032-detect-requirement-drift]]'
+tags:
+- domain-term
+aliases:
+- baseline
+- GLO-023
+- GLO-023-implementation-baseline
 bounded-context: Systems42 requirements workflow
 agreed: false
-stereotype:
+stereotype: null
 ---
 
 # Implementation baseline

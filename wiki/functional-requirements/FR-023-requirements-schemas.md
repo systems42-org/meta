@@ -6,7 +6,7 @@ status: draft
 created: 2026-10-15
 updated: 2026-10-27
 sources: ["[[SRC-009-additional-requirement-types]]", "[[SRC-012-functional-requirement-level-and-notation]]"]
-related: ["[[FR-003-configurable-requirements-hierarchy]]", "[[FR-004-choose-the-hierarchy-vocabulary-per-project]]", "[[FR-019-choose-a-hierarchy-per-building-block]]", "[[GLO-015-requirements-schema]]", "[[GLO-013-requirement-notation]]", "[[GLO-011-backlog-axis]]", "[[GLO-003-capture]]", "[[ISS-019-use-cases-folder-redundant]]", "[[DR-012-functional-requirement-stereotypes]]", "[[STK-002-requirements-engineers]]", "[[STK-005-development-teams]]"]
+related: ["[[FR-003-configurable-requirements-hierarchy]]", "[[FR-004-choose-the-hierarchy-vocabulary-per-project]]", "[[FR-019-choose-a-hierarchy-per-building-block]]", "[[DT-015-requirements-schema]]", "[[DT-013-requirement-notation]]", "[[DT-011-backlog-axis]]", "[[DT-003-capture]]", "[[ISS-019-use-cases-folder-redundant]]", "[[DR-012-functional-requirement-stereotypes]]", "[[STK-002-requirements-engineers]]", "[[STK-005-development-teams]]"]
 tags: [functional-requirement]
 notation: agile
 level: feature
@@ -24,7 +24,7 @@ goal: ["[[GOAL-002-reliable-specifications-faster]]", "[[GOAL-007-faster-product
 
 As a [[STK-002-requirements-engineers|requirements engineer]] I want **to write
 the functional requirements of a project, or of one building block, in the
-[[GLO-013-requirement-notation|notation]] that fits them**, so that **flows with
+[[DT-013-requirement-notation|notation]] that fits them**, so that **flows with
 failure paths, single rules and information needs are stated completely, and an
 AI agent acting on them has nothing to guess**.
 
@@ -55,9 +55,9 @@ notation also defines the available hierarchy vocabulary.
 |---|---|---|---|
 | Agile (default) | `epic`, `feature`, `story` | Story format | Planning units for a team |
 | Use case | `kite`, `sea`, `fish` | Cockburn-style use case | Multi-step flows with failure paths |
-| EARS | `feature`, `requirement` | [[GLO-016-ears-requirement|EARS sentence]] | Single functions or rules |
+| EARS | `feature`, `requirement` | [[DT-016-ears-requirement|EARS sentence]] | Single functions or rules |
 | Prose | `feature`, `requirement` | Prose with acceptance criteria | Rules with exceptions or context |
-| Report brief | To be defined | [[GLO-017-report-brief|Report brief]] plus [[GLO-019-metric-definition|metric definitions]] | Reports, dashboards, exports, KPIs |
+| Report brief | To be defined | [[DT-017-report-brief|Report brief]] plus [[DT-019-metric-definition|metric definitions]] | Reports, dashboards, exports, KPIs |
 
 An FR stores both `notation:` and `level:`. The notation's levels are ordered
 from coarse to fine; they do not determine the `parent:` graph depth, and a

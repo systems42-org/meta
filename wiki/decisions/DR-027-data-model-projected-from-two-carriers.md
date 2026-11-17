@@ -15,7 +15,7 @@ decision-makers: []
 consulted: []
 informed: []
 amends: []
-superseded-by: []
+superseded-by: ["[[DR-039-one-domain-term-type]]"]
 ---
 
 # The data model is projected, from two carriers

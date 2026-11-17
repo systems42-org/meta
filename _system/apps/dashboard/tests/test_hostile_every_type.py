@@ -32,9 +32,9 @@ PAYLOAD = (f'<script>{MARK}()</script><img src=x onerror={MARK}()>'
            f'<span id="settings-dialog" class="fbtn">{MARK}span</span>')
 
 TYPE_FOLDERS = {
-    "glossary-term": "glossary", "goal": "goals", "stakeholder": "stakeholders",
+    "domain-term": "domain-terms", "goal": "goals", "stakeholder": "stakeholders",
     "context": "context", "external-interface": "external-interfaces",
-    "data-model": "data-models", "activity-model": "activity-models",
+    "activity-model": "activity-models",
     "functional-requirement": "functional-requirements",
     "quality-requirement": "quality-requirements", "constraint": "constraints",
     "building-block": "building-blocks", "decision-record": "decisions", "issue": "issues",
@@ -89,7 +89,7 @@ _write(_wiki / "goals" / "GOAL-009-vision.md",
        {"id": "GOAL-009", "title": PAYLOAD, "stereotype": "vision", "beneficiary": [PAYLOAD]})
 _src = {k: _hostile(v, k in {"id", "type"}) for k, v in _template_fields("source").items()}
 _src.update(id="SRC-001", title=PAYLOAD,
-            **{"ingested-pages": [PAYLOAD, "[[GLO-001-hostile]]"]})
+            **{"ingested-pages": [PAYLOAD, "[[DT-001-hostile]]"]})
 _write(_sources / "SRC-001-hostile.md", _src)
 (_tmp / "wiki.yaml").write_text(yaml.safe_dump({"system_name": PAYLOAD, "tagline": PAYLOAD,
                                                 "about_label": PAYLOAD}), encoding="utf-8")
@@ -146,7 +146,7 @@ def _routes() -> list[str]:
             and str(r) not in ("/presence/count", "/presence/list", "/settings")]
     urls += [app._page_url(p.parent.name, p.stem) for p in _wiki.rglob("*.md")]
     urls += [f"/source/{p.stem}" for p in _sources.glob("*.md")]
-    urls += ["/data-model?focus=DM-001-hostile", "/data-model?context=" + PAYLOAD]
+    urls += ["/data-model?focus=DT-001-hostile", "/data-model?context=" + PAYLOAD]
     return urls
 
 
@@ -168,7 +168,7 @@ def test_no_route_renders_wiki_text_as_live_markup():
 
 def test_the_payload_was_actually_rendered():
     # guard against a vacuous pass: the hostile text must reach the pages, escaped
-    body = app.app.test_client().get("/page/glossary/GLO-001-hostile").get_data(as_text=True)
+    body = app.app.test_client().get("/page/domain-terms/DT-001-hostile").get_data(as_text=True)
     assert MARK in body and "&lt;script&gt;" in body
 
 

@@ -6,7 +6,7 @@ status: draft
 created: 2026-10-13
 updated: 2026-10-24
 sources: ["[[SRC-008-backlog-structuring-requirements]]"]
-related: ["[[GLO-012-sub-index]]", "[[GLO-007-building-block-level]]", "[[QR-003-sub-index-navigability]]", "[[DR-018-projections-from-typed-edges]]", "[[ISS-017-id-allocation-across-parallel-branches]]", "[[FR-003-configurable-requirements-hierarchy]]", "[[FR-012-visualise-the-requirements-hierarchy]]"]
+related: ["[[DT-012-sub-index]]", "[[DT-007-building-block-level]]", "[[QR-003-sub-index-navigability]]", "[[DR-018-projections-from-typed-edges]]", "[[ISS-017-id-allocation-across-parallel-branches]]", "[[FR-003-configurable-requirements-hierarchy]]", "[[FR-012-visualise-the-requirements-hierarchy]]"]
 tags: [functional-requirement]
 notation: agile
 level: feature
@@ -30,7 +30,7 @@ A single global index across all issues, building blocks and pages is expected t
 
 **Behaviour (human-confirmed 2026-10-13).**
 - A **root index** lists the project-wide types (goals, stakeholders, glossary, …) and links down into the tree.
-- One [[GLO-012-sub-index|sub-index]] per [[GLO-006-building-block|building block]], nested like the [[GLO-007-building-block-level|building-block levels]], listing the FRs and use cases scoped to it.
+- One [[DT-012-sub-index|sub-index]] per [[DT-006-building-block|building block]], nested like the [[DT-007-building-block-level|building-block levels]], listing the FRs and use cases scoped to it.
 - **Issues** stay in the root index (project-wide `ISS-NNN`); each sub-index additionally lists, generated, the open issues that link to its requirements.
 - The tree is **logical**: only the index files are nested; content type folders in `wiki/` stay flat (no folder per building block).
 - Sub-indexes are **generated deterministically from frontmatter** (a projection, cf. [[DR-018-projections-from-typed-edges|DR-018]]), not hand-maintained by the LLM; the LLM's job is to keep frontmatter correct.

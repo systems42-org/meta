@@ -10,7 +10,7 @@ source-type: document
 origin: raw/ingested/capture - the new name for the former ingest loop.md
 captured: 2026-10-06
 sha256: 2de39e451b940a497b5a331290654e12c98148bd8a360fb6896c80e7dc8e6586
-ingested-pages: ["[[GLO-003-capture]]", "[[ACT-001-capture]]", "[[ISS-008-clarify-loop-is-referenced-but-undefined]]"]
+ingested-pages: ["[[DT-003-capture]]", "[[ACT-001-capture]]", "[[ISS-008-clarify-loop-is-referenced-but-undefined]]"]
 ---
 
 # Capture — the new name for the former ingest loop

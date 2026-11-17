@@ -6,7 +6,7 @@ status: draft         # draft | review | accepted | deprecated
 created: {{date}}
 updated: {{date}}
 sources: []
-related: []           # [[FR-...]], [[QR-...]], [[CON-...]], [[GLO-...]], other [[DR-...]]
+related: []           # [[FR-...]], [[QR-...]], [[CON-...]], [[DT-...]], other [[DR-...]]
 tags: [decision-record]
 aliases: []           # former IDs, e.g. ADR-0012
 kind: undefined       # architecture | business | undefined (only when genuinely unclear)

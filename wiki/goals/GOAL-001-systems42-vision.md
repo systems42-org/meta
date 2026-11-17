@@ -6,7 +6,7 @@ status: draft
 created: 2026-10-06
 updated: 2026-10-07
 sources: ["[[SRC-002-visions-and-goals]]", "[[SRC-004-additional-requirements]]"]
-related: ["[[GLO-001-living-spec]]", "[[CON-001-human-decides-agent-proposes]]", "[[CON-002-open-source]]"]
+related: ["[[DT-001-living-spec]]", "[[CON-001-human-decides-agent-proposes]]", "[[CON-002-open-source]]"]
 tags: [goal]
 stereotype: vision
 parent: []

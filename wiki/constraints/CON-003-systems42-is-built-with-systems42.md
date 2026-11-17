@@ -6,7 +6,7 @@ status: draft
 created: 2026-10-07
 updated: 2026-10-24
 sources: ["[[SRC-004-additional-requirements]]", "[[SRC-007-team-meeting-2026-10-12]]"]
-related: ["[[GLO-002-starter-kit]]", "[[STK-008-founders-and-maintainers]]", "[[ISS-006-separate-product-from-project-content]]", "[[GOAL-001-systems42-vision]]"]
+related: ["[[DT-002-starter-kit]]", "[[STK-008-founders-and-maintainers]]", "[[ISS-006-separate-product-from-project-content]]", "[[GOAL-001-systems42-vision]]"]
 tags: [constraint]
 category: organizational
 ---
@@ -15,7 +15,7 @@ category: organizational
 
 **Constraint.** The requirements of Systems42 are captured and maintained with
 Systems42 itself, in this repository (`systems42/meta`). The shipped product —
-the [[GLO-002-starter-kit|Starter Kit]] with its templates, anchors, workflows,
+the [[DT-002-starter-kit|Starter Kit]] with its templates, anchors, workflows,
 skills and dashboard — is a by-product of this process.
 
 **Rationale / origin.** Human decision during the capture of

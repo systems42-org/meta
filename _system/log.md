@@ -281,3 +281,7 @@ greppable: `grep '^## \[' _system/log.md | tail -5`.
 - Updated the two catalog entries. Delivery/backfill metadata, implementation reports, product code, schema and workflows remain outside this transfer. The FR-013 experiment stays on `implement-delivery-loop-test`; the new three-phase source remains in the raw inbox and has not been captured.
 - Peter Gerstbach requested a diff before committing. These edits are prepared for that review; no commit, push or PR update is performed at this step.
 - Peter Gerstbach subsequently approved the requirement and glossary changes. Their content remains identical to the reviewed diff; the new raw source is being shortened separately and is excluded from this specification transfer.
+
+## [2026-11-17] schema | Unify domain terms
+
+- Recorded DR-039, migrated Meta term IDs and adapted both dashboard views for #36.

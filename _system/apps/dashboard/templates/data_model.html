@@ -4,12 +4,9 @@
 {% from "_empty.html" import empty_state %}
 {% block content %}
 <h1 class="page-h1">Data model</h1>
-<p class="lead">A class diagram projected from <code>wiki/data-models/</code>
-  ({{ entities|length }} entities), plus any glossary term marked as data that
-  no DM page models yet. A multiplicity sits at the end it describes; a hollow
-  diamond is aggregation, a filled one composition, a hollow triangle
-  inheritance. Relationships come from each page's <code>relationships:</code>
-  frontmatter (DR-027).</p>
+<p class="lead">A class diagram of the structured domain terms.
+  A hollow diamond means aggregation, a filled one composition, and a hollow
+  triangle generalization. <a href="/graph/glossary">Terminology graph</a></p>
 
 {% if nodes %}
 <nav class="dm-filters" aria-label="Diagram filters">

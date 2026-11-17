@@ -3,31 +3,30 @@
 Content catalog, one line per page, grouped by type. The agent updates this on
 every capture (`_system/workflows/capture.md`, step 7).
 
-## Glossary
+## Domain terms
 
-- [GLO-001](../wiki/glossary/GLO-001-living-spec.md) — Living Spec: the spec as single source of truth that stays current as sources arrive; code sync optional. `agreed: false`.
-- [GLO-002](../wiki/glossary/GLO-002-starter-kit.md) — Starter Kit: the shipped open-source artifact (Karpathy wiki + dashboard) that packages the Systems42 method. `agreed: false`.
-- [GLO-003](../wiki/glossary/GLO-003-capture.md) — Capture: the loop in which humans supply raw input and the AI fills the spec. draft.
-- [GLO-004](../wiki/glossary/GLO-004-inspect.md) — Inspect: the loop in which the AI checks the spec against its guardrails and files findings as Issues. draft.
-- [GLO-005](../wiki/glossary/GLO-005-decision-record.md) — Decision record: a recorded decision of kind architecture, business or undefined. draft.
-- [GLO-006](../wiki/glossary/GLO-006-building-block.md) — Building block: arc42 static structural unit (section 5), refined level by level; block codes belong to the proposed numbering scheme and are currently unset on Dashboard. draft.
-- [GLO-007](../wiki/glossary/GLO-007-building-block-level.md) — Building-block level: arc42 tree depth; distinct from notation-defined requirement levels. draft.
-- [GLO-008](../wiki/glossary/GLO-008-req42-section.md) — req42 section: one of req42's 12 chapters; never called "building block". draft.
-- [GLO-009](../wiki/glossary/GLO-009-goal-level.md) — Goal level: Cockburn's cloud/kite/sea/fish/clam; use-case notation currently uses kite/sea/fish. draft.
-- [GLO-010](../wiki/glossary/GLO-010-scope-building-block.md) — Use-case scope: exactly one building block or the context for the whole system. draft.
-- [GLO-011](../wiki/glossary/GLO-011-backlog-axis.md) — Backlog axis: FR refinement through `parent:` links; notation supplies the ordered level vocabulary. draft.
-- [GLO-012](../wiki/glossary/GLO-012-sub-index.md) — Sub-index: generated per-building-block catalog nested under the root index. draft.
-- [GLO-013](../wiki/glossary/GLO-013-requirement-notation.md) — Requirement notation: writing form and ordered levels for an FR; canonical term, with “requirements schema” as synonym. draft.
-- [GLO-015](../wiki/glossary/GLO-015-requirements-schema.md) — Requirements schema: synonym of [[GLO-013-requirement-notation|requirement notation]]; retain for existing links. draft.
-- [GLO-016](../wiki/glossary/GLO-016-ears-requirement.md) — EARS requirement: one testable sentence in one of five EARS patterns; obligation in the sentence, priority separate. draft.
-- [GLO-017](../wiki/glossary/GLO-017-report-brief.md) — Report brief: an information need described by purpose, audience and content. draft.
-- [GLO-019](../wiki/glossary/GLO-019-metric-definition.md) — Metric definition: what one figure means and how it is computed; calculation rule and worked example mandatory. draft.
-
-- [GLO-020](../wiki/glossary/GLO-020-clarify.md) — Clarify: the human-driven third loop; pick an Issue, discuss with the AI, update the spec or its rules. draft.
-- [GLO-021](../wiki/glossary/GLO-021-implement-loop.md) — Implement loop: human-selected requirement → approved plan → deliverable with checked evidence. draft.
-- [GLO-022](../wiki/glossary/GLO-022-delivery-status.md) — Delivery status: direct implementation state of an FR, separate from page maturity. draft.
-- [GLO-023](../wiki/glossary/GLO-023-implementation-baseline.md) — Implementation baseline: latest active-delivery Git baseline; an outdated transition preserves it. draft.
-- [GLO-024](../wiki/glossary/GLO-024-use-case-slice.md) — Use-case slice: part of a use-case flow implemented and checked in one run. draft.
+- [DT-001](../wiki/domain-terms/DT-001-living-spec.md) — Living Spec: the spec as single source of truth that stays current as sources arrive; code sync optional. `agreed: false`.
+- [DT-002](../wiki/domain-terms/DT-002-starter-kit.md) — Starter Kit: the shipped open-source artifact (Karpathy wiki + dashboard) that packages the Systems42 method. `agreed: false`.
+- [DT-003](../wiki/domain-terms/DT-003-capture.md) — Capture: the loop in which humans supply raw input and the AI fills the spec. draft.
+- [DT-004](../wiki/domain-terms/DT-004-inspect.md) — Inspect: the loop in which the AI checks the spec against its guardrails and files findings as Issues. draft.
+- [DT-005](../wiki/domain-terms/DT-005-decision-record.md) — Decision record: a recorded decision of kind architecture, business or undefined. draft.
+- [DT-006](../wiki/domain-terms/DT-006-building-block.md) — Building block: arc42 static structural unit (section 5), refined level by level; block codes belong to the proposed numbering scheme and are currently unset on Dashboard. draft.
+- [DT-007](../wiki/domain-terms/DT-007-building-block-level.md) — Building-block level: arc42 tree depth; distinct from notation-defined requirement levels. draft.
+- [DT-008](../wiki/domain-terms/DT-008-req42-section.md) — req42 section: one of req42's 12 chapters; never called "building block". draft.
+- [DT-009](../wiki/domain-terms/DT-009-goal-level.md) — Goal level: Cockburn's cloud/kite/sea/fish/clam; use-case notation currently uses kite/sea/fish. draft.
+- [DT-010](../wiki/domain-terms/DT-010-scope-building-block.md) — Use-case scope: exactly one building block or the context for the whole system. draft.
+- [DT-011](../wiki/domain-terms/DT-011-backlog-axis.md) — Backlog axis: FR refinement through `parent:` links; notation supplies the ordered level vocabulary. draft.
+- [DT-012](../wiki/domain-terms/DT-012-sub-index.md) — Sub-index: generated per-building-block catalog nested under the root index. draft.
+- [DT-013](../wiki/domain-terms/DT-013-requirement-notation.md) — Requirement notation: writing form and ordered levels for an FR; canonical term, with “requirements schema” as synonym. draft.
+- [DT-015](../wiki/domain-terms/DT-015-requirements-schema.md) — Requirements schema: synonym of [[DT-013-requirement-notation|requirement notation]]; retain for existing links. draft.
+- [DT-016](../wiki/domain-terms/DT-016-ears-requirement.md) — EARS requirement: one testable sentence in one of five EARS patterns; obligation in the sentence, priority separate. draft.
+- [DT-017](../wiki/domain-terms/DT-017-report-brief.md) — Report brief: an information need described by purpose, audience and content. draft.
+- [DT-019](../wiki/domain-terms/DT-019-metric-definition.md) — Metric definition: what one figure means and how it is computed; calculation rule and worked example mandatory. draft.
+- [DT-020](../wiki/domain-terms/DT-020-clarify.md) — Clarify: the human-driven third loop; pick an Issue, discuss with the AI, update the spec or its rules. draft.
+- [DT-021](../wiki/domain-terms/DT-021-implement-loop.md) — Implement loop: human-selected requirement → approved plan → deliverable with checked evidence. draft.
+- [DT-022](../wiki/domain-terms/DT-022-delivery-status.md) — Delivery status: direct implementation state of an FR, separate from page maturity. draft.
+- [DT-023](../wiki/domain-terms/DT-023-implementation-baseline.md) — Implementation baseline: latest active-delivery Git baseline; an outdated transition preserves it. draft.
+- [DT-024](../wiki/domain-terms/DT-024-use-case-slice.md) — Use-case slice: part of a use-case flow implemented and checked in one run. draft.
 
 ## Goals
 
@@ -56,8 +55,6 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [CTX-001](../wiki/context/CTX-001-systems42-scope.md) — Systems42 scope: Starter Kit (ZIP, npm/npx), Users Guide, examples in scope; training/consulting out; BMAD/OpenSpec as related approaches.
 
 ## External interfaces
-
-## Data models
 
 ## Activity models
 
@@ -157,6 +154,7 @@ Former ADRs keep their number (ADR-NNNN → DR-NNN, see DR-034); gaps are record
 - [DR-036](../wiki/decisions/DR-036-arc42-building-blocks-and-drivers.md) — arc42 enters the metamodel with building blocks (A2) and a typed `drivers:` link from decisions and blocks to requirements; harvested from isaqb-atrium. draft.
 - [DR-037](../wiki/decisions/DR-037-agents-md-and-agents-skills-as-canonical-locations.md) — The schema lives in `AGENTS.md` and skills in `.agents/skills/`; Claude Code reaches both through `CLAUDE.md` (`@AGENTS.md`) and per-skill symlinks in `.claude/skills/`; amends [[DR-031-product-export-via-allow-list-script|DR-031]]. draft.
 - [DR-038](../wiki/decisions/DR-038-functional-requirement-notations-and-levels.md) — Model functional requirements through notation-specific levels, with one FR type and use cases as a notation; whole-system scope may name the context; amends DR-012 and DR-035. draft.
+- [DR-039](../wiki/decisions/DR-039-one-domain-term-type.md) — Use one Domain Term type for terminology and structured models. Draft.
 
 ## Issues
 

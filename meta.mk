@@ -3,7 +3,7 @@
 # none of these targets. They wrap _system/scripts/new-project.sh; see that
 # file's header and the new-project skill.
 
-.PHONY: new sync harvest migrate-decisions migrate-requirements
+.PHONY: new sync harvest migrate-decisions migrate-requirements migrate-domain-terms
 
 help::
 	@echo "make new TARGET=../foo NAME=\"Foo Shop\" [TAGLINE=\"...\"]"
@@ -16,6 +16,7 @@ help::
 	@echo "make migrate-decisions TARGET=../foo"
 	@echo "              move an older wiki's _system/adr/ into wiki/decisions/ (needed before sync)"
 	@echo "make migrate-requirements TARGET=../foo"
+	@echo "make migrate-domain-terms TARGET=../foo"
 	@echo "              give an older wiki's FRs and use cases notation + level (needed before sync)"
 
 # TARGET is a directory, NAME the system whose requirements the new wiki holds.
@@ -39,3 +40,7 @@ migrate-decisions:
 migrate-requirements:
 	@test -n "$(TARGET)" || { echo "usage: make migrate-requirements TARGET=<dir>"; exit 2; }
 	./_system/scripts/new-project.sh migrate-requirements "$(TARGET)"
+
+migrate-domain-terms:
+	@test -n "$(TARGET)" || { echo "usage: make migrate-domain-terms TARGET=<dir>"; exit 2; }
+	./_system/scripts/new-project.sh migrate-domain-terms "$(TARGET)"

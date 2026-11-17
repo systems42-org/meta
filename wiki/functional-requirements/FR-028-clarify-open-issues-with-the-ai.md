@@ -6,7 +6,7 @@ status: draft
 created: 2026-10-16
 updated: 2026-10-16
 sources: ["[[SRC-010-clarify-loop-definition]]"]
-related: ["[[GLO-020-clarify]]", "[[ACT-003-clarify]]", "[[FR-010-requirements-dashboard]]", "[[FR-017-define-consistency-rules-as-checkable-guardrails]]", "[[STK-002-requirements-engineers]]", "[[STK-001-business-analysts]]", "[[CON-001-human-decides-agent-proposes]]"]
+related: ["[[DT-020-clarify]]", "[[ACT-003-clarify]]", "[[FR-010-requirements-dashboard]]", "[[FR-017-define-consistency-rules-as-checkable-guardrails]]", "[[STK-002-requirements-engineers]]", "[[STK-001-business-analysts]]", "[[CON-001-human-decides-agent-proposes]]"]
 tags: [functional-requirement]
 notation: agile
 level: feature
@@ -26,7 +26,7 @@ As a [[STK-002-requirements-engineers|requirements engineer]] I want **to pick a
 
 **PROBLEM / GOAL**
 
-[[GLO-003-capture|Capture]] and [[GLO-004-inspect|Inspect]] both end in a list of Issues. Without the third loop, [[GLO-020-clarify|Clarify]] ([[ACT-003-clarify]]), nothing turns an Issue into a spec change. The dashboard ([[FR-010-requirements-dashboard]]) presents the Issues; this feature adds the discuss-and-update step.
+[[DT-003-capture|Capture]] and [[DT-004-inspect|Inspect]] both end in a list of Issues. Without the third loop, [[DT-020-clarify|Clarify]] ([[ACT-003-clarify]]), nothing turns an Issue into a spec change. The dashboard ([[FR-010-requirements-dashboard]]) presents the Issues; this feature adds the discuss-and-update step.
 
 **Success metric(s).** Time from an Issue being opened to its resolution.
 

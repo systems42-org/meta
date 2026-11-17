@@ -6,7 +6,7 @@ status: draft
 created: 2026-10-15
 updated: 2026-10-27
 sources: ["[[SRC-009-additional-requirement-types]]", "[[SRC-012-functional-requirement-level-and-notation]]"]
-related: ["[[GLO-013-requirement-notation]]", "[[GLO-009-goal-level]]", "[[GLO-010-scope-building-block]]", "[[ISS-019-use-cases-folder-redundant]]", "[[FR-004-choose-the-hierarchy-vocabulary-per-project]]", "[[STK-002-requirements-engineers]]"]
+related: ["[[DT-013-requirement-notation]]", "[[DT-009-goal-level]]", "[[DT-010-scope-building-block]]", "[[ISS-019-use-cases-folder-redundant]]", "[[FR-004-choose-the-hierarchy-vocabulary-per-project]]", "[[STK-002-requirements-engineers]]"]
 tags: [functional-requirement]
 notation: agile
 level: story

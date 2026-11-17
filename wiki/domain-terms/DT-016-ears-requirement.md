@@ -1,17 +1,29 @@
 ---
-id: GLO-016
-type: glossary-term
+id: DT-016
+type: domain-term
 title: EARS requirement
 status: draft
 created: 2026-10-15
 updated: 2026-10-27
-sources: ["[[SRC-009-additional-requirement-types]]", "[[SRC-012-functional-requirement-level-and-notation]]"]
-related: ["[[GLO-013-requirement-notation]]", "[[GLO-015-requirements-schema]]", "[[FR-025-write-requirements-as-ears-sentences]]", "[[MoSCoW]]"]
-tags: [glossary]
-aliases: [EARS, EARS sentence, Easy Approach to Requirements Syntax]
+sources:
+- '[[SRC-009-additional-requirement-types]]'
+- '[[SRC-012-functional-requirement-level-and-notation]]'
+related:
+- '[[DT-013-requirement-notation]]'
+- '[[DT-015-requirements-schema]]'
+- '[[FR-025-write-requirements-as-ears-sentences]]'
+- '[[MoSCoW]]'
+tags:
+- domain-term
+aliases:
+- EARS
+- EARS sentence
+- Easy Approach to Requirements Syntax
+- GLO-016
+- GLO-016-ears-requirement
 bounded-context: Systems42 method
 agreed: false
-stereotype:
+stereotype: null
 ---
 
 # EARS requirement

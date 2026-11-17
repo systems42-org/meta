@@ -10,6 +10,9 @@ the page's whole point is to agree with it.
 """
 import os
 import sys
+import shutil
+import tempfile
+from unittest.mock import patch
 from pathlib import Path
 
 _FIXTURE = Path(__file__).resolve().parent / "fixtures" / "wiki"
@@ -28,7 +31,7 @@ ROOT = Path(__file__).resolve().parent.parent
 def test_loader_reads_every_construct():
     mm = metamodel.load()
     assert mm["present"]
-    assert len(mm["types"]) == 14, [t["name"] for t in mm["types"]]
+    assert len(mm["types"]) == 13, [t["name"] for t in mm["types"]]
     assert mm["relations"] and mm["projections"] and mm["rules"] and mm["notations"]
     assert [f["name"] for f in mm["frameworks"]] == ["req42", "commons", "arc42"]
     # types come in block order: goals (R1) first, the blockless source last
@@ -61,9 +64,9 @@ def test_graph_is_a_projection_of_types_and_relations():
         if d["source"] == d["target"]:
             assert d["loop_dir"]
     assert {u["field"] for u in g["universal"]} == {"related", "sources", "ingested-pages"}
-    # the two loops on data-model (parent, relationships) fan out differently
+    # the two loops on domain-term (parent, relationships) fan out differently
     dm_loops = [e["data"]["loop_dir"] for e in g["edges"]
-                if e["data"]["source"] == "data-model" == e["data"]["target"]]
+                if e["data"]["source"] == "domain-term" == e["data"]["target"]]
     assert len(dm_loops) == len(set(dm_loops)) >= 2, dm_loops
 
     # Whole-system use cases need a scope target without introducing a dummy
@@ -79,8 +82,15 @@ def test_graph_is_a_projection_of_types_and_relations():
 
 
 def test_page_renders_tables_graph_and_examples():
-    with app.app.test_request_context("/metamodel"):
-        r = app.app.test_client().get("/metamodel")
+    with tempfile.TemporaryDirectory() as temp:
+        wiki = Path(temp) / "wiki"
+        shutil.copytree(_FIXTURE, wiki)
+        terms = wiki / "domain-terms"
+        terms.mkdir()
+        (terms / "DT-001-book.md").write_text(
+            "---\nid: DT-001\ntype: domain-term\ntitle: Book\n---\n", encoding="utf-8")
+        with patch.object(app, "WIKI_DIR", wiki):
+            r = app.app.test_client().get("/metamodel")
     assert r.status_code == 200
     body = r.get_data(as_text=True)
     for section in ("id=\"graph\"", "id=\"types\"", "id=\"relations\"", "id=\"projections\"",
@@ -93,7 +103,7 @@ def test_page_renders_tables_graph_and_examples():
     assert 'id="rel-parent"' in body and 'id="proj-story-map"' in body
     # live examples come from the fixture vault and link to the page views
     assert "/functional-requirements/FR-001" in body
-    assert "/page/glossary/GLO-" in body
+    assert "/page/domain-terms/DT-" in body
     # a type with no page in this vault says so instead of inventing one
     assert "none yet" in body
     # metamodel wikilinks resolve to in-page anchors, decision records to

@@ -6,7 +6,7 @@ status: draft
 created: 2026-10-06
 updated: 2026-10-06
 sources: ["[[SRC-001-stakeholder-initial-version]]"]
-related: ["[[GOAL-001-systems42-vision]]", "[[GLO-001-living-spec]]"]
+related: ["[[GOAL-001-systems42-vision]]", "[[DT-001-living-spec]]"]
 tags: [stakeholder]
 aliases: []
 role: Product Owner
@@ -27,7 +27,7 @@ as a target user of the framework.
 **Goals.** > follows [[PAM]]
 - Prioritize a backlog ([[MoSCoW]]) that reflects real tradeoffs, not a list
   where everything is "Must".
-- Rely on the living spec ([[GLO-001-living-spec]]) as the single source of
+- Rely on the living spec ([[DT-001-living-spec]]) as the single source of
   truth shared with stakeholders, instead of a backlog that drifts from the
   as-built product.
 

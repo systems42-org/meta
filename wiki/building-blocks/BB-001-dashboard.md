@@ -6,7 +6,7 @@ status: draft
 created: 2026-10-28
 updated: 2026-10-28
 sources: ["[[SRC-014-dashboard-building-block]]", "[[SRC-007-team-meeting-2026-10-12]]", "[[SRC-015-dashboard-scope-and-traceability-review]]"]
-related: ["[[GLO-006-building-block]]", "[[GLO-007-building-block-level]]", "[[GLO-010-scope-building-block]]"]
+related: ["[[DT-006-building-block]]", "[[DT-007-building-block-level]]", "[[DT-010-scope-building-block]]"]
 tags: [building-block]
 parent: "[[CTX-001-systems42-scope]]"
 drivers: ["[[FR-010-requirements-dashboard]]"]

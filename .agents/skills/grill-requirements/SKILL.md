@@ -47,10 +47,11 @@ Create or update pages lazily — only when a decision has actually crystallised
 
 ## During the session
 
-### Challenge against the glossary
-When the user uses a term that conflicts with `wiki/glossary/`, call it out
+### Challenge against the domain terminology
+When the user uses a term that conflicts with `wiki/domain-terms/`, call it out
 immediately. "Your glossary defines *cancellation* as X, but you seem to mean Y —
-which is it?" If a needed term has no glossary entry yet, propose one.
+which is it?" If a needed term has no definition yet, propose one. Extend an existing term with a
+stereotype and attributes when the domain needs that structure.
 
 ### Sharpen fuzzy language
 When the user is vague or overloaded, propose a precise canonical term. "You say

@@ -6,7 +6,7 @@ status: draft         # draft | review | accepted | deprecated
 created: {{date}}
 updated: {{date}}
 sources: []
-related: []           # [[GLO-...]] the domain terms this block implements, [[ISS-...]]
+related: []           # [[DT-...]] the domain terms this block implements, [[ISS-...]]
 tags: [building-block]
 parent:               # [[BB-...]] the enclosing block; empty or [[CTX-...]] = level 1
 drivers: []           # [[GOAL-...]], [[FR-...]], [[QR-...]], [[CON-...]] this block answers
