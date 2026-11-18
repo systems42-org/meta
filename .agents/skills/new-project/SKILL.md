@@ -79,7 +79,7 @@ If it is unclear, ask. Don't guess from the presence of a directory.
 2. **Warn once** that `sync` overwrites `AGENTS.md`, `CLAUDE.md`, `_templates/`,
    the product's skills (turning old real `.claude/skills/` folders into links),
    `_system/anchors/`, `_system/workflows/`, `_system/scripts/`,
-   `_system/apps/`, `README.md`, `Makefile`, `dashboard.sh`, `.gitignore` and
+   `README.md`, `Makefile`, `dashboard.sh`, `.gitignore` and
    `_system/README.md` in the target. Of `_system/notations/` only the README is
    refreshed; the project's own notation files there are never touched. Skills and docs the project added are
    kept; its `wiki/` (decision records included), `raw/`, `wiki.yaml`,
@@ -102,7 +102,7 @@ Method work often has to happen *in* a project, where real content shows what
 a new template or content type should look like. `harvest` is the way back.
 
 1. **In the project, keep method work in its own commits**, message prefixed
-   `method:` (a template, an anchor, a workflow, a skill, dashboard code, a
+   `method:` (a template, an anchor, a workflow, a skill, a
    new `wiki/<type>/` folder). Project pages never travel; only the product
    paths of the allow-list do.
 2. **Run here** `_system/scripts/new-project.sh harvest <target-dir>` (or
@@ -116,8 +116,8 @@ a new template or content type should look like. `harvest` is the way back.
    `git apply --3way <patch>`.
 4. **Complete what a patch cannot carry**: `mkdir -p wiki/<type> && touch
    wiki/<type>/.gitkeep` for each new content type, its row in the
-   `AGENTS.md` type table, its `_templates/` file and dashboard catalog entry
-   if the patch did not bring them; re-record each *method* decision among the
+   `AGENTS.md` type table, its `_templates/` file
+   if the patch did not bring them (the dashboard is changed in systems42-dashboard); re-record each *method* decision among the
    project's decision records here as a `DR-` under the next free number,
    citing the project record it came from (decisions about the project's own
    system stay there).

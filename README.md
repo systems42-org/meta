@@ -16,8 +16,8 @@ and evolves with you over time.
 
 1. Run `./dashboard.sh` to start the live dashboard (Docker) at
    `http://localhost:8080` — a browsable view of the wiki, useful even while it's
-   still empty. No Docker on this machine? `./dashboard.sh local` runs it
-   directly with Python at `http://localhost:8000`.
+   still empty. It runs the release that `dashboard_version:` in
+   `_system/wiki.yaml` names. `./dashboard.sh update` names the newest.
 2. Open this folder in Obsidian (**Open folder as vault**) to navigate and
    graph-view the wiki directly.
 3. Point your agentic harness at this same folder. It reads `AGENTS.md` and

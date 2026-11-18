@@ -33,7 +33,7 @@ echo "== new"
 # product shipped
 for p in AGENTS.md CLAUDE.md README.md CHANGELOG.md Makefile dashboard.sh .gitignore _system/README.md \
          _templates/goal.md _system/anchors/req42.md _system/workflows/bootstrap.md \
-         _system/workflows/capture.md _system/apps/dashboard/app.py \
+         _system/workflows/capture.md \
          _system/scripts/new-project.sh .agents/skills/capture/SKILL.md \
          .agents/skills/grill-requirements/SKILL.md .agents/skills/new-project/SKILL.md \
          .claude/skills/capture/SKILL.md .claude/skills/grill-requirements/SKILL.md docs/GETTING-STARTED.md docs/req42/README.md \
@@ -64,7 +64,8 @@ check $? "no shipped Markdown links a decision record"
 # project content NOT shipped
 [ ! -e "$TARGET/docs/superpowers" ]; check $? "docs/superpowers (meta's own dev specs) not shipped"
 [ ! -e "$TARGET/.obsidian/workspace.json" ]; check $? "Obsidian workspace state not shipped"
-[ ! -e "$TARGET/_system/apps/dashboard/.venv" ]; check $? "dashboard .venv not shipped"
+[ ! -e "$TARGET/_system/apps" ]; check $? "no dashboard code shipped (the launcher pulls a release)"
+grep -q '^dashboard_version: "[0-9]' "$TARGET/_system/wiki.yaml"; check $? "wiki.yaml names the dashboard release"
 [ -z "$(find "$TARGET" -name __pycache__ -print -quit)" ]; check $? "no __pycache__ shipped"
 for d in $(cd "$SRC_ROOT/wiki" && ls -d */); do
   d="${d%/}"
@@ -196,10 +197,10 @@ grep -q '^  _templates/notes.local.md$' "$TMP/sync-ignored.out" && ! grep -q 'do
 check $? "the refusal names it (not the ignored file sync would keep), and it stays"
 rm "$TARGET/_templates/notes.local.md" "$TARGET/docs/notes.local.md"
 # a local virtualenv (excluded and ignored) neither blocks sync nor is touched by it
-mkdir -p "$TARGET/_system/apps/dashboard/.venv/bin" && echo "venv" > "$TARGET/_system/apps/dashboard/.venv/bin/python"
+mkdir -p "$TARGET/_system/scripts/.venv/bin" && echo "venv" > "$TARGET/_system/scripts/.venv/bin/python"
 "$SCRIPT" sync "$TARGET" >"$TMP/sync-venv.out" 2>&1; check $? "a local .venv does not block sync"
-[ "$(cat "$TARGET/_system/apps/dashboard/.venv/bin/python")" = "venv" ]; check $? "and sync leaves it alone"
-rm -rf "$TARGET/_system/apps/dashboard/.venv"
+[ "$(cat "$TARGET/_system/scripts/.venv/bin/python")" = "venv" ]; check $? "and sync leaves it alone"
+rm -rf "$TARGET/_system/scripts/.venv"
 # uncommitted files sync never touches: the project's own doc, an excluded folder
 echo "notes" > "$TARGET/docs/project-notes.md"
 mkdir -p "$TARGET/docs/superpowers" && echo "plan" > "$TARGET/docs/superpowers/private-plan.md"

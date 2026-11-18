@@ -58,7 +58,7 @@ SRC_ROOT="$(cd "$HERE/../.." && pwd)"
 PRODUCT_FILES=(AGENTS.md CLAUDE.md README.md CHANGELOG.md Makefile dashboard.sh .gitignore _system/README.md
                _system/notations/README.md)
 # Directories owned entirely by the product: mirrored, stale files removed on sync.
-PRODUCT_DIRS_MIRROR=(_templates _system/anchors _system/metamodel _system/workflows _system/scripts _system/apps raw/examples)
+PRODUCT_DIRS_MIRROR=(_templates _system/anchors _system/metamodel _system/workflows _system/scripts raw/examples)
 # Directories the product ships but a project may add to: merged, nothing removed.
 # .obsidian carries the vault settings the guide relies on (excluded files, themes);
 # workspace.json is gitignored and never travels. Skills live in .agents/skills;
@@ -326,7 +326,9 @@ EOF
 }
 
 write_wiki_yaml() {  # write_wiki_yaml <target> <name> <tagline>
-  local target="$1" name="$2" tagline="$3"
+  local target="$1" name="$2" tagline="$3" version
+  # The new project runs the dashboard release this repository runs.
+  version="$(sed -n 's/^dashboard_version:[[:space:]]*"\{0,1\}\([^"#[:space:]]*\).*/\1/p' "$SRC_ROOT/_system/wiki.yaml" | head -n 1)"
   cat > "$target/_system/wiki.yaml" <<EOF
 # Project identity for this requirements wiki.
 #
@@ -336,6 +338,8 @@ tagline: "$tagline"  # one line, shown under the name in the dashboard hero
 # about: docs/<folder>/README.md  # optional: a page under docs/ shown at /about (hero mark + link)
 # about_label: ""                  # optional: link text and page title; empty → "About <system_name>"
 # default_notation: agile          # optional: notation for new functional requirements (FR-004); empty → agile
+# brand: brand/                    # optional: a folder with this wiki's marks, favicon and intro; empty → systems42
+dashboard_version: "$version"  # the dashboard release this wiki runs; `./dashboard.sh update` names the newest
 EOF
 }
 

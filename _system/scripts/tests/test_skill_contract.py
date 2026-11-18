@@ -8,7 +8,7 @@ it was told, and quietly does without — the vendored `grilling` skill did
 exactly that for weeks, and every capture closed without it. Nobody sees a stack
 trace. The wiki just gets a little worse.
 
-Same shape as test_template_contract.py, one layer out: a name written in one
+Same shape as the dashboard's template contract test, one layer out: a name written in one
 place, a directory that has to exist in another, and no runtime that complains
 when they drift. Skills are vendored into the repo precisely so `git clone` is
 the whole install — this test is what keeps that true.
@@ -19,15 +19,15 @@ which reads only `.claude/skills/` — reaches it through a symlink there. A ski
 that exists in one folder but not the other passes an existence check and is
 still invisible to half the harnesses.
 
-Run from the dashboard dir:
-    .venv/bin/python tests/test_skill_contract.py
+Run from the repository root:
+    python3 _system/scripts/tests/test_skill_contract.py
 """
 import os
 import re
 import sys
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parents[4]
+REPO = Path(__file__).resolve().parents[3]
 SKILLS = REPO / ".agents" / "skills"
 CLAUDE_LINKS = REPO / ".claude" / "skills"
 DOCS = (sorted((REPO / "_system" / "workflows").glob("*.md")) + [REPO / "AGENTS.md"]

@@ -8,7 +8,7 @@ Internal machinery for the wiki. Not requirements content — this is *about* th
   framework-agnostic language (type, relation, framework, projection, anchor,
   notation, rule); `types/`, `relations/`, `frameworks/`, `projections/`,
   `notations/`, `rules/` are the req42 instances. `scripts/metamodel-lint.py`
-  keeps templates and the dashboard catalog in agreement with it.
+  keeps templates, wiki folders and anchors in agreement with it.
 - `anchors/` — reusable methodological standards (SMART, PAM, user-story-format,
   INVEST, MoSCoW) cited across content types. Method, not domain knowledge; see its
   own README.
@@ -19,5 +19,7 @@ Internal machinery for the wiki. Not requirements content — this is *about* th
   there back here as a patch; `make new` / `make sync` / `make harvest`
   wrap it in the meta repository only, via `meta.mk`, `test-new-project.sh` tests it) and `concept-cluster-audit.py`
   (deterministic support for `workflows/relations.md`).
-- `apps/` — auxiliary applications shipped with the wiki, e.g. `dashboard/`, the
-  the Flask app started by `dashboard.sh` (read-only over the wiki; writes only its own settings file).
+- The dashboard is not in this repository. `dashboard.sh` starts the published
+  release that `dashboard_version:` in `wiki.yaml` names (read-only over the
+  wiki; writes only `dashboard.yaml`). Its code lives in
+  systems42-org/systems42-dashboard.

@@ -12,6 +12,18 @@ Unreleased changes sit at the top until the next Starter Kit release.
 
 ## [Unreleased]
 
+### Changed
+- The dashboard code left this repository. `dashboard.sh` is now the launcher
+  of systems42-dashboard: it starts the published image
+  `ghcr.io/systems42-org/dashboard:<version>` that `dashboard_version:` in
+  `_system/wiki.yaml` names, here `0.10.0`. `./dashboard.sh update` names the
+  newest release. `_system/apps/` is deleted and no longer ships to projects;
+  `new-project.sh new` writes this repository's `dashboard_version:` into the
+  new project. The method tests that lived beside the dashboard (skill
+  contract, metamodel lint, domain-term migration) moved to
+  `_system/scripts/tests/`. `metamodel-lint.py` no longer compares the
+  framework blocks with the dashboard's catalog (#40).
+
 ### Security
 - Dashboard dependencies updated past published advisories: Markdown 3.7 →
   3.11.2 (CVE-2025-69534, parser crash on malformed HTML-like input), Flask
