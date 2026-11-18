@@ -13,6 +13,12 @@ Unreleased changes sit at the top until the next Starter Kit release.
 ## [Unreleased]
 
 ### Changed
+- Dashboard release 0.11.1 (`dashboard_version:` in `_system/wiki.yaml`). It
+  hardens the dashboard (systems42-dashboard issue #34): a brand's
+  `intro.html` runs in a sandboxed frame, pages carry a Content Security
+  Policy and load nothing from outside, and wiki content keeps an image only
+  when its `src` is a path of the dashboard. `dashboard.sh` starts the
+  container as the calling user, not as root.
 - The dashboard code left this repository. `dashboard.sh` is now the launcher
   of systems42-dashboard: it starts the published image
   `ghcr.io/systems42-org/dashboard:<version>` that `dashboard_version:` in
