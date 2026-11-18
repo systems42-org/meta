@@ -45,7 +45,7 @@ except ImportError:
 
 HERE = Path(__file__).resolve().parent.parent
 WIKI_FOLDERS = [
-    "glossary", "goals", "stakeholders", "context", "external-interfaces",
+    "domain-terms", "glossary", "goals", "stakeholders", "context", "external-interfaces",
     "data-models", "activity-models", "functional-requirements",
     "quality-requirements", "constraints", "decisions", "issues",
 ]
@@ -91,6 +91,12 @@ _page("decisions", "DR-001-fenced-diagram", [
     "id: DR-001", "type: decision-record", "title: Fenced diagram", "status: draft",
     "tags: [decision-record]", "kind: architecture",
 ], "# Fenced diagram\n\n```mermaid\nflowchart LR\n  Alpha --> Bravo\n```\n")
+
+_page("domain-terms", "DT-001-order", [
+    "id: DT-001", "type: domain-term", "title: Order", "stereotype: entity",
+    'attributes: [{name: "order date"}, {name: "cost {net}"}]',
+], "# Order\n")
+
 
 class _Quiet(WSGIRequestHandler):
     def log_request(self, *args, **kwargs):  # one line per asset buries the result
@@ -151,6 +157,14 @@ def test_fenced_block_in_a_page_body_renders():
     text = _svg_text(page)
     assert "Alpha" in text and "Bravo" in text, f"fenced diagram not drawn: {text!r}"
     assert not errors, f"JavaScript errors on the decision page: {errors}"
+    page.close()
+
+
+def test_entity_diagram_preserves_attribute_labels():
+    page, errors = _open("/entity-diagram")
+    text = _svg_text(page)
+    assert "order date" in text and "cost {net}" in text, text
+    assert not errors, errors
     page.close()
 
 

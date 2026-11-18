@@ -42,7 +42,7 @@ judgment call (same stance as `inspect.md`).
    the `related:` edges in both directions for Tier 2; scan config/import markers plus
    `*-format-vorschlag.md` drafts for Tier 3. Tier 1 + the Tier-2 `related:` reciprocity
    gaps are implemented deterministically in **`_system/scripts/concept-cluster-audit.py`**
-   (`python3 _system/scripts/concept-cluster-audit.py` from the repo root) — act on its
+   (`python3 _system/scripts/concept-cluster-audit.py` from the repo root, using the dashboard’s PyYAML dependency) — act on its
    `GAPS` list. The same script prints each cluster's definition-leads side by side, which
    feeds the *content*-drift review owned by `inspect.md` (conflicting canonical meanings →
    `ISS-NNN`, never auto-merge).

@@ -5,7 +5,12 @@ import argparse
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
+from tempfile import NamedTemporaryFile
+import hashlib
+import json
+import os
 import re
+import stat
 import sys
 
 
@@ -13,6 +18,7 @@ OLD = {"glossary": "glossary-term", "data-models": "data-model"}
 FRONT = re.compile(r"\A---\s*\n(.*?)\n---(?:\n|\Z)", re.DOTALL)
 ID = re.compile(r"^(?:GLO|DM|DT)-(\d+)\b")
 LINK = re.compile(r"\[\[([^\]|#]+)([^\]]*)\]\]")
+PENDING = ".domain-terms-migration.json"
 ATTRIBUTE = re.compile(r"^\s*-\s+`([^\x60]+)`\s*(?::\s*(.*))?$")
 
 
@@ -89,6 +95,9 @@ def pair_terms(glossary, models):
 
 def model_fields(page):
     meta = dict(page.meta)
+    if meta.get("source-of-truth") and meta.get("stereotype") != "entity":
+        raise ValueError(f"{page.path}: source-of-truth {meta['source-of-truth']!r} belongs on an entity; "
+                         "review the stereotype or preserve the information in prose before migration")
     body = page.body
     if any(len(re.findall(rf"^\*\*{section}\.\*\*", body, re.M)) > 1
            for section in ("Identity", "Attributes")):
@@ -177,6 +186,100 @@ def merged(term, model):
     return meta, body
 
 
+def rewrite_provenance(text, rewrite, yaml):
+    """Edit only scalar entries of ingested-pages, keeping comments and other fields verbatim."""
+    fm = FRONT.match(text)
+    if not fm or "ingested-pages" not in fm[1]:
+        return text
+    mapping = yaml.compose(fm[1])
+    if not isinstance(mapping, yaml.MappingNode):
+        return text
+    for key, value in mapping.value:
+        if key.value != "ingested-pages":
+            continue
+        entries = value.value if isinstance(value, yaml.SequenceNode) else [value]
+        # An alias node points back to the anchor's source position. Never
+        # patch another field, or patch the same scalar twice for repeated aliases.
+        for start, end in sorted({(e.start_mark.index, e.end_mark.index) for e in entries
+                                  if isinstance(e, yaml.ScalarNode)}, reverse=True):
+            raw = fm[1][start:end]
+            revised = rewrite(raw)
+            if revised != raw:
+                if start < key.end_mark.index:
+                    raise ValueError("ingested-pages references an earlier YAML anchor; "
+                                     "expand that alias before migration")
+                offset = fm.start(1)
+                text = text[:offset + start] + revised + text[offset + end:]
+        break
+    return text
+
+
+def index_target(row):
+    wiki = LINK.match(row, 2)
+    if wiki:
+        return wiki[1].rsplit("/", 1)[-1]
+    markdown = re.match(r"^- \[.*?\]\(([^)#]+)\.md(?:#[^)]*)?\)", row)
+    return markdown[1].rsplit("/", 1)[-1] if markdown else None
+
+
+def file_hash(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest() if path.exists() else None
+
+
+def replace_file(path, content, mode):
+    """Publish a complete file in one rename, preserving access permissions."""
+    if path.exists() and not os.access(path, os.W_OK):
+        raise PermissionError(f"{path} is read-only")
+    with NamedTemporaryFile(dir=path.parent, delete=False) as temp:
+        staged = Path(temp.name)
+        try:
+            temp.write(content)
+            temp.flush()
+            staged.chmod(stat.S_IMODE(path.stat().st_mode) if path.exists() else mode)
+            temp.close()
+            staged.replace(path)
+        finally:
+            staged.unlink(missing_ok=True)
+
+
+def apply_plan(root, plan, dry_run=False):
+    # A retry replays the original allocations, even if only part of a GLO/DM
+    # pair remains on disk. Refuse to overwrite edits made since planning.
+    for relative, before, content, mode in plan:
+        path = root / relative
+        wiki_page = path.parent.parent == root / "wiki" and path.suffix == ".md"
+        source = path.parent == root / "raw/sources" and path.suffix == ".md"
+        if (path.resolve() != path or not (wiki_page or source or path == root / "_system/index.md")
+                or (content is None and not wiki_page)):
+            raise ValueError(f"invalid migration path: {relative}")
+        current = file_hash(path)
+        data = None if content is None else content.encode("utf-8")
+        after = None if data is None else hashlib.sha256(data).hexdigest()
+        if current == after:
+            continue
+        if current != before:
+            raise ValueError(f"{path} changed since migration was planned; review before retrying")
+        if dry_run:
+            print(f"Pending {'remove' if data is None else 'write'} {relative}")
+        elif data is None:
+            path.unlink()
+        else:
+            replace_file(path, data, mode)
+
+
+def finish(root, plan):
+    folder = root / "wiki/domain-terms"
+    folder.mkdir(exist_ok=True)
+    (folder / ".gitkeep").touch()
+    apply_plan(root, plan)
+    for old in OLD:
+        directory = root / "wiki" / old
+        if directory.is_dir() and all(p.name == ".gitkeep" for p in directory.iterdir()):
+            (directory / ".gitkeep").unlink(missing_ok=True)
+            directory.rmdir()
+    (root / PENDING).unlink()
+
+
 def migrate(root, paths, dry_run, yaml):
     folder = root / "wiki/domain-terms"
     pages = [read_page(path, yaml) for path in paths]
@@ -191,6 +294,7 @@ def migrate(root, paths, dry_run, yaml):
     id_stems = {}
     ids = {}
     writes = {}
+    new_modes = {}
 
     for page in glossary + models:
         if page.path in secondaries:
@@ -222,6 +326,7 @@ def migrate(root, paths, dry_run, yaml):
         meta["tags"] = list(dict.fromkeys(
             ["domain-term"] + [tag for tag in values(meta, "tags") if tag not in OLD.values() and tag != "glossary"]
         ))
+        new_modes[dest] = stat.S_IMODE(page.path.stat().st_mode)
         writes[dest] = f"---\n{yaml.safe_dump(meta, sort_keys=False, allow_unicode=True)}---\n{body}"
 
     def rewrite(text):
@@ -253,40 +358,49 @@ def migrate(root, paths, dry_run, yaml):
             update(path, rewrite(old), old)
     for path in sorted((root / "raw/sources").glob("*.md")):
         old = path.read_text(encoding="utf-8")
-        fm = FRONT.match(old)
-        if fm:
-            revised = re.sub(r"^ingested-pages:[^\n]*(?:\n[ \t]*-[^\n]*)*", lambda m: rewrite(m[0]),
-                             fm[1], flags=re.M)
-            update(path, old[:fm.start(1)] + revised + old[fm.end(1):], old)
+        if paths:
+            try:
+                update(path, rewrite_provenance(old, rewrite, yaml), old)
+            except (ValueError, yaml.YAMLError) as exc:
+                raise ValueError(f"{path}: {exc}") from exc
     index = root / "_system/index.md"
     if index.is_file():
         old = index.read_text(encoding="utf-8")
         parts = re.split(r"(?=^## )", old, flags=re.M)
-        domain = []
+        domain = {}
         for part in parts:
             if part.startswith(("## Glossary\n", "## Data models\n", "## Domain terms\n")):
                 for row in part.splitlines()[1:]:
-                    if row.startswith("- ["):
-                        label = row.split("]", 1)[0][3:]
-                        if ids.get(label) and any(p.id == label and p.path in secondaries for p in models):
-                            continue
-                        domain.append(row.replace(f"[{label}]", f"[{ids.get(label, label)}]", 1))
+                    if not row.startswith("- ["):
+                        continue
+                    key = index_target(row)
+                    target = stems.get(key) or id_stems.get(key) or key or row
+                    label = row.split("]", 1)[0][3:]
+                    row = row.replace(f"[{label}]", f"[{ids.get(label, label)}]", 1)
+                    # Prefer the surviving term's description regardless of section order.
+                    if part.startswith("## Data models\n"):
+                        domain.setdefault(target, row)
+                    else:
+                        domain[target] = row
         sections = [part for part in parts if not part.startswith(("## Glossary\n", "## Data models\n", "## Domain terms\n"))]
-        sections.insert(1, "## Domain terms\n\n" + "\n".join(domain) + "\n\n")
+        sections.insert(1, "## Domain terms\n\n" + "\n".join(domain.values()) + "\n\n")
         update(index, rewrite("".join(sections)), old)
     if dry_run:
         return
-    folder.mkdir(exist_ok=True)
-    (folder / ".gitkeep").touch()
-    for path, text in writes.items():
-        path.write_text(text, encoding="utf-8")
-    for path in paths:
-        path.unlink()
-    for old in OLD:
-        directory = root / "wiki" / old
-        if directory.is_dir() and all(p.name == ".gitkeep" for p in directory.iterdir()):
-            (directory / ".gitkeep").unlink(missing_ok=True)
-            directory.rmdir()
+    operations = {**writes, **dict.fromkeys(paths)}
+    plan = [(str(path.relative_to(root)), file_hash(path), content, new_modes.get(path, 0o600))
+            for path, content in operations.items()]
+    # Persist all assignments and intended bytes before changing any wiki file.
+    # Publish without clobbering a pending plan from another invocation.
+    with NamedTemporaryFile(dir=root, mode="w", encoding="utf-8", delete=False) as temp:
+        staged = Path(temp.name)
+        try:
+            json.dump(plan, temp, ensure_ascii=False)
+            temp.flush()
+            os.link(staged, root / PENDING)
+        finally:
+            staged.unlink(missing_ok=True)
+    finish(root, plan)
 
 
 def main():
@@ -299,6 +413,34 @@ def main():
     root = args.project_dir.resolve()
     if not (root / "wiki").is_dir():
         parser.error(f"{root} has no wiki directory")
+    if os.name == "posix":
+        # Lock the project directory itself: no stale lock file after a crash.
+        # This also serializes sync checks with an in-progress migration.
+        import fcntl
+        directory = os.open(root, os.O_RDONLY)
+        try:
+            fcntl.flock(directory, fcntl.LOCK_EX)
+            return run(root, args)
+        finally:
+            os.close(directory)
+    return run(root, args)
+
+
+def run(root, args):
+    pending = root / PENDING
+    if pending.is_file():
+        print("An interrupted domain-term migration is pending.")
+        if args.check:
+            return 1
+        try:
+            plan = json.loads(pending.read_text(encoding="utf-8"))
+            if args.dry_run:
+                apply_plan(root, plan, dry_run=True)
+            else:
+                finish(root, plan)
+        except (ValueError, OSError) as exc:
+            sys.exit(f"Migration stopped: {exc}")
+        return 0
     paths = list(legacy_pages(root))
     old_folders = [root / "wiki" / name for name in OLD if (root / "wiki" / name).is_dir()]
     if args.check:

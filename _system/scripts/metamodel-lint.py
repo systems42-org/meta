@@ -193,6 +193,8 @@ def lint_domain_terms(spec: dict, universal: list[str]) -> None:
                 relation_kind = entry.get("kind")
                 if relation_kind not in ("association", "aggregation", "composition", "generalization"):
                     fail(f"{where}: unknown relationship kind {relation_kind}")
+                if relation_kind == "generalization" and target is data:
+                    fail(f"{where}: a term cannot generalize itself")
                 if relation_kind == "generalization" and "multiplicity" in entry:
                     fail(f"{where}: generalization does not carry multiplicity")
 

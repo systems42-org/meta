@@ -883,7 +883,7 @@ REQ42_BY_SLUG = catalog.SECTION_BY_SLUG
 def _block_pages(block: dict) -> list[Page]:
     """All wiki pages feeding one req42 block, sorted by id."""
     pages: list[Page] = []
-    for folder in block["folders"]:
+    for folder in catalog.section_folders(block):
         pages.extend(load_folder(folder))
     return sorted(pages, key=lambda p: p.id)
 
@@ -2439,6 +2439,7 @@ def data_model_nodes() -> list[dict]:
         "context": str(p.meta.get("bounded-context") or "").strip(),
         "stereotype": str(p.meta.get("stereotype") or "").strip().lower(),
         "attributes": _extract_dm_attribute_names(p),
+        "aliases": p.aliases if p.folder == "domain-terms" else [],
         "stub": False,
         "url": f"/page/{p.folder}/{p.stem}",
     } for p in pages]
@@ -2456,6 +2457,7 @@ def data_model_nodes() -> list[dict]:
             "context": str(p.meta.get("bounded-context") or "").strip(),
             "stereotype": stereotype,
             "attributes": [],
+            "aliases": [],
             "stub": True,
             "url": f"/page/{p.folder}/{p.stem}",
         })
@@ -2556,7 +2558,11 @@ def build_data_model_full_diagram(context: str | None = None,
             body.append("    <<term>>")
         elif n["stereotype"] and n["stereotype"] != "entity":
             body.append(f"    <<{n['stereotype']}>>")
-        body += [f"    +{a}" for a in n["attributes"]]
+        for name in n["attributes"]:
+            # Class-member syntax gives punctuation (e.g. braces) meaning.
+            # Use Mermaid's decimal entities for literal punctuation.
+            member = re.sub(r"[^\w -]", lambda m: f"#{ord(m[0])};", " ".join(name.split()))
+            body.append(f"    +{member}")
         if body:
             lines.append(f"  class {_decl(n)} {{")
             lines += ["  " + b for b in body]
@@ -2624,8 +2630,7 @@ def _extract_dm_attribute_names(page: Page) -> list[str]:
     cards below carry types, modality, and prose."""
     if "attributes" in page.meta:
         return [name for entry in page.as_list("attributes") if isinstance(entry, dict)
-                and (name := str(entry.get("name") or ""))
-                and re.fullmatch(r"[\w-]+", name)]
+                and isinstance(name := entry.get("name"), str) and name.strip()]
     m = _DM_ATTRIBUTES_BLOCK_RE.search(page.body)
     if not m:
         return []
@@ -2827,8 +2832,9 @@ def data_model_view():
         context = None                     # an unknown filter shows everything
     nodes = data_model_nodes()
     focus = request.args.get("focus") or None
-    if focus not in {n["key"] for n in nodes}:
-        focus = None
+    if focus and focus not in {n["key"] for n in nodes}:
+        matches = [n["key"] for n in nodes if focus in n["aliases"]]
+        focus = matches[0] if len(matches) == 1 else None
     diagram = build_data_model_full_diagram(context=context, focus=focus)
     return render_template("data_model.html", diagram=diagram,
                            entities=data_model_entities(), nodes=nodes,
