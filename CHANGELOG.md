@@ -16,7 +16,7 @@ Unreleased changes sit at the top until the next Starter Kit release.
 - The dashboard code left this repository. `dashboard.sh` is now the launcher
   of systems42-dashboard: it starts the published image
   `ghcr.io/systems42-org/dashboard:<version>` that `dashboard_version:` in
-  `_system/wiki.yaml` names, here `0.10.0`. `./dashboard.sh update` names the
+  `_system/wiki.yaml` names, here `0.11.0`. `./dashboard.sh update` names the
   newest release. `_system/apps/` is deleted and no longer ships to projects;
   `new-project.sh new` writes this repository's `dashboard_version:` into the
   new project. The method tests that lived beside the dashboard (skill
