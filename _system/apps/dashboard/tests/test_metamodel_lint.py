@@ -120,7 +120,33 @@ anchors:
     assert "FR-001-story-under-theme" not in r.stdout, r.stdout
 
 
+def test_domain_terms_enforce_the_structure_contract():
+    def setup(root):
+        folder = root / "wiki/domain-terms"
+        folder.mkdir()
+        for name, fields in {
+            "DT-003-self": 'stereotype: entity\nrelationships: [{to: "[[DT-003-self]]", kind: generalization}]\n',
+            "DT-001-plain": "attributes: [{name: key}]\n",
+            "DT-002-model": 'stereotype: value-object\nparent: ["[[DT-001-plain]]"]\n'
+                            'attributes: [{name: key, identifier: true}]\n'
+                            'relationships: [{to: "[[DT-001-plain]]", kind: generalization, multiplicity: "1"}]\n',
+        }.items():
+            (folder / f"{name}.md").write_text(
+                f"---\nid: {name[:6]}\ntype: domain-term\ntitle: {name}\n{fields}---\n", encoding="utf-8")
+
+    r = _lint_copy(setup)
+    assert "Traceback" not in r.stderr, r.stderr
+    for message in ("structured fields require a stereotype",
+                    "only entities can have identifier attributes",
+                    "relationship target must resolve to a structured domain term",
+                    "parent must resolve to another domain term with stereotype sum-type",
+                    "a term cannot generalize itself",
+                    "generalization does not carry multiplicity"):
+        assert message in r.stdout, r.stdout
+
+
 if __name__ == "__main__":
+    test_domain_terms_enforce_the_structure_contract()
     test_metamodel_lint_passes()
     test_broken_input_is_a_finding_not_a_crash()
     test_fr_pages_need_notation_level_and_filled_required_fields()

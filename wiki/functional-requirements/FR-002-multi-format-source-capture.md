@@ -6,7 +6,7 @@ status: draft
 created: 2026-10-07
 updated: 2026-10-13
 sources: ["[[SRC-004-additional-requirements]]", "[[SRC-007-team-meeting-2026-10-12]]"]
-related: ["[[STK-001-business-analysts]]", "[[STK-002-requirements-engineers]]", "[[GLO-002-starter-kit]]", "[[FR-014-capture-a-meeting-transcript]]", "[[FR-015-prepare-and-redact-a-meeting-source-before-it-enters-raw]]"]
+related: ["[[STK-001-business-analysts]]", "[[STK-002-requirements-engineers]]", "[[DT-002-starter-kit]]", "[[FR-014-capture-a-meeting-transcript]]", "[[FR-015-prepare-and-redact-a-meeting-source-before-it-enters-raw]]"]
 tags: [functional-requirement]
 notation: agile
 level: feature

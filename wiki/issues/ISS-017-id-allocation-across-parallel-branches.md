@@ -6,7 +6,7 @@ status: open
 created: 2026-10-09
 updated: 2026-10-13
 sources: ["[[SRC-007-team-meeting-2026-10-12]]", "[[SRC-008-backlog-structuring-requirements]]"]
-related: ["[[GLO-003-capture]]", "[[GLO-004-inspect]]", "[[ISS-008-clarify-loop-is-referenced-but-undefined]]", "[[ISS-009-inspect-vocabulary-collides-with-constraint-type]]", "[[CON-003-systems42-is-built-with-systems42]]", "[[FR-003-configurable-requirements-hierarchy]]", "[[FR-009-decision-records]]", "[[FR-020-block-scoped-requirement-ids]]", "[[FR-021-move-a-requirement-to-another-building-block]]", "[[FR-022-hierarchical-sub-indexes]]"]
+related: ["[[DT-003-capture]]", "[[DT-004-inspect]]", "[[ISS-008-clarify-loop-is-referenced-but-undefined]]", "[[ISS-009-inspect-vocabulary-collides-with-constraint-type]]", "[[CON-003-systems42-is-built-with-systems42]]", "[[FR-003-configurable-requirements-hierarchy]]", "[[FR-009-decision-records]]", "[[FR-020-block-scoped-requirement-ids]]", "[[FR-021-move-a-requirement-to-another-building-block]]", "[[FR-022-hierarchical-sub-indexes]]"]
 tags: [issue]
 severity: major
 kind: gap
@@ -26,7 +26,7 @@ convention says how IDs are allocated across branches.
 
 **Affects.** Every content type and every ADR; the `id:` field, filenames,
 wikilinks and `_system/index.md`. Concretely, the pages renumbered in the
-PR #2 merge: [[GLO-003-capture|GLO-003]], [[GLO-004-inspect|GLO-004]],
+PR #2 merge: [[DT-003-capture|GLO-003]], [[DT-004-inspect|GLO-004]],
 [[ISS-008-clarify-loop-is-referenced-but-undefined|ISS-008]],
 [[ISS-009-inspect-vocabulary-collides-with-constraint-type|ISS-009]],
 SRC-005, SRC-006, ADR-0029,

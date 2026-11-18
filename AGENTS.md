@@ -29,16 +29,15 @@ You own the `wiki/` layer entirely. The human owns `raw/`. You write; they curat
 Each lives in its own `wiki/<folder>/`, one file per unit, frontmatter per the
 matching `_templates/` file. Never invent fields not in the template without a
 `CHANGELOG.md` entry, and a decision record if the field changes a type's meaning
-or a projection built on it (see *Decisions* below). The fourteen types:
+or a projection built on it (see *Decisions* below). The thirteen types:
 
 | Type | Folder | Purpose |
 |------|--------|---------|
-| Glossary term | `wiki/glossary/` | Ubiquitous language. One canonical meaning per term, per bounded context. |
+| Domain term | `wiki/domain-terms/` | Ubiquitous language. Terms with a stereotype can carry attributes and typed UML relationships. The terminology graph (C5) and entity diagram (R4) are projections of these pages. |
 | Goal | `wiki/goals/` | req42 section 01 "Business Goals". One type, `stereotype: vision \| objective`; Vision = the overarching narrative, Objective = a [[PAM]] sub-goal with `beneficiary`/`metric`/`baseline`/`target`/`horizon`; hierarchy via `parent:`. |
 | Stakeholder | `wiki/stakeholders/` | Simplified persona: goals, concerns, influence/interest. |
 | Context (scope) | `wiki/context/` | System boundary: context diagram (projected from edges, never stored), in/out-of-scope (explicit non-goals), user roles ([[STK-...]]), external interfaces. req42 section 03. |
 | External interface | `wiki/external-interfaces/` | Real external **systems** only, one neighbour per node: `partner` + a `flows:` list (data/direction/format/trigger). Human-actor channels live as `provides:`/`receives:` on the [[STK-...]] stakeholder, not as EIF. Referenced by the context node. |
-| Data model | `wiki/data-models/` | Entities, attributes, relationships, source-of-truth, bounded context. |
 | Activity model | `wiki/activity-models/` | Actor-driven process/workflow: trigger → steps → outcome. |
 | Functional requirement | `wiki/functional-requirements/` | req42 section 04; one type with `notation:` and notation-specific `level:`. Agile is the default; use cases are FRs in Cockburn notation. Hierarchy via `parent:` wikilinks (graph-capable); Agile features and stories may also refine a use case. The story map is a projection over Agile FRs. |
 | Quality requirement | `wiki/quality-requirements/` | ISO 25010 attribute + ATAM-style scenario (stimulus/response/measure). |
@@ -70,7 +69,7 @@ never block or silently rewrite. The human decides.
 
 - **Language**: The ubiquitous language of this wiki is **English**
   — a per-project choice, recorded as a Constraint. Every requirement page —
-  glossary, goals, stakeholders, data/activity models, use cases, stories,
+  domain terms, goals, stakeholders, activity models, use cases, stories,
   features, quality requirements, constraints, decision records, issues — is
   written in English. You may
   converse and ask clarifying questions in **any language** the human prefers,
@@ -82,7 +81,7 @@ never block or silently rewrite. The human decides.
   a **closing round** of numbered questions to the **human**, each with your
   recommended answer, so the questions the writing threw up are answered before
   any of them become Issues. See `_system/workflows/capture.md`, step 6.
-- **IDs**: `TYPE-NNN`, e.g. `GLO-001`, `STK-003`, `FR-024`, `QR-004`, `ISS-009`.
+- **IDs**: `TYPE-NNN`, e.g. `DT-001`, `STK-003`, `FR-024`, `QR-004`, `ISS-009`.
   IDs are stable and never reused. Filenames: `TYPE-NNN-kebab-title.md`.
 - **Links**: use Obsidian wikilinks `[[FEAT-002-checkout]]`. Every cross-reference
   is a real link so the graph view works. No bare prose references.

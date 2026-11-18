@@ -6,7 +6,7 @@ status: draft
 created: 2026-10-27
 updated: 2026-10-27
 sources: ["[[SRC-013-implement-loop-definition]]"]
-related: ["[[FR-029-implement-requirements]]", "[[FR-031-track-requirement-delivery]]", "[[GLO-023-implementation-baseline]]", "[[ACT-002-inspect]]", "[[FR-016-spec-inspection]]"]
+related: ["[[FR-029-implement-requirements]]", "[[FR-031-track-requirement-delivery]]", "[[DT-023-implementation-baseline]]", "[[ACT-002-inspect]]", "[[FR-016-spec-inspection]]"]
 tags: [functional-requirement]
 notation: agile
 level: story

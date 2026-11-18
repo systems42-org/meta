@@ -6,7 +6,7 @@ status: draft
 created: 2026-10-07
 updated: 2026-10-07
 sources: ["[[SRC-004-additional-requirements]]"]
-related: ["[[GLO-002-starter-kit]]", "[[CON-002-open-source]]", "[[CON-003-systems42-is-built-with-systems42]]", "[[STK-001-business-analysts]]", "[[STK-002-requirements-engineers]]", "[[STK-003-product-owners]]", "[[STK-004-software-system-architects]]", "[[STK-005-development-teams]]", "[[STK-006-it-management]]", "[[STK-007-subject-matter-experts]]"]
+related: ["[[DT-002-starter-kit]]", "[[CON-002-open-source]]", "[[CON-003-systems42-is-built-with-systems42]]", "[[STK-001-business-analysts]]", "[[STK-002-requirements-engineers]]", "[[STK-003-product-owners]]", "[[STK-004-software-system-architects]]", "[[STK-005-development-teams]]", "[[STK-006-it-management]]", "[[STK-007-subject-matter-experts]]"]
 tags: [context]
 kind: business
 diagram: generated
@@ -18,7 +18,7 @@ diagram: generated
 user roles' `provides:`/`receives:` edges ([[DR-013-data-flows-as-edges-context-diagram-as-projection|DR-013]]); not hand-maintained here.
 
 **In scope.** Systems42 delivers, as open source ([[CON-002-open-source|CON-002]]):
-- the [[GLO-002-starter-kit|Starter Kit]] — a ZIP (Karpathy-pattern wiki +
+- the [[DT-002-starter-kit|Starter Kit]] — a ZIP (Karpathy-pattern wiki +
   dashboard), also distributed via **npm / npx**;
 - the **Systems42 Users Guide** (modelled on bmad-method.org) — the main means to
   [[GOAL-005-fast-adoption|GOAL-005]];

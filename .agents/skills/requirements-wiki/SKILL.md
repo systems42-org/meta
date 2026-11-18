@@ -10,7 +10,7 @@ description: >
   "inspect the wiki", "audit the requirements", "what open issues do we have", "requirements
   coverage", mentions of glossary/ubiquitous language, stakeholders/personas, use
   cases, epics/features/stories, quality requirements, constraints, building blocks, traceability from requirements to architecture. Content types:
-  glossary term, goal, stakeholder, context, external interface, data model,
+  domain term, goal, stakeholder, context, external interface,
   activity model, functional requirement (notation-specific levels; Agile and
   Cockburn use-case forms), quality requirement, constraint, decision record, building block (arc42
   section 5; `drivers:` traces it to requirements), and issue (a first-class meta-type).
@@ -71,7 +71,7 @@ that only imports it (`@AGENTS.md`), and `_system/`.
   Write every requirement page in English; converse/ask in any language that suits
   the human, but capture content in English. `_system/anchors/` and machinery stay
   English too.
-- Glossary = DDD ubiquitous language; one canonical meaning per bounded context.
+- Domain terms record the DDD ubiquitous language; one canonical meaning per bounded context.
 - Quality requirements use ISO 25010 attributes + an ATAM scenario
   (source/stimulus/environment/response/**measure**). No measure ⇒ `testable: false`
   ⇒ Issue.

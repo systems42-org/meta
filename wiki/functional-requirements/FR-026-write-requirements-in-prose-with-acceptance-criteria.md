@@ -6,7 +6,7 @@ status: draft
 created: 2026-10-15
 updated: 2026-10-27
 sources: ["[[SRC-009-additional-requirement-types]]", "[[SRC-012-functional-requirement-level-and-notation]]"]
-related: ["[[GLO-013-requirement-notation]]", "[[GLO-016-ears-requirement]]", "[[FR-025-write-requirements-as-ears-sentences]]", "[[acceptance-criteria]]", "[[STK-002-requirements-engineers]]"]
+related: ["[[DT-013-requirement-notation]]", "[[DT-016-ears-requirement]]", "[[FR-025-write-requirements-as-ears-sentences]]", "[[acceptance-criteria]]", "[[STK-002-requirements-engineers]]"]
 tags: [functional-requirement]
 notation: agile
 level: story

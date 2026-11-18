@@ -6,7 +6,7 @@ status: draft
 created: 2026-10-06
 updated: 2026-10-24
 sources: ["[[SRC-001-stakeholder-initial-version]]"]
-related: ["[[GOAL-001-systems42-vision]]", "[[GLO-001-living-spec]]"]
+related: ["[[GOAL-001-systems42-vision]]", "[[DT-001-living-spec]]"]
 tags: [stakeholder]
 aliases: []
 role: Requirements Engineer

@@ -6,7 +6,7 @@ status: draft
 created: 2026-10-13
 updated: 2026-10-13
 sources: ["[[SRC-007-team-meeting-2026-10-12]]"]
-related: ["[[GLO-004-inspect]]", "[[CON-001-human-decides-agent-proposes]]", "[[STK-002-requirements-engineers]]"]
+related: ["[[DT-004-inspect]]", "[[CON-001-human-decides-agent-proposes]]", "[[STK-002-requirements-engineers]]"]
 tags: [functional-requirement]
 notation: agile
 level: story

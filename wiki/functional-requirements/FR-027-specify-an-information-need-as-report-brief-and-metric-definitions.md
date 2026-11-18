@@ -6,7 +6,7 @@ status: draft
 created: 2026-10-15
 updated: 2026-10-27
 sources: ["[[SRC-009-additional-requirement-types]]", "[[SRC-012-functional-requirement-level-and-notation]]"]
-related: ["[[GLO-017-report-brief]]", "[[GLO-019-metric-definition]]", "[[GLO-013-requirement-notation]]", "[[FR-019-choose-a-hierarchy-per-building-block]]", "[[ISS-020-metric-definition-versus-glossary-term]]", "[[STK-001-business-analysts]]", "[[STK-002-requirements-engineers]]"]
+related: ["[[DT-017-report-brief]]", "[[DT-019-metric-definition]]", "[[DT-013-requirement-notation]]", "[[FR-019-choose-a-hierarchy-per-building-block]]", "[[ISS-020-metric-definition-versus-glossary-term]]", "[[STK-001-business-analysts]]", "[[STK-002-requirements-engineers]]"]
 tags: [functional-requirement]
 notation: agile
 level: story
@@ -26,8 +26,8 @@ goal: ["[[GOAL-002-reliable-specifications-faster]]", "[[GOAL-007-faster-product
 
 As a [[STK-001-business-analysts|business analyst]] I want **to use the
 report-brief notation, so that reports, dashboards, exports and KPIs are captured as a
-[[GLO-017-report-brief|report brief]] plus one
-[[GLO-019-metric-definition|metric definition]] per figure**, so that **every
+[[DT-017-report-brief|report brief]] plus one
+[[DT-019-metric-definition|metric definition]] per figure**, so that **every
 figure has one meaning, and an agent can write a correct query and test from it**.
 
 **Acceptance criteria.** > follows [[acceptance-criteria]]

@@ -9,6 +9,7 @@
 #   _system/scripts/new-project.sh harvest <target-dir> [--out <patch-file>]
 #   _system/scripts/new-project.sh migrate-decisions <target-dir>
 #   _system/scripts/new-project.sh migrate-requirements <target-dir>
+#   _system/scripts/new-project.sh migrate-domain-terms <target-dir>
 #
 # `new`  copies the PRODUCT paths (schema, templates, anchors, workflows,
 #        skills, dashboard, docs) into an empty <target-dir>, resets the
@@ -275,7 +276,7 @@ write_index() {  # write_index <target>
 Content catalog, one line per page, grouped by type. The agent updates this on
 every capture (`_system/workflows/capture.md`, step 7).
 
-## Glossary
+## Domain terms
 
 ## Goals
 
@@ -284,8 +285,6 @@ every capture (`_system/workflows/capture.md`, step 7).
 ## Context
 
 ## External interfaces
-
-## Data models
 
 ## Activity models
 
@@ -448,6 +447,12 @@ Migrate them first:  $0 migrate-decisions \"$target\"   (then review, commit, an
 which the synced dashboard and lint no longer read:
 $legacy
 Migrate them first:  $0 migrate-requirements \"$target\"   (then review, commit, and sync again)"
+  fi
+
+  if ! legacy="$(python3 "$HERE/migrate-domain-terms.py" --check "$target")"; then
+    die "sync: $target still has legacy glossary or data-model content:
+$legacy
+Migrate it first:  $0 migrate-domain-terms \"$target\"   (then review, commit, and sync again)"
   fi
 
   # sync overwrites the project's copies of the product files and deletes
@@ -624,12 +629,22 @@ cmd_migrate_requirements() {  # migrate-requirements <target-dir>
   echo "Review with: git -C \"$target\" status   — then commit there and run sync."
 }
 
+cmd_migrate_domain_terms() {
+  local target="${1:-}"
+  [ -n "$target" ] || die "migrate-domain-terms: missing <target-dir>"
+  [ -f "$target/_system/wiki.yaml" ] || die "migrate-domain-terms: target is not a Systems42 project"
+  target="$(cd "$target" && pwd)"
+  [ "$target" != "$SRC_ROOT" ] || die "migrate-domain-terms: target is this project"
+  python3 "$HERE/migrate-domain-terms.py" "$target"
+}
+
 case "${1:-}" in
   new)     shift; cmd_new "$@" ;;
   sync)    shift; cmd_sync "$@" ;;
   harvest) shift; cmd_harvest "$@" ;;
   migrate-decisions) shift; cmd_migrate_decisions "$@" ;;
   migrate-requirements) shift; cmd_migrate_requirements "$@" ;;
+  migrate-domain-terms) shift; cmd_migrate_domain_terms "$@" ;;
   -h|--help|"") usage ;;
-  *) die "unknown command: $1 (expected new|sync|harvest|migrate-decisions|migrate-requirements)" ;;
+  *) die "unknown command: $1 (expected new|sync|harvest|migrate-decisions|migrate-requirements|migrate-domain-terms)" ;;
 esac

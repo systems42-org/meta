@@ -6,7 +6,7 @@ status: draft
 created: 2026-10-13
 updated: 2026-10-27
 sources: ["[[SRC-007-team-meeting-2026-10-12]]", "[[SRC-008-backlog-structuring-requirements]]", "[[SRC-009-additional-requirement-types]]", "[[SRC-012-functional-requirement-level-and-notation]]"]
-related: ["[[DR-012-functional-requirement-stereotypes]]", "[[FR-006-architecture-documentation-arc42]]", "[[STK-002-requirements-engineers]]", "[[STK-003-product-owners]]", "[[ISS-017-id-allocation-across-parallel-branches]]", "[[CON-004-architecture-documented-with-arc42]]", "[[GLO-011-backlog-axis]]", "[[ISS-019-use-cases-folder-redundant]]", "[[FR-020-block-scoped-requirement-ids]]", "[[FR-022-hierarchical-sub-indexes]]", "[[FR-023-requirements-schemas]]", "[[GLO-015-requirements-schema]]"]
+related: ["[[DR-012-functional-requirement-stereotypes]]", "[[FR-006-architecture-documentation-arc42]]", "[[STK-002-requirements-engineers]]", "[[STK-003-product-owners]]", "[[ISS-017-id-allocation-across-parallel-branches]]", "[[CON-004-architecture-documented-with-arc42]]", "[[DT-011-backlog-axis]]", "[[ISS-019-use-cases-folder-redundant]]", "[[FR-020-block-scoped-requirement-ids]]", "[[FR-022-hierarchical-sub-indexes]]", "[[FR-023-requirements-schemas]]", "[[DT-015-requirements-schema]]"]
 tags: [functional-requirement]
 notation: agile
 level: feature
@@ -37,7 +37,7 @@ Use Case → Activity → Subactivity, Bounded Context → …, or terms of thei
 and pushes teams to translate.
 
 **Refinement from [[SRC-008-backlog-structuring-requirements|SRC-008]]** (human-confirmed 2026-10-13; updated by [[SRC-012-functional-requirement-level-and-notation|SRC-012]]).
-- The chosen requirement hierarchy uses the ordered levels of its [[GLO-013-requirement-notation|notation]]: **2–4 levels, default 3, Epic → Feature → Story** (req42 section 04). The notation defines available levels; the `parent:` graph records refinement and may skip a level.
+- The chosen requirement hierarchy uses the ordered levels of its [[DT-013-requirement-notation|notation]]: **2–4 levels, default 3, Epic → Feature → Story** (req42 section 04). The notation defines available levels; the `parent:` graph records refinement and may skip a level.
 - Shipped notations include **Agile** (`epic`, `feature`, `story`), **Cockburn use case** (`kite`, `sea`, `fish`), **EARS** (`feature`, `requirement`) and **prose** (`feature`, `requirement`). Whether Activity Models remain stored or Activity Diagrams become projections remains open on [[ISS-019-use-cases-folder-redundant|ISS-019]].
 - Items on another vocabulary stay available and linked ("realized by"); the setting decides which hierarchy the backlog and story map project along.
 - A separate business-process layer (e.g. ARIS-style) was considered and **rejected** as unnecessary complexity: cloud/kite-level use cases cover business processes.
@@ -74,7 +74,7 @@ later while preserving requirement placement. · out: an arc42 building block as
 > - Refined by [[SRC-008-backlog-structuring-requirements|SRC-008]] (2026-10-13):
 >   presets, 2–4 levels, rejected business-process layer, one scope building
 >   block per use case ([[FR-005-link-a-requirement-to-a-building-block|FR-005]]).
-> - The selected model is recorded in draft [[DR-038-functional-requirement-notations-and-levels|DR-038]]; schema/template implementation remains a follow-up to that decision. Activity Model storage versus Activity Diagram projection remains open on [[ISS-019-use-cases-folder-redundant|ISS-019]]. The wording change "building blocks" → [[GLO-008-req42-section|req42 sections]] was done on 2026-10-13 in its own PR.
+> - The selected model is recorded in draft [[DR-038-functional-requirement-notations-and-levels|DR-038]]; schema/template implementation remains a follow-up to that decision. Activity Model storage versus Activity Diagram projection remains open on [[ISS-019-use-cases-folder-redundant|ISS-019]]. The wording change "building blocks" → [[DT-008-req42-section|req42 sections]] was done on 2026-10-13 in its own PR.
 > - The same meeting floated "no IDs for requirements, tree structure instead".
 >   That is an idea under discussion, not a decision — recorded on
 >   [[ISS-017-id-allocation-across-parallel-branches|ISS-017]].

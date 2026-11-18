@@ -2,7 +2,7 @@
 
 Keep the wiki consistent, current, and complete. This workflow was called **audit**
 until 2026-10; "inspect" is the Systems42 name for the same loop (see
-[[GLO-004-inspect]] and [[ACT-002-inspect]]).
+[[DT-004-inspect]] and [[ACT-002-inspect]]).
 
 ## The loop in one breath
 
@@ -20,7 +20,9 @@ realises loop step 2. Run after a capture, periodically, or on request.
   (kind: contradiction) with both sides quoted; do not pick a winner.
 - **Stale claims** — pages a newer source has superseded. Flag and propose update.
 - **Orphans** — pages with no inbound wikilinks; decide link or deprecate.
-- **Missing pages** — concepts referenced but with no page (glossary terms used
+- **Domain terms** — apply [[rule-structure-needs-stereotype]] and
+  [[rule-one-term-per-meaning]]. Ask before changing a term’s classification.
+- **Missing pages** — concepts referenced but with no page (domain terms used
   but undefined, stakeholders mentioned but not profiled).
 - **Broken links** — wikilinks to nonexistent IDs.
 - **Anchor conformance** — check instances against `_system/anchors/` checklists:
@@ -50,7 +52,7 @@ realises loop step 2. Run after a capture, periodically, or on request.
   drift by construction (a pure projection, nothing persisted) — so this is a
   consistency check only, not a redraw loop.
 - **Relationship / graph edges** — reciprocal `related:`, concept-identity links across
-  types (e.g. `GLO-` term ⇄ `DM-` entity of the same slug), entity ⇄ import-format. This
+  types (e.g. domain term ⇄ building block of the same slug), entity ⇄ import-format. This
   is a structural check over the edge graph; run the dedicated **`relations.md`** (the
   graph linter) for it rather than inlining it here.
 

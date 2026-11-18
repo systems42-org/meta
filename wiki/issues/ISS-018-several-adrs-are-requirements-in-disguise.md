@@ -6,7 +6,7 @@ status: resolved
 created: 2026-10-09
 updated: 2026-10-17
 sources: ["[[SRC-007-team-meeting-2026-10-12]]"]
-related: ["[[DR-001-record-architecture-decisions]]", "[[CON-005-ubiquitous-language-is-english]]", "[[DR-034-decisions-as-madr-records-in-the-wiki]]", "[[CON-001-human-decides-agent-proposes]]", "[[FR-009-decision-records]]", "[[GLO-005-decision-record]]", "[[DR-004-semantic-anchors]]"]
+related: ["[[DR-001-record-architecture-decisions]]", "[[CON-005-ubiquitous-language-is-english]]", "[[DR-034-decisions-as-madr-records-in-the-wiki]]", "[[CON-001-human-decides-agent-proposes]]", "[[FR-009-decision-records]]", "[[DT-005-decision-record]]", "[[DR-004-semantic-anchors]]"]
 tags: [issue]
 severity: major
 kind: gap
@@ -145,7 +145,7 @@ correctly.
 ([[SRC-007-team-meeting-2026-10-12|SRC-007]]) decided:
 - ADRs and business decisions merge into one category, *Decisions*, typed
   architecture / business / undefined, in the Commons area —
-  [[FR-009-decision-records|FR-009]], [[GLO-005-decision-record|GLO-005]].
+  [[FR-009-decision-records|FR-009]], [[DT-005-decision-record|GLO-005]].
 - The existing ADRs are reviewed and, where they are really requirements,
   turned into requirements.
 - The ADR rule is hardened **in the same change that ships FR-009**, not

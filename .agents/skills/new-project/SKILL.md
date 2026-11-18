@@ -69,6 +69,13 @@ If it is unclear, ask. Don't guess from the presence of a directory.
    `_system/scripts/new-project.sh migrate-requirements <target-dir>` (or
    `make migrate-requirements TARGET=<dir>`) first, have the user fill in each
    migrated use case's `scope-building-block:`, review and commit, then sync.
+   For legacy glossary or data-model pages, preview with
+   `_system/scripts/migrate-domain-terms.py --dry-run <target-dir>`, then run
+   `make migrate-domain-terms TARGET=<dir>` with PyYAML installed. Review
+   merged pages, rewritten links and ID changes before committing and syncing.
+   If a write fails, correct the reported problem and rerun the same command.
+   It resumes the saved plan and checks for intervening edits before applying
+   each remaining change.
 2. **Warn once** that `sync` overwrites `AGENTS.md`, `CLAUDE.md`, `_templates/`,
    the product's skills (turning old real `.claude/skills/` folders into links),
    `_system/anchors/`, `_system/workflows/`, `_system/scripts/`,

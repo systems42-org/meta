@@ -6,7 +6,7 @@ status: draft
 created: 2026-10-06
 updated: 2026-10-16
 sources: ["[[raw/sources/SRC-006-inspect-loop-definition]]", "[[SRC-013-implement-loop-definition]]"]
-related: ["[[GLO-004-inspect]]", "[[ACT-001-capture]]", "[[ISS-009-inspect-vocabulary-collides-with-constraint-type]]", "[[GLO-020-clarify]]", "[[ACT-003-clarify]]", "[[ISS-008-clarify-loop-is-referenced-but-undefined]]", "[[FR-029-implement-requirements]]", "[[FR-032-detect-requirement-drift]]"]
+related: ["[[DT-004-inspect]]", "[[ACT-001-capture]]", "[[ISS-009-inspect-vocabulary-collides-with-constraint-type]]", "[[DT-020-clarify]]", "[[ACT-003-clarify]]", "[[ISS-008-clarify-loop-is-referenced-but-undefined]]", "[[FR-029-implement-requirements]]", "[[FR-032-detect-requirement-drift]]"]
 tags: [activity-model]
 actors: []           # "Human" and "AI" — no [[STK-...]] pages exist yet; same open question as ACT-001
 trigger: Automatic (after a capture, or at fixed intervals) or an explicit human request
@@ -30,7 +30,7 @@ trigger: Automatic (after a capture, or at fixed intervals) or an explicit human
 - No finding → no Issue, the loop ends silently.
 - A finding duplicates an existing open Issue → extend that Issue rather than file a second one.
 
-**Related.** [[GLO-004-inspect]], [[FR-029-implement-requirements]] and [[FR-032-detect-requirement-drift]]. The wiki's own instance of this loop is `_system/workflows/inspect.md`, with `_system/workflows/relations.md` as its edge-graph sub-check.
+**Related.** [[DT-004-inspect]], [[FR-029-implement-requirements]] and [[FR-032-detect-requirement-drift]]. The wiki's own instance of this loop is `_system/workflows/inspect.md`, with `_system/workflows/relations.md` as its edge-graph sub-check.
 
 > [!assumption]
 > The actors are a generic "Human" and "the AI"; the source does not say which stakeholder roles may trigger an inspection. The wiki's own instance also auto-fixes high-confidence mechanical findings (exact-match broken links) instead of filing them, which the source does not provide for — put to the human as an open question, see the log.

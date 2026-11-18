@@ -33,6 +33,14 @@ Unreleased changes sit at the top until the next Starter Kit release.
   folders; `..` or `.` as folder used to reach a markdown file beside wiki/.
 
 ### Changed
+- Domain-term routes now use "/domain-terms", "/graph/domain-terms" and
+  "/entity-diagram". The previous URLs redirect with HTTP 301 and preserve
+  query parameters. This brings the route rename forward from the later
+  dashboard work proposed in meta #36, as requested during implementation.
+- Domain terms replace glossary terms and data-model pages (DR-039, #36).
+  New terms use `DT-`. C5 shows the terminology graph and R4 shows the entity
+  diagram. Use `make migrate-domain-terms TARGET=<dir>` before syncing a
+  project that still uses the former types.
 - The Makefile that ships to project wikis has four targets: `help`, `dev`,
   `down`, `clean`. `new`, `sync`, `harvest` and the two `migrate-` targets
   moved to `meta.mk`, which only the meta repository has, so a project no
@@ -161,6 +169,10 @@ Unreleased changes sit at the top until the next Starter Kit release.
   writes. (DR-033)
 
 ### Changed
+- Domain terms replace glossary terms and data-model pages (DR-039, #36).
+  New terms use `DT-`. C5 shows the terminology graph and R4 shows the entity
+  diagram. Use `make migrate-domain-terms TARGET=<dir>` before syncing a
+  project that still uses the former types.
 - The schema is `AGENTS.md`, read by OpenCode, Codex and GitHub Copilot;
   `CLAUDE.md` is now the one line `@AGENTS.md`, so Claude Code reads the same
   file. References to the schema across workflows, skills, templates and docs
@@ -240,6 +252,10 @@ Unreleased changes sit at the top until the next Starter Kit release.
   allow-list carrying them.
 
 ### Changed
+- Domain terms replace glossary terms and data-model pages (DR-039, #36).
+  New terms use `DT-`. C5 shows the terminology graph and R4 shows the entity
+  diagram. Use `make migrate-domain-terms TARGET=<dir>` before syncing a
+  project that still uses the former types.
 - Dashboard follows the Systems42 sections diagram: one section catalog with
   three areas (Requirements, Architecture, Commons) and eighteen sections
   replaces the eleven req42-ordered home tiles. (DR-033)

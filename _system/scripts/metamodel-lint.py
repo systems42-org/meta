@@ -125,6 +125,80 @@ def empty(value: object) -> bool:
     return value is None or (isinstance(value, (str, list, dict)) and not value)
 
 
+def lint_domain_terms(spec: dict, universal: list[str]) -> None:
+    folder = ROOT / spec["folder"]
+    pages = {path.stem: frontmatter(path) for path in sorted(folder.glob("*.md"))}
+    allowed = set(universal) | {field["name"] for field in spec["fields"]}
+    stereotypes = spec.get("stereotypes", [])
+    ids = set()
+    def resolve(reference):
+        match = re.fullmatch(r"\[\[([^\]#|]+)(?:[|#][^\]]*)?\]\]", str(reference))
+        return pages.get(match[1].rsplit("/", 1)[-1]) if match else None
+
+    for stem, data in pages.items():
+        where = folder.relative_to(ROOT) / f"{stem}.md"
+        term_id = str(data.get("id") or "")
+        if not re.fullmatch(rf"{re.escape(spec['prefix'])}-\d{{3,}}", term_id) or not stem.startswith(f"{term_id}-"):
+            fail(f"{where}: ID and filename must use the {spec['prefix']}- prefix")
+        if term_id in ids:
+            fail(f"{where}: duplicate ID {term_id}")
+        ids.add(term_id)
+        if data.get("type") != spec["name"]:
+            fail(f"{where}: type must be {spec['name']}")
+        for key in sorted(set(data) - allowed):
+            fail(f"{where}: field {key} is not declared by domain-term")
+        kind = data.get("stereotype")
+        if kind and kind not in stereotypes:
+            fail(f"{where}: unknown stereotype {kind}")
+        if not kind and any(data.get(key) for key in ("attributes", "relationships", "parent", "source-of-truth")):
+            fail(f"{where}: structured fields require a stereotype")
+        if kind != "entity" and data.get("source-of-truth"):
+            fail(f"{where}: source-of-truth belongs on an entity")
+
+        parents = data.get("parent")
+        if parents is not None:
+            if not isinstance(parents, list) or len(parents) > 1:
+                fail(f"{where}: parent must list at most one sum type")
+            else:
+                for parent in parents:
+                    target = resolve(parent)
+                    if target is data or not target or target.get("stereotype") != "sum-type":
+                        fail(f"{where}: parent must resolve to another domain term with stereotype sum-type")
+
+        for key, entry_keys in (
+            ("attributes", {"name", "type", "multiplicity", "identifier"}),
+            ("relationships", {"to", "label", "kind", "multiplicity"}),
+        ):
+            entries = data.get(key)
+            if entries is None:
+                continue
+            if not isinstance(entries, list):
+                fail(f"{where}: {key} must be a list")
+                continue
+            for entry in entries:
+                if not isinstance(entry, dict) or set(entry) - entry_keys:
+                    fail(f"{where}: invalid {key} entry")
+                    continue
+                if key == "attributes":
+                    if not isinstance(entry.get("name"), str) or not entry["name"].strip():
+                        fail(f"{where}: each attribute needs a name")
+                    if "identifier" in entry and not isinstance(entry["identifier"], bool):
+                        fail(f"{where}: identifier must be a boolean")
+                    if entry.get("identifier") is True and kind != "entity":
+                        fail(f"{where}: only entities can have identifier attributes")
+                    continue
+                target = resolve(entry.get("to", ""))
+                if not target or target.get("stereotype") not in stereotypes:
+                    fail(f"{where}: relationship target must resolve to a structured domain term")
+                relation_kind = entry.get("kind")
+                if relation_kind not in ("association", "aggregation", "composition", "generalization"):
+                    fail(f"{where}: unknown relationship kind {relation_kind}")
+                if relation_kind == "generalization" and target is data:
+                    fail(f"{where}: a term cannot generalize itself")
+                if relation_kind == "generalization" and "multiplicity" in entry:
+                    fail(f"{where}: generalization does not carry multiplicity")
+
+
 def main() -> int:
     meta = frontmatter(MM / "meta-metamodel.md")
     universal = [f["name"] for f in meta.get("universal_fields", [])]
@@ -223,6 +297,9 @@ def main() -> int:
     for fw_name, fw in frameworks.items():
         where = fw["_path"].relative_to(ROOT)
         for b in fw.get("blocks", []):
+            for projection in b.get("projections", []):
+                if projection not in projections:
+                    fail(f"{where}: block {b['id']} lists unknown projection {projection}")
             for tn in b.get("types", []):
                 if tn not in types:
                     fail(f"{where}: block {b['id']} lists unknown type {tn}")
@@ -332,6 +409,9 @@ def main() -> int:
     default = str((cfg or {}).get("default_notation") or "").strip()
     if default and default not in notations:
         fail(f"_system/wiki.yaml: default_notation {default} is not a notation")
+
+    if "domain-term" in types:
+        lint_domain_terms(types["domain-term"], universal)
 
     # --- functional-requirement instances -------------------------------
     fr_dir = ROOT / str(fr_type.get("folder") or "wiki/functional-requirements")

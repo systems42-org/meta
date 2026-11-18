@@ -6,7 +6,7 @@ status: draft
 created: 2026-10-07
 updated: 2026-10-07
 sources: ["[[SRC-002-visions-and-goals]]"]
-related: ["[[GLO-002-starter-kit]]"]
+related: ["[[DT-002-starter-kit]]"]
 tags: [goal]
 stereotype: objective
 parent: ["[[GOAL-001-systems42-vision]]"]

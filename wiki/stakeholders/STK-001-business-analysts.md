@@ -27,7 +27,7 @@ and the engineering teams that implement it. One of the eight roles named in
 **Goals.** > follows [[PAM]]
 - Get business requirements captured once, accurately, and kept current — so
   analysis doesn't go stale the way a frozen spec document does
-  ([[GLO-001-living-spec|Living Spec]]).
+  ([[DT-001-living-spec|Living Spec]]).
 - Trust that AI-assisted extraction preserves the original business intent
   rather than paraphrasing it away.
 

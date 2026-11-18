@@ -6,7 +6,7 @@ status: draft
 created: 2026-10-07
 updated: 2026-10-07
 sources: ["[[SRC-002-visions-and-goals]]"]
-related: ["[[GLO-001-living-spec]]", "[[GOAL-003-current-spec-at-near-zero-maintenance]]", "[[GOAL-006-predictable-change-effort]]"]
+related: ["[[DT-001-living-spec]]", "[[GOAL-003-current-spec-at-near-zero-maintenance]]", "[[GOAL-006-predictable-change-effort]]"]
 tags: [goal]
 stereotype: objective
 parent: ["[[GOAL-001-systems42-vision]]"]

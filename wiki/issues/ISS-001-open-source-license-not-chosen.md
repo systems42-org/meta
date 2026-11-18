@@ -6,7 +6,7 @@ status: open
 created: 2026-10-07
 updated: 2026-10-07
 sources: ["[[SRC-002-visions-and-goals]]"]
-related: ["[[CON-002-open-source]]", "[[GLO-002-starter-kit]]"]
+related: ["[[CON-002-open-source]]", "[[DT-002-starter-kit]]"]
 tags: [issue]
 severity: minor
 kind: gap
@@ -19,7 +19,7 @@ resolved: null
 **What's unresolved.** [[CON-002-open-source|CON-002]] fixes that Systems42 is
 open source, but no license has been chosen.
 
-**Affects.** [[CON-002-open-source|CON-002]], [[GLO-002-starter-kit|GLO-002]].
+**Affects.** [[CON-002-open-source|CON-002]], [[DT-002-starter-kit|GLO-002]].
 
 **Context / evidence.** The human deferred this explicitly during the capture of
 [[SRC-002-visions-and-goals|SRC-002]] (2026-10-07). Note that the req42 material

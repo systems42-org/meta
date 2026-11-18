@@ -6,7 +6,7 @@ status: draft
 created: 2026-10-07
 updated: 2026-10-07
 sources: ["[[SRC-002-visions-and-goals]]"]
-related: ["[[GLO-001-living-spec]]", "[[GOAL-002-reliable-specifications-faster]]", "[[GOAL-004-spec-and-code-in-sync]]"]
+related: ["[[DT-001-living-spec]]", "[[GOAL-002-reliable-specifications-faster]]", "[[GOAL-004-spec-and-code-in-sync]]"]
 tags: [goal]
 stereotype: objective
 parent: ["[[GOAL-001-systems42-vision]]"]
@@ -26,7 +26,7 @@ tile_claim:
 > follows [[PAM]]
 
 - **Purpose.** The specification absorbs each new source and stays current and
-  consistent — a [[GLO-001-living-spec|living spec]] — without a growing
+  consistent — a [[DT-001-living-spec|living spec]] — without a growing
   maintenance burden.
 - **Advantage.** Analyst-side teams stop losing their specifications to
   staleness, even when no code is involved.

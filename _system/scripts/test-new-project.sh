@@ -84,7 +84,7 @@ grep -q '^tagline: "Buy foo, fast."' "$TARGET/_system/wiki.yaml"; check $? "wiki
 ! grep -q 'Systems42' "$TARGET/_system/wiki.yaml"; check $? "wiki.yaml no longer says Systems42"
 [ -f "$TARGET/_system/dashboard.yaml" ]; check $? "dashboard.yaml created on new"
 grep -q '^hidden: \[\]' "$TARGET/_system/dashboard.yaml"; check $? "dashboard.yaml starts with nothing hidden"
-for h in Glossary Goals Stakeholders Context "External interfaces" "Data models" "Activity models" \
+for h in "Domain terms" Goals Stakeholders Context "External interfaces" "Activity models" \
          "Functional requirements" "Quality requirements" Constraints "Building blocks" Decisions Issues Sources; do
   grep -q "^## $h\$" "$TARGET/_system/index.md"; check $? "index.md has heading '$h'"
 done
@@ -387,6 +387,86 @@ grep -q 'does not exist' "$TMP/harvest-badout.out"; check $? "the refusal names 
 echo "== harvest refuses a non-project directory"
 mkdir -p "$TMP/not-a-project"
 ! "$SCRIPT" harvest "$TMP/not-a-project" >/dev/null 2>&1; check $? "harvest refuses a directory without _system/wiki.yaml"
+
+echo "== legacy project: glossary and data-model pages"
+OLDTERMS="$TMP/oldterms"
+"$SCRIPT" new "$OLDTERMS" --name "Legacy terms" --no-git >/dev/null 2>&1 || exit 1
+mkdir -p "$OLDTERMS/wiki/glossary" "$OLDTERMS/wiki/data-models"
+cat > "$OLDTERMS/wiki/glossary/GLO-001-training.md" <<'EOF'
+---
+id: GLO-001
+type: glossary-term
+title: Training
+status: accepted
+created: 2026-10-01
+related: ["[[DM-001-training]]"]
+---
+**Definition.** A Training.
+EOF
+cat > "$OLDTERMS/wiki/glossary/GLO-003-provider.md" <<'EOF'
+---
+id: GLO-003
+type: glossary-term
+title: Provider
+status: draft
+---
+**Definition.** A Provider.
+EOF
+cat > "$OLDTERMS/wiki/data-models/DM-001-training.md" <<'EOF'
+---
+id: DM-001
+type: data-model
+status: draft
+stereotype: entity
+related: ["[[GLO-001-training]]", "[[GLO-003-provider]]"]
+relationships:
+- {target: "[[DM-002-session]]", verb: holds, kind: composition, cardinality: "1..*"}
+---
+**Attributes.**
+- `name` : string mandatory — training name.
+EOF
+cat > "$OLDTERMS/wiki/data-models/DM-002-session.md" <<'EOF'
+---
+id: DM-002
+type: data-model
+title: Session
+status: draft
+stereotype: value-object
+---
+**Definition.** A Session.
+EOF
+cat > "$OLDTERMS/raw/sources/SRC-001-training.md" <<'EOF'
+---
+ingested-pages:
+- "[[DM-001-training]]"
+---
+Historical mention: [[DM-001-training]].
+EOF
+printf '%s\n' '[[wiki/data-models/DM-001-training|training]] and [session](../data-models/DM-002-session.md).' \
+    > "$OLDTERMS/wiki/stakeholders/STK-001-teacher.md"
+! "$SCRIPT" sync "$OLDTERMS" > "$TMP/oldterms-sync.out" 2>&1 &&
+    grep -q 'migrate-domain-terms' "$TMP/oldterms-sync.out"
+check $? "sync refuses legacy domain terms and names the migration"
+cp -R "$OLDTERMS" "$TMP/oldterms-before"
+python3 "$HERE/migrate-domain-terms.py" --dry-run "$OLDTERMS" > "$TMP/dt-preview.out" &&
+    diff -r "$OLDTERMS/wiki" "$TMP/oldterms-before/wiki" >/dev/null &&
+    diff -r "$OLDTERMS/raw" "$TMP/oldterms-before/raw" >/dev/null &&
+    cmp -s "$OLDTERMS/_system/index.md" "$TMP/oldterms-before/_system/index.md"
+check $? "domain-term dry run writes nothing"
+"$SCRIPT" migrate-domain-terms "$OLDTERMS" > "$TMP/dt-migration.out" 2>&1
+check $? "migrate-domain-terms succeeds"
+training="$OLDTERMS/wiki/domain-terms/DT-001-training.md"
+grep -q '^status: review$' "$training" && grep -q '^attributes:$' "$training" &&
+    grep -q 'to:.*DT-002-session' "$training" && grep -q 'multiplicity: 1\.\.\*' "$training"
+check $? "a merged term holds its definition, attributes and UML relationship"
+grep -qF '[[wiki/domain-terms/DT-001-training|training]]' "$OLDTERMS/wiki/stakeholders/STK-001-teacher.md" &&
+    grep -qF '../domain-terms/DT-002-session.md' "$OLDTERMS/wiki/stakeholders/STK-001-teacher.md" &&
+    grep -qF '[[DT-001-training]]' "$OLDTERMS/raw/sources/SRC-001-training.md" &&
+    grep -qF 'Historical mention: [[DM-001-training]]' "$OLDTERMS/raw/sources/SRC-001-training.md"
+check $? "migration rewrites wiki links and provenance frontmatter"
+"$SCRIPT" sync "$OLDTERMS" > "$TMP/dt-sync.out" 2>&1 &&
+    python3 "$OLDTERMS/_system/scripts/metamodel-lint.py" > "$TMP/dt-lint.out" 2>&1
+check $? "migrated terms sync and pass metamodel lint"
 
 echo "== sync refuses a non-project directory"
 mkdir -p "$TMP/not-a-project"

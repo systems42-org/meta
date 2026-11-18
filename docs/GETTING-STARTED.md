@@ -7,7 +7,7 @@ requirements wiki. You curate and ask; the AI does the filing.
 ## The idea in one paragraph
 
 You drop sources into a folder. You tell the AI to "capture" them. It reads each
-one and builds interlinked pages — glossary terms, stakeholders, functional
+one and builds interlinked pages — domain terms, stakeholders, functional
 requirements (including use cases), quality requirements, constraints — and flags every open
 question as an **Issue**. Nothing is re-derived from scratch later: the knowledge
 is compiled once and kept current as you add more. You browse it in Obsidian.
@@ -28,7 +28,7 @@ is compiled once and kept current as you add more. You browse it in Obsidian.
 4. **Run the bootstrap workflow once.** Tell the agent: **"Run the bootstrap
    workflow."** It names the vault (the shipped name is `Systems42`, the starter's
    own — replace it with yours), captures your vision as `GOAL-001`, and takes
-   down the first glossary terms and your first stakeholder. Takes about 30
+   down the first domain terms and your first stakeholder. Takes about 30
    minutes and gives the dashboard something to show.
 
 That's it. You won't hand-write wiki pages beyond that, and there is nothing else
@@ -94,9 +94,8 @@ Ask for what you need, e.g.:
 
 | Type | What it holds |
 |------|---------------|
-| **Glossary** | The shared vocabulary — one agreed meaning per term. |
+| **Domain terms** | One meaning per term. Structured terms can have attributes and UML relationships. |
 | **Stakeholder** | A simplified persona: goals, concerns, influence/interest. |
-| **Data model** | Entities, attributes, relationships. |
 | **Activity model** | A process: trigger → steps → outcome. |
 | **Functional requirement** | One req42 type with `notation:` and notation-specific `level:`; Agile defaults to Epic → Feature → Story, and Cockburn use cases are FRs too. |
 | **Quality requirement** | A measurable target (performance, security, …). |

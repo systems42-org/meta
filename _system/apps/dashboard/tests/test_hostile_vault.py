@@ -78,8 +78,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # import app.py
 import app  # noqa: E402
 
 GET_ROUTES = [
-    "/", "/glossary", "/graph/glossary", "/issues", "/stakeholders", "/decisions",
-    "/search", "/goals", "/data-model", "/req42", "/req42/functional-requirements",
+    "/", "/domain-terms", "/graph/domain-terms", "/issues", "/stakeholders", "/decisions",
+    "/search", "/goals", "/entity-diagram", "/req42", "/req42/functional-requirements",
     "/arc42/building-blocks", "/req42/scope", "/req42/models", "/req42/quality",
     "/req42/constraints", "/arc42", "/commons", "/metamodel",
 ]
@@ -119,7 +119,7 @@ def test_titles_and_bodies_render_inert():
     assert '<a class="wl" href="/page/glossary/GLO-003-hostile-title">' in body
     _, body = _get("/page/glossary/GLO-003-hostile-title")
     assert "<script>alert(2)" not in body
-    _, glossary = _get("/glossary")
+    _, glossary = _get("/domain-terms")
     assert "<script>alert(2)" not in glossary and not re.search(r"<img[^>]*onerror", glossary)
 
 

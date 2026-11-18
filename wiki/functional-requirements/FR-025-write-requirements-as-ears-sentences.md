@@ -6,7 +6,7 @@ status: draft
 created: 2026-10-15
 updated: 2026-10-27
 sources: ["[[SRC-009-additional-requirement-types]]", "[[SRC-012-functional-requirement-level-and-notation]]"]
-related: ["[[GLO-016-ears-requirement]]", "[[GLO-013-requirement-notation]]", "[[FR-026-write-requirements-in-prose-with-acceptance-criteria]]", "[[ISS-003-standard-definition-for-review-ready-spec]]", "[[STK-002-requirements-engineers]]"]
+related: ["[[DT-016-ears-requirement]]", "[[DT-013-requirement-notation]]", "[[FR-026-write-requirements-in-prose-with-acceptance-criteria]]", "[[ISS-003-standard-definition-for-review-ready-spec]]", "[[STK-002-requirements-engineers]]"]
 tags: [functional-requirement]
 notation: agile
 level: story
@@ -26,7 +26,7 @@ goal: ["[[GOAL-002-reliable-specifications-faster]]", "[[GOAL-007-faster-product
 
 As a [[STK-002-requirements-engineers|requirements engineer]] I want **to choose
 the EARS notation, so that captured requirements are written as single
-[[GLO-016-ears-requirement|EARS]] sentences**, so that **trigger, state and
+[[DT-016-ears-requirement|EARS]] sentences**, so that **trigger, state and
 response of each rule are explicit and testable, without the noise of
 "As a … I want …"**.
 

@@ -53,7 +53,7 @@ def test_footer_lost_its_buttons_and_says_wiki_dashboard():
     assert "<button" not in foot, foot
     assert "wiki dashboard" in foot and "requirements wiki" not in foot
     assert "wiki read-only" in foot
-    for href in ('href="/req42"', 'href="/arc42"', 'href="/commons"', 'href="/glossary"',
+    for href in ('href="/req42"', 'href="/arc42"', 'href="/commons"', 'href="/domain-terms"',
                  'href="/decisions"', 'href="/help"'):
         assert href in foot, href
 

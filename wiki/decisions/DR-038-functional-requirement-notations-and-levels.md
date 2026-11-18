@@ -6,7 +6,7 @@ status: draft
 created: 2026-10-27
 updated: 2026-10-29
 sources: ["[[SRC-012-functional-requirement-level-and-notation]]", "[[SRC-014-dashboard-building-block]]", "[[SRC-015-dashboard-scope-and-traceability-review]]"]
-related: ["[[FR-003-configurable-requirements-hierarchy]]", "[[FR-005-link-a-requirement-to-a-building-block]]", "[[FR-023-requirements-schemas]]", "[[GLO-013-requirement-notation]]", "[[ISS-019-use-cases-folder-redundant]]"]
+related: ["[[FR-003-configurable-requirements-hierarchy]]", "[[FR-005-link-a-requirement-to-a-building-block]]", "[[FR-023-requirements-schemas]]", "[[DT-013-requirement-notation]]", "[[ISS-019-use-cases-folder-redundant]]"]
 tags: [decision-record]
 aliases: []
 kind: architecture
