@@ -10,7 +10,7 @@ from unittest.mock import patch
 import yaml
 
 
-SCRIPTS = Path(__file__).resolve().parents[3] / "scripts"
+SCRIPTS = Path(__file__).resolve().parents[1]
 SCRIPT = SCRIPTS / "migrate-domain-terms.py"
 spec = importlib.util.spec_from_file_location("domain_migration", SCRIPT)
 migration = importlib.util.module_from_spec(spec)

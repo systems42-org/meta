@@ -129,5 +129,5 @@ tests, how sure the check is, and what the agent may do about it.
 
 ## What the meta-meta level deliberately leaves out
 Routes, colours, nav labels, tile layouts: those are the dashboard's presentation
-of the metamodel and stay in `_system/apps/dashboard/catalog.py`, which the lint
-compares against `frameworks/`.
+of the metamodel and stay in the dashboard (systems42-org/systems42-dashboard),
+which reads `frameworks/`; the metamodel never depends on it (meta #40).

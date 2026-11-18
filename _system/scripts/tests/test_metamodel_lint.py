@@ -1,10 +1,10 @@
 """The metamodel (DR-035) and its consumers — templates, wiki folders,
-anchors, this dashboard's catalog — must agree. `_system/scripts/metamodel-lint.py`
+anchors — must agree. `_system/scripts/metamodel-lint.py`
 diffs them; this test just runs it so the drift shows up with the other
 contract tests. No pytest dependency.
 
-Run from the dashboard dir:
-    .venv/bin/python tests/test_metamodel_lint.py
+Run from the repository root:
+    python3 _system/scripts/tests/test_metamodel_lint.py
 """
 import shutil
 import subprocess
@@ -12,7 +12,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parents[4]
+REPO = Path(__file__).resolve().parents[3]
 LINT = Path("_system") / "scripts" / "metamodel-lint.py"
 
 
@@ -30,9 +30,8 @@ def test_broken_input_is_a_finding_not_a_crash():
         root = Path(tmp)
         for rel in ("_system/metamodel", "_system/anchors", "_templates"):
             shutil.copytree(REPO / rel, root / rel)
-        for rel in (LINT, Path("_system/apps/dashboard/catalog.py")):
-            (root / rel).parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy(REPO / rel, root / rel)
+        (root / LINT).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(REPO / LINT, root / LINT)
         (root / "_templates" / "goal.md").write_text("# no frontmatter\n", encoding="utf-8")
         (root / "_system" / "metamodel" / "notations" / "notation-agile.md").unlink()
         fw = root / "_system" / "metamodel" / "frameworks" / "fw-commons.md"
@@ -52,9 +51,8 @@ def _lint_copy(setup) -> subprocess.CompletedProcess:
         root = Path(tmp)
         for rel in ("_system/metamodel", "_system/anchors", "_templates"):
             shutil.copytree(REPO / rel, root / rel)
-        for rel in (LINT, Path("_system/apps/dashboard/catalog.py")):
-            (root / rel).parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy(REPO / rel, root / rel)
+        (root / LINT).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(REPO / LINT, root / LINT)
         (root / "wiki" / "functional-requirements").mkdir(parents=True)
         (root / "_system" / "notations").mkdir()
         setup(root)

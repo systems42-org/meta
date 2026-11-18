@@ -53,8 +53,8 @@ Open `_system/index.md` for the catalog, or use the **graph view** to see how ev
 connects. Follow the links. If something's off, just tell the agent. Prefer a browser
 to Obsidian? Run `./dashboard.sh` for a live, read-only view of the wiki —
 handy for a quick check or for showing someone else without installing anything.
-(That path needs Docker; `./dashboard.sh local` runs the same dashboard directly
-with Python on `http://localhost:8000` instead.) In the dashboard, <kbd>⌘K</kbd>
+(That path needs Docker. It runs the dashboard release that `dashboard_version:`
+in `_system/wiki.yaml` names; `./dashboard.sh update` names the newest.) In the dashboard, <kbd>⌘K</kbd>
 (<kbd>Ctrl K</kbd> on Windows/Linux) jumps to search from any page. The dashboard follows the Systems42 sections
 model: Requirements and Architecture as two areas, plus the Commons they share.
 The ≡ menu holds Configure, Theme, Who's here, Help, Reload and Disconnect all;
@@ -121,10 +121,9 @@ Ask for what you need, e.g.:
 │   └── examples/       ← optional worked examples to seed a workshop
 ├── _templates/         ← page structures the AI follows when filing
 ├── _system/            ← workflows, anchors, index.md & log.md (bookkeeping)
-│   ├── wiki.yaml       ← project identity (system name, tagline) read by the dashboard
+│   ├── wiki.yaml       ← project identity (system name, tagline, dashboard release) read by the dashboard
 │   ├── dashboard.yaml  ← dashboard settings (hide list)
-│   ├── scripts/        ← new-project.sh (spawn / refresh another wiki) and friends
-│   └── apps/dashboard/ ← the live dashboard (Flask)
+│   └── scripts/        ← new-project.sh (spawn / refresh another wiki) and friends
 ├── docs/               ← this guide and other human documentation
 ├── .agents/skills/     ← the AI skills: capture, grill-requirements, requirements-wiki,
 │                         new-project (hidden in Obsidian)
@@ -134,7 +133,7 @@ Ask for what you need, e.g.:
 ├── README.md           ← repo overview
 ├── CHANGELOG.md        ← what changed in the method, templates, skills and dashboard
 ├── Makefile            ← make dev / down / clean (dashboard); the meta repo adds new / sync / harvest
-└── dashboard.sh        ← starts the live, browsable dashboard (Docker)
+└── dashboard.sh        ← starts the live, browsable dashboard release (Docker)
 ```
 
 Most of these are de-emphasized in Obsidian (see "Keeping the vault clean" below), so
