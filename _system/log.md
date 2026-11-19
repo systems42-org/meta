@@ -285,3 +285,10 @@ greppable: `grep '^## \[' _system/log.md | tail -5`.
 ## [2026-11-17] schema | Unify domain terms
 
 - Recorded DR-039, migrated Meta term IDs and adapted both dashboard views for #36.
+
+## [2026-11-19] inspect | Remove references to dashboard code (#38, step 2)
+
+- meta no longer holds the dashboard code; it lives in [systems42-dashboard](https://github.com/systems42-org/systems42-dashboard). Removed every `_system/apps/dashboard/` path from the wiki: [[BB-001-dashboard|BB-001]] (`location:` is now the repository, plus a Location section), [[DR-018-projections-from-typed-edges|DR-018]], [[DR-022-dashboard-self-shutdown-lifecycle|DR-022]], [[DR-023-glossary-term-network-force-graph|DR-023]], [[DR-024-graphical-brand-requirements|DR-024]], [[DR-025-dashboard-req42-home-and-visual-identity|DR-025]], [[DR-035-explicit-metamodel|DR-035]], [[DR-037-agents-md-and-agents-skills-as-canonical-locations|DR-037]].
+- Decision records whose bodies name dashboard files (`tests/…`, `static/…`, `catalog.py`) say at the top that those paths refer to systems42-dashboard; this also covers [[DR-026-context-diagram-captured-as-drawn|DR-026]], [[DR-032-dashboard-short-nav-and-command-k-search|DR-032]], [[DR-033-dashboard-three-areas-two-levels-hide-list|DR-033]] and [[DR-036-arc42-building-blocks-and-drivers|DR-036]].
+- [[DR-031-product-export-via-allow-list-script|DR-031]]: `_system/apps/` left the product allow-list, as `new-project.sh` already does; noted as a dated amendment.
+- No decision changed and no status changed; the accepted pages go through a PR.

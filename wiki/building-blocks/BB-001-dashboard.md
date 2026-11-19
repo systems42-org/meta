@@ -4,7 +4,7 @@ type: building-block
 title: Dashboard
 status: draft
 created: 2026-10-28
-updated: 2026-10-28
+updated: 2026-11-19
 sources: ["[[SRC-014-dashboard-building-block]]", "[[SRC-007-team-meeting-2026-10-12]]", "[[SRC-015-dashboard-scope-and-traceability-review]]"]
 related: ["[[DT-006-building-block]]", "[[DT-007-building-block-level]]", "[[DT-010-scope-building-block]]"]
 tags: [building-block]
@@ -12,7 +12,7 @@ parent: "[[CTX-001-systems42-scope]]"
 drivers: ["[[FR-010-requirements-dashboard]]"]
 decisions: ["[[DR-022-dashboard-self-shutdown-lifecycle]]", "[[DR-025-dashboard-req42-home-and-visual-identity]]", "[[DR-032-dashboard-short-nav-and-command-k-search]]", "[[DR-033-dashboard-three-areas-two-levels-hide-list]]"]
 uses: []
-location: _system/apps/dashboard/
+location: https://github.com/systems42-org/systems42-dashboard
 ---
 
 # Dashboard
@@ -35,6 +35,13 @@ is required.
 No block code is assigned in this capture. Block-scoped numbering remains
 separate work under [[FR-020-block-scoped-requirement-ids]]; the linked
 requirements retain their existing IDs.
+
+## Location
+
+The Dashboard's code, tests and implementation decisions live in the
+[systems42-dashboard](https://github.com/systems42-org/systems42-dashboard)
+repository. meta runs its published image, at the release pinned as
+`dashboard_version` in `_system/wiki.yaml`.
 
 ## Interfaces
 

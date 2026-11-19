@@ -4,7 +4,7 @@ type: decision-record
 title: "Product and project content are separated by an export script over an explicit allow-list"
 status: accepted
 created: 2026-10-10
-updated: 2026-10-17
+updated: 2026-11-19
 sources: []
 related: ["[[DR-028-systems42-built-with-itself]]", "[[ISS-006-separate-product-from-project-content]]", "[[CON-003-systems42-is-built-with-systems42]]"]
 tags: [decision-record]
@@ -56,10 +56,15 @@ We will separate product from project content with a script,
    `CLAUDE.md`, `README.md`, `CHANGELOG.md`, `Makefile`, `dashboard.sh`, `.gitignore`,
    `_system/README.md`; the mirrored directories `_templates/`,
    `_system/anchors/`, `_system/workflows/`, `_system/scripts/`,
-   `_system/apps/`, `raw/examples/`; the merged directories `docs/` (minus
+   `raw/examples/`; the merged directories `docs/` (minus
    `docs/superpowers/`), `.claude/skills/` and `.obsidian/` (minus workspace
    state); and `_system/adr/` on creation
    only. Everything else is project content and is never copied.
+
+   > Amended 2026-11-19: `_system/apps/` left the allow-list when the
+   > dashboard code moved to [systems42-dashboard](https://github.com/systems42-org/systems42-dashboard). A project
+   > runs the published dashboard image at the `dashboard_version`
+   > pinned in `_system/wiki.yaml`.
 2. **`new`** creates a fresh wiki from the allow-list, resets `wiki/`, `raw/`,
    `_system/wiki.yaml`, `_system/index.md` and `_system/log.md`, and makes an
    initial commit. All ADRs are inherited as schema history, because

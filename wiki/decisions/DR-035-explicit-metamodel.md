@@ -4,7 +4,7 @@ type: decision-record
 title: "The metamodel is explicit, one page per construct in _system/metamodel/"
 status: draft
 created: 2026-10-19
-updated: 2026-10-19
+updated: 2026-11-19
 sources: []
 related: ["[[DR-002-content-type-taxonomy]]", "[[DR-018-projections-from-typed-edges]]", "[[DR-031-product-export-via-allow-list-script]]", "[[DR-034-decisions-as-madr-records-in-the-wiki]]"]
 tags: [decision-record]
@@ -21,6 +21,8 @@ superseded-by: []
 # The metamodel is explicit, one page per construct in _system/metamodel/
 
 > follows [[MADR]]
+>
+> Code paths on this page refer to the dashboard app in [systems42-dashboard](https://github.com/systems42-org/systems42-dashboard); meta no longer holds the dashboard code ([#38](https://github.com/systems42-org/meta/issues/38)).
 
 ## Context and Problem Statement
 
@@ -28,7 +30,7 @@ The wiki's metamodel — which content types exist, which fields they carry, whi
 fields are relations and in which direction, which section each type belongs to,
 what the dashboard projects from which fields — was never written down in one
 place. It was restated, partially, in `CLAUDE.md`, the template frontmatter
-comments, `_system/apps/dashboard/catalog.py`, dictionaries in `app.py`, the
+comments, the dashboard's `catalog.py`, dictionaries in `app.py`, the
 `req42` anchor, `docs/req42/`, the workflows and the skills — and it drifted:
 type lists still named *user story* and *feature* after the one-type decision,
 and renaming req42 block 04 touched 34 files.

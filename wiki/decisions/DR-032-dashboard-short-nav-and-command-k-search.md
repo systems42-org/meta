@@ -4,7 +4,7 @@ type: decision-record
 title: "The dashboard nav holds five sections, the home page shows the brand once, and ⌘K focuses search"
 status: accepted
 created: 2026-10-10
-updated: 2026-10-17
+updated: 2026-11-19
 sources: []
 related: []
 tags: [decision-record]
@@ -21,6 +21,8 @@ superseded-by: []
 # The dashboard nav holds five sections, the home page shows the brand once, and ⌘K focuses search
 
 > follows [[MADR]] · migrated from `_system/adr/0032-dashboard-short-nav-and-command-k-search.md` (ADR-0032) on 2026-10-17
+>
+> Code paths on this page refer to the dashboard app in [systems42-dashboard](https://github.com/systems42-org/systems42-dashboard); meta no longer holds the dashboard code ([#38](https://github.com/systems42-org/meta/issues/38)).
 
 **Status note (as an ADR):** amends point 2 of [[DR-025-dashboard-req42-home-and-visual-identity|DR-025]]
 

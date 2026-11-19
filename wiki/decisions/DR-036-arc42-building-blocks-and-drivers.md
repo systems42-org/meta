@@ -4,7 +4,7 @@ type: decision-record
 title: "arc42 enters the metamodel with building blocks and a typed drivers link"
 status: draft
 created: 2026-10-19
-updated: 2026-10-19
+updated: 2026-11-19
 sources: []
 related: ["[[DR-035-explicit-metamodel]]", "[[DR-034-decisions-as-madr-records-in-the-wiki]]"]
 tags: [decision-record]
@@ -22,6 +22,8 @@ superseded-by: []
 # arc42 enters the metamodel with building blocks and a typed drivers link
 
 > follows [[MADR]]
+>
+> Code paths on this page refer to the dashboard app in [systems42-dashboard](https://github.com/systems42-org/systems42-dashboard); meta no longer holds the dashboard code ([#38](https://github.com/systems42-org/meta/issues/38)).
 
 ## Context and Problem Statement
 

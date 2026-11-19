@@ -4,7 +4,7 @@ type: decision-record
 title: "Glossary term network as an interactive force graph (cytoscape.js, client-side layout)"
 status: accepted
 created: 2026-06-22
-updated: 2026-10-17
+updated: 2026-11-19
 sources: []
 related: []
 tags: [decision-record]
@@ -21,9 +21,11 @@ superseded-by: []
 # Glossary term network as an interactive force graph (cytoscape.js, client-side layout)
 
 > follows [[MADR]] · migrated from `_system/adr/0023-glossary-term-network-force-graph.md` (ADR-0023) on 2026-10-17
+>
+> Code paths on this page refer to the dashboard app in [systems42-dashboard](https://github.com/systems42-org/systems42-dashboard); meta no longer holds the dashboard code ([#38](https://github.com/systems42-org/meta/issues/38)).
 
 ## Context and Problem Statement
-The dashboard (`_system/apps/dashboard/`) is not just a viewer, it is also a
+The dashboard ([[BB-001-dashboard]]) is not just a viewer, it is also a
 **demo and persuasion artifact**: it should win stakeholders over to the wiki
 idea **without Obsidian**. For the glossary — the ubiquitous language, the
 heart of the domain — there is no view that brings the *network* of terms to

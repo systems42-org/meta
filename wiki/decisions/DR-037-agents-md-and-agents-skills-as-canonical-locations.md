@@ -4,7 +4,7 @@ type: decision-record
 title: "The schema lives in AGENTS.md and skills in .agents/skills; Claude Code reaches both through an import and symlinks"
 status: draft
 created: 2026-10-24
-updated: 2026-10-24
+updated: 2026-11-19
 sources: []
 related: ["[[QR-002-harness-independence]]", "[[ISS-007-pass-thresholds-for-model-and-harness-independence]]", "[[DR-031-product-export-via-allow-list-script]]", "[[DR-034-decisions-as-madr-records-in-the-wiki]]"]
 tags: [decision-record]
@@ -21,6 +21,8 @@ superseded-by: []
 # The schema lives in AGENTS.md and skills in .agents/skills; Claude Code reaches both through an import and symlinks
 
 > follows [[MADR]]
+>
+> Code paths on this page refer to the dashboard app in [systems42-dashboard](https://github.com/systems42-org/systems42-dashboard); meta no longer holds the dashboard code ([#38](https://github.com/systems42-org/meta/issues/38)).
 
 ## Context and Problem Statement
 
@@ -134,7 +136,7 @@ Concretely:
 
 ### Confirmation
 
-- `_system/apps/dashboard/tests/test_skill_contract.py`: every skill named in
+- `tests/test_skill_contract.py`: every skill named in
   `AGENTS.md`, the workflows or another skill exists in `.agents/skills/`; every
   skill there has a `.claude/skills` link that resolves to it, and no link
   dangles; names follow the Agent Skills rule and match their directory; each

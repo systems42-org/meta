@@ -4,7 +4,7 @@ type: decision-record
 title: "The dashboard follows the Systems42 sections diagram — three areas, two levels, a hide list the dashboard itself writes"
 status: accepted
 created: 2026-10-11
-updated: 2026-10-17
+updated: 2026-11-19
 sources: []
 related: []
 tags: [decision-record]
@@ -21,6 +21,8 @@ superseded-by: []
 # The dashboard follows the Systems42 sections diagram — three areas, two levels, a hide list the dashboard itself writes
 
 > follows [[MADR]] · migrated from `_system/adr/0033-dashboard-three-areas-two-levels-hide-list.md` (ADR-0033) on 2026-10-17
+>
+> Code paths on this page refer to the dashboard app in [systems42-dashboard](https://github.com/systems42-org/systems42-dashboard); meta no longer holds the dashboard code ([#38](https://github.com/systems42-org/meta/issues/38)).
 
 **Status note (as an ADR):** amends points 1 and 9 of [[DR-025-dashboard-req42-home-and-visual-identity|DR-025]] and the "read-only" statement of [[DR-022-dashboard-self-shutdown-lifecycle|DR-022]]; leaves [[DR-032-dashboard-short-nav-and-command-k-search|DR-032]] intact
 
