@@ -292,3 +292,10 @@ greppable: `grep '^## \[' _system/log.md | tail -5`.
 - Decision records whose bodies name dashboard files (`tests/…`, `static/…`, `catalog.py`) say at the top that those paths refer to systems42-dashboard; this also covers [[DR-026-context-diagram-captured-as-drawn|DR-026]], [[DR-032-dashboard-short-nav-and-command-k-search|DR-032]], [[DR-033-dashboard-three-areas-two-levels-hide-list|DR-033]] and [[DR-036-arc42-building-blocks-and-drivers|DR-036]].
 - [[DR-031-product-export-via-allow-list-script|DR-031]]: `_system/apps/` left the product allow-list, as `new-project.sh` already does; noted as a dated amendment.
 - No decision changed and no status changed; the accepted pages go through a PR.
+
+## [2026-11-19] inspect | Deprecate the dashboard pages moved to systems42-dashboard (#38, step 1)
+
+- systems42-dashboard PR #48 moved meta's dashboard requirements and decisions, as its DR-005 says. Gernot Starke decided page by page, with the rule "less is better".
+- Deprecated, now stubs with one line pointing to the successor: [[FR-011-configure-what-the-dashboard-shows|FR-011]] (covered by FR-046 there), [[FR-012-visualise-the-requirements-hierarchy|FR-012]] (FR-047), [[FR-013-hide-cross-references-and-metadata|FR-013]] (part of FR-034 there), [[FR-034-show-delivery-status-on-the-dashboard|FR-034]] (part of FR-034 and FR-022 there), [[QR-004-current-browser-support|QR-004]] (QR-003), [[DR-022-dashboard-self-shutdown-lifecycle|DR-022]] to [[DR-033-dashboard-three-areas-two-levels-hide-list|DR-033]] (DR-006 to DR-010).
+- [[FR-010-requirements-dashboard|FR-010]] and [[BB-001-dashboard|BB-001]] stay as the product-level description and no longer list the moved pages. The index marks the ten as deprecated.
+- Other pages that mention the ten keep their links; the stubs lead on. `superseded-by:` stays empty, because it cannot point into another wiki before #47.
