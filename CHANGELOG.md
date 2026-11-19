@@ -12,6 +12,12 @@ Unreleased changes sit at the top until the next Starter Kit release.
 
 ## [Unreleased]
 
+### Added
+- `docs/patterns/`: working patterns that describe how a source comes about
+  before it is captured — issue discussion, workshop, interview or transcript,
+  dictation, code archaeology, conversation. They describe, they do not
+  prescribe; `GETTING-STARTED.md` links them.
+
 ### Removed
 - The dashboard's requirements left this wiki; they live in
   [systems42-dashboard](https://github.com/systems42-org/systems42-dashboard)
