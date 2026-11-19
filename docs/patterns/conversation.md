@@ -7,11 +7,16 @@ no file to put into `raw/`; the chat itself is the source.
 
 - You are already grilling a source, and the answers add or change requirements.
 - You want to refine existing pages, not add new material.
+- When the chat answers refine another source that is being captured, the session is
+  recorded as additional provenance next to that source, not instead of it.
 - The person in the chat is the one who decides.
 
 ## Steps
 
-1. **Grill.** The agent asks one question at a time, each with its recommended answer.
+1. **Grill.** While it stress-tests, the agent asks one question at a time, each with
+   its recommended answer. The closing round after the pages are drafted puts every
+   question that can be asked now into one numbered message; questions that depend on
+   an answer follow in the next round.
 2. **Answer.** Short answers are fine; the agent writes the precise wording.
 3. **Record the session as a source.** The agent creates a source record without a
    file. Its origin names the person and the date of the chat, and it lists the pages

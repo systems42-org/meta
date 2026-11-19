@@ -16,12 +16,14 @@ into `raw/` and are captured.
 3. **Prepare the source.** Transcribe it, or let a tool do so. Remove what must not
    be kept, such as names of customers or personal data, before the file enters
    `raw/`. What is in `raw/` is kept for good.
-4. **Put the transcript into `raw/`.** If it is not clean markdown, the agent
-   normalises it to markdown first and keeps the original.
+4. **Put the transcript into `raw/`** as it is. The capture records this file as the
+   original and hashes it; if it is not clean markdown, the agent then derives a
+   markdown copy to work from and leaves the original untouched.
 5. **Grill and capture.** The agent separates decisions, requirements, ideas and open
    points, and asks the closing round.
-6. **Go back to the person** with what the closing round left open, or file it as
-   Issues for the next interview.
+6. **Go round again or go back.** An answer that opens a new question leads to a
+   further round. What only the interviewee can answer goes back to them; what the
+   requirements owner declines, defers or cannot answer becomes an Issue.
 
 ## What lands in `raw/`
 
@@ -37,15 +39,17 @@ and the log of what was decided from it.
 ## Pitfalls
 
 - **What was said is taken as decided.** An interviewee's wish is a source, not an
-  agreement. Several interviews may contradict each other; the agent raises an Issue
-  rather than picking one.
+  agreement. Several interviews may contradict each other; the agent puts the
+  contradiction to the requirements owner and never picks a side. Only if the owner
+  does not decide it becomes an Issue that links both sides.
 - **Something sensitive reaches `raw/`.** Redact first. `raw/` is never edited.
 - **The transcript is too long to grill in one go.** Split it by topic and capture
   the parts one at a time.
 
 ## Example
 
-The Systems42 meta repository has requirements for this pattern itself: capture a
+No interview has been captured in the Systems42 meta repository yet. What it has
+are requirements for supporting this pattern: capture a
 meeting transcript or minutes
 ([meta FR-014](https://github.com/systems42-org/meta/blob/main/wiki/functional-requirements/FR-014-capture-a-meeting-transcript.md)),
 and prepare and redact a meeting source before it enters `raw/`

@@ -13,14 +13,18 @@ The text goes into `raw/` as it was said.
 
 1. **Dictate.** Speak or type the idea as it comes. Do not structure it into
    requirements.
-2. **Save it into `raw/` as it was said,** including half sentences. A voice note is
-   transcribed first.
-3. **Grill and capture.** The agent asks about everything the dictation left vague,
-   one question at a time. Most of the precision comes from this step.
+2. **Save it into `raw/` as it was said,** including half sentences. A voice note
+   goes in as it is; the agent derives a text copy to work from.
+3. **Grill.** Before it writes any page, the agent asks about what the dictation left
+   vague, one question at a time. Most of the precision comes from this step.
+4. **Capture.** The agent writes the pages, then puts the questions the writing threw
+   up to you in a numbered closing round, and in a further round if an answer opens a
+   new question.
 
 ## What lands in `raw/`
 
-The dictated text, unedited, with the date.
+The dictated text, unedited, with the date. For a voice note, the recording is the
+original; the transcript is a derived copy.
 
 ## Who decides, and where it is recorded
 
@@ -39,5 +43,5 @@ precise decisions.
 The Systems42 loops were dictated: capture and inspect on 2026-10-06
 ([meta SRC-005](https://github.com/systems42-org/meta/blob/main/raw/sources/SRC-005-capture-loop-definition.md),
 [meta SRC-006](https://github.com/systems42-org/meta/blob/main/raw/sources/SRC-006-inspect-loop-definition.md)). Both
-started as a few rough paragraphs and became an activity model and a set of
-requirements through grilling.
+started as a few rough paragraphs and became domain terms, an activity model and
+Issues through grilling.

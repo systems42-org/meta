@@ -16,8 +16,10 @@ reads the code, describes what it does today, and that description is captured.
    shows, what it does, what it refuses. Name the release or commit it read.
 3. **Put the description into `raw/`.**
 4. **Grill it.** For each point, the human decides: is this wanted, or did it just
-   happen? What is wanted becomes a requirement; what is not becomes an Issue or a
-   change.
+   happen? What is wanted becomes a requirement. What is not wanted is settled by
+   that answer: it stays out of the wiki, or becomes a requirement to change the
+   behaviour. Only a point the human cannot or does not want to decide yet becomes an
+   Issue, after the closing round.
 5. **Capture.** Mark what is built and what is only wanted, so nobody mistakes one for
    the other.
 

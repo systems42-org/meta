@@ -7,8 +7,8 @@ the decisions down. Afterwards one person captures the minutes alone, with the a
 
 - Many small points need a decision, and a back-and-forth in writing would take days.
 - The people who decide can meet.
-- The group needs to see the same thing at the same time. The dashboard's shared
-  session helps here: participants join on their own devices with a QR code.
+- The group needs to see the same thing at the same time, for example the wiki on
+  everyone's own device.
 
 ## Steps
 
@@ -20,8 +20,9 @@ the decisions down. Afterwards one person captures the minutes alone, with the a
    requirements yet; that is the agent's job.
 4. **Capture alone.** One person runs the capture. The agent grills the minutes
    against the wiki and asks its closing round.
-5. **Bring back what the minutes do not answer.** If a question needs the group,
-   it becomes an Issue and goes on the next agenda, or into an issue thread.
+5. **Bring back what the minutes do not answer.** The agent puts every open question
+   to you in its closing round first. If you defer one to the group, it becomes an
+   Issue and goes on the next agenda, or into an issue thread.
 
 ## What lands in `raw/`
 
@@ -40,7 +41,8 @@ says so in the closing round; anything else goes back to the group.
   [MoSCoW](../../_system/anchors/moscow.md). The agent asks how they map before it
   writes pages.
 - **An idea is taken for a decision.** The minutes mention something that was only
-  floated. Record it as an idea, on an Issue, not as an agreed requirement.
+  floated. The agent asks whether it was agreed; if not, it is kept as an idea, for
+  example on an Issue, not as an agreed requirement.
 - **A wish loses its owner.** Note who asked for what. Months later, "an explicit wish
   of the sponsor" carries weight that "someone said" does not.
 - **The person who captures decides too much.** The closing round is for questions
@@ -54,5 +56,8 @@ topics, priorities and status
 One person captured it alone the next day. The grilling had nine questions, all
 answered, and mapped the minutes' scale to MoSCoW: "Hoch" became Should, "Mittel"
 became Could, and every Must was set explicitly. A month later, the minutes were still the
-place to check that hiding cross-references was an explicit wish of one participant,
-rated "Hoch".
+place to check that hiding cross-references was rated "Hoch". That it was one
+participant's explicit wish was not in them and had to come from memory, which is
+why the pitfalls say to note who asked for what. For the meeting itself, the Systems42
+dashboard offers a shared session: participants join on their own devices with a QR
+code, and one person decides what the group sees.

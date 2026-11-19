@@ -16,8 +16,8 @@ workshop is faster for that.
 
 1. **Open an issue** that states the problem and, if there is one, a first proposal.
    Split a large topic into sub-issues, one per point.
-2. **Claim the point** you work on, in the issue, before you start. Write who does
-   what.
+2. **Say who works on which point,** in the issue, before anyone starts. A habit,
+   not a rule, but it saves duplicate work.
 3. **Discuss** in the comments. The agent can draft a status comment or a comparison,
    but the people decide.
 4. **Record each decision as a comment** in the issue as it is made. The issue stays
@@ -43,9 +43,12 @@ and its source record are the second. Both name the same decisions.
 - **Two people work on the same point.** Nobody claimed it, so both started. Claim
   the point in the issue first (step 2).
 - **The note and the issue drift apart.** A later comment changes a decision, but the
-  note in `raw/` still says the old one. Correct the note in the same step.
+  note in `raw/` still says the old one. Before the note is captured, correct it.
+  After it is captured it is archived and never edited; write a new note for the
+  later decision and capture that.
 - **The repository moved on.** Pull every repository involved before you compare or
-  capture; a colleague may have captured part of it the same day.
+  capture; a colleague may have captured part of it the same day. This too is a team
+  habit, whatever tools you use.
 - **The discussion never ends.** An issue with no decision after a while is a reason
   for a short call or a workshop.
 
