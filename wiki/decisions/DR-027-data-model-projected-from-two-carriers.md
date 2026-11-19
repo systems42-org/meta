@@ -4,9 +4,9 @@ type: decision-record
 title: "The data model is projected, from two carriers"
 status: accepted
 created: 2026-09-09
-updated: 2026-10-17
+updated: 2026-11-19
 sources: []
-related: ["[[DR-013-data-flows-as-edges-context-diagram-as-projection]]", "[[DR-019-data-model-product-and-sum-types]]", "[[DR-023-glossary-term-network-force-graph]]"]
+related: ["[[DR-013-data-flows-as-edges-context-diagram-as-projection]]", "[[DR-019-data-model-product-and-sum-types]]"]
 tags: [decision-record]
 aliases: [ADR-0027]
 kind: architecture

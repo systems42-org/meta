@@ -4,7 +4,7 @@ type: issue
 title: Several ADRs are requirements or conventions in disguise, and the ADR rule is too soft
 status: resolved
 created: 2026-10-09
-updated: 2026-10-17
+updated: 2026-11-19
 sources: ["[[SRC-007-team-meeting-2026-10-12]]"]
 related: ["[[DR-001-record-architecture-decisions]]", "[[CON-005-ubiquitous-language-is-english]]", "[[DR-034-decisions-as-madr-records-in-the-wiki]]", "[[CON-001-human-decides-agent-proposes]]", "[[FR-009-decision-records]]", "[[DT-005-decision-record]]", "[[DR-004-semantic-anchors]]"]
 tags: [issue]
@@ -173,6 +173,6 @@ in one change, as decided in a grilling session with the human and recorded in
   requirements, field additions and renames as changelog entries, and "ask when
   unsure" — in `CLAUDE.md` (**Decisions**) and the [[MADR]] checklist.
 - Left for an inspect run (human, 2026-10-17): requirement fragments inside
-  valid decisions, e.g. [[DR-025-dashboard-req42-home-and-visual-identity|DR-025]]
-  and [[DR-032-dashboard-short-nav-and-command-k-search|DR-032]], which are half
-  UI requirements.
+  valid decisions, e.g. DR-025 and DR-032, which are half
+  UI requirements. (Both were retired on 2026-11-19: their requirements are
+  in systems42-dashboard, see [[SRC-036-dashboard-requirements-one-home]].)

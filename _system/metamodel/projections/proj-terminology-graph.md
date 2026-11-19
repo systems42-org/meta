@@ -9,7 +9,7 @@ output: graph
 stored: false
 implemented: "/graph/domain-terms"
 anchor: req42
-decision: DR-023-glossary-term-network-force-graph, DR-039-one-domain-term-type
+decision: DR-039-one-domain-term-type
 ---
 
 # Projection: terminology graph

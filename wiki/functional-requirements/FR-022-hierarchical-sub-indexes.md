@@ -4,9 +4,9 @@ type: functional-requirement
 title: Hierarchical sub-indexes
 status: draft
 created: 2026-10-13
-updated: 2026-10-24
+updated: 2026-11-19
 sources: ["[[SRC-008-backlog-structuring-requirements]]"]
-related: ["[[DT-012-sub-index]]", "[[DT-007-building-block-level]]", "[[QR-003-sub-index-navigability]]", "[[DR-018-projections-from-typed-edges]]", "[[ISS-017-id-allocation-across-parallel-branches]]", "[[FR-003-configurable-requirements-hierarchy]]", "[[FR-012-visualise-the-requirements-hierarchy]]"]
+related: ["[[DT-012-sub-index]]", "[[DT-007-building-block-level]]", "[[QR-003-sub-index-navigability]]", "[[DR-018-projections-from-typed-edges]]", "[[ISS-017-id-allocation-across-parallel-branches]]", "[[FR-003-configurable-requirements-hierarchy]]"]
 tags: [functional-requirement]
 notation: agile
 level: feature
@@ -43,7 +43,7 @@ A single global index across all issues, building blocks and pages is expected t
 
 ## Hierarchy
 
-- **Parent:** none. Related: [[FR-003-configurable-requirements-hierarchy|FR-003]] (the hierarchy it mirrors), [[FR-012-visualise-the-requirements-hierarchy|FR-012]] (the same tree as a diagram).
+- **Parent:** none. Related: [[FR-003-configurable-requirements-hierarchy|FR-003]] (the hierarchy it mirrors), [systems42-dashboard FR-047](https://github.com/systems42-org/systems42-dashboard/blob/main/wiki/functional-requirements/FR-047-see-the-requirements-as-a-story-map.md) (the same tree as a diagram).
 
 > [!note] Open points
 > Generated indexes also remove the merge conflicts the hand-kept `_system/index.md` produces today (evidence in [[ISS-017-id-allocation-across-parallel-branches|ISS-017]]). Replacing `_system/index.md` changes `AGENTS.md` and the capture workflow — schema follow-up.

@@ -4,9 +4,9 @@ type: stakeholder
 title: Workshop facilitator
 status: draft
 created: 2026-10-13
-updated: 2026-10-18
+updated: 2026-11-19
 sources: ["[[SRC-007-team-meeting-2026-10-12]]"]
-related: ["[[DR-033-dashboard-three-areas-two-levels-hide-list]]", "[[STK-001-business-analysts]]", "[[STK-002-requirements-engineers]]", "[[FR-010-requirements-dashboard]]", "[[QR-004-current-browser-support]]"]
+related: ["[[STK-001-business-analysts]]", "[[STK-002-requirements-engineers]]", "[[FR-010-requirements-dashboard]]"]
 tags: [stakeholder]
 aliases: ["facilitator"]
 role: Runs a requirements workshop with the Systems42 dashboard
@@ -27,7 +27,7 @@ often the same person as a [[STK-001-business-analysts|business analyst]], a
 (human, 2026-10-13, during the capture of
 [[SRC-007-team-meeting-2026-10-12|SRC-007]]). The dashboard already
 distinguishes this role: only the facilitator may open the Configure dialog
-([[DR-033-dashboard-three-areas-two-levels-hide-list|DR-033]]).
+([the View of the dashboard](https://github.com/systems42-org/systems42-dashboard/blob/main/wiki/functional-requirements/FR-046-shared-session-in-a-workshop.md)).
 
 **Goals.**
 - Show the group only what the workshop needs, so discussion stays on topic.
@@ -35,5 +35,5 @@ distinguishes this role: only the facilitator may open the Configure dialog
 **Concerns / pains.**
 - Sections a small project does not use clutter the shared view.
 
-**Interactions.** [[FR-011-configure-what-the-dashboard-shows|FR-011]];
+**Interactions.** the View of the dashboard ([systems42-dashboard FR-046](https://github.com/systems42-org/systems42-dashboard/blob/main/wiki/functional-requirements/FR-046-shared-session-in-a-workshop.md));
 the dashboard as a whole, [[FR-010-requirements-dashboard|FR-010]].

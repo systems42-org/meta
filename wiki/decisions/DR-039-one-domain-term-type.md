@@ -4,7 +4,7 @@ type: decision-record
 title: Use one domain term type
 status: draft
 created: 2026-11-17
-updated: 2026-11-17
+updated: 2026-11-19
 sources: []
 related: ["[[DR-027-data-model-projected-from-two-carriers]]"]
 tags: [decision-record]
@@ -12,7 +12,7 @@ kind: architecture
 decided: 2026-11-16
 decision-makers: [Gernot Starke, Pete Gerstbach]
 consulted: [Peter Hruschka]
-amends: ["[[DR-019-data-model-product-and-sum-types]]", "[[DR-023-glossary-term-network-force-graph]]", "[[DR-035-explicit-metamodel]]"]
+amends: ["[[DR-019-data-model-product-and-sum-types]]", "[[DR-035-explicit-metamodel]]"]
 superseded-by: []
 ---
 
@@ -48,3 +48,7 @@ includes the revised implementation plan.
   legacy project wikis.
 - Merge pages that describe the same concept and check that their references
   and attributes survive.
+
+## Note (2026-11-19)
+
+This decision amended DR-023 (the term network as a force graph). DR-023 was retired when the dashboard's requirements moved to systems42-dashboard; the term network is now described there ([FR-040](https://github.com/systems42-org/systems42-dashboard/blob/main/wiki/functional-requirements/FR-040-two-views-of-the-same-terms.md), [DR-006](https://github.com/systems42-org/systems42-dashboard/blob/main/wiki/decisions/DR-006-interactive-diagrams-are-projected-on-the-server-and-laid-out-in-the-browser.md)).

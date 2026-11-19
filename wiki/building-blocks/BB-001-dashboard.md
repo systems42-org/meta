@@ -10,7 +10,7 @@ related: ["[[DT-006-building-block]]", "[[DT-007-building-block-level]]", "[[DT-
 tags: [building-block]
 parent: "[[CTX-001-systems42-scope]]"
 drivers: ["[[FR-010-requirements-dashboard]]"]
-decisions: ["[[DR-022-dashboard-self-shutdown-lifecycle]]", "[[DR-025-dashboard-req42-home-and-visual-identity]]", "[[DR-032-dashboard-short-nav-and-command-k-search]]", "[[DR-033-dashboard-three-areas-two-levels-hide-list]]"]
+decisions: []
 uses: []
 location: https://github.com/systems42-org/systems42-dashboard
 ---
@@ -22,11 +22,9 @@ location: https://github.com/systems42-org/systems42-dashboard
 ## Purpose / Responsibility
 
 Present a readable, browsable view of the Systems42 specification for people
-without Obsidian. Support review through requirement hierarchies, shared
-visibility settings and per-viewer presentation controls
-([[FR-010-requirements-dashboard]], [[FR-011-configure-what-the-dashboard-shows]],
-[[FR-012-visualise-the-requirements-hierarchy]],
-[[FR-013-hide-cross-references-and-metadata]]).
+without Obsidian ([[FR-010-requirements-dashboard]]). The dashboard's own
+requirements, quality requirements and decisions are in the
+[systems42-dashboard](https://github.com/systems42-org/systems42-dashboard/tree/main/wiki) repository, not here.
 
 The Dashboard sits directly within [[CTX-001-systems42-scope]], as a top-level
 block in the Building Block View. No enclosing Systems42 building-block page
@@ -53,10 +51,6 @@ repository. meta runs its published image, at the release pinned as
 - Requirement content is maintained in the wiki, outside the Dashboard
   ([[FR-010-requirements-dashboard]]).
 
-The `building-blocks:` assignments on the feature and its three stories say
-they concern this block. The block's `drivers:` names
-[[FR-010-requirements-dashboard]] as the feature it exists to answer;
-[[FR-011-configure-what-the-dashboard-shows]],
-[[FR-012-visualise-the-requirements-hierarchy]] and
-[[FR-013-hide-cross-references-and-metadata]] remain assigned concerns.
-These links do not establish a verified delivery state.
+The `building-blocks:` assignment on the feature says it concerns this block.
+The block's `drivers:` names [[FR-010-requirements-dashboard]] as the feature
+it exists to answer. These links do not establish a verified delivery state.
