@@ -2,9 +2,9 @@
 id: FR-013
 type: functional-requirement
 title: Hide cross-references and metadata
-status: draft
+status: deprecated
 created: 2026-10-13
-updated: 2026-10-28
+updated: 2026-11-19
 sources: ["[[SRC-007-team-meeting-2026-10-12]]", "[[SRC-014-dashboard-building-block]]"]
 related: ["[[STK-007-subject-matter-experts]]", "[[FR-011-configure-what-the-dashboard-shows]]"]
 tags: [functional-requirement]
@@ -21,25 +21,5 @@ goal: ["[[GOAL-002-reliable-specifications-faster]]"]
 
 # Hide cross-references and metadata
 
-## Story
-
-> follows [[user-story-format]], [[INVEST]]
-
-As a [[STK-007-subject-matter-experts|subject matter expert]] reading the
-dashboard I want **to hide cross-references and metadata in requirement text**,
-so that **the requirement itself reads cleanly**.
-
-**Acceptance criteria.** > follows [[acceptance-criteria]]
-- Given a requirement page with wikilinks and ID references, when I switch the
-  filter on, then the text shows plain wording without square brackets or IDs.
-- Given I reload the page or come back later in the same browser, then my
-  filter setting is kept (stored in the browser).
-- Given another viewer, then my setting does not change their view.
-
-## Hierarchy
-
-- **Parent:** [[FR-010-requirements-dashboard|FR-010]].
-
-> [!note] Open points
-> - Stored per viewer in the browser, not server-side (human, 2026-10-13) —
->   unlike the shared hide list of [[FR-011-configure-what-the-dashboard-shows|FR-011]].
+> [!warning] Deprecated
+> Moved to [systems42-dashboard](https://github.com/systems42-org/systems42-dashboard) on 2026-11-19 ([#38](https://github.com/systems42-org/meta/issues/38)). Now a part of [FR-034](https://github.com/systems42-org/systems42-dashboard/blob/main/wiki/functional-requirements/FR-034-read-a-page-with-its-links.md) there.
