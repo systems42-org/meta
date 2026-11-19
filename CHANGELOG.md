@@ -13,6 +13,12 @@ Unreleased changes sit at the top until the next Starter Kit release.
 ## [Unreleased]
 
 ### Changed
+- Dashboard release 0.11.3 (`dashboard_version:` in `_system/wiki.yaml`;
+  0.11.2 only changed how the dashboard repository makes releases). The
+  systems42 brand has a new intro: the systems42 logo builds itself, then the
+  letters of the wordmark "systems42" fly in, spinning, and land; about 2 s.
+  The earlier Peaks intro is kept in the dashboard as
+  `brands/systems42/intro-peaks.html`.
 - Dashboard release 0.11.1 (`dashboard_version:` in `_system/wiki.yaml`). It
   hardens the dashboard (systems42-dashboard issue #34): a brand's
   `intro.html` runs in a sandboxed frame, pages carry a Content Security
