@@ -4,7 +4,7 @@ type: decision-record
 title: "Graphical / brand requirements as Constraints + Quality scenarios; assets in raw/; project identity via wiki.yaml"
 status: accepted
 created: 2026-06-24
-updated: 2026-10-17
+updated: 2026-11-19
 sources: []
 related: []
 tags: [decision-record]
@@ -21,6 +21,8 @@ superseded-by: []
 # Graphical / brand requirements as Constraints + Quality scenarios; assets in `raw/`; project identity via `wiki.yaml`
 
 > follows [[MADR]] · migrated from `_system/adr/0024-graphical-brand-requirements.md` (ADR-0024) on 2026-10-17
+>
+> Code paths on this page refer to the dashboard app in [systems42-dashboard](https://github.com/systems42-org/systems42-dashboard); meta no longer holds the dashboard code ([#38](https://github.com/systems42-org/meta/issues/38)).
 
 ## Context and Problem Statement
 A senior stakeholder with high influence — a founder, decision-maker, or
@@ -112,9 +114,9 @@ content type, place it with the right owner").
 ### Project identity today: text, not binary assets
 
 The one place this repo currently carries a visual identity is the
-dashboard's hero header (`_system/apps/dashboard/templates/index.html`),
+dashboard's hero header (`templates/index.html`),
 which renders `system_name` and `tagline` — two plain-text fields read from
-`_system/wiki.yaml` (`_system/apps/dashboard/templates/base.html` uses the
+`_system/wiki.yaml` (`templates/base.html` uses the
 same `system_name` for the page `<title>` and footer). There is no per-project
 logo, colour scheme, or header artwork: identity is carried entirely as text,
 filled in once during the bootstrap workflow, and the dashboard shows neutral

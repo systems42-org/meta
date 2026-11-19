@@ -4,7 +4,7 @@ type: decision-record
 title: "Capture the workshop context diagram as drawn — one EIF node per box"
 status: accepted
 created: 2026-09-09
-updated: 2026-10-17
+updated: 2026-11-19
 sources: []
 related: []
 tags: [decision-record]
@@ -21,6 +21,8 @@ superseded-by: []
 # Capture the workshop context diagram as drawn — one EIF node per box
 
 > follows [[MADR]] · migrated from `_system/adr/0026-context-diagram-captured-as-drawn.md` (ADR-0026) on 2026-10-17
+>
+> Code paths on this page refer to the dashboard app in [systems42-dashboard](https://github.com/systems42-org/systems42-dashboard); meta no longer holds the dashboard code ([#38](https://github.com/systems42-org/meta/issues/38)).
 
 ## Context and Problem Statement
 `SRC-004` (Ulrich Stürzlinger, "Context Diagram") delivers a 14-node diagram

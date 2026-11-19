@@ -4,7 +4,7 @@ type: decision-record
 title: "The dashboard's home page follows req42's reading order, with a persistent nav and a flat vendored-font identity"
 status: accepted
 created: 2026-09-08
-updated: 2026-10-17
+updated: 2026-11-19
 sources: []
 related: []
 tags: [decision-record]
@@ -21,9 +21,11 @@ superseded-by: []
 # The dashboard's home page follows req42's reading order, with a persistent nav and a flat vendored-font identity
 
 > follows [[MADR]] · migrated from `_system/adr/0025-dashboard-req42-home-and-visual-identity.md` (ADR-0025) on 2026-10-17
+>
+> Code paths on this page refer to the dashboard app in [systems42-dashboard](https://github.com/systems42-org/systems42-dashboard); meta no longer holds the dashboard code ([#38](https://github.com/systems42-org/meta/issues/38)).
 
 ## Context and Problem Statement
-A design critique of `_system/apps/dashboard/` on 2026-09-07 scored it 27/40
+A design critique of the dashboard on 2026-09-07 scored it 27/40
 (Nielsen heuristics) and found five classes of problem:
 
 - **The home page mirrored the agent's folders**, not req42's reading order —

@@ -4,7 +4,7 @@ type: decision-record
 title: "The dashboard shuts itself down once the browser tab is closed"
 status: accepted
 created: 2026-06-22
-updated: 2026-10-17
+updated: 2026-11-19
 sources: []
 related: []
 tags: [decision-record]
@@ -21,9 +21,11 @@ superseded-by: []
 # The dashboard shuts itself down once the browser tab is closed
 
 > follows [[MADR]] · migrated from `_system/adr/0022-dashboard-self-shutdown-lifecycle.md` (ADR-0022) on 2026-10-17
+>
+> Code paths on this page refer to the dashboard app in [systems42-dashboard](https://github.com/systems42-org/systems42-dashboard); meta no longer holds the dashboard code ([#38](https://github.com/systems42-org/meta/issues/38)).
 
 ## Context and Problem Statement
-The requirements dashboard (`_system/apps/dashboard/`) is a read-only Flask
+The requirements dashboard ([[BB-001-dashboard]]) is a read-only Flask
 app that used to run under gunicorn (2 workers) in a Docker container in the
 background: `dashboard.sh up` → `docker compose up -d`, restart policy
 `unless-stopped`, after which the script opens the browser.
