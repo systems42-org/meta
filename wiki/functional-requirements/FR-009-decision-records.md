@@ -4,9 +4,9 @@ type: functional-requirement
 title: Decision records
 status: draft
 created: 2026-10-13
-updated: 2026-10-17
+updated: 2026-11-19
 sources: ["[[SRC-007-team-meeting-2026-10-12]]"]
-related: ["[[DT-005-decision-record]]", "[[ISS-018-several-adrs-are-requirements-in-disguise]]", "[[DR-001-record-architecture-decisions]]", "[[DR-033-dashboard-three-areas-two-levels-hide-list]]", "[[STK-003-product-owners]]", "[[STK-004-software-system-architects]]", "[[FR-006-architecture-documentation-arc42]]", "[[DR-034-decisions-as-madr-records-in-the-wiki]]", "[[CON-005-ubiquitous-language-is-english]]"]
+related: ["[[DT-005-decision-record]]", "[[ISS-018-several-adrs-are-requirements-in-disguise]]", "[[DR-001-record-architecture-decisions]]", "[[STK-003-product-owners]]", "[[STK-004-software-system-architects]]", "[[FR-006-architecture-documentation-arc42]]", "[[DR-034-decisions-as-madr-records-in-the-wiki]]", "[[CON-005-ubiquitous-language-is-english]]"]
 tags: [functional-requirement]
 notation: agile
 level: feature
@@ -44,7 +44,7 @@ that would not pass the hardened ADR rule.
   unclear cases).
 - Shown as a section of the dashboard's **Commons** area (C7), replacing the
   Architecture area's A6 *Architecture Decisions*
-  ([[DR-033-dashboard-three-areas-two-levels-hide-list|DR-033]]).
+  (DR-033 (retired, now [systems42-dashboard FR-017](https://github.com/systems42-org/systems42-dashboard/blob/main/wiki/functional-requirements/FR-017-browse-by-area-and-section.md))).
 - Review of the existing ADRs: those that are really requirements are turned
   into requirements.
 - Hardening of the ADR rule ([[DR-001-record-architecture-decisions|DR-001]]).
@@ -75,7 +75,7 @@ that would not pass the hardened ADR rule.
 >   the minutes; human confirmed 2026-10-13).
 > - The minutes say "Commons/System"; the area keeps its name **Commons**
 >   (human, 2026-10-13).
-> - Changes [[DR-033-dashboard-three-areas-two-levels-hide-list|DR-033]]'s catalog and the schema — delivered by PR.
+> - Changes the section catalog of DR-033 and the schema — delivered by PR. (DR-033 is retired; its catalog is now described in [systems42-dashboard FR-017](https://github.com/systems42-org/systems42-dashboard/blob/main/wiki/functional-requirements/FR-017-browse-by-area-and-section.md).)
 > - **Built 2026-10-17** ([[DR-034-decisions-as-madr-records-in-the-wiki|DR-034]]): `wiki/decisions/` with the [[MADR]]
 >   template, Commons section C7 at `/decisions` filterable by kind, A6 removed,
 >   every ADR reviewed and re-filed

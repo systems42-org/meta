@@ -74,10 +74,7 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [FR-007](../wiki/functional-requirements/FR-007-record-the-level-1-building-block-view.md) — Record the level-1 building block view (story, Must; parent FR-006).
 - [FR-008](../wiki/functional-requirements/FR-008-use-architecture-information-in-code-generation-and-planning.md) — Use architecture information in code generation and planning (story, Could; parent FR-006).
 - [FR-009](../wiki/functional-requirements/FR-009-decision-records.md) — Decision records: one type, kind architecture/business/undefined, in Commons; hardens the ADR rule (feature, Should; **built** 2026-10-17, DR-034).
-- [FR-010](../wiki/functional-requirements/FR-010-requirements-dashboard.md) — Requirements dashboard (feature, Must; grouping parent; assigned to BB-001 Dashboard).
-- [FR-011](../wiki/functional-requirements/FR-011-configure-what-the-dashboard-shows.md) — Configure what the dashboard shows (deprecated, moved to systems42-dashboard)
-- [FR-012](../wiki/functional-requirements/FR-012-visualise-the-requirements-hierarchy.md) — Visualise the requirements hierarchy (deprecated, moved to systems42-dashboard)
-- [FR-013](../wiki/functional-requirements/FR-013-hide-cross-references-and-metadata.md) — Hide cross-references and metadata (deprecated, moved to systems42-dashboard)
+- [FR-010](../wiki/functional-requirements/FR-010-requirements-dashboard.md) — Requirements dashboard (feature, Must; the product-level statement, driver of BB-001; the dashboard's own requirements are in systems42-dashboard).
 - [FR-014](../wiki/functional-requirements/FR-014-capture-a-meeting-transcript.md) — Capture a meeting transcript (story, Should; parent FR-002).
 - [FR-015](../wiki/functional-requirements/FR-015-prepare-and-redact-a-meeting-source-before-it-enters-raw.md) — Prepare and redact a meeting source before it enters raw (story, Won't; idea).
 - [FR-016](../wiki/functional-requirements/FR-016-spec-inspection.md) — Spec inspection (feature, Should).
@@ -98,14 +95,12 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [FR-031](../wiki/functional-requirements/FR-031-track-requirement-delivery.md) — Track requirement delivery (story, Should; active Git baseline preserved through drift; use-case delivery checks refining stories; parent FR-029).
 - [FR-032](../wiki/functional-requirements/FR-032-detect-requirement-drift.md) — Detect requirement drift (story, Should; Inspect marks changed pages outdated; parent FR-029).
 - [FR-033](../wiki/functional-requirements/FR-033-warn-on-changes-to-delivered-requirements.md) — Warn on changes to delivered requirements (story, Should; Capture and Clarify; parent FR-029).
-- [FR-034](../wiki/functional-requirements/FR-034-show-delivery-status-on-the-dashboard.md) — Show delivery status on the dashboard (deprecated, moved to systems42-dashboard)
 
 ## Quality requirements
 
 - [QR-001](../wiki/quality-requirements/QR-001-model-independence.md) — Model independence (portability; frontier + local LLMs). testable: false.
 - [QR-002](../wiki/quality-requirements/QR-002-harness-independence.md) — Harness independence (compatibility; Claude Code, Copilot, Codex, AGY, OpenCode). testable: false.
 - [QR-003](../wiki/quality-requirements/QR-003-sub-index-navigability.md) — Sub-index navigability (maintainability; ≤ 2 reads from root, ≤ ~100 entries per sub-index). testable: true.
-- [QR-004](../wiki/quality-requirements/QR-004-current-browser-support.md) — Current browser support (deprecated, moved to systems42-dashboard)
 
 ## Constraints
 
@@ -117,7 +112,7 @@ every capture (`_system/workflows/capture.md`, step 7).
 
 ## Building blocks
 
-- [BB-001](../wiki/building-blocks/BB-001-dashboard.md) — Dashboard: a top-level block directly under CTX-001; FR-010–FR-013 concern it, and FR-010 is its driver. Block code unset. draft.
+- [BB-001](../wiki/building-blocks/BB-001-dashboard.md) — Dashboard: a top-level block directly under CTX-001; FR-010 is its driver; its requirements, quality requirements and decisions are in systems42-dashboard. Block code unset. draft.
 
 ## Decisions
 
@@ -139,16 +134,11 @@ Former ADRs keep their number (ADR-NNNN → DR-NNN, see DR-034); gaps are record
 - [DR-018](../wiki/decisions/DR-018-projections-from-typed-edges.md) — Diagrams and cross-cutting matrices are generated as projections of typed edges rather than hand-maintained.
 - [DR-019](../wiki/decisions/DR-019-data-model-product-and-sum-types.md) — Data-model stereotypes distinguish product types (all fields present) from sum types (one-of variants).
 - [DR-021](../wiki/decisions/DR-021-file-format-specs-at-boundary-owner.md) — A data flow's file-format spec lives with whichever content type owns that boundary, not as a separate content type.
-- [DR-022](../wiki/decisions/DR-022-dashboard-self-shutdown-lifecycle.md) — The dashboard shuts itself down once the browser tab is closed (deprecated, moved to systems42-dashboard)
-- [DR-023](../wiki/decisions/DR-023-glossary-term-network-force-graph.md) — Glossary term network as an interactive force graph (cytoscape.js, client-side layout) (deprecated, moved to systems42-dashboard)
 - [DR-024](../wiki/decisions/DR-024-graphical-brand-requirements.md) — Routes graphical/brand requirements to existing content types (Constraint, Functional requirement, Quality requirement, Issue) plus `raw/` for assets, rather than inventing a new type.
-- [DR-025](../wiki/decisions/DR-025-dashboard-req42-home-and-visual-identity.md) — The dashboard's home page follows req42's reading order, with a persistent nav and a flat vendored-font identity (deprecated, moved to systems42-dashboard)
 - [DR-026](../wiki/decisions/DR-026-context-diagram-captured-as-drawn.md) — The workshop context diagram is captured as drawn (one `EIF` per box, `tier:` field), superseding DR-013's "systems only" admission rule for that context; the projection draws one labelled line per neighbour with short labels and a flow table beneath.
 - [DR-027](../wiki/decisions/DR-027-data-model-projected-from-two-carriers.md) — The data-model class diagram is projected from `relationships:` frontmatter on `DM-` pages, plus glossary terms marked `stereotype: entity|value-object` as `<<term>>` stubs that a `DM-` page supersedes; filtered by bounded context and focusable on one entity.
 - [DR-028](../wiki/decisions/DR-028-systems42-built-with-itself.md) — Systems42 is built with itself in this repository (dogfooding); product and project content share the repo for now, to be separated later (ISS-006).
 - [DR-031](../wiki/decisions/DR-031-product-export-via-allow-list-script.md) — Product and project content separated by `_system/scripts/new-project.sh` over an explicit allow-list (`new` / `sync`), driven by the `new-project` skill; resolves ISS-006 with its option 3.
-- [DR-032](../wiki/decisions/DR-032-dashboard-short-nav-and-command-k-search.md) — The dashboard nav holds five sections, the home page shows the brand once, and ⌘K focuses search (deprecated, moved to systems42-dashboard)
-- [DR-033](../wiki/decisions/DR-033-dashboard-three-areas-two-levels-hide-list.md) — The dashboard follows the Systems42 sections diagram — three areas, two levels, a hide list the dashboard itself writes (deprecated, moved to systems42-dashboard)
 - [DR-034](../wiki/decisions/DR-034-decisions-as-madr-records-in-the-wiki.md) — Decisions are MADR records in `wiki/decisions/`; only cross-cutting, hard-to-reverse choices among named alternatives qualify; decisions do not ship to new projects. draft.
 - [DR-035](../wiki/decisions/DR-035-explicit-metamodel.md) — The metamodel is explicit: one page per type, relation, framework section and projection in `_system/metamodel/`, enforced by `metamodel-lint.py`; harvested from isaqb-atrium. draft.
 - [DR-036](../wiki/decisions/DR-036-arc42-building-blocks-and-drivers.md) — arc42 enters the metamodel with building blocks (A2) and a typed `drivers:` link from decisions and blocks to requirements; harvested from isaqb-atrium. draft.
@@ -189,3 +179,4 @@ Former ADRs keep their number (ADR-NNNN → DR-NNN, see DR-034); gaps are record
 - [SRC-013](../raw/sources/SRC-013-implement-loop-definition.md) — Implement — the fourth loop (v1). Origin: `raw/ingested/Implement - the fourth loop.md`.
 - [SRC-014](../raw/sources/SRC-014-dashboard-building-block.md) — Dashboard building block. Origin: `raw/ingested/dashboard-building-block.md`.
 - [SRC-015](../raw/sources/SRC-015-dashboard-scope-and-traceability-review.md) — Human-approved Dashboard scope and traceability review. Origin: `raw/ingested/dashboard-scope-and-traceability-review.md`.
+- [SRC-036](../raw/sources/SRC-036-dashboard-requirements-one-home.md) — Dashboard requirements: one home in systems42-dashboard. Origin: `raw/ingested/dashboard-requirements-one-home.md`.

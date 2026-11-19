@@ -54,7 +54,8 @@ language, but every page you write below is captured **in English.**
    quality-requirement / constraint). Prefer extending an existing page
    over creating a near-duplicate — check `_system/index.md` first.
 5. **Write / update pages.** Use the matching template. Assign the next free
-   `TYPE-NNN`. Wikilink every cross-reference. Add a stereotype and structure to an
+   `TYPE-NNN`: one above the highest ID ever used, never a retired one of this wiki
+   (retirements are named in `_system/log.md`, so the highest page on disk may not be the highest used). Wikilink every cross-reference. Add a stereotype and structure to an
    existing domain term when needed. Keep one term page per meaning and context. If the page is the *same domain concept*
    as an existing page of another type (same slug/title — e.g. a building block that implements an
    existing domain term), add the reciprocal `related:` link on **both** pages now

@@ -12,6 +12,14 @@ Unreleased changes sit at the top until the next Starter Kit release.
 
 ## [Unreleased]
 
+### Removed
+- The dashboard's requirements left this wiki; they live in
+  [systems42-dashboard](https://github.com/systems42-org/systems42-dashboard)
+  (meta issue #49). Retired IDs, never reused: FR-011, FR-012, FR-013, FR-034,
+  QR-004, DR-022, DR-023, DR-025, DR-032, DR-033. FR-010 stays as the
+  product-level statement and the driver of BB-001. DR-024 stays: it is a
+  method decision, not a dashboard one.
+
 ### Changed
 - Dashboard release 0.11.3 (`dashboard_version:` in `_system/wiki.yaml`;
   0.11.2 only changed how the dashboard repository makes releases). The

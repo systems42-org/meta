@@ -4,9 +4,9 @@ type: functional-requirement
 title: Architecture documentation (arc42)
 status: draft
 created: 2026-10-13
-updated: 2026-10-24
+updated: 2026-11-19
 sources: ["[[SRC-007-team-meeting-2026-10-12]]"]
-related: ["[[DR-033-dashboard-three-areas-two-levels-hide-list]]", "[[STK-004-software-system-architects]]", "[[STK-005-development-teams]]", "[[FR-009-decision-records]]", "[[CON-004-architecture-documented-with-arc42]]"]
+related: ["[[STK-004-software-system-architects]]", "[[STK-005-development-teams]]", "[[FR-009-decision-records]]", "[[CON-004-architecture-documented-with-arc42]]"]
 tags: [functional-requirement]
 notation: agile
 level: feature
@@ -31,7 +31,7 @@ architecture are kept together, linked, and usable by the AI**.
 
 Systems42 covers requirements (req42) and architecture (arc42), but only the
 requirements side has content types. The dashboard's Architecture area ships
-"visible and empty" ([[DR-033-dashboard-three-areas-two-levels-hide-list|DR-033]]),
+"visible and empty" (DR-033 (retired, now [systems42-dashboard FR-017](https://github.com/systems42-org/systems42-dashboard/blob/main/wiki/functional-requirements/FR-017-browse-by-area-and-section.md))),
 so architecture knowledge — even coarse decisions such as "the dashboard is a
 building block" — has nowhere to live and nothing to link to.
 

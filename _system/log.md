@@ -299,3 +299,11 @@ greppable: `grep '^## \[' _system/log.md | tail -5`.
 - Deprecated, now stubs with one line pointing to the successor: [[FR-011-configure-what-the-dashboard-shows|FR-011]] (covered by FR-046 there), [[FR-012-visualise-the-requirements-hierarchy|FR-012]] (FR-047), [[FR-013-hide-cross-references-and-metadata|FR-013]] (part of FR-034 there), [[FR-034-show-delivery-status-on-the-dashboard|FR-034]] (part of FR-034 and FR-022 there), [[QR-004-current-browser-support|QR-004]] (QR-003), [[DR-022-dashboard-self-shutdown-lifecycle|DR-022]] to [[DR-033-dashboard-three-areas-two-levels-hide-list|DR-033]] (DR-006 to DR-010).
 - [[FR-010-requirements-dashboard|FR-010]] and [[BB-001-dashboard|BB-001]] stay as the product-level description and no longer list the moved pages. The index marks the ten as deprecated.
 - Other pages that mention the ten keep their links; the stubs lead on. `superseded-by:` stays empty, because it cannot point into another wiki before #47.
+
+## [2026-11-19] inspect | Dashboard requirements: one home in systems42-dashboard (#49, #38 point 1)
+- Source: `raw/dashboard-requirements-one-home.md`, now [[SRC-036-dashboard-requirements-one-home]] in `raw/ingested/`. The matching capture in systems42-dashboard created FR-047 to FR-053, QR-003 and DR-006 there.
+- Removed (retired IDs): FR-011, FR-012, FR-013, FR-034, QR-004, DR-022, DR-023, DR-025, DR-032, DR-033. FR-010 shortened and points to systems42-dashboard by URL; BB-001 lost its `decisions:` and its assigned stories and points there too. DR-024 stays (method decision).
+- Links repaired in FR-006, FR-009, FR-022, FR-029, CON-004, STK-009, DR-027, DR-039, ISS-018, ISS-019 and `proj-terminology-graph`; where a removed page was the reason, the text now names it as retired and links the dashboard successor by URL. DR-039 no longer lists DR-023 in `amends:`; it amended it before the term network moved.
+- Left as they are: this log, the source records SRC-007, SRC-011, SRC-013 and SRC-014 (their `ingested-pages:` name pages that no longer exist) and the plans and specs under `docs/superpowers/`.
+- The deprecated stubs that #50 made of these ten pages are removed with them.
+- Accepted pages were touched, so this goes as a PR. No decision and no status changed in meta.
