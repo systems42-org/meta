@@ -12,7 +12,7 @@ parent: "[[CTX-001-systems42-scope]]"
 drivers: ["[[FR-010-requirements-dashboard]]"]
 decisions: []
 uses: []
-location: https://github.com/systems42-org/systems42-dashboard
+location:
 ---
 
 # Dashboard
@@ -36,7 +36,7 @@ requirements retain their existing IDs.
 
 ## Location
 
-The Dashboard's code, tests and implementation decisions live in the
+The Dashboard's code, tests, own requirements and decisions live in the
 [systems42-dashboard](https://github.com/systems42-org/systems42-dashboard)
 repository. meta runs its published image, at the release pinned as
 `dashboard_version` in `_system/wiki.yaml`.
