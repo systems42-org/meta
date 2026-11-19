@@ -12,7 +12,7 @@ parent: "[[CTX-001-systems42-scope]]"
 drivers: ["[[FR-010-requirements-dashboard]]"]
 decisions: []
 uses: []
-location: https://github.com/systems42-org/systems42-dashboard
+location:
 ---
 
 # Dashboard
