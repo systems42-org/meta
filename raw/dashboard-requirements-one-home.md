@@ -19,14 +19,14 @@ The dashboard's requirements live in `systems42-dashboard`, as DR-005 there alre
 
 Not yet confirmed. A comparison table decides for each page whether it is covered, a gap or a conflict before anything is deleted.
 
-- Functional requirements: FR-010, FR-011, FR-012, FR-013, FR-034.
+- Functional requirements: FR-011, FR-012, FR-013, FR-034. FR-010 stays (see below).
 - Decision records: DR-022, DR-023, DR-024, DR-025, DR-032, DR-033.
 - Quality requirement: QR-004.
 - Links to fix: FR-022, QR-003, FR-029, BB-001 (its `location:` points to `_system/apps/dashboard/`, which no longer exists).
 
 ## Comparison result (2026-11-19, comment on #49)
 
-- Covered, to be removed: FR-010.
+- **FR-010 stays in `meta`** as the product-level feature (BB-001 has it as its only driver). Its text is shortened and points to the dashboard repository by URL instead of naming DR-022 to DR-033 and its children.
 - Partly covered or gap, to be removed once the gap is captured in `systems42-dashboard`: FR-011, FR-012, FR-013, FR-034, QR-004, DR-022, DR-023, DR-025, DR-032, DR-033.
 - **Stays in `meta`:** DR-024. It is a method decision (brand requirements as constraint, FR and QR), valid for every Systems42 project. Its dashboard-specific parts are checked once more before the PR.
 - New in `systems42-dashboard`, about 9 to 11 pages: FRs for hiding sections per session (from FR-011 and DR-033), the hierarchy diagram (FR-012), hiding references and metadata (FR-013), delivery status (FR-034), self-shutdown, who is here and Disconnect all (DR-022), joining by QR code and source chips (DR-025), ⌘K and the five-entry nav (DR-032); one QR for current browsers (QR-004); two DRs for the shutdown mechanism (DR-022) and the term network (DR-023).
@@ -35,6 +35,7 @@ Not yet confirmed. A comparison table decides for each page whether it is covere
 
 - The two DRs are kept because both weighed real alternatives and are costly to change. Implementation details (gunicorn, SIGTERM, fonts, QR library) are not carried over; they live in code and git history.
 - Conflict on the hide list: DR-033 writes `_system/dashboard.yaml` into the repository, while `systems42-dashboard` DR-002 moves the view out of it (CON-002). The dashboard repository wins. FR-011 is rewritten there with the storage location left open, and a new issue in `systems42-dashboard` tracks that question once the capture runs.
+- FR-010 stays (decided 2026-11-19): shortened, links to the dashboard repository by URL; its `Children` list goes, since FR-011 to FR-013 and FR-034 move.
 - "Yoda" (first connected client) is dropped in favour of the Keyholder (the person who started the app).
 
 ## Steps
