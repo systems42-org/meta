@@ -29,14 +29,15 @@ Not yet confirmed. A comparison table decides for each page whether it is covere
 - **FR-010 stays in `meta`** as the product-level feature (BB-001 has it as its only driver). Its text is shortened and points to the dashboard repository by URL instead of naming DR-022 to DR-033 and its children.
 - Partly covered or gap, to be removed once the gap is captured in `systems42-dashboard`: FR-011, FR-012, FR-013, FR-034, QR-004, DR-022, DR-023, DR-025, DR-032, DR-033.
 - **Stays in `meta`:** DR-024. It is a method decision (brand requirements as constraint, FR and QR), valid for every Systems42 project. Its dashboard-specific parts are checked once more before the PR.
-- New in `systems42-dashboard`, about 9 to 11 pages: FRs for hiding sections per session (from FR-011 and DR-033), the hierarchy diagram (FR-012), hiding references and metadata (FR-013), delivery status (FR-034), self-shutdown, who is here and Disconnect all (DR-022), joining by QR code and source chips (DR-025), ⌘K and the five-entry nav (DR-032); one QR for current browsers (QR-004); two DRs for the shutdown mechanism (DR-022) and the term network (DR-023).
+- New in `systems42-dashboard`: only what FR-046 ("Shared session in a workshop", captured on 2026-11-19) does not already cover. FR-046 covers the QR join, who is connected, the Keyholder, the View (the former hide list), Disconnect all and the self-stop. Remaining gaps: the hierarchy diagram (FR-012), hiding references and metadata (FR-013), delivery status (FR-034), one QR for current browsers (QR-004), two DRs (shutdown mechanism from DR-022, term network technique from DR-023), and small items from DR-025, DR-032 and DR-033 (source chips, ⌘K and the five-entry nav, menu and help page).
 
 ## Decisions from the comparison
 
 - The two DRs are kept because both weighed real alternatives and are costly to change. Implementation details (gunicorn, SIGTERM, fonts, QR library) are not carried over; they live in code and git history.
-- Conflict on the hide list: DR-033 writes `_system/dashboard.yaml` into the repository, while `systems42-dashboard` DR-002 moves the view out of it (CON-002). The dashboard repository wins. FR-011 is rewritten there with the storage location left open, and a new issue in `systems42-dashboard` tracks that question once the capture runs.
+- Hide list: resolved by `systems42-dashboard` FR-046 and its source SRC-033 (decided by Gernot Starke on 2026-11-19): the View lasts until the dashboard stops and is written to no file. No new issue is needed.
 - FR-010 stays (decided 2026-11-19): shortened, links to the dashboard repository by URL; its `Children` list goes, since FR-011 to FR-013 and FR-034 move.
-- "Yoda" (first connected client) is dropped in favour of the Keyholder (the person who started the app).
+- "Yoda" stays as the name of the first Keyholder (FR-046, SRC-033). An earlier draft of this note said it would be dropped; that was wrong.
+- New pages in `systems42-dashboard` use the current metamodel form (`notation: agile`, `level:`, DR-038), not the old `stereotype:`, so that #33 has less to migrate.
 
 ## Steps
 
