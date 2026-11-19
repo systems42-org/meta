@@ -75,7 +75,7 @@ that would not pass the hardened ADR rule.
 >   the minutes; human confirmed 2026-10-13).
 > - The minutes say "Commons/System"; the area keeps its name **Commons**
 >   (human, 2026-10-13).
-> - Changes DR-033 (retired, now [systems42-dashboard FR-017](https://github.com/systems42-org/systems42-dashboard/blob/main/wiki/functional-requirements/FR-017-browse-by-area-and-section.md))'s catalog and the schema — delivered by PR.
+> - Changes the section catalog of DR-033 and the schema — delivered by PR. (DR-033 is retired; its catalog is now described in [systems42-dashboard FR-017](https://github.com/systems42-org/systems42-dashboard/blob/main/wiki/functional-requirements/FR-017-browse-by-area-and-section.md).)
 > - **Built 2026-10-17** ([[DR-034-decisions-as-madr-records-in-the-wiki|DR-034]]): `wiki/decisions/` with the [[MADR]]
 >   template, Commons section C7 at `/decisions` filterable by kind, A6 removed,
 >   every ADR reviewed and re-filed

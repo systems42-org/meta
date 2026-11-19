@@ -1,7 +1,7 @@
 ---
 id: SRC-036
 type: source
-title: Dashboard requirements: one home in systems42-dashboard
+title: "Dashboard requirements: one home in systems42-dashboard"
 status: ingested
 created: 2026-11-19
 updated: 2026-11-19

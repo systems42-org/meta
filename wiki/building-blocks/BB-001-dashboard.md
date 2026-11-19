@@ -5,7 +5,7 @@ title: Dashboard
 status: draft
 created: 2026-10-28
 updated: 2026-11-19
-sources: ["[[SRC-014-dashboard-building-block]]", "[[SRC-007-team-meeting-2026-10-12]]", "[[SRC-015-dashboard-scope-and-traceability-review]]"]
+sources: ["[[SRC-014-dashboard-building-block]]", "[[SRC-007-team-meeting-2026-10-12]]", "[[SRC-015-dashboard-scope-and-traceability-review]]", "[[SRC-036-dashboard-requirements-one-home]]"]
 related: ["[[DT-006-building-block]]", "[[DT-007-building-block-level]]", "[[DT-010-scope-building-block]]"]
 tags: [building-block]
 parent: "[[CTX-001-systems42-scope]]"

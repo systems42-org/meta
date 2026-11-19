@@ -5,7 +5,7 @@ title: Requirements dashboard
 status: draft
 created: 2026-10-13
 updated: 2026-11-19
-sources: ["[[SRC-007-team-meeting-2026-10-12]]", "[[SRC-014-dashboard-building-block]]"]
+sources: ["[[SRC-007-team-meeting-2026-10-12]]", "[[SRC-014-dashboard-building-block]]", "[[SRC-036-dashboard-requirements-one-home]]"]
 related: ["[[DT-002-starter-kit]]", "[[STK-001-business-analysts]]", "[[STK-007-subject-matter-experts]]", "[[STK-009-workshop-facilitator]]", "[[FR-029-implement-requirements]]"]
 tags: [functional-requirement]
 notation: agile
@@ -57,4 +57,4 @@ filters noise. · out: editing requirements in the dashboard.
 
 ## History
 
-> Created at the team meeting of 2026-10-12 as the grouping parent for the dashboard's requirements. Until 2026-11-19 it had four stories (FR-011, FR-012, FR-013, FR-034) and was driven by QR-004 and by the dashboard decision records DR-022 to DR-033. They now live in systems42-dashboard ([[SRC-036-dashboard-requirements-one-home]], [meta issue #49](https://github.com/systems42-org/meta/issues/49)). This feature stays as the product-level statement.
+> Created at the team meeting of 2026-10-12 as the grouping parent for the dashboard's requirements. Until 2026-11-19 it had four stories (FR-011, FR-012, FR-013, FR-034; FR-034 also had FR-029 as a parent) and was driven by QR-004 and by the dashboard decision records DR-022, DR-023, DR-025, DR-032 and DR-033. DR-024 is not one of them and stays. The requirements and the quality requirement now live in systems42-dashboard, and the decision records became requirements there and one small decision record ([[SRC-036-dashboard-requirements-one-home]], [meta issue #49](https://github.com/systems42-org/meta/issues/49)). This feature stays as the product-level statement.
