@@ -41,8 +41,8 @@ says so in the closing round; anything else goes back to the group.
   [MoSCoW](../../_system/anchors/moscow.md). The agent asks how they map before it
   writes pages.
 - **An idea is taken for a decision.** The minutes mention something that was only
-  floated. The agent asks whether it was agreed; if not, it is kept as an idea, for
-  example on an Issue, not as an agreed requirement.
+  floated. The agent asks whether it was agreed; if not, it is recorded as an idea,
+  not as an agreed requirement, wherever the human wants it kept.
 - **A wish loses its owner.** Note who asked for what. Months later, "an explicit wish
   of the sponsor" carries weight that "someone said" does not.
 - **The person who captures decides too much.** The closing round is for questions

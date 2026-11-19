@@ -16,9 +16,10 @@ into `raw/` and are captured.
 3. **Prepare the source.** Transcribe it, or let a tool do so. Remove what must not
    be kept, such as names of customers or personal data, before the file enters
    `raw/`. What is in `raw/` is kept for good.
-4. **Put the transcript into `raw/`** as it is. The capture records this file as the
-   original and hashes it; if it is not clean markdown, the agent then derives a
-   markdown copy to work from and leaves the original untouched.
+4. **Put the source into `raw/`** as it is: the transcript, or the recording if
+   there is no transcript yet. Whatever you put in is the original; the capture
+   records and hashes it. A transcript or markdown copy the agent derives during the
+   capture is working material and leaves the original untouched.
 5. **Grill and capture.** The agent separates decisions, requirements, ideas and open
    points, and asks the closing round.
 6. **Go round again or go back.** An answer that opens a new question leads to a
