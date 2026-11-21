@@ -51,7 +51,8 @@ language, but every page you write below is captured **in English.**
 4. **Extract by type.** For each piece of requirements knowledge, decide its type
    (domain-term / goal / stakeholder / context / external-interface /
    activity-model / functional-requirement with `notation:` and `level:` /
-   quality-requirement / constraint). Prefer extending an existing page
+   quality-requirement / constraint / building-block / solution-strategy /
+   runtime-scenario / deployment-node / crosscutting-concept). Prefer extending an existing page
    over creating a near-duplicate — check `_system/index.md` first.
 5. **Write / update pages.** Use the matching template. Assign the next free
    `TYPE-NNN`: one above the highest ID ever used, never a retired one of this wiki

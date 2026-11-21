@@ -351,3 +351,11 @@ greppable: `grep '^## \[' _system/log.md | tail -5`.
 ## [2026-11-21] implement | Review comments on PR #30
 - Gernot Starke's review: [[FR-029-implement-requirements|FR-029]] dropped the open point about the former FR-011's test, since FR-011 is retired here and the note no longer applies to anything in meta. The successor, systems42-dashboard FR-046, does not need it.
 - The `CHANGELOG.md` entry "Implement loop v1" moved from *Removed* to *Added*, where the restack should have put it.
+
+## [2026-11-21] capture | arc42 template 9.1, EN, with help
+- Source: [[SRC-037-arc42-template-v9-en-with-help]], archived to `raw/ingested/arc42-template-EN-withhelp-markdown/`. Captured for sections 4, 6, 7, 8 only; sections 1–3 and 9–12 are commons already, nothing duplicated ([meta issue #57](https://github.com/systems42-org/meta/issues/57)).
+- Grilled and answered by the human, one question at a time: each section is a type (not a projection or an extension of activity models); prefixes SOL, RS, DN, CC; "crosscutting concept", never "concept"; a decision record.
+- Created: [[DR-040-arc42-sections-4-6-7-8-as-content-types]]; types, templates and folders for `solution-strategy`, `runtime-scenario`, `deployment-node`, `crosscutting-concept`; relations `participants`, `realizes`, `hosts`, `connects`, `applies-to`; projection `deployment-diagram`.
+- Updated: `fw-arc42` (A1, A3, A4, A5 now `in`), anchor `arc42`, relations `parent`, `drivers`, `shaped-by`; `AGENTS.md` type table, `capture.md` step 4, the requirements-wiki skill description; `_system/index.md`, `CHANGELOG.md`.
+- `test-new-project.sh`: its made-up "new project folder" was `wiki/runtime-scenarios/`, now a real type; renamed to `wiki/risk-registers/`.
+- No instance pages for meta itself yet; no Issues raised.

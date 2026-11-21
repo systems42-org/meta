@@ -12,7 +12,7 @@ The template for communicating and documenting software architecture, by
 **Dr. Peter Hruschka & Dr. Gernot Starke** (template V9, July 2025;
 <https://arc42.org>, docs at <https://docs.arc42.org>). Twelve sections; this wiki
 shares sections 1–3 and 9–12 with [[req42]] (the commons area) and implements
-the architecture-only sections 4–8 one by one.
+the architecture-only sections 4–8 as one content type each.
 
 ## Sections and where they live here
 
@@ -21,11 +21,11 @@ the architecture-only sections 4–8 one by one.
 | 1 Introduction & Goals | commons: goals, quality goals, stakeholders |
 | 2 Constraints | commons C2 |
 | 3 Context & Scope | commons C3 — one context for requirements and architecture; technical interfaces are external interfaces |
-| 4 Solution Strategy | A1 (planned) |
+| 4 Solution Strategy | A1 — `solution-strategy` pages |
 | 5 Building Block View | **A2 — `building-block` pages** |
-| 6 Runtime View | A4 (planned) |
-| 7 Deployment View | A3 (planned) |
-| 8 Crosscutting Concepts | A5 (planned) |
+| 6 Runtime View | A4 — `runtime-scenario` pages |
+| 7 Deployment View | A3 — `deployment-node` pages |
+| 8 Crosscutting Concepts | A5 — `crosscutting-concept` pages |
 | 9 Architecture Decisions | commons C7 — decision records with `kind: architecture` |
 | 10 Quality Requirements | commons C1 |
 | 11 Risks & Technical Debt | commons C6 (issues) |
@@ -42,6 +42,17 @@ the architecture-only sections 4–8 one by one.
 - **Level 1** is the white box of the whole system; level 2 zooms into selected
   level-1 blocks, and so on. Prefer relevance over completeness: describe the
   important, surprising, risky, complex or volatile blocks.
+
+## Sections 4, 6, 7 and 8 in short
+
+- **Solution strategy (4):** a short, motivated summary of the fundamental
+  decisions; links the decision records, never restates them.
+- **Runtime scenario (6):** how blocks interact for one architecturally relevant
+  scenario; links the FR or activity model it `realizes:`.
+- **Deployment node (7):** an infrastructure element; levels via `parent:`,
+  software mapping via `hosts:`, channels via `connects:`.
+- **Crosscutting concept (8):** a practice applied across blocks (logging,
+  error handling, …); choices stay decision records, limits stay constraints.
 
 ## Checklist (advisory, during capture and inspect)
 

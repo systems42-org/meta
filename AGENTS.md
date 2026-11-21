@@ -29,7 +29,7 @@ You own the `wiki/` layer entirely. The human owns `raw/`. You write; they curat
 Each lives in its own `wiki/<folder>/`, one file per unit, frontmatter per the
 matching `_templates/` file. Never invent fields not in the template without a
 `CHANGELOG.md` entry, and a decision record if the field changes a type's meaning
-or a projection built on it (see *Decisions* below). The thirteen types:
+or a projection built on it (see *Decisions* below). The seventeen types:
 
 | Type | Folder | Purpose |
 |------|--------|---------|
@@ -43,6 +43,10 @@ or a projection built on it (see *Decisions* below). The thirteen types:
 | Quality requirement | `wiki/quality-requirements/` | ISO 25010 attribute + ATAM-style scenario (stimulus/response/measure). |
 | Constraint | `wiki/constraints/` | Technical/organizational/legal limit on the solution space. |
 | Building block | `wiki/building-blocks/` | arc42 section 5 (A2): one page per block as a black box; levels via `parent:` (empty or [[CTX-...]] = level 1), `uses:` dependencies, `drivers:` (the requirements it answers), `decisions:`. The white box is projected from the children, never drawn. |
+| Solution strategy | `wiki/solution-strategy/` | arc42 section 4 (A1): a short, motivated summary of the fundamental decisions; `decisions:` links the decision records, never restates them; `drivers:`. |
+| Runtime scenario | `wiki/runtime-scenarios/` | arc42 section 6 (A4): how blocks interact for one architecturally relevant scenario; `participants:` (BB/EIF), `realizes:` (the FR or activity model it carries out), `trigger:`. |
+| Deployment node | `wiki/deployment-nodes/` | arc42 section 7 (A3): one infrastructure element; levels via `parent:`, `environment:`, `hosts:` (the blocks deployed on it), `connects:` channels. The deployment diagram is projected. |
+| Crosscutting concept | `wiki/crosscutting-concepts/` | arc42 section 8 (A5): a practice applied across blocks; `applies-to:` (empty = all), `drivers:`, `decisions:`. Never just "concept" (that is a domain term); choices stay decision records, limits constraints. |
 | Decision record | `wiki/decisions/` | A choice among named alternatives that is cross-cutting and expensive to reverse; `kind: architecture \| business \| undefined`, shape per [[MADR]]; `drivers:` links the requirements it rests on. Not a home for standing rules (see *Decisions* below). |
 | Issue (meta) | `wiki/issues/` | Open question / contradiction / gap. Cross-cuts every other type. |
 | Source | `raw/sources/` | Slim provenance record (frontmatter + one summary line) for a captured source. |

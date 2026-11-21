@@ -13,6 +13,13 @@ Unreleased changes sit at the top until the next Starter Kit release.
 ## [Unreleased]
 
 ### Added
+- Four arc42 content types complete the architecture cabinet (meta issue #57,
+  DR-040): `solution-strategy` (SOL, section 4), `runtime-scenario` (RS,
+  section 6), `deployment-node` (DN, section 7) and `crosscutting-concept`
+  (CC, section 8), with templates and wiki folders. New relations
+  `participants`, `realizes`, `hosts`, `connects`, `applies-to`; `parent`,
+  `drivers` and `decisions` gain edges. New projection: deployment diagram
+  (not yet implemented in the dashboard).
 - `AGENTS.md` convention: agents link every reference in what they write to
   the human (chat, reports, GitHub issues, PRs and comments). Wiki pages and
   repo files link to the file (a full GitHub URL in GitHub-rendered text);

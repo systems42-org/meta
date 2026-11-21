@@ -18,6 +18,11 @@ edges:
   - {from: building-block, to: functional-requirement, cardinality: "0..*"}
   - {from: building-block, to: quality-requirement, cardinality: "0..*"}
   - {from: building-block, to: constraint, cardinality: "0..*"}
+  - {from: solution-strategy, to: goal, cardinality: "0..*"}
+  - {from: solution-strategy, to: quality-requirement, cardinality: "0..*"}
+  - {from: solution-strategy, to: constraint, cardinality: "0..*"}
+  - {from: crosscutting-concept, to: quality-requirement, cardinality: "0..*"}
+  - {from: crosscutting-concept, to: constraint, cardinality: "0..*"}
 ---
 
 # Relation: drivers
