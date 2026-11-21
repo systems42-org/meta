@@ -13,6 +13,13 @@ Unreleased changes sit at the top until the next Starter Kit release.
 ## [Unreleased]
 
 ### Added
+- Issues carry two optional fields (meta issue #53): `category:` (the part of
+  the work an issue touches: `requirements`, `architecture`, `commons`,
+  `content`, `orga` or `method`) and `owner:` (the stakeholder the question is
+  addressed to, a `[[STK-...]]` link only; a new relation `rel-owner`). Both
+  are optional, so existing issues stay valid. No due dates: the wiki is not a
+  project management tool. Projects that already used `category: systems42`
+  rename it to `method`.
 - `docs/patterns/`: working patterns that describe how a source comes about
   before it is captured — issue discussion, workshop, interview or transcript,
   dictation, code archaeology, conversation. They describe, they do not
