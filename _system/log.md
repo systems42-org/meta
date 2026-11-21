@@ -339,6 +339,6 @@ greppable: `grep '^## \[' _system/log.md | tail -5`.
 
 ## [2026-11-21] implement | Implement loop restacked onto main
 - Rebased `implement-delivery-loop` onto `main` at `4949d0a`. Its base PR, meta#29, is merged; since then the dashboard left this repository (meta#38, #49) and glossary terms became domain terms (DR-039).
-- Dropped from this branch: the dashboard templates, stylesheet and app changes (delivery badges and filter), now systems42-dashboard FR-048; the FR-011 delivery recheck, since FR-011 is retired here. The specification pages FR-029 to FR-033 and DT-022 to DT-024 were already on `main` and keep their `main` version.
+- Dropped from this branch: the dashboard templates, stylesheet and app changes (delivery badges and filter), now systems42-dashboard FR-048; the FR-011 delivery recheck, since FR-011 is retired here. The specification pages FR-029 to FR-033 and DT-022 to DT-024 were already on `main` and keep their `main` version, except FR-029's backfill note, which again records FR-007 as backfilled.
 - Moved: `test_delivery.py` and the delivery lint tests to `_system/scripts/tests/`, next to the other method tests.
 - Metamodel lint, all four `_system/scripts/tests/` scripts and `test-new-project.sh` pass; `delivery.py --dry-run` reports FR-007 without drift.
