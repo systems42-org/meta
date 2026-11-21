@@ -97,6 +97,19 @@ def test_drift_marks_outdated_and_keeps_the_baseline():
     _vault(run)
 
 
+def test_marking_outdated_changes_only_the_delivery_line():
+    def run(v):
+        page = v.wiki / "FR-001-ship-orders.md"
+        page.write_text(PAGE, encoding="utf-8")
+        v.commit("add")
+        drifted = PAGE.replace("shipped.", "shipped today.")
+        page.write_text(drifted, encoding="utf-8")
+        assert v.check().startswith("DRIFT FR-001"), "first run"
+        expected = drifted.replace("delivery: implemented", "delivery: outdated")
+        assert page.read_text(encoding="utf-8") == expected, page.read_text(encoding="utf-8")
+    _vault(run)
+
+
 def test_renamed_page_keeps_its_baseline():
     def run(v):
         old = v.wiki / "FR-001-ship-orders.md"
@@ -196,6 +209,7 @@ if __name__ == "__main__":
     test_page_added_with_delivery_is_its_own_baseline()
     test_body_lines_that_look_like_delivery_fields_are_content()
     test_drift_marks_outdated_and_keeps_the_baseline()
+    test_marking_outdated_changes_only_the_delivery_line()
     test_renamed_page_keeps_its_baseline()
     test_outdated_refining_story_reports_the_use_case()
     test_path_qualified_parent_link_still_finds_the_story()

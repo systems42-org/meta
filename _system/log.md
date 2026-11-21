@@ -342,3 +342,8 @@ greppable: `grep '^## \[' _system/log.md | tail -5`.
 - Dropped from this branch: the dashboard templates, stylesheet and app changes (delivery badges and filter), now systems42-dashboard FR-048; the FR-011 delivery recheck, since FR-011 is retired here. The specification pages FR-029 to FR-033 and DT-022 to DT-024 were already on `main` and keep their `main` version, except FR-029's backfill note, which again records FR-007 as backfilled.
 - Moved: `test_delivery.py` and the delivery lint tests to `_system/scripts/tests/`, next to the other method tests.
 - Metamodel lint, all four `_system/scripts/tests/` scripts and `test-new-project.sh` pass; `delivery.py --dry-run` reports FR-007 without drift.
+
+## [2026-11-21] implement | delivery.py keeps the page layout when marking outdated
+- Found in the tandem review of the restack: `write_delivery` rebuilt the closing `---` with one newline, so marking a page `outdated` deleted the blank line before its heading. It now replaces only the frontmatter body.
+- New regression test `test_marking_outdated_changes_only_the_delivery_line` in `_system/scripts/tests/test_delivery.py`; it failed before the fix. Metamodel lint and all four `_system/scripts/tests/` scripts pass.
+- Left open: delivery fields written with quoted keys (`"delivery": …`) are valid YAML but not found by the Git history search; a rare edge case, not fixed.

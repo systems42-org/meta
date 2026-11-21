@@ -144,7 +144,9 @@ def write_delivery(path: Path, text: str, state: str) -> None:
                              count=1, flags=re.M)
     else:
         frontmatter += f"\ndelivery: {state}"
-    path.write_text("---\n" + frontmatter + "\n---\n" + text[match.end():], encoding="utf-8")
+    # Replace only the frontmatter body; the delimiters and the blank lines
+    # around them stay as the author wrote them.
+    path.write_text(text[:match.start(1)] + frontmatter + text[match.end(1):], encoding="utf-8")
 
 
 def inspect_page(path: Path, dry_run: bool, root: Path) -> tuple[bool, str]:
