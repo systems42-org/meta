@@ -29,6 +29,10 @@ Unreleased changes sit at the top until the next Starter Kit release.
   before it is captured — issue discussion, workshop, interview or transcript,
   dictation, code archaeology, conversation. They describe, they do not
   prescribe; `GETTING-STARTED.md` links them.
+- Implement loop v1: the harness-neutral `implement` skill and
+  `_system/workflows/implement.md`, Git-based delivery drift checker, delivery
+  fields, and warnings in Capture/Clarify (FR-029–FR-033). The delivery status
+  badge and filter belong to systems42-dashboard (its FR-048).
 
 ### Removed
 - The dashboard's requirements left this wiki; they live in
@@ -38,10 +42,6 @@ Unreleased changes sit at the top until the next Starter Kit release.
   product-level statement and the driver of BB-001. DR-024 stays: it is a
   method decision, not a dashboard one.
 
-- Implement loop v1: the harness-neutral `implement` skill and
-  `_system/workflows/implement.md`, Git-based delivery drift checker, delivery
-  fields, and warnings in Capture/Clarify (FR-029–FR-033). The delivery status
-  badge and filter belong to systems42-dashboard (its FR-048).
 
 ### Changed
 - Dashboard release 0.11.3 (`dashboard_version:` in `_system/wiki.yaml`;
