@@ -91,11 +91,14 @@ never block or silently rewrite. The human decides.
   to look something up by hand.
   - **Wiki pages**: link the page file, with the ID as the link text, e.g.
     `[FR-001](wiki/functional-requirements/FR-001-checkout.md)`. Do the same
-    for anchors, templates, workflows and other repo files. Use a path
-    relative to the repo root in chat. In text that GitHub renders (issues,
-    PRs, comments), relative links break, so use the full URL to the file
-    on the default branch (`https://github.com/<owner>/<repo>/blob/main/...`,
-    taken from the `origin` remote).
+    for anchors, templates, workflows and other repo files. In chat, use
+    the file-link form your client opens (a path relative to the repo root,
+    or an absolute path where the client needs one). In text that GitHub
+    renders (issues, PRs, comments), relative links break, so use the full
+    URL, with owner and repo taken from the `origin` remote:
+    `https://github.com/<owner>/<repo>/blob/<ref>/...`. `<ref>` is the
+    repository's default branch for files already merged, and the PR's head
+    branch or commit for files the PR adds or changes.
   - **GitHub issues and PRs**: give the full URL as a markdown link, e.g.
     `[meta#55](https://github.com/<owner>/meta/pull/55)`. Never write a bare
     `#55` or `meta#55`. Use the repository the item belongs to, which may
