@@ -30,8 +30,9 @@ def test_broken_input_is_a_finding_not_a_crash():
         root = Path(tmp)
         for rel in ("_system/metamodel", "_system/anchors", "_templates"):
             shutil.copytree(REPO / rel, root / rel)
-        (root / LINT).parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy(REPO / LINT, root / LINT)
+        for rel in (LINT, LINT.with_name("fr_hierarchy.py")):
+            (root / rel).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(REPO / rel, root / rel)
         (root / "_templates" / "goal.md").write_text("# no frontmatter\n", encoding="utf-8")
         (root / "_system" / "metamodel" / "notations" / "notation-agile.md").unlink()
         fw = root / "_system" / "metamodel" / "frameworks" / "fw-commons.md"
@@ -51,8 +52,9 @@ def _lint_copy(setup) -> subprocess.CompletedProcess:
         root = Path(tmp)
         for rel in ("_system/metamodel", "_system/anchors", "_templates"):
             shutil.copytree(REPO / rel, root / rel)
-        (root / LINT).parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy(REPO / LINT, root / LINT)
+        for rel in (LINT, LINT.with_name("fr_hierarchy.py")):
+            (root / rel).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(REPO / rel, root / rel)
         (root / "wiki" / "functional-requirements").mkdir(parents=True)
         (root / "_system" / "notations").mkdir()
         setup(root)
@@ -143,10 +145,79 @@ def test_domain_terms_enforce_the_structure_contract():
         assert message in r.stdout, r.stdout
 
 
+def test_delivery_states_per_notation_and_strict_timestamps():
+    ok = "delivery-checked: 2026-10-28T10:00:00+01:00\n"
+    def setup(root):
+        _fr(root, "FR-001-partial-story", "notation: agile\nlevel: story\ndelivery: partial\n" + ok)
+        _fr(root, "FR-002-partial-use-case", "notation: use-case\nlevel: sea\nprimary-actor: \"[[STK-001-x]]\"\n"
+                                            "scope-building-block: \"[[BB-001-x]]\"\ndelivery: partial\n" + ok)
+        _fr(root, "FR-003-date-only", "notation: agile\nlevel: story\ndelivery: implemented\n"
+                                     "delivery-checked: 2026-10-28\n")
+        _fr(root, "FR-004-no-zone", "notation: agile\nlevel: story\ndelivery: implemented\n"
+                                   "delivery-checked: 2026-10-28T12:00:00\n")
+        _fr(root, "FR-005-epic", "notation: agile\nlevel: epic\ndelivery: implemented\n" + ok)
+    r = _lint_copy(setup)
+    assert "Traceback" not in r.stderr, r.stderr
+    out = r.stdout
+    assert "FR-001-partial-story.md: delivery partial is not allowed in notation agile" in out, out
+    assert "FR-002-partial-use-case" not in out, out
+    assert "FR-003-date-only.md: delivery-checked must be an ISO 8601 timestamp with time and timezone" in out, out
+    assert "FR-004-no-zone.md: delivery-checked must be an ISO 8601 timestamp with time and timezone" in out, out
+    assert "FR-005-epic.md: delivery is not allowed at agile level epic" in out, out
+
+
+def test_use_case_implemented_only_with_its_refining_stories():
+    ok = "delivery-checked: 2026-10-28T10:00:00+01:00\n"
+    uc = ("notation: use-case\nlevel: sea\nprimary-actor: \"[[STK-001-x]]\"\n"
+          "scope-building-block: \"[[BB-001-x]]\"\n")
+    def setup(root):
+        _fr(root, "UC-001-done", uc + "delivery: implemented\n" + ok)
+        _fr(root, "FR-001-story-done", "notation: agile\nlevel: story\nparent: [\"[[UC-001-done]]\"]\n"
+                                      "delivery: implemented\n" + ok)
+        _fr(root, "UC-002-claims-done", uc + "delivery: implemented\n" + ok)
+        _fr(root, "FR-002-story-unchecked", "notation: agile\nlevel: story\nparent: [\"[[UC-002-claims-done]]\"]\n")
+        _fr(root, "FR-003-feature-empty", "notation: agile\nlevel: feature\nparent: [\"[[UC-002-claims-done]]\"]\n")
+        _fr(root, "UC-003-partial", uc + "delivery: partial\n" + ok)
+        _fr(root, "FR-004-story-open", "notation: agile\nlevel: story\nparent: [\"[[UC-003-partial]]\"]\n")
+    r = _lint_copy(setup)
+    assert "Traceback" not in r.stderr, r.stderr
+    out = r.stdout
+    assert "UC-001-done" not in out, out
+    assert "UC-002-claims-done.md: delivery implemented, but refining story FR-002-story-unchecked is without delivery" in out, out
+    assert "UC-002-claims-done.md: delivery implemented, but refining FR-003-feature-empty has no stories" in out, out
+    assert "UC-003-partial" not in out, out
+
+
+def test_use_case_delivery_ignores_withdrawn_stories_and_resolves_path_links():
+    ok = "delivery-checked: 2026-10-28T10:00:00+01:00\n"
+    uc = ("notation: use-case\nlevel: sea\nprimary-actor: \"[[STK-001-x]]\"\n"
+          "scope-building-block: \"[[BB-001-x]]\"\n")
+    def setup(root):
+        _fr(root, "UC-001-done", uc + "delivery: implemented\n" + ok)
+        _fr(root, "FR-001-story-done", "notation: agile\nlevel: story\nparent: [\"[[UC-001-done]]\"]\n"
+                                      "delivery: implemented\n" + ok)
+        _fr(root, "FR-002-story-withdrawn", "notation: agile\nlevel: story\nstatus: deprecated\n"
+                                          "parent: [\"[[UC-001-done]]\"]\ndelivery: removed\n" + ok)
+        _fr(root, "UC-003-live-removed", uc + "delivery: implemented\n" + ok)
+        _fr(root, "FR-004-story-removed-but-valid", "notation: agile\nlevel: story\nstatus: accepted\n"
+                                                    "parent: [\"[[UC-003-live-removed]]\"]\ndelivery: removed\n" + ok)
+        _fr(root, "UC-002-pathy", uc + "delivery: implemented\n" + ok)
+        _fr(root, "FR-003-story-unchecked", "notation: agile\nlevel: story\n"
+                                           "parent: [\"[[wiki/functional-requirements/UC-002-pathy|x]]\"]\n")
+    r = _lint_copy(setup)
+    assert "Traceback" not in r.stderr, r.stderr
+    assert "UC-001-done" not in r.stdout, r.stdout
+    assert "UC-003-live-removed.md: delivery implemented, but refining story FR-004-story-removed-but-valid is removed" in r.stdout, r.stdout
+    assert "UC-002-pathy.md: delivery implemented, but refining story FR-003-story-unchecked" in r.stdout, r.stdout
+
+
 if __name__ == "__main__":
     test_domain_terms_enforce_the_structure_contract()
     test_metamodel_lint_passes()
     test_broken_input_is_a_finding_not_a_crash()
     test_fr_pages_need_notation_level_and_filled_required_fields()
     test_custom_notation_with_level_scoped_anchors()
+    test_delivery_states_per_notation_and_strict_timestamps()
+    test_use_case_implemented_only_with_its_refining_stories()
+    test_use_case_delivery_ignores_withdrawn_stories_and_resolves_path_links()
     print("ALL PASSED")

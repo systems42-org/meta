@@ -7,6 +7,8 @@ title: EARS
 summary: "Single functions or rules, each one sentence in one of the five EARS patterns."
 extends: functional-requirement
 levels: [feature, requirement]
+implementable_levels: [requirement]
+delivery_states: [implemented, outdated, removed]
 fields: []
 anchors: []
 ---

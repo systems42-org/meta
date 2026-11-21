@@ -29,6 +29,10 @@ Unreleased changes sit at the top until the next Starter Kit release.
   before it is captured — issue discussion, workshop, interview or transcript,
   dictation, code archaeology, conversation. They describe, they do not
   prescribe; `GETTING-STARTED.md` links them.
+- Implement loop v1: the harness-neutral `implement` skill and
+  `_system/workflows/implement.md`, Git-based delivery drift checker, delivery
+  fields, and warnings in Capture/Clarify (FR-029–FR-033). The delivery status
+  badge and filter belong to systems42-dashboard (its FR-048).
 
 ### Removed
 - The dashboard's requirements left this wiki; they live in
@@ -37,6 +41,7 @@ Unreleased changes sit at the top until the next Starter Kit release.
   QR-004, DR-022, DR-023, DR-025, DR-032, DR-033. FR-010 stays as the
   product-level statement and the driver of BB-001. DR-024 stays: it is a
   method decision, not a dashboard one.
+
 
 ### Changed
 - Dashboard release 0.11.3 (`dashboard_version:` in `_system/wiki.yaml`;
@@ -117,7 +122,13 @@ Unreleased changes sit at the top until the next Starter Kit release.
   carry it.
 - Functional requirements now use one `notation:` + `level:` model; use cases
   are FRs written in Cockburn notation. The Agile story map remains a projection
-  over Agile FRs. (DR-038.)
+  over Agile FRs. Delivery tracking is optional and applies only to levels a
+  notation marks as directly implementable (`implementable_levels`), with the
+  values it allows (`delivery_states`; `partial` only for use cases).
+  A use case refined by Agile features or stories is `implemented` only when
+  all refining stories are; an `outdated` refining story flags the use case
+  for a recheck.
+  (`delivery`, `delivery-checked` with time and timezone; DR-038.)
 - Each requirement notation is one file, definition and page template at once:
   `_system/metamodel/notations/` ships Agile, Cockburn use case, EARS and prose;
   a project adds its own in `_system/notations/`, which `make sync` never

@@ -29,12 +29,16 @@ from __future__ import annotations
 
 import re
 import sys
+from datetime import datetime
 from pathlib import Path
 
 try:
     import yaml
 except ImportError:  # pragma: no cover
     sys.exit("metamodel-lint needs PyYAML:  pip install pyyaml")
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import fr_hierarchy  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 MM = ROOT / "_system" / "metamodel"
@@ -380,6 +384,12 @@ def main() -> int:
                     fail(f"{where}: relation {rel} has no edge from functional-requirement")
                 if field.get("kind") not in ("link", "link-list"):
                     fail(f"{where}: relation field {field_name} must use link or link-list")
+        for level in notation.get("implementable_levels", []):
+            if level not in levels:
+                fail(f"{where}: implementable level {level} is not in levels")
+        for dstate in notation.get("delivery_states") or []:
+            if dstate not in (fr_fields.get("delivery", {}).get("values") or []):
+                fail(f"{where}: delivery state {dstate} is not a functional-requirement delivery value")
     wiki_yaml = ROOT / "_system" / "wiki.yaml"
     try:
         cfg = yaml.safe_load(wiki_yaml.read_text(encoding="utf-8")) if wiki_yaml.is_file() else {}
@@ -395,9 +405,11 @@ def main() -> int:
     # --- functional-requirement instances -------------------------------
     fr_dir = ROOT / str(fr_type.get("folder") or "wiki/functional-requirements")
     common = set(universal) | set(fr_fields)
+    fr_pages: dict[str, dict] = {}
     for page in sorted(fr_dir.glob("*.md")) if fr_dir.is_dir() else []:
         where = page.relative_to(ROOT)
         data = frontmatter(page)
+        fr_pages[page.stem] = data
         notation_name = str(data.get("notation") or "")
         notation = notations.get(notation_name)
         if not notation:
@@ -413,6 +425,43 @@ def main() -> int:
         for field in list(fr_fields.values()) + extra:
             if field.get("required") and empty(data.get(field["name"])):
                 fail(f"{where}: required field {field['name']} is missing or empty")
+        state = data.get("delivery")
+        checked = data.get("delivery-checked")
+        if state is not None:
+            if state not in (fr_fields.get("delivery", {}).get("values") or []):
+                fail(f"{where}: invalid delivery state {state}")
+            elif state not in (notation.get("delivery_states")
+                               or fr_fields.get("delivery", {}).get("values") or []):
+                fail(f"{where}: delivery {state} is not allowed in notation {notation_name}")
+            if level not in (notation.get("implementable_levels") or []):
+                fail(f"{where}: delivery is not allowed at {notation_name} level {level}")
+            if checked is None:
+                fail(f"{where}: delivery requires delivery-checked")
+        elif checked is not None:
+            fail(f"{where}: delivery-checked without delivery")
+        if checked is not None:
+            # YAML turns these into date/datetime objects; str() gives ISO back.
+            # A date alone, or a time without a zone, cannot order same-day checks.
+            try:
+                stamp = datetime.fromisoformat(str(checked).replace("Z", "+00:00"))
+            except ValueError:
+                stamp = None
+            if stamp is None or stamp.tzinfo is None:  # a bare date parses as naive midnight
+                fail(f"{where}: delivery-checked must be an ISO 8601 timestamp with time and timezone")
+    # A use case refined by Agile features or stories (DR-038 amendment) is
+    # `implemented` only when every refining story is (FR-031).
+    children = fr_hierarchy.agile_children(fr_pages)
+    for stem, d in fr_pages.items():
+        if str(d.get("notation") or "") != "use-case" or d.get("delivery") != "implemented":
+            continue
+        stories, no_stories = fr_hierarchy.refining_stories(stem, fr_pages, children)
+        for kid in no_stories:
+            fail(f"wiki/functional-requirements/{stem}.md: delivery implemented, but refining {kid} has no stories")
+        for st in stories:
+            if fr_pages[st].get("delivery") != "implemented":
+                fail(f"wiki/functional-requirements/{stem}.md: delivery implemented, but refining story "
+                     f"{st} is {fr_pages[st].get('delivery') or 'without delivery'}; the use case is at most partial")
+
     for name, ru in rules.items():
         where = ru["_path"].relative_to(ROOT)
         tn = (ru.get("applies_to") or {}).get("type")

@@ -307,3 +307,47 @@ greppable: `grep '^## \[' _system/log.md | tail -5`.
 - Left as they are: this log, the source records SRC-007, SRC-011, SRC-013 and SRC-014 (their `ingested-pages:` name pages that no longer exist) and the plans and specs under `docs/superpowers/`.
 - The deprecated stubs that #50 made of these ten pages are removed with them.
 - Accepted pages were touched, so this goes as a PR. No decision and no status changed in meta.
+
+## [2026-10-27] implement | Implement loop review verification
+- The Implement-skill references now live on the delivery branch, where the skill and workflow are installed.
+- Verified on `implement-delivery-loop`: the complete dashboard script suite, metamodel lint and `test-new-project.sh` pass; `delivery.py --dry-run FR-007 FR-011` reports no drift.
+
+## [2026-10-28] implement | Implement loop rebased onto the FR consolidation
+- Rebased `implement-delivery-loop` onto `fr-type-consolidation` at `2b17aae` (PR #29 with its review fixes and the Dashboard building block). The only conflict was this log; both histories were kept.
+- Restored delivery tracking by reverting `5a4c111`: the `delivery` / `delivery-checked` fields and lint checks, `implementable_levels` on the notation files, the dashboard delivery badges and filter, the Capture/Inspect/grill delivery steps, and the delivery records on [[FR-007-record-the-level-1-building-block-view|FR-007]] and [[FR-011-configure-what-the-dashboard-shows|FR-011]].
+- Adapted to the consolidation: the FR template now carries only frontmatter plus a note that only Implement sets delivery; `implementable_levels` is documented in the meta-metamodel; the Implement workflow defines directly implementable levels through it; `primary-actor` stays a use-case notation field.
+- Delivery note: since its 2026-10-27 check, FR-011 gained `building-blocks: [[BB-001-dashboard]]`, a source and a new `updated:` date; its story and acceptance criteria are unchanged. The restore commit becomes its new delivery baseline, so the human is asked to confirm this as a non-functional change. FR-007 is unchanged.
+- Metamodel lint, all dashboard test scripts and `test-new-project.sh` pass.
+
+## [2026-10-28] implement | Delivery checker and lint review fixes
+- Acted on an external review of `implement-delivery-loop` at `47ae9ab`; all seven findings held.
+- `delivery.py`: strips `delivery` / `delivery-checked` only from the frontmatter, so body text that looks like them is compared as content (FR-032); a page added with delivery fields is its own baseline; a renamed page is read under the path it had at its baseline commit. New `tests/test_delivery.py` covers all three plus outdated marking, in a throwaway Git repository; all four tests fail against the previous script.
+- Lint: each notation lists its `delivery_states` (`partial` only for use case), and `delivery-checked` needs a time and a timezone. New lint tests cover both.
+- `implement.md`: a use case stays `partial` while any slice of the whole use case is unbuilt (FR-031).
+- [[FR-005-link-a-requirement-to-a-building-block|FR-005]], [[FR-029-implement-requirements|FR-029]] and the index no longer say the `concerns` relation is missing; FR-005 still has no delivery record.
+- Metamodel lint, all dashboard test scripts (now 37) and `test-new-project.sh` pass; `delivery.py --dry-run` reports FR-007 and FR-011 clean.
+
+## [2026-10-29] implement | Use-case delivery follows its refining stories
+- The human decided (2026-10-29) that a use case refined by Agile features or stories cannot be `implemented` while a refining story is not; the reverse does not hold.
+- [[FR-031-track-requirement-delivery|FR-031]] gained two acceptance criteria; `implement.md` and `inspect.md` state the rule. Lint reports a use case at `implemented` whose refining stories (also under a refining feature) are not all `implemented`, or whose refining feature has no stories. `delivery.py` lists a use case for a human recheck when a refining story is or becomes `outdated`, also in a dry run, and never changes the use case.
+- New tests in `test_metamodel_lint.py` and `test_delivery.py`. Metamodel lint, all 37 dashboard test scripts and `test-new-project.sh` pass.
+
+## [2026-10-29] implement | Delivery check review fixes
+- `metamodel-lint.py` and `delivery.py` now share `_system/scripts/fr_hierarchy.py`: parent links resolve to the page stem (path-qualified links work), and deprecated stories no longer count towards a use case (maturity and delivery stay independent: an accepted story with `delivery: removed` still counts).
+- A targeted `delivery.py` check of a use case includes its refining stories; a targeted check reports only use cases it selects or that a selected story refines.
+- Verified: dashboard test scripts, metamodel lint and `test-new-project.sh` pass; new tests cover the four cases.
+
+## [2026-11-21] implement | Implement loop restacked onto main
+- Rebased `implement-delivery-loop` onto `main` at `4949d0a`. Its base PR, meta#29, is merged; since then the dashboard left this repository (meta#38, #49) and glossary terms became domain terms (DR-039).
+- Dropped from this branch: the dashboard templates, stylesheet and app changes (delivery badges and filter), now systems42-dashboard FR-048; the FR-011 delivery recheck, since FR-011 is retired here. The specification pages FR-029 to FR-033 and DT-022 to DT-024 were already on `main` and keep their `main` version, except FR-029's backfill note, which again records FR-007 as backfilled.
+- Moved: `test_delivery.py` and the delivery lint tests to `_system/scripts/tests/`, next to the other method tests.
+- Metamodel lint, all four `_system/scripts/tests/` scripts and `test-new-project.sh` pass; `delivery.py --dry-run` reports FR-007 without drift.
+
+## [2026-11-21] implement | delivery.py keeps the page layout when marking outdated
+- Found in the tandem review of the restack: `write_delivery` rebuilt the closing `---` with one newline, so marking a page `outdated` deleted the blank line before its heading. It now replaces only the frontmatter body.
+- New regression test `test_marking_outdated_changes_only_the_delivery_line` in `_system/scripts/tests/test_delivery.py`; it failed before the fix. Metamodel lint and all four `_system/scripts/tests/` scripts pass.
+- Left open: delivery fields written with quoted keys (`"delivery": …`) are valid YAML but not found by the Git history search; a rare edge case, not fixed.
+
+## [2026-11-21] implement | Review comments on PR #30
+- Gernot Starke's review: [[FR-029-implement-requirements|FR-029]] dropped the open point about the former FR-011's test, since FR-011 is retired here and the note no longer applies to anything in meta. The successor, systems42-dashboard FR-046, does not need it.
+- The `CHANGELOG.md` entry "Implement loop v1" moved from *Removed* to *Added*, where the restack should have put it.
