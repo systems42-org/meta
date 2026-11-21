@@ -111,6 +111,10 @@ Ask for what you need, e.g.:
   requirements are as settled as your current sources allow.
 - **It's just a git repo of markdown.** Commit often; you get full history and can
   branch for free.
+- **Pick a way of working that fits.** An issue thread, a workshop, an interview, a
+  dictation, reading existing code, or a plain conversation with the agent can all
+  produce the source. [`docs/patterns/`](patterns/README.md) describes each one; none
+  of them is required.
 
 ## Where things live
 
