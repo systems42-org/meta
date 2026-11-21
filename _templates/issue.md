@@ -10,7 +10,9 @@ related: []           # CRITICAL: link every page this issue affects
 tags: [issue]
 severity: major       # blocker | major | minor
 kind: question        # question | contradiction | gap | ambiguity | risk
+category:             # optional: requirements | architecture | commons | content | orga | method
 raised-by: <agent | [[STK-...]]>
+owner:                # optional: [[STK-...]], the stakeholder the question is addressed to
 resolved: null        # date when status -> resolved/wontfix
 ---
 
