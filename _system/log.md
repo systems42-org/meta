@@ -336,3 +336,9 @@ greppable: `grep '^## \[' _system/log.md | tail -5`.
 - `metamodel-lint.py` and `delivery.py` now share `_system/scripts/fr_hierarchy.py`: parent links resolve to the page stem (path-qualified links work), and deprecated stories no longer count towards a use case (maturity and delivery stay independent: an accepted story with `delivery: removed` still counts).
 - A targeted `delivery.py` check of a use case includes its refining stories; a targeted check reports only use cases it selects or that a selected story refines.
 - Verified: dashboard test scripts, metamodel lint and `test-new-project.sh` pass; new tests cover the four cases.
+
+## [2026-11-21] implement | Implement loop restacked onto main
+- Rebased `implement-delivery-loop` onto `main` at `4949d0a`. Its base PR, meta#29, is merged; since then the dashboard left this repository (meta#38, #49) and glossary terms became domain terms (DR-039).
+- Dropped from this branch: the dashboard templates, stylesheet and app changes (delivery badges and filter), now systems42-dashboard FR-048; the FR-011 delivery recheck, since FR-011 is retired here. The specification pages FR-029 to FR-033 and DT-022 to DT-024 were already on `main` and keep their `main` version.
+- Moved: `test_delivery.py` and the delivery lint tests to `_system/scripts/tests/`, next to the other method tests.
+- Metamodel lint, all four `_system/scripts/tests/` scripts and `test-new-project.sh` pass; `delivery.py --dry-run` reports FR-007 without drift.

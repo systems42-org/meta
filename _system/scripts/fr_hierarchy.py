@@ -1,8 +1,8 @@
 """Functional-requirement hierarchy shared by metamodel-lint.py and delivery.py.
 
 One place resolves `parent:` links and decides which Agile children count, so
-the two checks cannot disagree with each other (or with the dashboard, which
-matches parents by stem and drops deprecated pages).
+the two checks cannot disagree with each other (or with systems42-dashboard,
+which matches parents by stem and drops deprecated pages).
 
 `pages` maps a page stem to its frontmatter dict.
 """
