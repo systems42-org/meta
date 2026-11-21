@@ -13,6 +13,14 @@ Unreleased changes sit at the top until the next Starter Kit release.
 ## [Unreleased]
 
 ### Added
+- **Recover**, the fifth loop (alias archeology): `_system/workflows/recover.md`
+  and the `recover` skill. It reads existing code at a fixed revision, top-down
+  to level 1 (one level deeper only for a named feature or building block),
+  and writes a report of abstractions, evidence labels, checks, resolved
+  requirement IDs and gaps to the `raw/` inbox. The run ends with a closing
+  round whose answers go into the report; Capture then asks the open gaps.
+  Recover writes no wiki pages. `capture.md` step 6 says how a recovery
+  report's open gaps are handled.
 - `AGENTS.md` convention: agents link every reference in what they write to
   the human (chat, reports, GitHub issues, PRs and comments). Wiki pages and
   repo files link to the file (a full GitHub URL in GitHub-rendered text);
