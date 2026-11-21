@@ -20,6 +20,10 @@ Unreleased changes sit at the top until the next Starter Kit release.
   are optional, so existing issues stay valid. No due dates: the wiki is not a
   project management tool. Projects that already used `category: systems42`
   rename it to `method`.
+- `docs/patterns/`: working patterns that describe how a source comes about
+  before it is captured — issue discussion, workshop, interview or transcript,
+  dictation, code archaeology, conversation. They describe, they do not
+  prescribe; `GETTING-STARTED.md` links them.
 
 ### Removed
 - The dashboard's requirements left this wiki; they live in
