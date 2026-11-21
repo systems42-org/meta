@@ -85,6 +85,29 @@ never block or silently rewrite. The human decides.
   IDs are stable and never reused. Filenames: `TYPE-NNN-kebab-title.md`.
 - **Links**: use Obsidian wikilinks `[[FEAT-002-checkout]]`. Every cross-reference
   is a real link so the graph view works. No bare prose references.
+- **Link every reference in what you write to the human.** In chat replies,
+  reports, PR and issue descriptions, and review comments, every reference
+  is a clickable link, never just a bare ID. The reader should never have
+  to look something up by hand.
+  - **Wiki pages**: link the page file, with the ID as the link text, e.g.
+    `[FR-001](wiki/functional-requirements/FR-001-checkout.md)`. Do the same
+    for anchors, templates, workflows and other repo files. In chat, use
+    the file-link form your client opens (a path relative to the repo root,
+    or an absolute path where the client needs one). In text that GitHub
+    renders (issues, PRs, comments), relative links break, so use the full
+    URL, with owner and repo taken from the `origin` remote:
+    `https://github.com/<owner>/<repo>/blob/<ref>/...`. `<ref>` is the
+    repository's default branch for files already merged, and the PR's head
+    branch or commit for files the PR adds or changes.
+  - **GitHub issues and PRs**: give the full URL as a markdown link, e.g.
+    `[meta#55](https://github.com/<owner>/meta/pull/55)`. Never write a bare
+    `#55` or `meta#55`. Use the repository the item belongs to, which may
+    not be this one.
+  - If you mention several pages in a row, link each one. "FR-001 refines
+    STK-001, see meta#55" becomes three links. If you can't find the
+    target, say so instead of leaving the ID unlinked.
+
+  Inside wiki pages, Obsidian wikilinks stay the rule (see *Links* above).
 - **Frontmatter**: YAML, every page. `id, type, title, status, created, updated,
   sources, related, tags` are universal; `aliases` (other names, Obsidian
   aliases) is optional on any page; type-specific fields per template.

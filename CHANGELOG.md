@@ -13,6 +13,11 @@ Unreleased changes sit at the top until the next Starter Kit release.
 ## [Unreleased]
 
 ### Added
+- `AGENTS.md` convention: agents link every reference in what they write to
+  the human (chat, reports, GitHub issues, PRs and comments). Wiki pages and
+  repo files link to the file (a full GitHub URL in GitHub-rendered text);
+  GitHub issues and PRs link to their URL, never a bare `#55` or `meta#55`.
+  Wikilinks inside wiki pages are unchanged.
 - Issues carry two optional fields (meta issue #53): `category:` (the part of
   the work an issue touches: `requirements`, `architecture`, `commons`,
   `content`, `orga` or `method`) and `owner:` (the stakeholder the question is
