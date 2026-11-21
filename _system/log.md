@@ -347,3 +347,7 @@ greppable: `grep '^## \[' _system/log.md | tail -5`.
 - Found in the tandem review of the restack: `write_delivery` rebuilt the closing `---` with one newline, so marking a page `outdated` deleted the blank line before its heading. It now replaces only the frontmatter body.
 - New regression test `test_marking_outdated_changes_only_the_delivery_line` in `_system/scripts/tests/test_delivery.py`; it failed before the fix. Metamodel lint and all four `_system/scripts/tests/` scripts pass.
 - Left open: delivery fields written with quoted keys (`"delivery": …`) are valid YAML but not found by the Git history search; a rare edge case, not fixed.
+
+## [2026-11-21] implement | Review comments on PR #30
+- Gernot Starke's review: [[FR-029-implement-requirements|FR-029]] dropped the open point about the former FR-011's test, since FR-011 is retired here and the note no longer applies to anything in meta. The successor, systems42-dashboard FR-046, does not need it.
+- The `CHANGELOG.md` entry "Implement loop v1" moved from *Removed* to *Added*, where the restack should have put it.
