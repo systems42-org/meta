@@ -27,6 +27,8 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [DT-022](../wiki/domain-terms/DT-022-delivery-status.md) — Delivery status: direct implementation state of an FR, separate from page maturity. draft.
 - [DT-023](../wiki/domain-terms/DT-023-implementation-baseline.md) — Implementation baseline: latest active-delivery Git baseline; an outdated transition preserves it. draft.
 - [DT-024](../wiki/domain-terms/DT-024-use-case-slice.md) — Use-case slice: part of a use-case flow implemented and checked in one run. draft.
+- [DT-025](../wiki/domain-terms/DT-025-recover-loop.md) — Recover loop (alias Archeology): the fifth loop; existing code at a fixed revision → top-down abstractions, evidence and gaps in a report for Capture. draft.
+- [DT-026](../wiki/domain-terms/DT-026-abstraction.md) — Abstraction: a capability, boundary, building block or quality the code implements but never names; the opposite of duplicating code. draft.
 
 ## Goals
 
@@ -62,6 +64,7 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [ACT-002](../wiki/activity-models/ACT-002-inspect.md) — Inspect the spec against its guardrails: automatic or on request → check → findings become Issues. draft.
 - [ACT-003](../wiki/activity-models/ACT-003-clarify.md) — Clarify open Issues and update the spec: dashboard → human picks and discusses an Issue → AI updates the spec. draft.
 - [ACT-004](../wiki/activity-models/ACT-004-implement.md) — Implement a functional requirement: human selects → readiness and plan → approved build → evidence and PR. draft.
+- [ACT-005](../wiki/activity-models/ACT-005-recover.md) — Recover a specification from existing code: human names scope → wiki first, pinned revision → top-down to level 1 → report and closing round → Capture. draft.
 
 ## Functional requirements
 
@@ -95,6 +98,9 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [FR-031](../wiki/functional-requirements/FR-031-track-requirement-delivery.md) — Track requirement delivery (story, Should; active Git baseline preserved through drift; use-case delivery checks refining stories; parent FR-029).
 - [FR-032](../wiki/functional-requirements/FR-032-detect-requirement-drift.md) — Detect requirement drift (story, Should; Inspect marks changed pages outdated; parent FR-029).
 - [FR-033](../wiki/functional-requirements/FR-033-warn-on-changes-to-delivered-requirements.md) — Warn on changes to delivered requirements (story, Should; Capture and Clarify; parent FR-029).
+- [FR-035](../wiki/functional-requirements/FR-035-recover-requirements-and-architecture-from-existing-code.md) — Recover requirements and architecture from existing code (feature, Should; the Recover loop; goals GOAL-004, GOAL-006).
+- [FR-036](../wiki/functional-requirements/FR-036-recover-a-scope-into-a-recovery-report.md) — Recover a scope into a recovery report (story, Should; level 1 by default, one level deeper for a named element; abstractions, evidence labels, observed checks, cited IDs; parent FR-035).
+- [FR-038](../wiki/functional-requirements/FR-038-answer-recovery-gaps-in-a-closing-round.md) — Answer recovery gaps in a closing round (story, Should; answers go into the report; parent FR-035).
 
 ## Quality requirements
 
@@ -180,3 +186,4 @@ Former ADRs keep their number (ADR-NNNN → DR-NNN, see DR-034); gaps are record
 - [SRC-014](../raw/sources/SRC-014-dashboard-building-block.md) — Dashboard building block. Origin: `raw/ingested/dashboard-building-block.md`.
 - [SRC-015](../raw/sources/SRC-015-dashboard-scope-and-traceability-review.md) — Human-approved Dashboard scope and traceability review. Origin: `raw/ingested/dashboard-scope-and-traceability-review.md`.
 - [SRC-036](../raw/sources/SRC-036-dashboard-requirements-one-home.md) — Dashboard requirements: one home in systems42-dashboard. Origin: `raw/ingested/dashboard-requirements-one-home.md`.
+- [SRC-037](../raw/sources/SRC-037-recover-loop-definition.md) — Recover (archeology): derive requirements and architecture from existing code. Origin: `raw/ingested/derive-requirements-from-existing-implementations.md`.

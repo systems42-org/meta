@@ -12,6 +12,7 @@ related:
 - '[[DT-004-inspect]]'
 - '[[DT-020-clarify]]'
 - '[[ISS-008-clarify-loop-is-referenced-but-undefined]]'
+- '[[DT-025-recover-loop]]'
 tags:
 - domain-term
 aliases:

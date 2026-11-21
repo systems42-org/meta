@@ -6,7 +6,7 @@ status: draft
 created: 2026-10-27
 updated: 2026-10-27
 sources: ["[[SRC-013-implement-loop-definition]]"]
-related: ["[[DT-021-implement-loop]]", "[[DT-022-delivery-status]]", "[[DT-023-implementation-baseline]]", "[[DT-024-use-case-slice]]", "[[ACT-001-capture]]", "[[ACT-002-inspect]]", "[[ACT-003-clarify]]", "[[FR-029-implement-requirements]]", "[[CON-001-human-decides-agent-proposes]]"]
+related: ["[[DT-021-implement-loop]]", "[[DT-022-delivery-status]]", "[[DT-023-implementation-baseline]]", "[[DT-024-use-case-slice]]", "[[ACT-001-capture]]", "[[ACT-002-inspect]]", "[[ACT-003-clarify]]", "[[FR-029-implement-requirements]]", "[[CON-001-human-decides-agent-proposes]]", "[[ACT-005-recover]]"]
 tags: [activity-model]
 actors: ["[[STK-002-requirements-engineers]]", "[[STK-005-development-teams]]"]
 trigger: A human wants one or more functional requirements or a use-case slice implemented

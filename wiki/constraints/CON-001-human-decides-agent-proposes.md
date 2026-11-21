@@ -6,7 +6,7 @@ status: draft
 created: 2026-10-07
 updated: 2026-10-07
 sources: ["[[SRC-002-visions-and-goals]]"]
-related: ["[[GOAL-001-systems42-vision]]"]
+related: ["[[GOAL-001-systems42-vision]]", "[[ACT-005-recover]]", "[[FR-038-answer-recovery-gaps-in-a-closing-round]]", "[[FR-035-recover-requirements-and-architecture-from-existing-code]]"]
 tags: [constraint]
 category: organizational
 ---

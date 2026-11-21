@@ -13,6 +13,7 @@ related:
 - '[[DT-004-inspect]]'
 - '[[FR-028-clarify-open-issues-with-the-ai]]'
 - '[[ISS-008-clarify-loop-is-referenced-but-undefined]]'
+- '[[DT-025-recover-loop]]'
 tags:
 - domain-term
 aliases:

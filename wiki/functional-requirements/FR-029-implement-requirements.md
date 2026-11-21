@@ -6,7 +6,7 @@ status: draft
 created: 2026-10-27
 updated: 2026-11-21
 sources: ["[[SRC-013-implement-loop-definition]]"]
-related: ["[[DT-021-implement-loop]]", "[[DT-022-delivery-status]]", "[[ACT-004-implement]]", "[[FR-003-configurable-requirements-hierarchy]]", "[[FR-005-link-a-requirement-to-a-building-block]]", "[[FR-007-record-the-level-1-building-block-view]]", "[[FR-010-requirements-dashboard]]", "[[FR-016-spec-inspection]]", "[[FR-023-requirements-schemas]]", "[[FR-024-write-requirements-as-cockburn-style-use-cases]]", "[[GOAL-004-spec-and-code-in-sync]]", "[[GOAL-007-faster-product-delivery-with-ai]]", "[[CON-001-human-decides-agent-proposes]]", "[[CON-003-systems42-is-built-with-systems42]]"]
+related: ["[[DT-021-implement-loop]]", "[[DT-022-delivery-status]]", "[[ACT-004-implement]]", "[[FR-003-configurable-requirements-hierarchy]]", "[[FR-005-link-a-requirement-to-a-building-block]]", "[[FR-007-record-the-level-1-building-block-view]]", "[[FR-010-requirements-dashboard]]", "[[FR-016-spec-inspection]]", "[[FR-023-requirements-schemas]]", "[[FR-024-write-requirements-as-cockburn-style-use-cases]]", "[[GOAL-004-spec-and-code-in-sync]]", "[[GOAL-007-faster-product-delivery-with-ai]]", "[[CON-001-human-decides-agent-proposes]]", "[[CON-003-systems42-is-built-with-systems42]]", "[[FR-035-recover-requirements-and-architecture-from-existing-code]]"]
 tags: [functional-requirement]
 notation: agile
 level: feature

@@ -14,6 +14,7 @@ related:
 - '[[DT-022-delivery-status]]'
 - '[[ACT-004-implement]]'
 - '[[FR-029-implement-requirements]]'
+- '[[DT-025-recover-loop]]'
 tags:
 - domain-term
 aliases:
