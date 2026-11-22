@@ -39,7 +39,7 @@ Unlike the closing round of [[ACT-001-capture|Capture]], which asks every questi
 - **Given** a gap that is a choice between named options, such as how to capture a finding, **when** the agent asks it, **then** it lists the options and may recommend one.
 - **Given** an answer that settles or changes a later gap, **when** the agent asks the next one, **then** it rephrases or drops that gap instead of asking it as written.
 - **Given** a fact the wiki, the sources or the repository can answer, **when** the agent prepares a gap, **then** it looks it up instead of asking.
-- **Given** the human's answers, **when** the agent records them, **then** each answered gap shows the answer in the report, and each unanswered or deferred gap stays marked open.
+- **Given** the human's answers, **when** the agent records them, **then** each gap in the report keeps the pages that may apply, as links, each answered gap shows the answer, and each unanswered or deferred gap stays marked open.
 - **Given** the report with its answers, **when** the human hands it to Capture, **then** the report is not edited again; open gaps are asked in Capture's closing round or become Issues.
 
 ## Hierarchy

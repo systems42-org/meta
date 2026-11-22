@@ -126,8 +126,9 @@ Features that look built while no story under them records delivery.
 
 ## Gaps
 Numbered, top-down. Each: **intent** or **choice**, the question, for a
-choice the options and the recommended one, and after the closing round
-**Answer:** <answer> or **Open**.
+choice the options and the recommended one, the existing pages that
+**may apply** as links, and after the closing round **Answer:** <answer>
+or **Open**.
 ```
 
 Each finding names its evidence label and its evidence (file, command,
