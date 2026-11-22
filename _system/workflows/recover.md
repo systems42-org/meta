@@ -75,9 +75,10 @@ writes no wiki pages. Alias: archeology. See [[DT-025-recover-loop]],
     is the human's knowledge, not their approval of your guesses:
     - **Intent** (a goal, a stakeholder, a rationale, a measure or target,
       whether observed behaviour is wanted): ask an **open question**. Say
-      what the code shows, and link the existing pages the gap touches
+      what the code shows, and list the existing pages that **may apply**
       (stakeholders, goals, constraints, requirements, issues), each as a
-      link to its file. Name them as candidates only where they fit well;
+      link to its file. They are your search result, not existing links:
+      label them so. Name them as candidates only where they fit well;
       otherwise leave the question fully open. Never invent a candidate.
     - **Choice** (how to capture a finding, between named options): list
       the options and recommend one.
