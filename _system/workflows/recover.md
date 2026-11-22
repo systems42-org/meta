@@ -59,9 +59,13 @@ writes no wiki pages. Alias: archeology. See [[DT-025-recover-loop]],
 9. **Compare with the wiki.** Classify each finding as **covered**,
    **missing** or **in conflict**. Text search is a weak oracle; read the
    page before calling a finding covered. A conflict is reported for a human
-   decision, never resolved. A requirement whose delivery evidence is missing
-   is reported as such; the delivery check belongs to
-   [[ACT-004-implement|Implement]].
+   decision, never resolved.
+   **Delivery candidates:** list every feature the code shows as built while
+   no story under it records a delivery state. Each is a candidate for a
+   backfill run of [[ACT-004-implement|Implement]], which checks the stories
+   criterion by criterion. Recover never sets a delivery state: a *read*
+   finding is not a checked criterion. If the wiki's metamodel has no
+   delivery fields, say so.
 10. **Write the report** to the `raw/` inbox of the wiki the scope belongs
     to, as `recovery-<repository>-<short-commit>.md`, using the skeleton
     below. No wiki page changes in a Recover run.
@@ -112,6 +116,9 @@ Questions only.
 ## Cited requirement IDs
 ## Comparison with the wiki
 Covered · missing · in conflict.
+
+## Delivery candidates
+Features that look built while no story under them records delivery.
 
 ## Gaps
 Numbered, top-down. Each: **intent** or **choice**, the question, for a
