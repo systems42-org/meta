@@ -24,6 +24,6 @@ Run `_system/workflows/recover.md` in full for one scope.
 3. Work top-down to the depth limit. Write abstractions, never copies of code
    or comments; code names appear only as evidence.
 4. Write the report to the `raw/` inbox, then ask its gaps **one at a
-   time**: open questions for intent, options only for choices. Record each
+   time**: open questions for intent, with links to the existing pages they touch and candidates only where they fit well; options only for choices. Record each
    answer in the report before asking the next gap.
 5. Write no wiki pages. Hand the report to Capture when the human says so.

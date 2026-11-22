@@ -34,7 +34,8 @@ As a [[STK-002-requirements-engineers|requirements engineer]] I want **the Recov
 Unlike the closing round of [[ACT-001-capture|Capture]], which asks every question in one message, this round asks one gap at a time.
 
 - **Given** a finished run, **when** the agent asks the gaps, **then** it asks **one gap per message**, top-down from goals and context to features and building blocks, and waits for the answer before asking the next.
-- **Given** a gap about intent — a goal, a stakeholder, a rationale, a measure or target, or whether observed behaviour is wanted — **when** the agent asks it, **then** it asks an **open question** without a recommended answer, and may name what the code shows as context.
+- **Given** a gap about intent — a goal, a stakeholder, a rationale, a measure or target, or whether observed behaviour is wanted — **when** the agent asks it, **then** it asks an **open question**, says what the code shows, and links the existing wiki pages the gap touches — stakeholders, goals, constraints, requirements or issues that could apply — each as a link to its file.
+- **Given** an intent gap, **when** existing pages fit it well, **then** the agent may name them as candidates; **when** none fits well, **then** it names no candidate and leaves the question fully open. It never invents a candidate.
 - **Given** a gap that is a choice between named options, such as how to capture a finding, **when** the agent asks it, **then** it lists the options and may recommend one.
 - **Given** an answer that settles or changes a later gap, **when** the agent asks the next one, **then** it rephrases or drops that gap instead of asking it as written.
 - **Given** a fact the wiki, the sources or the repository can answer, **when** the agent prepares a gap, **then** it looks it up instead of asking.

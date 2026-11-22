@@ -74,8 +74,11 @@ writes no wiki pages. Alias: archeology. See [[DT-025-recover-loop]],
     and building blocks, and wait for the answer before the next. The point
     is the human's knowledge, not their approval of your guesses:
     - **Intent** (a goal, a stakeholder, a rationale, a measure or target,
-      whether observed behaviour is wanted): ask an **open question** with
-      no recommended answer. You may say what the code shows, as context.
+      whether observed behaviour is wanted): ask an **open question**. Say
+      what the code shows, and link the existing pages the gap touches
+      (stakeholders, goals, constraints, requirements, issues), each as a
+      link to its file. Name them as candidates only where they fit well;
+      otherwise leave the question fully open. Never invent a candidate.
     - **Choice** (how to capture a finding, between named options): list
       the options and recommend one.
 
