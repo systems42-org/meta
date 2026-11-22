@@ -381,3 +381,10 @@ greppable: `grep '^## \[' _system/log.md | tail -5`.
 
 ## [2026-11-22] fix | acceptance-criteria anchor: quoted applies-to
 - `applies-to:` held an unquoted entry with ": " inside, which YAML reads as a mapping; the dashboards (Python, Go) printed it differently. Found by systems42-dashboard's parity test during the method sync ([systems42-dashboard#109](https://github.com/systems42-org/systems42-dashboard/pull/109)).
+
+## [2026-11-22] implement | FR-036, FR-038 Recover loop
+- Built: `_system/workflows/recover.md`, the `recover` skill (`.agents/skills/recover/`, symlinked in `.claude/skills/`), the capture.md step 6 paragraph on recovery reports, the requirements-wiki skill entry, `_system/README.md`, a pointer in `docs/patterns/code-archaeology.md`, and a CHANGELOG entry.
+- Requirement changes made with the human during the run: [[FR-036-recover-a-scope-into-a-recovery-report|FR-036]] names the report's scope and lists delivery candidates for an Implement backfill; [[FR-038-answer-recovery-gaps-in-a-closing-round|FR-038]] asks one gap per message, openly for intent, lists existing pages under "may apply" and keeps those links in the report; [[FR-035-recover-requirements-and-architecture-from-existing-code|FR-035]]'s success metric is new knowledge, filled wiki gaps and the human's better understanding, with nodding a warning sign, not a measure.
+- Checked by a run on systems42-dashboard `8b98d1a` (report `raw/recovery-systems42-dashboard-8b98d1a.md` in that repository), compared with the hand-made trial on the same revision. FR-036: 11 of 12 criteria pass; "one level deeper for a named element, decline whole-scope depth" is not verified (no element was named). FR-038: 7 of 8 pass; "report not edited after handoff to Capture" is not verified (no handoff yet).
+- Delivery left unset on both stories. The next Capture of the recovery report verifies the handoff criterion; the human decides there how delivery is recorded.
+- Lesson for a follow-up: the pinned revision was behind the repository's `main`, which had meanwhile synced delivery fields from meta; Recover should say when the pinned revision is behind the default branch.
