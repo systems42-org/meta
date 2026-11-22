@@ -43,7 +43,7 @@ A run is worth it when, judged by the human after the closing round:
 - it fills gaps that the existing wiki pages expose;
 - the human has learned something about the system and understands it better.
 
-Agreement with the agent's findings is not a measure: a run the human only nods through has failed. Baseline and target are not yet set.
+Agreement alone is not a measure: a run the human only nods through may simply be a good run, but it is a warning sign. The questions should make the human think. Baseline and target are not yet set.
 
 **Scope.** in: one human-named scope per run; top-down recovery to level 1 (context, external interfaces, constraints, level-1 building blocks, features); one level deeper for a named feature or block; evidence labels; at least one observed check per constraint touched; resolving requirement IDs cited in code; a closing round whose answers go into the report; the report in the `raw/` inbox. · out: writing wiki pages directly; deriving goals, stakeholders or decision records; stories for a whole scope; setting delivery status (that is [[FR-029-implement-requirements|Implement]]); a repeated Inspect check of IDs cited in code.
 
