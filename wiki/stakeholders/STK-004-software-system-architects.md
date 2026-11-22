@@ -6,7 +6,7 @@ status: draft
 created: 2026-10-06
 updated: 2026-10-06
 sources: ["[[SRC-001-stakeholder-initial-version]]"]
-related: ["[[GOAL-001-systems42-vision]]"]
+related: ["[[GOAL-001-systems42-vision]]", "[[FR-035-recover-requirements-and-architecture-from-existing-code]]", "[[FR-036-recover-a-scope-into-a-recovery-report]]"]
 tags: [stakeholder]
 aliases: ["Software Architects", "System Architects"]
 role: Architect

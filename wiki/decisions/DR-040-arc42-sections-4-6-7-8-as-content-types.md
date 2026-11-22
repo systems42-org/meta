@@ -5,7 +5,7 @@ title: Model arc42 sections 4, 6, 7 and 8 as one content type each
 status: draft
 created: 2026-11-21
 updated: 2026-11-21
-sources: ["[[SRC-037-arc42-template-v9-en-with-help]]"]
+sources: ["[[SRC-038-arc42-template-v9-en-with-help]]"]
 related: ["[[CON-004-architecture-documented-with-arc42]]", "[[DR-036-arc42-building-blocks-and-drivers]]", "[[DR-035-explicit-metamodel]]"]
 tags: [decision-record]
 kind: architecture

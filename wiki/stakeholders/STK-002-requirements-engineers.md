@@ -6,7 +6,7 @@ status: draft
 created: 2026-10-06
 updated: 2026-10-24
 sources: ["[[SRC-001-stakeholder-initial-version]]"]
-related: ["[[GOAL-001-systems42-vision]]", "[[DT-001-living-spec]]"]
+related: ["[[GOAL-001-systems42-vision]]", "[[DT-001-living-spec]]", "[[FR-038-answer-recovery-gaps-in-a-closing-round]]", "[[FR-035-recover-requirements-and-architecture-from-existing-code]]", "[[FR-036-recover-a-scope-into-a-recovery-report]]"]
 tags: [stakeholder]
 aliases: []
 role: Requirements Engineer

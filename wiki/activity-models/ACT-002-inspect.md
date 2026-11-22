@@ -6,7 +6,7 @@ status: draft
 created: 2026-10-06
 updated: 2026-10-16
 sources: ["[[raw/sources/SRC-006-inspect-loop-definition]]", "[[SRC-013-implement-loop-definition]]"]
-related: ["[[DT-004-inspect]]", "[[ACT-001-capture]]", "[[ISS-009-inspect-vocabulary-collides-with-constraint-type]]", "[[DT-020-clarify]]", "[[ACT-003-clarify]]", "[[ISS-008-clarify-loop-is-referenced-but-undefined]]", "[[FR-029-implement-requirements]]", "[[FR-032-detect-requirement-drift]]"]
+related: ["[[DT-004-inspect]]", "[[ACT-001-capture]]", "[[ISS-009-inspect-vocabulary-collides-with-constraint-type]]", "[[DT-020-clarify]]", "[[ACT-003-clarify]]", "[[ISS-008-clarify-loop-is-referenced-but-undefined]]", "[[FR-029-implement-requirements]]", "[[FR-032-detect-requirement-drift]]", "[[ACT-005-recover]]"]
 tags: [activity-model]
 actors: []           # "Human" and "AI" — no [[STK-...]] pages exist yet; same open question as ACT-001
 trigger: Automatic (after a capture, or at fixed intervals) or an explicit human request

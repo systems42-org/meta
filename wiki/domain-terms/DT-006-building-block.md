@@ -16,6 +16,7 @@ related:
 - '[[FR-005-link-a-requirement-to-a-building-block]]'
 - '[[FR-020-block-scoped-requirement-ids]]'
 - '[[BB-001-dashboard]]'
+- '[[DT-026-abstraction]]'
 tags:
 - domain-term
 aliases:
