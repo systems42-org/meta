@@ -10,6 +10,8 @@ related: []
 tags: [solution-strategy]
 drivers: []           # [[QR-...]], [[GOAL-...]], [[CON-...]] the strategy answers
 decisions: []         # [[DR-...]] it summarises (link, never restate)
+state: target         # outdated | current | planned | target; empty = target
+superseded-by:        # [[SOL-...]] on a replaced page: its successor
 ---
 
 # {{title}}
@@ -18,4 +20,4 @@ decisions: []         # [[DR-...]] it summarises (link, never restate)
 
 ## Strategy
 
-<A few bullets: problem / quality goal or constraint → approach chosen → the [[DR-...]] that decided it.>
+<A few bullets: quality goal or constraint → approach → the [[DR-...]] that decided it.>

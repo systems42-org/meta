@@ -15,6 +15,8 @@ naming: "the system's name"
 fields:
   - {name: drivers, kind: link-list, relation: drivers, doc: "the quality goals, goals and constraints the strategy answers"}
   - {name: decisions, kind: link-list, relation: shaped-by, doc: "the decision records it summarises — linked, never restated"}
+  - {name: state, kind: enum, values: [outdated, current, planned, target], doc: "outdated = historical, no longer in use; current = in use today; planned = decided, not built yet; target = the intended end state; empty = target"}
+  - {name: superseded-by, kind: link, relation: superseded-by, doc: "on a replaced page: its successor"}
 anchors: [arc42]
 projections: []
 ---
@@ -23,6 +25,7 @@ projections: []
 
 arc42 section 4: a short, motivated summary of the fundamental decisions —
 technology, top-level decomposition, how key quality goals are met, relevant
-organisational choices. Usually one page for the system. The decisions
-themselves live in [[type-decision-record]] pages; this page links them in
-[[rel-shaped-by]] and explains why they fit together, it never restates them.
+organisational choices. One page per `state`: a current and a target strategy
+are two pages, the old one `superseded-by:` the new. The decisions live in
+[[type-decision-record]] pages; this page links them in [[rel-shaped-by]] and
+explains why they fit together, it never restates them.

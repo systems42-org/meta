@@ -367,3 +367,14 @@ greppable: `grep '^## \[' _system/log.md | tail -5`.
 - Updated: `fw-arc42` (A1, A3, A4, A5 now `in`), anchor `arc42`, relations `parent`, `drivers`, `shaped-by`; `AGENTS.md` type table, `capture.md` step 4, the requirements-wiki skill description; `_system/index.md`, `CHANGELOG.md`.
 - `test-new-project.sh`: its made-up "new project folder" was `wiki/runtime-scenarios/`, now a real type; renamed to `wiki/risk-registers/`.
 - No instance pages for meta itself yet; no Issues raised.
+
+## [2026-11-22] capture | Review of PR #58 (arc42 sections 4, 6, 7, 8)
+- Peter Gerstbach's review: the field structure now follows isaqb-atrium DR-010, which systems42-dashboard already renders. Kept from this PR: the type names (`crosscutting-concept`, not `concept`), `realizes:`, section 4.
+- [[DR-040-arc42-sections-4-6-7-8-as-content-types|DR-040]] names atrium DR-010 as prior art and lists what is taken over and what is not.
+- Runtime scenario: structured `steps:` replaces `participants:` and the prose steps; `trigger:` dropped (body). New relation `steps`, projection `sequence-diagram`, rule `runtime-matches-uses`.
+- Deployment node: `stereotype`, `technology`, `connects: [{to, protocol?, note?}]`, `drivers`, `decisions`; `environment:` dropped (an environment is a node with that stereotype).
+- Crosscutting concept: `category:`, `applies-to:` also for deployment nodes, projection `governed-by`.
+- `state:` and `superseded-by:` on building blocks and all four new types; `rel-superseded-by` gains their edges.
+- `proj-addressed-by` reads solution strategies, deployment nodes and crosscutting concepts too.
+- `new-project.sh sync` creates missing type folders; `test-new-project.sh` covers a project from before these types.
+- SRC-038 was missing from the branch (main had taken SRC-037 meanwhile); added in the merge.

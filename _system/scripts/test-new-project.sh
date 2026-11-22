@@ -121,6 +121,8 @@ printf 'hidden: [C6]\n' > "$TARGET/_system/dashboard.yaml"
 # project-specific notations (FR-023): one new, one shadowing a name the product might ship
 echo "mine" > "$TARGET/_system/notations/custom-theme-story.md"
 echo "mine" > "$TARGET/_system/notations/agile.md"
+# a project from before the arc42 types (DR-040): their folders do not exist yet
+rm -rf "$TARGET/wiki/deployment-nodes" "$TARGET/wiki/runtime-scenarios"
 # uncommitted edits to product files: sync would destroy them, so it refuses
 ! "$SCRIPT" sync "$TARGET" >"$TMP/dirty-sync.out" 2>&1; check $? "sync refuses uncommitted changes to product files"
 grep -q 'CLAUDE.md' "$TMP/dirty-sync.out" && grep -q -- '--force' "$TMP/dirty-sync.out" && grep -q 'harvest' "$TMP/dirty-sync.out"
@@ -131,6 +133,8 @@ git -C "$TARGET" add -A && git -C "$TARGET" -c user.name=test -c user.email=test
 "$SCRIPT" sync "$TARGET" >"$TMP/sync.out" 2>&1 || { cat "$TMP/sync.out"; echo "sync failed"; exit 1; }
 
 [ "$(cat "$TARGET/wiki/goals/GOAL-001-foo.md")" = "planted" ]; check $? "sync keeps wiki pages"
+[ -e "$TARGET/wiki/deployment-nodes/.gitkeep" ] && [ -e "$TARGET/wiki/runtime-scenarios/.gitkeep" ]
+check $? "sync creates the folders of content types added since"
 cmp -s "$SRC_ROOT/CLAUDE.md" "$TARGET/CLAUDE.md"; check $? "sync refreshes CLAUDE.md from the source"
 cmp -s "$SRC_ROOT/AGENTS.md" "$TARGET/AGENTS.md"; check $? "sync refreshes AGENTS.md from the source"
 [ -L "$TARGET/.claude/skills/capture" ]; check $? "sync turns an old real skill folder into the link"

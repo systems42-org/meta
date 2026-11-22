@@ -8,19 +8,20 @@ updated: {{date}}
 sources: []
 related: []
 tags: [runtime-scenario]
-participants: []      # [[BB-...]] / [[EIF-...]] that interact
+steps: []             # in order: - {from: "[[STK-...]]", to: "[[BB-...]]", message: "…", note: "optional"}
+                      # from/to: [[BB-...]], [[EIF-...]], [[DN-...]] or [[STK-...]] (drawn as actor)
 realizes: []          # [[FR-...]] / [[ACT-...]] this scenario carries out
-trigger:              # what starts it
+decisions: []         # [[DR-...]] behind this flow
+state: target         # outdated | current | planned | target; empty = target
+superseded-by:        # [[RS-...]] on a replaced page: its successor
 ---
 
 # {{title}}
 
 > follows [[arc42]] (section 6)
 
-## Steps
+<!-- The sequence diagram is projected from `steps:` — never draw it here. -->
 
-<Numbered steps, or a sequence diagram: which block does what, in which order.>
+## Notes
 
-## Notable aspects
-
-<Optional. What is architecturally interesting about these interactions.>
+<Optional. What the steps do not say: trigger, notable aspects, error cases.>

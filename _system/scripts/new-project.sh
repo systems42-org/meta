@@ -498,8 +498,19 @@ or run again with --force to overwrite them."
 
   echo "Syncing product files from $SRC_ROOT into $target"
   copy_product "$target" mirror
+  ensure_type_folders "$target"
   echo
   echo "Done. Review with: git -C \"$target\" status"
+}
+
+ensure_type_folders() {  # <target>: every content type's wiki folder exists (a new type added since)
+  local f folder
+  for f in "$1"/_system/metamodel/types/type-*.md; do
+    folder="$(sed -n 's/^folder: *//p' "$f" | head -1)"
+    [ -n "$folder" ] && [ ! -d "$1/$folder" ] || continue
+    mkdir -p "$1/$folder" && touch "$1/$folder/.gitkeep"
+    echo "  created $folder/ (new content type)"
+  done
 }
 
 cmd_harvest() {  # harvest <target-dir> [--out <patch-file>]

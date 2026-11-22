@@ -13,18 +13,22 @@ lifecycle: content
 stereotypes: []
 naming: "what happens, as a verb phrase"
 fields:
-  - {name: participants, kind: link-list, relation: participants, doc: "the building blocks and external interfaces that interact"}
+  - {name: steps, kind: structured-list, relation: steps, doc: "ordered interactions {from, to, message, note?}; from/to link a building block, external interface, deployment node or stakeholder"}
   - {name: realizes, kind: link-list, relation: realizes, doc: "the functional requirement or activity model this scenario carries out"}
-  - {name: trigger, kind: scalar, doc: "what starts the scenario"}
+  - {name: decisions, kind: link-list, relation: shaped-by, doc: "the decision records behind this flow"}
+  - {name: state, kind: enum, values: [outdated, current, planned, target], doc: "outdated = historical, no longer in use; current = in use today; planned = decided, not built yet; target = the intended end state; empty = target"}
+  - {name: superseded-by, kind: link, relation: superseded-by, doc: "on a replaced page: its successor"}
 anchors: [arc42]
-projections: []
+projections: [sequence-diagram]
 ---
 
 # Type: runtime scenario
 
-arc42 section 6: how building blocks interact at runtime for one
-architecturally relevant scenario — an important use case, a critical external
-interface, start-up or shutdown, an error case. A representative selection,
-not completeness. The requirements view of the same flow is the
-[[type-activity-model]] or the FR; this page links it in [[rel-realizes]]
-instead of repeating it, and adds the blocks in [[rel-participants]].
+arc42 section 6: how the parts interact in one architecturally relevant
+scenario — an important use case, a critical external interface, start-up,
+an error case. A representative selection, not completeness. The `steps` are
+the model; the sequence diagram is a [[proj-sequence-diagram|projection]],
+never drawn. The requirements view of the same flow is the
+[[type-activity-model]] or the FR; [[rel-realizes]] links it instead of
+repeating it. A step between blocks without a [[rel-uses]] edge is flagged by
+[[rule-runtime-matches-uses]].

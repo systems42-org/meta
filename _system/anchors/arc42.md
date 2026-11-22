@@ -47,12 +47,18 @@ the architecture-only sections 4–8 as one content type each.
 
 - **Solution strategy (4):** a short, motivated summary of the fundamental
   decisions; links the decision records, never restates them.
-- **Runtime scenario (6):** how blocks interact for one architecturally relevant
-  scenario; links the FR or activity model it `realizes:`.
-- **Deployment node (7):** an infrastructure element; levels via `parent:`,
-  software mapping via `hosts:`, channels via `connects:`.
-- **Crosscutting concept (8):** a practice applied across blocks (logging,
-  error handling, …); choices stay decision records, limits stay constraints.
+- **Runtime scenario (6):** how the parts interact for one architecturally
+  relevant scenario; structured `steps:`, the sequence diagram is projected;
+  links the FR or activity model it `realizes:`.
+- **Deployment node (7):** an infrastructure element (environment, host,
+  container, service); levels via `parent:`, software mapping via `hosts:`,
+  channels with protocol via `connects:`.
+- **Crosscutting concept (8):** a practice applied across blocks and nodes
+  (logging, error handling, …); choices stay decision records, limits stay
+  constraints.
+- **State:** every architecture page says whether it is `outdated`, `current`,
+  `planned` or `target` (empty = target); `superseded-by:` links a replaced page
+  to its successor. `status` stays the page's maturity.
 
 ## Checklist (advisory, during capture and inspect)
 
