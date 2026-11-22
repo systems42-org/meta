@@ -13,6 +13,9 @@ Unreleased changes sit at the top until the next Starter Kit release.
 ## [Unreleased]
 
 ### Added
+- README and Getting Started name Obsidian's role with Karpathy's words from
+  the [LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) gist: "Obsidian is the IDE; the LLM is the programmer;
+  the wiki is the codebase". Obsidian stays recommended, not required.
 - Four arc42 content types complete the architecture cabinet (meta issue #57,
   DR-040): `solution-strategy` (SOL, section 4), `runtime-scenario` (RS,
   section 6), `deployment-node` (DN, section 7) and `crosscutting-concept`
