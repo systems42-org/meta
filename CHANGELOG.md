@@ -57,6 +57,13 @@ Unreleased changes sit at the top until the next Starter Kit release.
 
 
 ### Changed
+- Dashboard release 0.13.0 (`dashboard_version:` in `_system/wiki.yaml`; was
+  0.11.3, skipping 0.11.4 and 0.12.0). The dashboard reads the sections from the
+  wiki's own metamodel and checks its version; the vision is on the first page,
+  section tiles show counts, `/method` explains the method, every page fits a
+  320 px phone screen, and the View dialog lives in the running dashboard. It
+  starts with uv, without Docker, too. The views for the arc42 types of DR-040
+  come with the next release.
 - Dashboard release 0.11.3 (`dashboard_version:` in `_system/wiki.yaml`;
   0.11.2 only changed how the dashboard repository makes releases). The
   systems42 brand has a new intro: the systems42 logo builds itself, then the
