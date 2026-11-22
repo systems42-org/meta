@@ -17,8 +17,8 @@ release: unscheduled
 lane: backbone
 order: 3
 goal: ["[[GOAL-004-spec-and-code-in-sync]]", "[[GOAL-006-predictable-change-effort]]"]
-delivery:
-delivery-checked:
+delivery: implemented
+delivery-checked: 2026-11-22T19:41:09+01:00
 ---
 
 # Answer recovery gaps in a closing round
