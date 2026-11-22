@@ -18,7 +18,8 @@ Unreleased changes sit at the top until the next Starter Kit release.
   to level 1 (one level deeper only for a named feature or building block),
   and writes a report of abstractions, evidence labels, checks, resolved
   requirement IDs and gaps to the `raw/` inbox. The run ends with a closing
-  round whose answers go into the report; Capture then asks the open gaps.
+  round that asks one gap at a time (open questions for intent, options only
+  for choices), and the answers go into the report; Capture then asks the open gaps.
   Recover writes no wiki pages. `capture.md` step 6 says how a recovery
   report's open gaps are handled.
 - `AGENTS.md` convention: agents link every reference in what they write to

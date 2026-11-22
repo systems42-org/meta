@@ -65,11 +65,18 @@ writes no wiki pages. Alias: archeology. See [[DT-025-recover-loop]],
 10. **Write the report** to the `raw/` inbox of the wiki the scope belongs
     to, as `recovery-<repository>-<short-commit>.md`, using the skeleton
     below. No wiki page changes in a Recover run.
-11. **Closing round.** Ask the gaps as in `capture.md`, step 6: one message,
-    numbered, each with a recommended answer; hold back what depends on
-    another answer; look facts up instead of asking. In addition, order the
-    gaps **top-down**, from goals and context to features and building
-    blocks.
+11. **Closing round, one gap at a time.** Unlike Capture's closing round,
+    ask **one gap per message**, top-down from goals and context to features
+    and building blocks, and wait for the answer before the next. The point
+    is the human's knowledge, not their approval of your guesses:
+    - **Intent** (a goal, a stakeholder, a rationale, a measure or target,
+      whether observed behaviour is wanted): ask an **open question** with
+      no recommended answer. You may say what the code shows, as context.
+    - **Choice** (how to capture a finding, between named options): list
+      the options and recommend one.
+
+    After each answer, rephrase or drop later gaps it settles. Look facts up
+    instead of asking.
 12. **Record the answers** in the report: each answered gap shows the
     human's answer; each unanswered or deferred gap stays marked **open**.
     When the human hands the report to Capture, it is not edited again. Its
@@ -107,8 +114,9 @@ Questions only.
 Covered · missing · in conflict.
 
 ## Gaps
-Numbered, top-down. Each: the question, the recommended answer, and
-after the closing round **Answer:** <answer> or **Open**.
+Numbered, top-down. Each: **intent** or **choice**, the question, for a
+choice the options and the recommended one, and after the closing round
+**Answer:** <answer> or **Open**.
 ```
 
 Each finding names its evidence label and its evidence (file, command,
