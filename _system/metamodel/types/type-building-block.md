@@ -18,8 +18,10 @@ fields:
   - {name: decisions, kind: link-list, relation: shaped-by, doc: "the decision records that shaped this block"}
   - {name: uses, kind: link-list, relation: uses, doc: "static dependencies on other blocks or external interfaces — the arrows of the white box"}
   - {name: location, kind: scalar, doc: "optional: directory / module / package in the code"}
+  - {name: state, kind: enum, values: [outdated, current, planned, target], doc: "outdated = historical, no longer in use; current = in use today; planned = decided, not built yet; target = the intended end state; empty = target"}
+  - {name: superseded-by, kind: link, relation: superseded-by, doc: "on a replaced page: its successor"}
 anchors: [arc42]
-projections: [bb-tree, whitebox]
+projections: [bb-tree, whitebox, governed-by]
 ---
 
 # Type: building block

@@ -13,7 +13,7 @@ description: >
   domain term, goal, stakeholder, context, external interface,
   activity model, functional requirement (notation-specific levels; Agile and
   Cockburn use-case forms), quality requirement, constraint, decision record, building block (arc42
-  section 5; `drivers:` traces it to requirements), and issue (a first-class meta-type).
+  section 5; `drivers:` traces it to requirements), solution strategy, runtime scenario, deployment node, crosscutting concept (arc42 sections 4, 6, 7, 8), and issue (a first-class meta-type).
 ---
 
 # Requirements Wiki

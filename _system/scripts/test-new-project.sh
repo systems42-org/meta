@@ -121,6 +121,8 @@ printf 'hidden: [C6]\n' > "$TARGET/_system/dashboard.yaml"
 # project-specific notations (FR-023): one new, one shadowing a name the product might ship
 echo "mine" > "$TARGET/_system/notations/custom-theme-story.md"
 echo "mine" > "$TARGET/_system/notations/agile.md"
+# a project from before the arc42 types (DR-040): their folders do not exist yet
+rm -rf "$TARGET/wiki/deployment-nodes" "$TARGET/wiki/runtime-scenarios"
 # uncommitted edits to product files: sync would destroy them, so it refuses
 ! "$SCRIPT" sync "$TARGET" >"$TMP/dirty-sync.out" 2>&1; check $? "sync refuses uncommitted changes to product files"
 grep -q 'CLAUDE.md' "$TMP/dirty-sync.out" && grep -q -- '--force' "$TMP/dirty-sync.out" && grep -q 'harvest' "$TMP/dirty-sync.out"
@@ -131,6 +133,8 @@ git -C "$TARGET" add -A && git -C "$TARGET" -c user.name=test -c user.email=test
 "$SCRIPT" sync "$TARGET" >"$TMP/sync.out" 2>&1 || { cat "$TMP/sync.out"; echo "sync failed"; exit 1; }
 
 [ "$(cat "$TARGET/wiki/goals/GOAL-001-foo.md")" = "planted" ]; check $? "sync keeps wiki pages"
+[ -e "$TARGET/wiki/deployment-nodes/.gitkeep" ] && [ -e "$TARGET/wiki/runtime-scenarios/.gitkeep" ]
+check $? "sync creates the folders of content types added since"
 cmp -s "$SRC_ROOT/CLAUDE.md" "$TARGET/CLAUDE.md"; check $? "sync refreshes CLAUDE.md from the source"
 cmp -s "$SRC_ROOT/AGENTS.md" "$TARGET/AGENTS.md"; check $? "sync refreshes AGENTS.md from the source"
 [ -L "$TARGET/.claude/skills/capture" ]; check $? "sync turns an old real skill folder into the link"
@@ -211,8 +215,8 @@ check $? "and sync keeps them"
 echo "== harvest"
 tmpl="$(ls "$TARGET/_templates"/*.md | head -1)"
 echo "# harvested tweak" >> "$tmpl"
-mkdir -p "$TARGET/wiki/runtime-scenarios" && touch "$TARGET/wiki/runtime-scenarios/.gitkeep"
-printf -- '---\nid: DR-002\ntitle: "Runtime scenarios as a content type"\n---\n' > "$TARGET/wiki/decisions/DR-002-runtime-scenarios.md"
+mkdir -p "$TARGET/wiki/risk-registers" && touch "$TARGET/wiki/risk-registers/.gitkeep"
+printf -- '---\nid: DR-002\ntitle: "Risk registers as a content type"\n---\n' > "$TARGET/wiki/decisions/DR-002-risk-registers.md"
 echo "identity: changed" >> "$TARGET/_system/wiki.yaml"
 echo "content" > "$TARGET/wiki/goals/GOAL-002-bar.md"
 # skills (DR-037): an edit to a shipped skill, and a new skill with its Claude link
@@ -247,8 +251,8 @@ rsync -a --exclude .git --exclude .venv --exclude __pycache__ "$SRC_ROOT/" "$APP
 check $? "applied, .claude/skills/new-skill is a link that reaches the new skill"
 grep -q '^# harvested skill tweak' "$APPLIED/.agents/skills/capture/SKILL.md" && [ -L "$APPLIED/.claude/skills/capture" ]
 check $? "applied, the skill edit lands in .agents and the .claude link stays a link"
-grep -q 'wiki/runtime-scenarios/' "$TMP/harvest.out"; check $? "reports the project's new wiki folder"
-grep -q 'DR-002-runtime-scenarios — Runtime scenarios as a content type' "$TMP/harvest.out"; check $? "lists the project's decision records with their titles"
+grep -q 'wiki/risk-registers/' "$TMP/harvest.out"; check $? "reports the project's new wiki folder"
+grep -q 'DR-002-risk-registers — Risk registers as a content type' "$TMP/harvest.out"; check $? "lists the project's decision records with their titles"
 ! grep -q 'DR-001-record-architecture-decisions' "$TMP/harvest.out"; check $? "does not list this repository's decision records"
 grep -q 'as DR-[0-9][0-9][0-9] onward' "$TMP/harvest.out"; check $? "names the next free DR number here"
 ! grep -q 'decisions/DR-' "$TMP/h.patch"; check $? "patch carries no decision record"
