@@ -13,6 +13,15 @@ Unreleased changes sit at the top until the next Starter Kit release.
 ## [Unreleased]
 
 ### Added
+- **Recover**, the fifth loop (alias archeology): `_system/workflows/recover.md`
+  and the `recover` skill. It reads existing code at a fixed revision, top-down
+  to level 1 (one level deeper only for a named feature or building block),
+  and writes a report of abstractions, evidence labels, checks, resolved
+  requirement IDs and gaps to the `raw/` inbox. The run ends with a closing
+  round that asks one gap at a time (open questions for intent, options only
+  for choices), and the answers go into the report; Capture then asks the open gaps.
+  Recover writes no wiki pages. `capture.md` step 6 says how a recovery
+  report's open gaps are handled.
 - README and Getting Started name Obsidian's role with Karpathy's words from
   the [LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) gist: "Obsidian is the IDE; the LLM is the programmer;
   the wiki is the codebase". Obsidian stays recommended, not required.

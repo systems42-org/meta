@@ -21,7 +21,7 @@ trigger: A human wants existing code reflected in the specification
 2. Agent — reads what the wiki already holds for the scope and pins the code revision.
 3. Agent — works top-down to the depth limit and writes each finding as an [[DT-026-abstraction|abstraction]] with its evidence, by the rules of [[FR-036-recover-a-scope-into-a-recovery-report|FR-036]].
 4. Agent — compares the findings with the wiki: covered, missing, or in conflict.
-5. Agent — writes the report to the `raw/` inbox and asks the human the gaps in a closing round, top-down, each with a recommended answer.
+5. Agent — writes the report to the `raw/` inbox and asks the human the gaps one at a time, top-down: open questions where only the human knows the answer, options with a recommendation only where a choice is to be made ([[FR-038-answer-recovery-gaps-in-a-closing-round|FR-038]]).
 6. Human — answers, defers or rejects each gap; the agent records the answers in the report.
 7. Human — selects what goes on to [[ACT-001-capture|Capture]].
 

@@ -4,7 +4,7 @@ type: functional-requirement
 title: Recover requirements and architecture from existing code
 status: draft
 created: 2026-11-21
-updated: 2026-11-21
+updated: 2026-11-22
 sources: ["[[SRC-037-recover-loop-definition]]"]
 related: ["[[DT-025-recover-loop]]", "[[DT-026-abstraction]]", "[[ACT-005-recover]]", "[[FR-029-implement-requirements]]", "[[CON-001-human-decides-agent-proposes]]", "[[STK-002-requirements-engineers]]", "[[STK-004-software-system-architects]]", "[[FR-038-answer-recovery-gaps-in-a-closing-round]]", "[[FR-036-recover-a-scope-into-a-recovery-report]]"]
 tags: [functional-requirement]
@@ -38,7 +38,12 @@ The [[DT-025-recover-loop|Recover loop]] addresses both: it writes [[DT-026-abst
 Recover serves [[GOAL-004-spec-and-code-in-sync|GOAL-004]] by bringing existing code into the specification once and deliberately, so that intent no longer has to be re-engineered from code again and again. It serves [[GOAL-006-predictable-change-effort|GOAL-006]] because a change to a long-lived product can only be estimated against a specification that exists.
 
 **Success metric(s).** > follows [[PAM]]
-Share of findings in a recovery report that the human accepts in the closing round without rewriting them; it measures whether the abstractions are trusted. Baseline and target are not yet set.
+A run is worth it when, judged by the human after the closing round:
+- the report holds knowledge the code could not show, given by the human in the closing round;
+- it fills gaps that the existing wiki pages expose;
+- the human has learned something about the system and understands it better.
+
+Agreement alone is not a measure: a run the human only nods through may simply be a good run, but it is a warning sign. The questions should make the human think. Baseline and target are not yet set.
 
 **Scope.** in: one human-named scope per run; top-down recovery to level 1 (context, external interfaces, constraints, level-1 building blocks, features); one level deeper for a named feature or block; evidence labels; at least one observed check per constraint touched; resolving requirement IDs cited in code; a closing round whose answers go into the report; the report in the `raw/` inbox. · out: writing wiki pages directly; deriving goals, stakeholders or decision records; stories for a whole scope; setting delivery status (that is [[FR-029-implement-requirements|Implement]]); a repeated Inspect check of IDs cited in code.
 
