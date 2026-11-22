@@ -12,6 +12,11 @@ sources into and keeps current. A schema layer — `AGENTS.md`, `_templates/`,
 `_system/anchors/` — defines the content types and conventions both layers share,
 and evolves with you over time.
 
+"Obsidian is the IDE; the LLM is the programmer; the wiki is the codebase"
+([Karpathy, *LLM Wiki*](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f)). The agent writes the wiki; you read, navigate
+and graph it in Obsidian. Obsidian is recommended, not required: the wiki stays
+plain Markdown, and `./dashboard.sh` shows it to readers without Obsidian.
+
 ## Quick start
 
 1. Run `./dashboard.sh` to start the live dashboard (Docker) at
