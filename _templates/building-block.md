@@ -13,6 +13,8 @@ drivers: []           # [[GOAL-...]], [[FR-...]], [[QR-...]], [[CON-...]] this b
 decisions: []         # [[DR-...]] that shaped this block
 uses: []              # [[BB-...]] / [[EIF-...]] it depends on (arrows of the white box)
 location:             # optional: directory / module / package in the code
+state: target         # outdated | current | planned | target; empty = target
+superseded-by:        # [[BB-...]] on a replaced page: its successor
 ---
 
 # {{title}}

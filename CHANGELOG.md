@@ -22,6 +22,22 @@ Unreleased changes sit at the top until the next Starter Kit release.
   for choices), and the answers go into the report; Capture then asks the open gaps.
   Recover writes no wiki pages. `capture.md` step 6 says how a recovery
   report's open gaps are handled.
+- README and Getting Started name Obsidian's role with Karpathy's words from
+  the [LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) gist: "Obsidian is the IDE; the LLM is the programmer;
+  the wiki is the codebase". Obsidian stays recommended, not required.
+- Four arc42 content types complete the architecture cabinet (meta issue #57,
+  DR-040): `solution-strategy` (SOL, section 4), `runtime-scenario` (RS,
+  section 6), `deployment-node` (DN, section 7) and `crosscutting-concept`
+  (CC, section 8), with templates and wiki folders, following the field
+  structure of isaqb-atrium's DR-010 that systems42-dashboard already renders.
+  Every architecture page, building blocks included, gains optional
+  `state: outdated | current | planned | target` and `superseded-by:`. New
+  relations `steps`, `realizes`, `hosts`, `connects`, `applies-to`; new
+  projections deployment diagram, sequence diagram and governed-by; new rule
+  runtime-matches-uses; "addressed by" also lists solution strategies,
+  deployment nodes and crosscutting concepts.
+- `new-project.sh sync` creates the wiki folder of every content type that is
+  missing in the project, so a sync that brings new types keeps lint passing.
 - `AGENTS.md` convention: agents link every reference in what they write to
   the human (chat, reports, GitHub issues, PRs and comments). Wiki pages and
   repo files link to the file (a full GitHub URL in GitHub-rendered text);
@@ -53,6 +69,13 @@ Unreleased changes sit at the top until the next Starter Kit release.
 
 
 ### Changed
+- Dashboard release 0.13.0 (`dashboard_version:` in `_system/wiki.yaml`; was
+  0.11.3, skipping 0.11.4 and 0.12.0). The dashboard reads the sections from the
+  wiki's own metamodel and checks its version; the vision is on the first page,
+  section tiles show counts, `/method` explains the method, every page fits a
+  320 px phone screen, and the View dialog lives in the running dashboard. It
+  starts with uv, without Docker, too. The views for the arc42 types of DR-040
+  come with the next release.
 - Dashboard release 0.11.3 (`dashboard_version:` in `_system/wiki.yaml`;
   0.11.2 only changed how the dashboard repository makes releases). The
   systems42 brand has a new intro: the systems42 logo builds itself, then the

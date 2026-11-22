@@ -15,6 +15,7 @@ edges:
   - {from: domain-term, to: domain-term, cardinality: "0..1", note: "sum-type variant → sum-type (DR-019)"}
   - {from: building-block, to: building-block, cardinality: "0..1", note: "block → enclosing block (arc42 levels)"}
   - {from: building-block, to: context, cardinality: "0..1", note: "level-1 block → the system's context page"}
+  - {from: deployment-node, to: deployment-node, cardinality: "0..1", note: "node → enclosing node (infrastructure levels)"}
 ---
 
 # Relation: parent

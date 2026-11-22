@@ -359,3 +359,25 @@ greppable: `grep '^## \[' _system/log.md | tail -5`.
 - Skeptical review with the human before commit: the depth story became criteria of FR-036 (it had no value on its own; its draft ID was never committed and is not reused), FR-038 was cut to what differs from Capture's closing round, ACT-005 links FR-036 instead of repeating its criteria, and FR-036 links [[DT-026-abstraction]] instead of restating its tests.
 - Created: [[DT-025-recover-loop]], [[DT-026-abstraction]], [[ACT-005-recover]], [[FR-035-recover-requirements-and-architecture-from-existing-code]], [[FR-036-recover-a-scope-into-a-recovery-report]], [[FR-038-answer-recovery-gaps-in-a-closing-round]].
 - Reciprocal `related:` added on DT-003, DT-004, DT-006, DT-020, DT-021, ACT-001, ACT-002, ACT-004, CON-001, FR-029, STK-002, STK-004.
+
+## [2026-11-21] capture | arc42 template 9.1, EN, with help
+- Source: [[SRC-038-arc42-template-v9-en-with-help]], archived to `raw/ingested/arc42-template-EN-withhelp-markdown/`. Captured for sections 4, 6, 7, 8 only; sections 1–3 and 9–12 are commons already, nothing duplicated ([meta issue #57](https://github.com/systems42-org/meta/issues/57)).
+- Grilled and answered by the human, one question at a time: each section is a type (not a projection or an extension of activity models); prefixes SOL, RS, DN, CC; "crosscutting concept", never "concept"; a decision record.
+- Created: [[DR-040-arc42-sections-4-6-7-8-as-content-types]]; types, templates and folders for `solution-strategy`, `runtime-scenario`, `deployment-node`, `crosscutting-concept`; relations `participants`, `realizes`, `hosts`, `connects`, `applies-to`; projection `deployment-diagram`.
+- Updated: `fw-arc42` (A1, A3, A4, A5 now `in`), anchor `arc42`, relations `parent`, `drivers`, `shaped-by`; `AGENTS.md` type table, `capture.md` step 4, the requirements-wiki skill description; `_system/index.md`, `CHANGELOG.md`.
+- `test-new-project.sh`: its made-up "new project folder" was `wiki/runtime-scenarios/`, now a real type; renamed to `wiki/risk-registers/`.
+- No instance pages for meta itself yet; no Issues raised.
+
+## [2026-11-22] capture | Review of PR #58 (arc42 sections 4, 6, 7, 8)
+- Peter Gerstbach's review: the field structure now follows isaqb-atrium DR-010, which systems42-dashboard already renders. Kept from this PR: the type names (`crosscutting-concept`, not `concept`), `realizes:`, section 4.
+- [[DR-040-arc42-sections-4-6-7-8-as-content-types|DR-040]] names atrium DR-010 as prior art and lists what is taken over and what is not.
+- Runtime scenario: structured `steps:` replaces `participants:` and the prose steps; `trigger:` dropped (body). New relation `steps`, projection `sequence-diagram`, rule `runtime-matches-uses`.
+- Deployment node: `stereotype`, `technology`, `connects: [{to, protocol?, note?}]`, `drivers`, `decisions`; `environment:` dropped (an environment is a node with that stereotype).
+- Crosscutting concept: `category:`, `applies-to:` also for deployment nodes, projection `governed-by`.
+- `state:` and `superseded-by:` on building blocks and all four new types; `rel-superseded-by` gains their edges.
+- `proj-addressed-by` reads solution strategies, deployment nodes and crosscutting concepts too.
+- `new-project.sh sync` creates missing type folders; `test-new-project.sh` covers a project from before these types.
+- SRC-038 was missing from the branch (main had taken SRC-037 meanwhile); added in the merge.
+
+## [2026-11-22] fix | acceptance-criteria anchor: quoted applies-to
+- `applies-to:` held an unquoted entry with ": " inside, which YAML reads as a mapping; the dashboards (Python, Go) printed it differently. Found by systems42-dashboard's parity test during the method sync ([systems42-dashboard#109](https://github.com/systems42-org/systems42-dashboard/pull/109)).

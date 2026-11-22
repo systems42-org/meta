@@ -120,6 +120,14 @@ every capture (`_system/workflows/capture.md`, step 7).
 
 - [BB-001](../wiki/building-blocks/BB-001-dashboard.md) — Dashboard: a top-level block directly under CTX-001; FR-010 is its driver; its requirements, quality requirements and decisions are in systems42-dashboard. Block code unset. draft.
 
+## Solution strategy
+
+## Runtime scenarios
+
+## Deployment nodes
+
+## Crosscutting concepts
+
 ## Decisions
 
 Former ADRs keep their number (ADR-NNNN → DR-NNN, see DR-034); gaps are records re-filed as a requirement or a changelog entry.
@@ -151,6 +159,7 @@ Former ADRs keep their number (ADR-NNNN → DR-NNN, see DR-034); gaps are record
 - [DR-037](../wiki/decisions/DR-037-agents-md-and-agents-skills-as-canonical-locations.md) — The schema lives in `AGENTS.md` and skills in `.agents/skills/`; Claude Code reaches both through `CLAUDE.md` (`@AGENTS.md`) and per-skill symlinks in `.claude/skills/`; amends [[DR-031-product-export-via-allow-list-script|DR-031]]. draft.
 - [DR-038](../wiki/decisions/DR-038-functional-requirement-notations-and-levels.md) — Model functional requirements through notation-specific levels, with one FR type and use cases as a notation; whole-system scope may name the context; amends DR-012 and DR-035. draft.
 - [DR-039](../wiki/decisions/DR-039-one-domain-term-type.md) — Use one Domain Term type for terminology and structured models. Draft.
+- [DR-040](../wiki/decisions/DR-040-arc42-sections-4-6-7-8-as-content-types.md) — Model arc42 sections 4, 6, 7 and 8 as one content type each (solution strategy, runtime scenario, deployment node, crosscutting concept). Draft.
 
 ## Issues
 
@@ -187,3 +196,4 @@ Former ADRs keep their number (ADR-NNNN → DR-NNN, see DR-034); gaps are record
 - [SRC-015](../raw/sources/SRC-015-dashboard-scope-and-traceability-review.md) — Human-approved Dashboard scope and traceability review. Origin: `raw/ingested/dashboard-scope-and-traceability-review.md`.
 - [SRC-036](../raw/sources/SRC-036-dashboard-requirements-one-home.md) — Dashboard requirements: one home in systems42-dashboard. Origin: `raw/ingested/dashboard-requirements-one-home.md`.
 - [SRC-037](../raw/sources/SRC-037-recover-loop-definition.md) — Recover (archeology): derive requirements and architecture from existing code. Origin: `raw/ingested/derive-requirements-from-existing-implementations.md`.
+- [SRC-038](../raw/sources/SRC-038-arc42-template-v9-en-with-help.md) — arc42 template 9.1, EN, with help; sections 4, 6, 7, 8 only. Origin: `raw/ingested/arc42-template-EN-withhelp-markdown/arc42-template-EN.md`.
