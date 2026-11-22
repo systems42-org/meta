@@ -378,3 +378,6 @@ greppable: `grep '^## \[' _system/log.md | tail -5`.
 - `proj-addressed-by` reads solution strategies, deployment nodes and crosscutting concepts too.
 - `new-project.sh sync` creates missing type folders; `test-new-project.sh` covers a project from before these types.
 - SRC-038 was missing from the branch (main had taken SRC-037 meanwhile); added in the merge.
+
+## [2026-11-22] fix | acceptance-criteria anchor: quoted applies-to
+- `applies-to:` held an unquoted entry with ": " inside, which YAML reads as a mapping; the dashboards (Python, Go) printed it differently. Found by systems42-dashboard's parity test during the method sync ([systems42-dashboard#109](https://github.com/systems42-org/systems42-dashboard/pull/109)).
