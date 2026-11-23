@@ -27,6 +27,7 @@ check() {  # check <condition-exit-code> <message>
 only_gitkeep() { [ -z "$(find "$1" -mindepth 1 ! -name .gitkeep -print -quit)" ]; }
 
 echo "== new"
+cp "$SRC_ROOT/_system/wiki.yaml" "$TMP/src-wiki.yaml"
 "$SCRIPT" new "$TARGET" --name "Foo Shop" --tagline "Buy foo, fast." >"$TMP/new.out" 2>&1 \
   || { cat "$TMP/new.out"; echo "new-project.sh new failed"; exit 1; }
 
@@ -66,6 +67,8 @@ check $? "no shipped Markdown links a decision record"
 [ ! -e "$TARGET/.obsidian/workspace.json" ]; check $? "Obsidian workspace state not shipped"
 [ ! -e "$TARGET/_system/apps" ]; check $? "no dashboard code shipped (the launcher pulls a release)"
 grep -q '^dashboard_version: "[0-9]' "$TARGET/_system/wiki.yaml"; check $? "wiki.yaml names the dashboard release"
+grep -qF '`./dashboard.sh update` names the newest' "$TARGET/_system/wiki.yaml"; check $? "wiki.yaml keeps its comment as written (no command run)"
+cmp -s "$TMP/src-wiki.yaml" "$SRC_ROOT/_system/wiki.yaml"; check $? "new leaves the source repository's wiki.yaml alone"
 [ -z "$(find "$TARGET" -name __pycache__ -print -quit)" ]; check $? "no __pycache__ shipped"
 for d in $(cd "$SRC_ROOT/wiki" && ls -d */); do
   d="${d%/}"
