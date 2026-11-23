@@ -339,7 +339,7 @@ tagline: "$tagline"  # one line, shown under the name in the dashboard hero
 # about_label: ""                  # optional: link text and page title; empty → "About <system_name>"
 # default_notation: agile          # optional: notation for new functional requirements (FR-004); empty → agile
 # brand: brand/                    # optional: a folder with this wiki's marks, favicon and intro; empty → systems42
-dashboard_version: "$version"  # the dashboard release this wiki runs; `./dashboard.sh update` names the newest
+dashboard_version: "$version"  # the dashboard release this wiki runs; \`./dashboard.sh update\` names the newest
 EOF
 }
 

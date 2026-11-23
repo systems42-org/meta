@@ -12,6 +12,13 @@ Unreleased changes sit at the top until the next Starter Kit release.
 
 ## [Unreleased]
 
+### Fixed
+- `new-project.sh new`: the comment of `dashboard_version:` in the new wiki's
+  `_system/wiki.yaml` ran `./dashboard.sh update` instead of naming it. It
+  wrote the command's output into the comment and bumped the *source*
+  repository's `dashboard_version`. Now the comment is plain text, and the test
+  checks that `new` leaves the source's `wiki.yaml` alone.
+
 ### Added
 - **Recover**, the fifth loop (alias archeology): `_system/workflows/recover.md`
   and the `recover` skill. It reads existing code at a fixed revision, top-down
