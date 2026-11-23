@@ -76,6 +76,11 @@ Unreleased changes sit at the top until the next Starter Kit release.
 
 
 ### Changed
+- Dashboard release 0.14.3 (`dashboard_version:` in `_system/wiki.yaml`; was
+  0.13.0). It shows the arc42 sections 4, 6, 7 and 8 of DR-040 (`/arc42/strategy`,
+  `/arc42/runtime`, `/arc42/deployment`, `/arc42/concepts`) and no longer reads
+  wikis on the old schema: `/adrs`, `/glossary`, `/data-model` and the other old
+  redirects answer 404. A use case lists its features and stories as *Refined by*.
 - Dashboard release 0.13.0 (`dashboard_version:` in `_system/wiki.yaml`; was
   0.11.3, skipping 0.11.4 and 0.12.0). The dashboard reads the sections from the
   wiki's own metamodel and checks its version; the vision is on the first page,
