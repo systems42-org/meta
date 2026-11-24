@@ -55,7 +55,7 @@ SRC_ROOT="$(cd "$HERE/../.." && pwd)"
 # Single files, copied as-is. _system/notations/ itself belongs to the project
 # (its own requirement notations, FR-023): only the README there is product,
 # so the folder is neither mirrored, merged nor harvested.
-PRODUCT_FILES=(AGENTS.md CLAUDE.md README.md CHANGELOG.md Makefile dashboard.sh .gitignore _system/README.md
+PRODUCT_FILES=(AGENTS.md CLAUDE.md README.md CHANGELOG.md Makefile dashboard.sh .gitignore _system/README.md _system/writing-style.md
                _system/notations/README.md)
 # Directories owned entirely by the product: mirrored, stale files removed on sync.
 PRODUCT_DIRS_MIRROR=(_templates _system/anchors _system/metamodel _system/workflows _system/scripts raw/examples)

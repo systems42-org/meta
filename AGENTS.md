@@ -71,6 +71,7 @@ never block or silently rewrite. The human decides.
 
 ## Conventions
 
+- **Writing style**: Follow `_system/writing-style.md` for new and changed text.
 - **Language**: The ubiquitous language of this wiki is **English**
   — a per-project choice, recorded as a Constraint. Every requirement page —
   domain terms, goals, stakeholders, activity models, use cases, stories,

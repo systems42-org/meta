@@ -2,6 +2,7 @@
 
 Internal machinery for the wiki. Not requirements content — this is *about* the wiki.
 
+- `writing-style.md` — writing guidance for new and changed text.
 - `workflows/` — the operating procedures the agent follows: **capture** (formerly ingest), **inspect**
   (formerly audit; content lint), **clarify**, **implement**, **recover** (alias archeology), **relations** (graph/link lint), **report**. `AGENTS.md` points here.
 - `metamodel/` — the explicit metamodel: `meta-metamodel.md` is the

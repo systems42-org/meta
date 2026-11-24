@@ -80,7 +80,7 @@ If it is unclear, ask. Don't guess from the presence of a directory.
    the product's skills (turning old real `.claude/skills/` folders into links),
    `_system/anchors/`, `_system/workflows/`, `_system/scripts/`,
    `README.md`, `Makefile`, `dashboard.sh`, `.gitignore` and
-   `_system/README.md` in the target. Of `_system/notations/` only the README is
+   `_system/README.md` and `_system/writing-style.md` in the target. Of `_system/notations/` only the README is
    refreshed; the project's own notation files there are never touched. Skills and docs the project added are
    kept; its `wiki/` (decision records included), `raw/`, `wiki.yaml`,
    `index.md` and `log.md` are never touched. If the user edited any of the overwritten
