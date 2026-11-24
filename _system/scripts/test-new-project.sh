@@ -32,7 +32,7 @@ cp "$SRC_ROOT/_system/wiki.yaml" "$TMP/src-wiki.yaml"
   || { cat "$TMP/new.out"; echo "new-project.sh new failed"; exit 1; }
 
 # product shipped
-for p in AGENTS.md CLAUDE.md README.md CHANGELOG.md Makefile dashboard.sh .gitignore _system/README.md \
+for p in AGENTS.md CLAUDE.md README.md CHANGELOG.md Makefile dashboard.sh .gitignore _system/README.md _system/writing-style.md \
          _templates/goal.md _system/anchors/req42.md _system/workflows/bootstrap.md \
          _system/workflows/capture.md \
          _system/scripts/new-project.sh .agents/skills/capture/SKILL.md \
@@ -43,6 +43,7 @@ for p in AGENTS.md CLAUDE.md README.md CHANGELOG.md Makefile dashboard.sh .gitig
 done
 cmp -s "$SRC_ROOT/AGENTS.md" "$TARGET/AGENTS.md"; check $? "AGENTS.md is byte-identical to the source"
 cmp -s "$SRC_ROOT/CLAUDE.md" "$TARGET/CLAUDE.md"; check $? "CLAUDE.md is byte-identical to the source"
+cmp -s "$SRC_ROOT/_system/writing-style.md" "$TARGET/_system/writing-style.md"; check $? "writing style is byte-identical to the source"
 # Skills live once in .agents/skills; Claude Code reaches each through a link (DR-037).
 for s in "$SRC_ROOT"/.agents/skills/*/; do
   s="$(basename "$s")"
@@ -111,6 +112,7 @@ mkdir -p "$TARGET/wiki/goals"
 echo "planted" > "$TARGET/wiki/goals/GOAL-001-foo.md"
 echo "project-specific edit" >> "$TARGET/CLAUDE.md"
 echo "project-specific edit" >> "$TARGET/AGENTS.md"
+echo "project-specific edit" >> "$TARGET/_system/writing-style.md"
 # a project from before DR-037: a real skill folder where a link now belongs
 rm "$TARGET/.claude/skills/capture" && mkdir -p "$TARGET/.claude/skills/capture" \
   && echo "old copy" > "$TARGET/.claude/skills/capture/SKILL.md"
@@ -140,6 +142,7 @@ git -C "$TARGET" add -A && git -C "$TARGET" -c user.name=test -c user.email=test
 check $? "sync creates the folders of content types added since"
 cmp -s "$SRC_ROOT/CLAUDE.md" "$TARGET/CLAUDE.md"; check $? "sync refreshes CLAUDE.md from the source"
 cmp -s "$SRC_ROOT/AGENTS.md" "$TARGET/AGENTS.md"; check $? "sync refreshes AGENTS.md from the source"
+cmp -s "$SRC_ROOT/_system/writing-style.md" "$TARGET/_system/writing-style.md"; check $? "sync refreshes the writing style from the source"
 [ -L "$TARGET/.claude/skills/capture" ]; check $? "sync turns an old real skill folder into the link"
 cmp -s "$TMP/wiki.yaml.before" "$TARGET/_system/wiki.yaml"; check $? "sync leaves wiki.yaml alone"
 cmp -s "$TMP/log.md.before" "$TARGET/_system/log.md"; check $? "sync leaves log.md alone"
