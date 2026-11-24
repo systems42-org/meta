@@ -12,6 +12,14 @@ Unreleased changes sit at the top until the next Starter Kit release.
 
 ## [Unreleased]
 
+### Changed
+- `capture.md` guards a capture against overreach: a source that names a
+  revision or date is checked against the current wiki and code first; an
+  answer changes only what it settles and keeps the existing wording; an Issue
+  is resolved only when an answer settles its question and the human confirms
+  in the closing round. Prompted by the capture of the dashboard recovery
+  report (meta#59).
+
 ### Fixed
 - `new-project.sh new`: the comment of `dashboard_version:` in the new wiki's
   `_system/wiki.yaml` ran `./dashboard.sh update` instead of naming it. It

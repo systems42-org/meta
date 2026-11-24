@@ -48,6 +48,11 @@ language, but every page you write below is captured **in English.**
    decided — ask before inventing a location. Already-clean markdown: no-op.
 3. **Read & discuss.** Read the source fully. Surface the key takeaways to the
    human *before* writing pages. Agree on emphasis.
+
+   A source that names a revision or a date, such as a recovery report,
+   describes that state. Before using a finding, check it against the current
+   wiki and, if the code has changed since, against the current code. Tell the
+   human which findings no longer hold before asking about them.
 4. **Extract by type.** For each piece of requirements knowledge, decide its type
    (domain-term / goal / stakeholder / context / external-interface /
    activity-model / functional-requirement with `notation:` and `level:` /
@@ -105,9 +110,21 @@ language, but every page you write below is captured **in English.**
    **Q2 — …**
    ```
 
-   Write whatever the human settles straight into the pages. Whatever they
-   decline, defer, or cannot answer becomes an `ISS-NNN` linking both sides,
-   exactly as before. **The gate is *try*, not *succeed*:** one round the human
+   Write whatever the human settles straight into the pages, and only that.
+   Keep the existing wording wherever the answer does not change it; add to a
+   page rather than rephrase it, above all on a page someone else wrote. Before
+   finishing this step, read the diff of every page and remove what no answer
+   asked for, including outdated text you restored.
+
+   **Closing an Issue.** A capture may resolve an open Issue only when an
+   answer settles the question the Issue asks. A related answer is not enough,
+   and neither is a page or workflow that now exists. Name the Issue in the
+   closing round and ask whether the answer closes it. Resolve it only on the
+   human's yes, and cite the answer in its resolution. Otherwise leave it open
+   and link the new evidence.
+
+   Whatever the human declines, defers, or cannot answer becomes an `ISS-NNN`
+   linking both sides. **The gate is *try*, not *succeed*:** one round the human
    leaves unanswered is enough to fall back to Issues, so a capture never
    blocks on an open question.
 
