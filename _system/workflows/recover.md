@@ -20,14 +20,12 @@ writes no wiki pages. Alias: archeology. See [[DT-025-recover-loop]],
    (`git rev-parse HEAD`). Every finding refers to that commit. If the working
    tree has uncommitted changes in the scope, say so in the report.
 
-   Before reading the code, compare the revision with the default branch.
-   Run `git fetch` and take the default branch from `origin/HEAD`, or from
-   `git ls-remote --symref origin HEAD` if that is not set. Count the commits
-   the revision is behind (`git rev-list --count HEAD..origin/<branch>`) and
-   those that touch the scope (the same with `-- <path>`). If it is behind,
-   tell the human both numbers and ask whether to update or stay at the
-   revision. Wait for the answer. If there is no remote or the fetch fails,
-   go on and note "not compared" with the reason.
+   Before reading the code, compare the revision with the current default
+   branch on the remote. If it is behind, tell the human by how many commits,
+   and how many of them touch the scope, and ask whether to update or stay.
+   After an update, pin the new revision and keep the old one and the
+   comparison for the report. If no comparison is possible, go on and note
+   "not compared" with the reason.
 4. **Work top-down.** Go through the levels in this order and stop at the
    depth limit:
    1. **Goals, stakeholders, rationale.** Never derive them. Where the code
@@ -116,8 +114,9 @@ depth: level 1 | level 1, deeper for <feature or block>
 
 ## Scope and evidence
 What was read, what was not, which checks ran. The comparison with the
-default branch: commits behind, those touching the scope, and the human's
-choice, or "not compared" and why.
+default branch: commits behind, those touching the scope, the human's
+choice and, after an update, the revision it started from. Or "not compared"
+and why.
 
 ## Goals and stakeholders
 Questions only.

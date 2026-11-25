@@ -412,3 +412,4 @@ greppable: `grep '^## \[' _system/log.md | tail -5`.
 - Built: step 3 and the report skeleton in `_system/workflows/recover.md`, step 1 of the `recover` skill, a CHANGELOG entry.
 - Commands checked on systems42-dashboard: `8b98d1a` is 197 commits behind `origin/main` (`e757c5d`), 161 of them touch the repository. `origin/HEAD` was not set on that clone, so the workflow names `git ls-remote --symref origin HEAD` as the fallback.
 - 13 of 13 criteria pass against `5e735a7`, confirmed by the human. The question to the human was not observed in a real Recover run.
+- Codex review: the git commands were dropped from step 3. It now states the intent, since prescribed commands miss cases such as single-branch clones. After an update, the agent pins the new revision and keeps the old one for the report. FR-036's wording is unchanged.
