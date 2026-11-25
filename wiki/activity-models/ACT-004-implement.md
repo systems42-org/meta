@@ -4,9 +4,9 @@ type: activity-model
 title: Implement a functional requirement
 status: draft
 created: 2026-10-27
-updated: 2026-10-27
-sources: ["[[SRC-013-implement-loop-definition]]"]
-related: ["[[DT-021-implement-loop]]", "[[DT-022-delivery-status]]", "[[DT-023-implementation-baseline]]", "[[DT-024-use-case-slice]]", "[[ACT-001-capture]]", "[[ACT-002-inspect]]", "[[ACT-003-clarify]]", "[[FR-029-implement-requirements]]", "[[CON-001-human-decides-agent-proposes]]", "[[ACT-005-recover]]"]
+updated: 2026-11-25
+sources: ["[[SRC-013-implement-loop-definition]]", "[[SRC-039-verify-delivery-of-already-built-stories]]"]
+related: ["[[DT-021-implement-loop]]", "[[DT-022-delivery-status]]", "[[DT-023-implementation-baseline]]", "[[DT-024-use-case-slice]]", "[[ACT-001-capture]]", "[[ACT-002-inspect]]", "[[ACT-003-clarify]]", "[[FR-029-implement-requirements]]", "[[CON-001-human-decides-agent-proposes]]", "[[ACT-005-recover]]", "[[FR-039-verify-the-delivery-of-a-story-that-is-already-built]]"]
 tags: [activity-model]
 actors: ["[[STK-002-requirements-engineers]]", "[[STK-005-development-teams]]"]
 trigger: A human wants one or more functional requirements or a use-case slice implemented
@@ -33,5 +33,6 @@ trigger: A human wants one or more functional requirements or a use-case slice i
 - An open question affects an unselected extension but not this slice → record it as non-blocking for the selected slice.
 - The run crashes before merge → no delivery state reaches `main`; the branch can be resumed or deleted.
 - Only part of a use case is completed → record `partial` and identify the slice in commit trailers.
+- The selected stories are already built → a verify run: steps 3, 4 and 7 are skipped, the human confirms the result table instead of a PR, and the agent commits to `main` ([[FR-039-verify-the-delivery-of-a-story-that-is-already-built|FR-039]]).
 
 **Related.** [[DT-021-implement-loop]], [[DT-022-delivery-status]], [[FR-029-implement-requirements]].

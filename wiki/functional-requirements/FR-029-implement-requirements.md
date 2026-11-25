@@ -4,9 +4,9 @@ type: functional-requirement
 title: Implement requirements
 status: draft
 created: 2026-10-27
-updated: 2026-11-21
+updated: 2026-11-25
 sources: ["[[SRC-013-implement-loop-definition]]"]
-related: ["[[DT-021-implement-loop]]", "[[DT-022-delivery-status]]", "[[ACT-004-implement]]", "[[FR-003-configurable-requirements-hierarchy]]", "[[FR-005-link-a-requirement-to-a-building-block]]", "[[FR-007-record-the-level-1-building-block-view]]", "[[FR-010-requirements-dashboard]]", "[[FR-016-spec-inspection]]", "[[FR-023-requirements-schemas]]", "[[FR-024-write-requirements-as-cockburn-style-use-cases]]", "[[GOAL-004-spec-and-code-in-sync]]", "[[GOAL-007-faster-product-delivery-with-ai]]", "[[CON-001-human-decides-agent-proposes]]", "[[CON-003-systems42-is-built-with-systems42]]", "[[FR-035-recover-requirements-and-architecture-from-existing-code]]"]
+related: ["[[DT-021-implement-loop]]", "[[DT-022-delivery-status]]", "[[ACT-004-implement]]", "[[FR-003-configurable-requirements-hierarchy]]", "[[FR-005-link-a-requirement-to-a-building-block]]", "[[FR-007-record-the-level-1-building-block-view]]", "[[FR-010-requirements-dashboard]]", "[[FR-016-spec-inspection]]", "[[FR-023-requirements-schemas]]", "[[FR-024-write-requirements-as-cockburn-style-use-cases]]", "[[GOAL-004-spec-and-code-in-sync]]", "[[GOAL-007-faster-product-delivery-with-ai]]", "[[CON-001-human-decides-agent-proposes]]", "[[CON-003-systems42-is-built-with-systems42]]", "[[FR-035-recover-requirements-and-architecture-from-existing-code]]", "[[FR-039-verify-the-delivery-of-a-story-that-is-already-built]]"]
 tags: [functional-requirement]
 notation: agile
 level: feature
@@ -35,7 +35,7 @@ As a [[STK-002-requirements-engineers|requirements engineer]] I want **an AI age
 ## Hierarchy
 
 - **Parent:** none.
-- **Children:** [[FR-030-approve-and-build-a-requirement-slice|FR-030]], [[FR-031-track-requirement-delivery|FR-031]], [[FR-032-detect-requirement-drift|FR-032]], [[FR-033-warn-on-changes-to-delivered-requirements|FR-033]], FR-034 (moved to systems42-dashboard as [FR-048](https://github.com/systems42-org/systems42-dashboard/blob/main/wiki/functional-requirements/FR-048-show-the-delivery-status-of-a-requirement.md)).
+- **Children:** [[FR-030-approve-and-build-a-requirement-slice|FR-030]], [[FR-031-track-requirement-delivery|FR-031]], [[FR-032-detect-requirement-drift|FR-032]], [[FR-033-warn-on-changes-to-delivered-requirements|FR-033]], [[FR-039-verify-the-delivery-of-a-story-that-is-already-built|FR-039]], FR-034 (moved to systems42-dashboard as [FR-048](https://github.com/systems42-org/systems42-dashboard/blob/main/wiki/functional-requirements/FR-048-show-the-delivery-status-of-a-requirement.md)).
 
 > [!note] Open points
 > - The success measure's baseline has not yet been measured.

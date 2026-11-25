@@ -4,9 +4,9 @@ type: functional-requirement
 title: Recover a scope into a recovery report
 status: draft
 created: 2026-11-21
-updated: 2026-11-22
+updated: 2026-11-25
 sources: ["[[SRC-037-recover-loop-definition]]"]
-related: ["[[FR-035-recover-requirements-and-architecture-from-existing-code]]", "[[ACT-005-recover]]", "[[DT-026-abstraction]]", "[[STK-002-requirements-engineers]]", "[[STK-004-software-system-architects]]", "[[FR-038-answer-recovery-gaps-in-a-closing-round]]"]
+related: ["[[FR-035-recover-requirements-and-architecture-from-existing-code]]", "[[ACT-005-recover]]", "[[DT-026-abstraction]]", "[[STK-002-requirements-engineers]]", "[[STK-004-software-system-architects]]", "[[FR-038-answer-recovery-gaps-in-a-closing-round]]", "[[FR-039-verify-the-delivery-of-a-story-that-is-already-built]]"]
 tags: [functional-requirement]
 notation: agile
 level: story
