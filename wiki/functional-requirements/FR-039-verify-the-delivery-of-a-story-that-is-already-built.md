@@ -17,8 +17,8 @@ release: backlog
 lane: backbone
 order:
 goal: ["[[GOAL-004-spec-and-code-in-sync]]"]
-delivery: outdated
-delivery-checked: 2026-11-25T17:03:56+01:00
+delivery: implemented
+delivery-checked: 2026-11-25T17:17:17+01:00
 ---
 
 # Verify the delivery of a story that is already built
