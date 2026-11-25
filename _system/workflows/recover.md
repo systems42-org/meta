@@ -62,7 +62,7 @@ writes no wiki pages. Alias: archeology. See [[DT-025-recover-loop]],
    decision, never resolved.
    **Delivery candidates:** list every feature the code shows as built while
    no story under it records a delivery state. Each is a candidate for a
-   backfill run of [[ACT-004-implement|Implement]], which checks the stories
+   verify run of [[ACT-004-implement|Implement]], which checks the stories
    criterion by criterion. Recover never sets a delivery state: a *read*
    finding is not a checked criterion. If the wiki's metamodel has no
    delivery fields, say so.

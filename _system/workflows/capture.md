@@ -130,7 +130,10 @@ language, but every page you write below is captured **in English.**
 
    A **recovery report** from [[ACT-005-recover|Recover]] arrives with its gaps
    marked answered or open. Ask its open gaps in this round, or file them as
-   Issues; the report itself is not edited.
+   Issues; the report itself is not edited. At the end of the capture, name
+   the report's delivery candidates whose stories exist and offer a verify
+   run of [[ACT-004-implement|Implement]] for them. Do not start it: the
+   human selects the stories.
 
    Never silently overwrite a conflicting claim, and never pick a side on your
    own. An answered question is the human deciding; an unasked one is you
