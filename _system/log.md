@@ -401,3 +401,7 @@ greppable: `grep '^## \[' _system/log.md | tail -5`.
 - Built: the verify run in `_system/workflows/implement.md` and the `implement` skill. The normal loop gains human acceptance of `not verified` criteria (FR-031) and the code-review evidence rule. `capture.md` offers a verify run for a recovery report's delivery candidates, and `recover.md` says "verify run" instead of "backfill run". A CHANGELOG entry.
 - Requirement change made with the human during the run: [[FR-039-verify-the-delivery-of-a-story-that-is-already-built|FR-039]] now puts the log entry in the verify commit, since an entry cannot name the commit it is part of and a run keeps one commit.
 - Checked by review of the workflow text: all 9 criteria pass. No real verify run has been done yet.
+
+## [2026-11-25] implement | verify run: FR-036
+- [[FR-036-recover-a-scope-into-a-recovery-report|FR-036]]: implemented, 12 of 12 criteria pass by code review of `_system/workflows/recover.md`, checked against `2164a0f`. Recheck of an `outdated` story after criterion 11 was reworded ("verify run" instead of "Implement backfill"). The human confirmed the table. Criterion 3 passes on the workflow text; the behaviour itself was not observed.
+- First real verify run. Deviation: committed to the branch of FR-039's PR, not to `main`, since the workflow is not merged yet.
