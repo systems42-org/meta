@@ -23,3 +23,8 @@ one use-case slice.
 4. Keep a criterion-by-criterion result/evidence table through implementation;
    a passing test suite alone is not enough to claim coverage.
 5. Stop at a PR for human review and merge.
+
+For stories that are already built, run the workflow's **verify run**
+instead: the human selects the stories, you check every criterion, the human
+confirms the result table, and you commit the delivery to `main`. No plan,
+no branch, no build.

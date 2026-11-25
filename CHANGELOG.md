@@ -13,6 +13,16 @@ Unreleased changes sit at the top until the next Starter Kit release.
 ## [Unreleased]
 
 ### Changed
+- `implement.md` and the `implement` skill gain a **verify run** for stories
+  that are already built: the human selects the stories, every criterion is
+  checked, the human confirms the result table, and the delivery is committed
+  to `main` without a plan, branch or build. It also serves as the recheck of
+  an `outdated` story whose code has not changed. A story with `not verified`
+  but no failed criteria is `implemented` only on the human's explicit
+  acceptance. A code review counts as evidence when it names the place in the
+  code. `capture.md` offers a verify run for a recovery report's delivery
+  candidates, and `recover.md` calls it a verify run instead of a backfill run.
+  (FR-039)
 - `capture.md` guards a capture against overreach: a source that names a
   revision or date is checked against the current wiki and code first; an
   answer changes only what it settles and keeps the existing wording; an Issue

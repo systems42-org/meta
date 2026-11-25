@@ -25,7 +25,9 @@ source of intent; the implementation PR records the plan and evidence.
    change the outcome; list the actual files in the PR.
 5. **Check.** Walk each selected criterion and record `pass`, `fail`, or
    `not verified`, with specific evidence (test, command, or code review).
-   Passing a test suite alone does not prove each criterion. Check prose,
+   A code review names the place in the code that meets this criterion. An
+   impression of the whole feature is not evidence. Passing a test suite
+   alone does not prove each criterion. Check prose,
    templates, workflows and other deliverables as deliberately as code.
 6. **Record delivery.** Directly implementable pages may carry `delivery` and
    `delivery-checked`: those whose `level:` is in their notation's
@@ -34,7 +36,9 @@ source of intent; the implementation PR records the plan and evidence.
    as epics and features, and derive their progress from children. The values
    allowed are the notation's `delivery_states`. For an Agile story, set
    `implemented` only when all acceptance criteria pass; there is no `partial`
-   story state. A use case is built in slices: set `partial` while any slice of
+   story state. If none fails but some are `not verified`, for example because
+   they are hard to measure, set `implemented` only when the human explicitly
+   accepts the story, and name those criteria in the PR. A use case is built in slices: set `partial` while any slice of
    the **whole use case** is still unbuilt, even when the selected slice is
    complete, and `implemented` only once every slice is (FR-031). Name the
    slice in commit trailers. Agile features and stories that refine a use case
@@ -60,6 +64,35 @@ source of intent; the implementation PR records the plan and evidence.
    and recheck affected criteria if a requirement page changed on `main`.
    Resolve drift before asking for merge.
 
+## Verify run
+
+A lighter run for stories that are already built (FR-039). It checks and
+records delivery, and it builds nothing. There is no plan to approve, no build
+branch and no change to any deliverable. If the check shows that something
+must be built or fixed, that is a normal run of the loop.
+
+1. **Select.** The human names the stories, one or several. Never select
+   them yourself. A story qualifies when it has acceptance criteria and no
+   delivery record, or `delivery: outdated` while its code has not changed.
+   Report a selected feature without stories and write no stories for it.
+   They come through [[ACT-001-capture|Capture]] or [[ACT-003-clarify|Clarify]]
+   first.
+2. **Check.** As step 5 above: every criterion `pass`, `fail` or
+   `not verified`, with evidence. Show the result table per story.
+3. **Ask.** For a `fail`, the story gets no delivery fields. Ask the human
+   whether the code or the criterion is wrong. Only an unanswered question
+   becomes an Issue. For `not verified` without a `fail`, ask whether the
+   human accepts the story anyway.
+4. **Confirm.** The human confirms the result table in the conversation.
+   This confirmation is the gate, instead of a PR review.
+5. **Commit.** Set `delivery: implemented` and `delivery-checked` on each
+   story that passed or was accepted, and commit directly to `main`. The
+   commit message names each story and carries the result table, including
+   any accepted `not verified` criteria. This commit is the new baseline,
+   also for a recheck of an `outdated` story. In the same commit, append
+   `## [YYYY-MM-DD] implement | verify run: FR-NNN <title>` to
+   `_system/log.md` with the stories and their results.
+
 ## Delivery fields and drift
 
 - `delivery` is absent until a requirement has been checked by this loop.
@@ -75,7 +108,8 @@ source of intent; the implementation PR records the plan and evidence.
   delivery state or refresh the baseline until the human explicitly confirms
   that the change has no functional meaning.
 - A repeated, successful check that reconfirms `implemented` or `partial` must
-  update `delivery-checked`, so Git records a new baseline.
+  update `delivery-checked`, so Git records a new baseline. For a story whose
+  code has not changed, that check is a verify run.
 
 ## Stop conditions
 
@@ -83,3 +117,5 @@ source of intent; the implementation PR records the plan and evidence.
 - Do not implement around a blocking Issue.
 - Do not claim a criterion passed without evidence; report `not verified`.
 - Do not let the agent merge its own PR.
+- In a verify run, do not commit before the human has confirmed the result
+  table, and do not change a deliverable.
