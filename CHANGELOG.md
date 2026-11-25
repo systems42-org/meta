@@ -13,6 +13,11 @@ Unreleased changes sit at the top until the next Starter Kit release.
 ## [Unreleased]
 
 ### Changed
+- `recover.md` and the `recover` skill compare the pinned revision with the
+  default branch before reading the code. If it is behind, the agent says by
+  how many commits, how many touch the scope, and asks whether to update. The
+  report records the result, or "not compared" when there is no remote.
+  (FR-036)
 - `implement.md` and the `implement` skill gain a **verify run** for stories
   that are already built: the human selects the stories, every criterion is
   checked, the human confirms the result table, and the delivery is committed

@@ -406,3 +406,8 @@ greppable: `grep '^## \[' _system/log.md | tail -5`.
 ## [2026-11-25] implement | verify run: FR-036
 - [[FR-036-recover-a-scope-into-a-recovery-report|FR-036]]: implemented, 12 of 12 criteria pass by code review of `_system/workflows/recover.md`, checked against `2164a0f`. Recheck of an `outdated` story after criterion 11 was reworded ("verify run" instead of "Implement backfill"). The human confirmed the table. Criterion 3 passes on the workflow text. The behaviour itself was not observed.
 - First real verify run. Deviation: committed to the branch of FR-039's PR, not to `main`, since the workflow is not merged yet.
+
+## [2026-11-25] implement | FR-036 Recover a scope into a recovery report
+- New criterion, agreed with the human: Recover compares the pinned revision with the default branch before reading the code, asks whether to update when it is behind, and records the result or "not compared" in the report. Follow-up from [meta#59](https://github.com/systems42-org/meta/issues/59) and the lesson of 2026-11-22.
+- Built: step 3 and the report skeleton in `_system/workflows/recover.md`, step 1 of the `recover` skill, a CHANGELOG entry.
+- Commands checked on systems42-dashboard: `8b98d1a` is 197 commits behind `origin/main` (`e757c5d`), 161 of them touch the repository. `origin/HEAD` was not set on that clone, so the workflow names `git ls-remote --symref origin HEAD` as the fallback.
