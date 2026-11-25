@@ -101,6 +101,7 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [FR-035](../wiki/functional-requirements/FR-035-recover-requirements-and-architecture-from-existing-code.md) — Recover requirements and architecture from existing code (feature, Should; the Recover loop; goals GOAL-004, GOAL-006).
 - [FR-036](../wiki/functional-requirements/FR-036-recover-a-scope-into-a-recovery-report.md) — Recover a scope into a recovery report (story, Should; level 1 by default, one level deeper for a named element; abstractions, evidence labels, observed checks, cited IDs; parent FR-035).
 - [FR-038](../wiki/functional-requirements/FR-038-answer-recovery-gaps-in-a-closing-round.md) — Answer recovery gaps in a closing round (story, Should; answers go into the report; parent FR-035).
+- [FR-039](../wiki/functional-requirements/FR-039-verify-the-delivery-of-a-story-that-is-already-built.md) — Verify the delivery of a story that is already built (story, Should; verify run: human selects, criteria checked, human confirms, commit to `main`; parent FR-029).
 
 ## Quality requirements
 
@@ -197,3 +198,4 @@ Former ADRs keep their number (ADR-NNNN → DR-NNN, see DR-034); gaps are record
 - [SRC-036](../raw/sources/SRC-036-dashboard-requirements-one-home.md) — Dashboard requirements: one home in systems42-dashboard. Origin: `raw/ingested/dashboard-requirements-one-home.md`.
 - [SRC-037](../raw/sources/SRC-037-recover-loop-definition.md) — Recover (archeology): derive requirements and architecture from existing code. Origin: `raw/ingested/derive-requirements-from-existing-implementations.md`.
 - [SRC-038](../raw/sources/SRC-038-arc42-template-v9-en-with-help.md) — arc42 template 9.1, EN, with help; sections 4, 6, 7, 8 only. Origin: `raw/ingested/arc42-template-EN-withhelp-markdown/arc42-template-EN.md`.
+- [SRC-039](../raw/sources/SRC-039-verify-delivery-of-already-built-stories.md) — Verify the delivery of stories that are already built. Origin: `raw/ingested/verify-delivery-of-already-built-stories.md`.
