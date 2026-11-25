@@ -4,7 +4,7 @@ type: functional-requirement
 title: Recover a scope into a recovery report
 status: draft
 created: 2026-11-21
-updated: 2026-11-22
+updated: 2026-11-25
 sources: ["[[SRC-037-recover-loop-definition]]"]
 related: ["[[FR-035-recover-requirements-and-architecture-from-existing-code]]", "[[ACT-005-recover]]", "[[DT-026-abstraction]]", "[[STK-002-requirements-engineers]]", "[[STK-004-software-system-architects]]", "[[FR-038-answer-recovery-gaps-in-a-closing-round]]"]
 tags: [functional-requirement]
@@ -18,7 +18,7 @@ lane: backbone
 order: 1
 goal: ["[[GOAL-004-spec-and-code-in-sync]]", "[[GOAL-006-predictable-change-effort]]"]
 delivery: implemented
-delivery-checked: 2026-11-25T17:16:57+01:00
+delivery-checked: 2026-11-25T17:54:19+01:00
 ---
 
 # Recover a scope into a recovery report
@@ -31,6 +31,7 @@ As a [[STK-002-requirements-engineers|requirements engineer]] or [[STK-004-softw
 
 **Acceptance criteria.** > follows [[acceptance-criteria]]
 - **Given** a scope named by the human, **when** the run starts, **then** the agent reads what the wiki already holds for it and records the code revision the report is based on.
+- **Given** the scope is a Git repository with a reachable default branch, **when** the agent pins the revision, **then** it compares the revision with the default branch and, if the revision is behind, tells the human how many commits it is behind and how many of them touch the scope, and asks whether to update or stay before reading the code. The report's scope section states the result and the human's choice. **When** no default branch can be compared, **then** the agent goes on and the report says "not compared" and why (human, 2026-11-25).
 - **Given** no depth is named, **when** the agent works through the scope, **then** it covers context, external interfaces, constraints, level-1 building blocks and features, in that order, and goes no deeper.
 - **Given** the human names one feature or building block for more depth, **when** the agent works through the scope, **then** it goes exactly one level further for that element only; a request for more depth across the whole scope is declined with a request to name one element.
 - **Given** the code cannot settle how a building block divides into level-2 blocks, **when** the agent reports it, **then** it is a gap, not a proposed split.
