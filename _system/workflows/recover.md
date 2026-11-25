@@ -23,9 +23,9 @@ writes no wiki pages. Alias: archeology. See [[DT-025-recover-loop]],
    Before reading the code, compare the revision with the current default
    branch on the remote. If it is behind, tell the human by how many commits,
    and how many of them touch the scope, and ask whether to update or stay.
-   After an update, pin the new revision and keep the old one and the
-   comparison for the report. If no comparison is possible, go on and note
-   "not compared" with the reason.
+   Wait for the answer before reading the code. After an update, pin the
+   new revision and keep the old one and the comparison for the report. If
+   no comparison is possible, go on and note "not compared" with the reason.
 4. **Work top-down.** Go through the levels in this order and stop at the
    depth limit:
    1. **Goals, stakeholders, rationale.** Never derive them. Where the code
