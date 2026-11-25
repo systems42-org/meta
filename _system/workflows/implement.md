@@ -91,17 +91,18 @@ Use-case slices always go through the normal loop, where `partial` is defined.
    previous baseline after a recheck. Never delete them.
 5. **Confirm.** The human confirms the result tables in the conversation.
    This confirmation is the gate, instead of a PR review.
-6. **Commit.** Fetch `main` first. If a selected page or the checked code
-   changed since the check, recheck the affected criteria and ask for a new
-   confirmation. Then set `delivery: implemented` and `delivery-checked` on
+6. **Commit.** Fetch `main` and fast-forward your local `main` to it. If a
+   selected page or the checked code changed since the check, recheck the
+   affected criteria on that state and ask for a new confirmation. Then set `delivery: implemented` and `delivery-checked` on
    each story that passed or was accepted, and commit directly to `main`. The
-   commit message names the commit you checked against, each selected story
+   commit message names the commit of the last confirmed check, each selected story
    with its outcome, and the result tables, including any accepted
    `not verified` criteria. This commit is the new baseline, also for a
    recheck of an `outdated` story. In the same commit, append
    `## [YYYY-MM-DD] implement | verify run: <IDs>` to `_system/log.md`, with
-   every selected story and its outcome. If no story qualifies, there is no
-   commit and no log entry.
+   every selected story and its outcome. If no selected story receives
+   `delivery: implemented` in this run, create neither a commit nor a log
+   entry.
 
 ## Delivery fields and drift
 
