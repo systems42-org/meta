@@ -34,11 +34,11 @@ source of intent; the implementation PR records the plan and evidence.
    `implementable_levels` (Agile `story`, use-case `sea`/`fish`, EARS and prose
    `requirement`; the lint enforces it). Omit both fields on other levels, such
    as epics and features, and derive their progress from children. The values
-   allowed are the notation's `delivery_states`. For an Agile story, set
-   `implemented` only when all acceptance criteria pass; there is no `partial`
-   story state. If none fails but some are `not verified`, for example because
-   they are hard to measure, set `implemented` only when the human explicitly
-   accepts the story, and name those criteria in the PR. A use case is built in slices: set `partial` while any slice of
+   allowed are the notation's `delivery_states`. An Agile story is
+   `implemented` when all acceptance criteria pass, or when none fails and the
+   human explicitly accepts the `not verified` ones, for example criteria that
+   are hard to measure. Name those criteria in the PR. A single `fail` rules
+   out `implemented`, and there is no `partial` story state. A use case is built in slices: set `partial` while any slice of
    the **whole use case** is still unbuilt, even when the selected slice is
    complete, and `implemented` only once every slice is (FR-031). Name the
    slice in commit trailers. Agile features and stories that refine a use case
@@ -66,10 +66,10 @@ source of intent; the implementation PR records the plan and evidence.
 
 ## Verify run
 
-A lighter run for stories that are already built (FR-039). It checks and
-records delivery, and it builds nothing. There is no plan to approve, no build
-branch and no change to any deliverable. If the check shows that something
-must be built or fixed, that is a normal run of the loop.
+A lighter run for Agile stories that are already built (FR-039). It checks
+criteria and records delivery, with no plan, no build branch and no change to
+any deliverable. If something must be built or fixed, run the normal loop.
+Use-case slices always go through the normal loop, where `partial` is defined.
 
 1. **Select.** The human names the stories, one or several. Never select
    them yourself. A story qualifies when it has acceptance criteria and no
@@ -77,21 +77,31 @@ must be built or fixed, that is a normal run of the loop.
    Report a selected feature without stories and write no stories for it.
    They come through [[ACT-001-capture|Capture]] or [[ACT-003-clarify|Clarify]]
    first.
-2. **Check.** As step 5 above: every criterion `pass`, `fail` or
-   `not verified`, with evidence. Show the result table per story.
-3. **Ask.** For a `fail`, the story gets no delivery fields. Ask the human
-   whether the code or the criterion is wrong. Only an unanswered question
-   becomes an Issue. For `not verified` without a `fail`, ask whether the
-   human accepts the story anyway.
-4. **Confirm.** The human confirms the result table in the conversation.
+2. **Check readiness.** As step 2 above: list open Issues, constraints and
+   quality requirements that apply. A blocking question goes to
+   [[ACT-003-clarify|Clarify]], and that story gets no delivery in this run.
+3. **Check.** As step 5 above: every criterion `pass`, `fail` or
+   `not verified`, with evidence. Note the commit you checked against. Show
+   the result table per story.
+4. **Ask.** For a `fail`, ask the human whether the code or the criterion is
+   wrong. Only an unanswered question becomes an Issue. For `not verified`
+   without a `fail`, ask whether the human accepts the story anyway. A story
+   that fails, or that the human does not accept, keeps its delivery fields
+   as they are: absent after a first check, `outdated` with its timestamp and
+   previous baseline after a recheck. Never delete them.
+5. **Confirm.** The human confirms the result tables in the conversation.
    This confirmation is the gate, instead of a PR review.
-5. **Commit.** Set `delivery: implemented` and `delivery-checked` on each
-   story that passed or was accepted, and commit directly to `main`. The
-   commit message names each story and carries the result table, including
-   any accepted `not verified` criteria. This commit is the new baseline,
-   also for a recheck of an `outdated` story. In the same commit, append
-   `## [YYYY-MM-DD] implement | verify run: FR-NNN <title>` to
-   `_system/log.md` with the stories and their results.
+6. **Commit.** Fetch `main` first. If a selected page or the checked code
+   changed since the check, recheck the affected criteria and ask for a new
+   confirmation. Then set `delivery: implemented` and `delivery-checked` on
+   each story that passed or was accepted, and commit directly to `main`. The
+   commit message names the commit you checked against, each selected story
+   with its outcome, and the result tables, including any accepted
+   `not verified` criteria. This commit is the new baseline, also for a
+   recheck of an `outdated` story. In the same commit, append
+   `## [YYYY-MM-DD] implement | verify run: <IDs>` to `_system/log.md`, with
+   every selected story and its outcome. If no story qualifies, there is no
+   commit and no log entry.
 
 ## Delivery fields and drift
 

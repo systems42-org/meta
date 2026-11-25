@@ -398,6 +398,6 @@ greppable: `grep '^## \[' _system/log.md | tail -5`.
 - Parked: the workflow changes (implement.md and skill, capture.md, recover.md "backfill run") need their own PR; noted on FR-039.
 
 ## [2026-11-25] implement | FR-039 Verify the delivery of a story that is already built
-- Built: the verify run in `_system/workflows/implement.md` and the `implement` skill; human acceptance of `not verified` criteria and the code-review evidence rule in the normal loop (FR-031); the verify-run offer in `capture.md` for a recovery report's delivery candidates; "backfill run" renamed to "verify run" in `recover.md`; a CHANGELOG entry.
+- Built: the verify run in `_system/workflows/implement.md` and the `implement` skill. The normal loop gains human acceptance of `not verified` criteria (FR-031) and the code-review evidence rule. `capture.md` offers a verify run for a recovery report's delivery candidates, and `recover.md` says "verify run" instead of "backfill run". A CHANGELOG entry.
 - Requirement change made with the human during the run: [[FR-039-verify-the-delivery-of-a-story-that-is-already-built|FR-039]] now puts the log entry in the verify commit, since an entry cannot name the commit it is part of and a run keeps one commit.
 - Checked by review of the workflow text: all 9 criteria pass. No real verify run has been done yet.

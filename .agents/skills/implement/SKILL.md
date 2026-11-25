@@ -4,8 +4,9 @@ description: >
   Implement a human-selected functional requirement through a readiness check,
   approved plan, criterion-by-criterion evidence, Git delivery tracking and a
   human-reviewed pull request. Use when the user asks to implement or build an
-  FR or a slice of a use-case requirement.
-argument-hint: "<FR-NNN or requirement title>"
+  FR or a slice of a use-case requirement, or to verify the delivery of one or
+  more stories that are already built (verify run).
+argument-hint: "<FR-NNN or requirement title, or several story IDs to verify>"
 ---
 
 # Implement a requirement
@@ -25,6 +26,6 @@ one use-case slice.
 5. Stop at a PR for human review and merge.
 
 For stories that are already built, run the workflow's **verify run**
-instead: the human selects the stories, you check every criterion, the human
-confirms the result table, and you commit the delivery to `main`. No plan,
-no branch, no build.
+instead: the human selects the stories, you check readiness and every
+criterion, the human confirms the result tables, and you commit the delivery
+to `main`. No plan, no branch, no build.

@@ -17,7 +17,7 @@ release: unscheduled
 lane: backbone
 order: 1
 goal: ["[[GOAL-004-spec-and-code-in-sync]]", "[[GOAL-006-predictable-change-effort]]"]
-delivery: implemented
+delivery: outdated
 delivery-checked: 2026-11-22T19:41:09+01:00
 ---
 
@@ -40,7 +40,7 @@ As a [[STK-002-requirements-engineers|requirements engineer]] or [[STK-004-softw
 - **Given** a constraint the run touches, **when** the report is complete, **then** at least one observed check supports or refutes it, or the report says why none could run.
 - **Given** requirement IDs cited in the code or in documentation written alongside it, **when** the agent resolves them, **then** the report lists each wrong, foreign and dangling reference, and treats such documentation as a trace claim, not as independent evidence.
 - **Given** the findings, **when** the agent compares them with the wiki, **then** each is classified as covered, missing or in conflict, and a conflict is reported for a human decision.
-- **Given** a feature the code shows as built, **when** no story under it records a delivery state, **then** the report lists the feature as a candidate for an Implement backfill; the agent sets no delivery state itself.
+- **Given** a feature the code shows as built, **when** no story under it records a delivery state, **then** the report lists the feature as a candidate for a verify run of Implement; the agent sets no delivery state itself.
 - **Given** the run ends, **when** the report is written, **then** it lands in the `raw/` inbox with frontmatter naming the agent as author, the repository, the revision, the scope and the depth reached, and no wiki page has changed.
 
 ## Hierarchy
