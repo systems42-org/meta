@@ -108,6 +108,7 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [QR-001](../wiki/quality-requirements/QR-001-model-independence.md) — Model independence (portability; frontier + local LLMs). testable: false.
 - [QR-002](../wiki/quality-requirements/QR-002-harness-independence.md) — Harness independence (compatibility; Claude Code, Copilot, Codex, AGY, OpenCode). testable: false.
 - [QR-003](../wiki/quality-requirements/QR-003-sub-index-navigability.md) — Sub-index navigability (maintainability; ≤ 2 reads from root, ≤ ~100 entries per sub-index). testable: true.
+- [QR-005](../wiki/quality-requirements/QR-005-the-brand-is-legible.md) — The brand is legible (usability; text ≥ 4.5:1, logo and favicon strands ≥ 3:1, WCAG 2.2). testable: true.
 
 ## Constraints
 
@@ -116,6 +117,7 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [CON-003](../wiki/constraints/CON-003-systems42-is-built-with-systems42.md) — Systems42 is built with Systems42; product is a by-product (organizational).
 - [CON-004](../wiki/constraints/CON-004-architecture-documented-with-arc42.md) — Architecture is documented with the full arc42 template (technical).
 - [CON-005](../wiki/constraints/CON-005-ubiquitous-language-is-english.md) — The ubiquitous language of this wiki is English; a per-project choice (organizational; formerly ADR-0005).
+- [CON-006](../wiki/constraints/CON-006-the-systems42-logo.md) — Systems42 carries the helix logo: colours, canonical files in `raw/`, rules; wordmark provisional (organizational).
 
 ## Building blocks
 
@@ -177,6 +179,7 @@ Former ADRs keep their number (ADR-NNNN → DR-NNN, see DR-034); gaps are record
 - [ISS-018](../wiki/issues/ISS-018-several-adrs-are-requirements-in-disguise.md) — Several ADRs are requirements or conventions in disguise, and the ADR rule is too soft. resolved 2026-10-17 by DR-034 (FR-009 built), major, gap.
 - [ISS-019](../wiki/issues/ISS-019-use-cases-folder-redundant.md) — Are Activity Models stored pages or should Activity Diagrams be projections? open, major, question (for Hruschka/Starke); use-case notation decision recorded.
 - [ISS-020](../wiki/issues/ISS-020-metric-definition-versus-glossary-term.md) — How does a metric definition relate to a glossary term of the same name? open, minor, question.
+- [ISS-021](../wiki/issues/ISS-021-final-wordmark.md) — What is the final systems42 wordmark? open, minor, gap.
 
 ## Sources
 
@@ -199,3 +202,4 @@ Former ADRs keep their number (ADR-NNNN → DR-NNN, see DR-034); gaps are record
 - [SRC-037](../raw/sources/SRC-037-recover-loop-definition.md) — Recover (archeology): derive requirements and architecture from existing code. Origin: `raw/ingested/derive-requirements-from-existing-implementations.md`.
 - [SRC-038](../raw/sources/SRC-038-arc42-template-v9-en-with-help.md) — arc42 template 9.1, EN, with help; sections 4, 6, 7, 8 only. Origin: `raw/ingested/arc42-template-EN-withhelp-markdown/arc42-template-EN.md`.
 - [SRC-039](../raw/sources/SRC-039-verify-delivery-of-already-built-stories.md) — Verify the delivery of stories that are already built. Origin: `raw/ingested/verify-delivery-of-already-built-stories.md`.
+- [SRC-040](../raw/sources/SRC-040-systems42-logo.md) — The systems42 logo, its files and rules. Origin: `raw/ingested/systems42-logo/`.
