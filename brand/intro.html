@@ -1,8 +1,9 @@
 <!-- Brand intro (Systems42 meta): the helix of the systems42 logo winds
-     itself up. The green strand (req42) and the blue strand (arc42) grow from
-     their feet on the base line to the tips, the blue one a moment later, then
-     the wordmark "systems42" (Bricolage Grotesque as paths) rises in below,
-     letter by letter, and the intro fades. About 2 s in all. The helix paths
+     itself up in two steps. First the green strand (req42) grows from its
+     foot on the base line to its tip while the first "s" of the wordmark
+     rises in. Then the blue strand (arc42) grows and the rest of
+     "systems42" (Bricolage Grotesque as paths) rises in, letter by letter,
+     and the intro fades. About 2 s in all. The helix paths
      are those of brand/mark-dark.svg. Contract: the dashboard's brands/README.md. -->
 <div id="brand-intro" hidden aria-hidden="true">
   <div class="bi-stack">
@@ -26,12 +27,13 @@
     gap: clamp(.6rem, 2.5vh, 1.4rem); }
 
   /* the helix: each strand is uncovered from the base line upwards, so the
-     strands seem to wind themselves up; blue follows green by .14s */
+     strands seem to wind themselves up. Green from 0s, blue from .7s. */
   #brand-intro .bi-logo { width: min(160px, 36vw); height: auto; overflow: visible; }
   #brand-intro .bi-req { fill: var(--brand-req); }
-  #brand-intro .bi-arc { fill: var(--brand-arc); animation-delay: .14s; }
+  #brand-intro .bi-arc { fill: var(--brand-arc); }
   #brand-intro .bi-strand { clip-path: inset(100% 0 0 0);
-    animation: bi-wind .8s cubic-bezier(.45,.05,.25,1) forwards; }
+    animation: bi-wind .7s cubic-bezier(.45,.05,.25,1) forwards; }
+  #brand-intro .bi-strand.bi-arc { animation-delay: .7s; }
   @keyframes bi-wind {
     from { clip-path: inset(100% 0 0 0); }
     to   { clip-path: inset(0 0 0 0); }
@@ -39,12 +41,13 @@
 
   /* the wordmark "systems42" in Bricolage Grotesque, the dashboard's text
      face (weight 700, letter-spacing -.02em), drawn as paths: the intro's
-     frame loads no fonts. 100 units are 1em. The letters rise in one after
-     the other. */
+     frame loads no fonts. 100 units are 1em. The first "s" rises in with
+     the green strand, the other letters one after the other with the blue. */
   #brand-intro .bi-word { height: clamp(2.2rem, 9vw, 4rem); width: auto; overflow: visible; }
   #brand-intro .bi-word path { fill: var(--ink); opacity: 0;
     animation: bi-rise .4s cubic-bezier(.2,.8,.3,1) forwards;
-    animation-delay: calc(.75s + var(--i) * .05s); }
+    animation-delay: calc(.65s + var(--i) * .05s); }
+  #brand-intro .bi-word path:first-child { animation-delay: 0s; }
   #brand-intro .bi-word .bi-num { fill: var(--brand-arc); }
   @keyframes bi-rise {
     from { opacity: 0; transform: translateY(50px); }
