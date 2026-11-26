@@ -8,9 +8,9 @@ desktop app to ask a question about a wiki and turn a note into a requirement.
 
 ## Get the Systems42 wiki on your computer
 
-If you already cloned `meta`, use the folder you saved on your computer.
-Otherwise, you can clone it with GitHub Desktop. Cloning makes a local copy of
-the repository and gives you the wiki used in this guide.
+If you already have a Systems42 project wiki or a clone of `meta`, use that
+folder. Otherwise, you can clone `meta` with GitHub Desktop. Cloning makes a
+local copy of the repository.
 [Download GitHub Desktop](https://desktop.github.com/)
 
 1. In GitHub Desktop, choose **File → Clone Repository…**, then select **URL**.
@@ -18,8 +18,8 @@ the repository and gives you the wiki used in this guide.
    where to save the folder, and click **Clone**.
    [Systems42 repository](https://github.com/systems42-org/meta)
 
-In the next section, select the folder you cloned. It contains `AGENTS.md` and
-the `raw/` and `wiki/` folders.
+In the next section, select your wiki folder. It contains `AGENTS.md` and the
+`raw/` and `wiki/` folders.
 
 ## Open the wiki in your app
 
@@ -49,11 +49,11 @@ the `raw/` and `wiki/` folders.
 
 Paste this message into either app and press Enter.
 
-> Read the Systems42 vision in the wiki. Who is it for, and what problem does it aim to solve? Answer in two or three sentences and link to the page you used. Please only read the wiki for this question.
+> Where are functional requirements stored in this project? Read the project instructions, tell me which folder they name, and link to the file you used. Please only read files for this question.
 
-The answer should point to **Systems42 Vision** in `wiki/goals`. Open the page
-and compare the answer with the **Vision** section. If the app cannot find it,
-check that you opened `meta` as your project folder. [GOAL-001](../wiki/goals/GOAL-001-systems42-vision.md)
+The answer should point to `wiki/functional-requirements/`. You can check it in
+the **Functional requirement** row of the project instructions. The folder and
+the instructions are already in a new project wiki. [AGENTS.md](../AGENTS.md)
 
 ## Capture your requirement
 
