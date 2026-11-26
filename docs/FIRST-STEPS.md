@@ -21,6 +21,11 @@ local copy of the repository.
 In the next section, select your wiki folder. It contains `AGENTS.md` and the
 `raw/` and `wiki/` folders.
 
+### To be Done
+
+Update this section once the Starter Kit is available. Link to the ZIP, explain
+how to extract it, and show which folder to open in Claude Code or Codex.
+
 ## Open the wiki in your app
 
 ### Claude Code
