@@ -54,11 +54,11 @@ how to extract it, and show which folder to open in Claude Code or Codex.
 
 Paste this message into either app and press Enter.
 
-> Where are functional requirements stored in this project? Read the project instructions, tell me which folder they name, and link to the file you used. Please only read files for this question.
+> How do I add a new requirement to this project? Read the project instructions and explain the steps in plain English.
 
-The answer should point to `wiki/functional-requirements/`. You can check it in
-the **Functional requirement** row of the project instructions. The folder and
-the instructions are already in a new project wiki. [AGENTS.md](../AGENTS.md)
+The reply should tell you to save your note in `raw/` and explain what to say to
+start Capture. If your wiki is empty, it should guide you through the one-time
+setup first. [Capture workflow](../_system/workflows/capture.md) · [Bootstrap workflow](../_system/workflows/bootstrap.md)
 
 ## Capture your requirement
 
