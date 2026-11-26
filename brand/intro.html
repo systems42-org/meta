@@ -1,10 +1,12 @@
 <!-- Brand intro (Systems42 meta): the helix of the systems42 logo winds
-     itself up in two steps. First the green strand (req42) grows from its
-     foot on the base line to its tip while the first "s" of the wordmark
-     rises in. Then the blue strand (arc42) grows and the rest of
-     "systems42" (Bricolage Grotesque as paths) rises in, letter by letter,
-     and the intro fades. About 2 s in all. The helix paths
-     are those of brand/mark-dark.svg. Contract: the dashboard's brands/README.md. -->
+     itself up slowly, over almost the whole intro, so the green and the blue
+     strand can be seen flowing into each other. The green strand (req42)
+     starts at its foot on the base line together with the first "s" of the
+     wordmark; the blue strand (arc42) follows a tick later, so it is already
+     there where it crosses the green one, and with it the rest of
+     "systems42" (Bricolage Grotesque as paths) rises in, letter by letter.
+     Then the intro fades. About 2 s in all. The helix paths are those of
+     brand/mark-dark.svg. Contract: the dashboard's brands/README.md. -->
 <div id="brand-intro" hidden aria-hidden="true">
   <div class="bi-stack">
     <svg class="bi-logo" viewBox="5.36 13.97 32.03 32.03" focusable="false">
@@ -20,20 +22,22 @@
   :root[data-theme="light"] #brand-intro { --brand-req: #0f7f66; --brand-arc: #1667c4; }
 
   #brand-intro { position: fixed; inset: 0; z-index: 10000; background: var(--bg);
-    place-items: center; overflow: hidden; opacity: 1; transition: opacity .3s ease; }
+    place-items: center; overflow: hidden; opacity: 1; transition: opacity .25s ease; }
   #brand-intro:not([hidden]) { display: grid; }
   #brand-intro.bi-out { opacity: 0; }
   #brand-intro .bi-stack { display: flex; flex-direction: column; align-items: center;
     gap: clamp(.6rem, 2.5vh, 1.4rem); }
 
   /* the helix: each strand is uncovered from the base line upwards, so the
-     strands seem to wind themselves up. Green from 0s, blue from .7s. */
+     strands seem to wind themselves up. Both take 1.6s at a steady pace:
+     green from 0s, blue from .08s, so blue already fills each gap in the
+     green strand when the green one gets there. */
   #brand-intro .bi-logo { width: min(160px, 36vw); height: auto; overflow: visible; }
   #brand-intro .bi-req { fill: var(--brand-req); }
   #brand-intro .bi-arc { fill: var(--brand-arc); }
   #brand-intro .bi-strand { clip-path: inset(100% 0 0 0);
-    animation: bi-wind .7s cubic-bezier(.45,.05,.25,1) forwards; }
-  #brand-intro .bi-strand.bi-arc { animation-delay: .7s; }
+    animation: bi-wind 1.6s cubic-bezier(.3,.05,.5,1) forwards; }
+  #brand-intro .bi-strand.bi-arc { animation-delay: .08s; }
   @keyframes bi-wind {
     from { clip-path: inset(100% 0 0 0); }
     to   { clip-path: inset(0 0 0 0); }
@@ -42,11 +46,11 @@
   /* the wordmark "systems42" in Bricolage Grotesque, the dashboard's text
      face (weight 700, letter-spacing -.02em), drawn as paths: the intro's
      frame loads no fonts. 100 units are 1em. The first "s" rises in with
-     the green strand, the other letters one after the other with the blue. */
+     the green strand, the other letters from .08s with the blue, .17s apart. */
   #brand-intro .bi-word { height: clamp(2.2rem, 9vw, 4rem); width: auto; overflow: visible; }
   #brand-intro .bi-word path { fill: var(--ink); opacity: 0;
     animation: bi-rise .4s cubic-bezier(.2,.8,.3,1) forwards;
-    animation-delay: calc(.65s + var(--i) * .05s); }
+    animation-delay: calc(-.09s + var(--i) * .17s); }
   #brand-intro .bi-word path:first-child { animation-delay: 0s; }
   #brand-intro .bi-word .bi-num { fill: var(--brand-arc); }
   @keyframes bi-rise {
@@ -73,7 +77,7 @@
   el.hidden = false;
   document.addEventListener('click', done, true);
   document.addEventListener('keydown', done, true);
-  t1 = setTimeout(function () { if (el) el.classList.add('bi-out'); }, 1700);
+  t1 = setTimeout(function () { if (el) el.classList.add('bi-out'); }, 1750);
   t2 = setTimeout(done, 2000);
 })();
 </script>
