@@ -426,3 +426,9 @@ greppable: `grep '^## \[' _system/log.md | tail -5`.
 
 - Applied `meta-cockburn-harvest-7c6f25e.patch` from the [Shop Example method revision](https://github.com/systems42-org/shop-example/commit/7c6f25e) to the [[notation-use-case|Cockburn notation]] and the [[_system/workflows/capture|Capture workflow]].
 - Aligned the acceptance criteria in [[FR-024-write-requirements-as-cockburn-style-use-cases|FR-024]]. The [Shop Example MVP capture](https://github.com/systems42-org/shop-example/commit/3c55330179396227723cf231b073f431a224386d) produced one Kite and three linked Sea drafts.
+
+## [2026-11-28] implement | verify run: FR-024
+
+- Selected by the human: [[FR-024-write-requirements-as-cockburn-style-use-cases|FR-024]]. Checked against commit `7f7d05a` (after meta#74 changed its criteria). Outcome: `implemented`, all six criteria pass; the human confirmed the result table.
+- Evidence: `notation-use-case.md` (Capture guidance, template blocks), `capture.md` (linking recorded answers), `inspect.md` (minimal guarantee check), and the [Shop Example MVP capture](https://github.com/systems42-org/shop-example/commit/3c55330179396227723cf231b073f431a224386d) with one Kite and three linked Sea use cases.
+- Not exercised in practice: deriving acceptance tests from a use case (criterion 4), an Inspect run flagging a missing minimal guarantee (criterion 5), and an Issue for an unanswered closing-round question (criterion 3).
