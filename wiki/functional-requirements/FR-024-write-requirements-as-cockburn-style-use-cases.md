@@ -30,12 +30,21 @@ use cases**, so that **every step of a multi-step interaction is asked "what can
 go wrong here?", and what must hold even on failure is stated**.
 
 **Acceptance criteria.** > follows [[acceptance-criteria]]
-- Given a project or building block on the use-case notation, when a source
-  describes a multi-step interaction between an actor and the system, then
-  capture writes it as a use case with a main flow, extensions per step, and a
-  minimal guarantee.
-- Given a main-flow step for which the source names no failure, then capture
-  asks the human what can go wrong at that step before writing the use case.
+- Given the use-case notation, when the source and recorded answers support a
+  Kite, a Sea use case or both, then Capture drafts the supported cases. It
+  links supported Sea cases to their Kite when both levels are supported.
+- Given a supported use case, when Capture drafts the main flow, then it
+  checks each step for successful alternatives and failures. For Sea cases
+  it names who acts and shows observable system responses. It records each
+  supported extension at the level that owns it.
+- Given uncertainty about whether to create a use case or which level applies,
+  then Capture asks during initial grilling before drafting that case. Given
+  an unresolved behavior question about a supported draft, then Capture asks
+  in the closing round, links confirmed answers and records remaining
+  questions as Issues linked to the draft.
+- Given a use case ready to verify, when acceptance tests are prepared, then
+  the main flow, extensions and applicable guarantees provide the test paths
+  and expected outcomes.
 - Given a use case whose minimal guarantee is missing, then Inspect flags it.
 - Given a use case, then it carries a stable ID, a rationale and links to
   related items ([[FR-023-requirements-schemas|FR-023]]).
