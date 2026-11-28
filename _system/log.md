@@ -421,3 +421,8 @@ greppable: `grep '^## \[' _system/log.md | tail -5`.
 - Grilling decisions by the human: the brand holds for every appearance of Systems42 without exception, including the dashboard, whose maintainer made the helix its shipped brand the same day (systems42-dashboard#225); the canonical files are those in `raw/`, every other copy is byte-identical; one QR with three measures (text 4.5:1, logo strands 3:1, favicon strands 3:1 on light and dark tab bars), must; the wordmark is provisional and its final form an Issue.
 - Closing round: one question, answered. [[DR-024-graphical-brand-requirements|DR-024]]'s section "Project identity today" is out of date (per-wiki brands exist since the dashboard's FR-031); it is left unchanged here and goes to its own PR, as is DR-024's link to CON-006.
 - Parked: that DR-024 PR. Not yet captured: `raw/color-discussion/` (green = requirements, blue = architecture), in the inbox since 2026-10-12.
+
+## [2026-11-28] harvest | Shop Example Cockburn capture
+
+- Applied `meta-cockburn-harvest-7c6f25e.patch` from the [Shop Example method revision](https://github.com/systems42-org/shop-example/commit/7c6f25e) to the [[notation-use-case|Cockburn notation]] and the [[_system/workflows/capture|Capture workflow]].
+- Aligned the acceptance criteria in [[FR-024-write-requirements-as-cockburn-style-use-cases|FR-024]]. The [Shop Example MVP capture](https://github.com/systems42-org/shop-example/commit/3c55330179396227723cf231b073f431a224386d) produced one Kite and three linked Sea drafts.

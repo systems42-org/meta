@@ -33,6 +33,9 @@ writing. The first gates starting a capture; the second gates filing an Issue.
 convention in `AGENTS.md`). You may grill and ask in any
 language, but every page you write below is captured **in English.**
 
+When a content type or notation becomes relevant, read its template or notation
+file and apply any Capture guidance at the step it concerns.
+
 ## Steps
 
 1. **Capture provenance.** Confirm the human's source file is in the `raw/` **inbox**
@@ -111,6 +114,9 @@ language, but every page you write below is captured **in English.**
    ```
 
    Write whatever the human settles straight into the pages, and only that.
+   When a human answer adds or changes a requirement, link from the affected
+   passage to the recorded answer, such as the entry for this capture in
+   `_system/log.md`.
    Keep the existing wording wherever the answer does not change it; add to a
    page rather than rephrase it, above all on a page someone else wrote. Before
    finishing this step, read the diff of every page and remove what no answer
