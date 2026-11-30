@@ -79,7 +79,8 @@ done
 [ -d "$TARGET/raw/sources" ]  && only_gitkeep "$TARGET/raw/sources";  check $? "raw/sources exists and is empty"
 [ -d "$TARGET/raw/assets" ]   && only_gitkeep "$TARGET/raw/assets";   check $? "raw/assets exists and is empty"
 [ -z "$(find "$TARGET/raw" -maxdepth 1 -type f ! -name .gitkeep -print -quit)" ]; check $? "raw/ inbox is empty"
-[ "$(ls -A "$TARGET/_system/notations")" = "README.md" ]; check $? "_system/notations ships only its README"
+[ "$(ls -A "$TARGET/custom/notations")" = "README.md" ]; check $? "custom/notations ships only its README"
+[ ! -e "$TARGET/_system/notations" ]; check $? "no _system/notations in a new project (meta#96)"
 [ -z "$(grep -rl -E '\[\[(GOAL|STK|GLO|SRC|ISS|FR|QR|CON|CTX|EIF|DM|AM|UC|DR)-[0-9]{3}' "$TARGET/_system/index.md" "$TARGET/_system/log.md" 2>/dev/null)" ]
 check $? "index/log carry no page links from the source project"
 
@@ -123,7 +124,11 @@ mkdir -p "$TARGET/.agents/skills/own-agent-skill" && echo "mine" > "$TARGET/.age
 cp "$TARGET/_system/wiki.yaml" "$TMP/wiki.yaml.before"
 cp "$TARGET/_system/log.md" "$TMP/log.md.before"
 printf 'hidden: [C6]\n' > "$TARGET/_system/dashboard.yaml"
-# project-specific notations (FR-023): one new, one shadowing a name the product might ship
+# project-specific notations (FR-023): one new, one shadowing a name the product might ship,
+# still in _system/notations/ as in a project from before meta#96
+rm -rf "$TARGET/custom"
+mkdir -p "$TARGET/_system/notations"
+echo "old readme" > "$TARGET/_system/notations/README.md"
 echo "mine" > "$TARGET/_system/notations/custom-theme-story.md"
 echo "mine" > "$TARGET/_system/notations/agile.md"
 # a project from before the arc42 types (DR-040): their folders do not exist yet
@@ -152,12 +157,73 @@ grep -q '^hidden: \[C6\]' "$TARGET/_system/dashboard.yaml"; check $? "sync leave
 [ -e "$TARGET/.claude/skills/own-skill/SKILL.md" ]; check $? "sync keeps the project's own skills"
 [ -e "$TARGET/.agents/skills/own-agent-skill/SKILL.md" ]; check $? "sync keeps the project's own .agents skills"
 [ ! -e "$TARGET/docs/superpowers" ]; check $? "sync still excludes docs/superpowers"
-[ "$(cat "$TARGET/_system/notations/custom-theme-story.md")" = "mine" ]; check $? "sync keeps the project's own notation"
-[ "$(cat "$TARGET/_system/notations/agile.md")" = "mine" ]; check $? "sync never overwrites a project notation file"
+[ "$(cat "$TARGET/custom/notations/custom-theme-story.md")" = "mine" ]; check $? "sync moves the project's own notation to custom/notations"
+[ "$(cat "$TARGET/custom/notations/agile.md")" = "mine" ]; check $? "sync never overwrites a project notation file"
+cmp -s "$SRC_ROOT/custom/notations/README.md" "$TARGET/custom/notations/README.md"; check $? "sync ships the README to custom/notations"
+[ ! -e "$TARGET/_system/notations" ]; check $? "sync removes the old _system/notations folder"
+grep -q 'moved 2 project notation(s)' "$TMP/sync.out"; check $? "sync reports the moved notations"
 
 # a second sync right after the first changes nothing, so the first one's
 # uncommitted result must not block it (openrsync lists unchanged files as transfers)
 "$SCRIPT" sync "$TARGET" >"$TMP/sync-again.out" 2>&1; check $? "a second sync with nothing to change is not blocked"
+# a notation in both the old and the new folder: sync cannot tell which to keep
+mkdir -p "$TARGET/_system/notations" && echo "other" > "$TARGET/_system/notations/agile.md"
+! "$SCRIPT" sync "$TARGET" >"$TMP/clash-sync.out" 2>&1; check $? "sync refuses a notation in both folders"
+grep -q 'agile.md' "$TMP/clash-sync.out" && [ "$(cat "$TARGET/custom/notations/agile.md")" = "mine" ] \
+  && [ "$(cat "$TARGET/_system/notations/agile.md")" = "other" ]
+check $? "the refusal names the notation and leaves both copies alone"
+rm -rf "$TARGET/_system/notations"
+commit_all() { git -C "$TARGET" add -A && git -C "$TARGET" -c user.name=test -c user.email=test@example.invalid \
+  commit -q -m "$1"; }
+commit_all "synced"
+# a dangling link with the same name counts as a clash too: mv would replace it
+mkdir -p "$TARGET/_system/notations" && echo "mine" > "$TARGET/_system/notations/linked.md"
+ln -s nowhere.md "$TARGET/custom/notations/linked.md"
+! "$SCRIPT" sync "$TARGET" >"$TMP/link-clash.out" 2>&1 && [ -L "$TARGET/custom/notations/linked.md" ]
+check $? "sync refuses a dangling link in custom/notations with an old notation's name"
+rm -rf "$TARGET/_system/notations" "$TARGET/custom/notations/linked.md"
+# any name moves, even one starting with two dots
+mkdir -p "$TARGET/_system/notations" && echo "mine" > "$TARGET/_system/notations/..notes.md"
+commit_all "dotted notation"
+"$SCRIPT" sync "$TARGET" >"$TMP/dots-sync.out" 2>&1 && [ -f "$TARGET/custom/notations/..notes.md" ] \
+  && [ ! -e "$TARGET/_system/notations" ]
+check $? "sync moves a notation whose name starts with two dots"
+# names are kept exactly: one ending in a newline is not notes.md, and not the README
+echo "mine" > "$TARGET/custom/notations/notes.md"
+mkdir -p "$TARGET/_system/notations"
+echo "theirs" > "$TARGET/_system/notations/notes.md"$'\n'
+echo "theirs" > "$TARGET/_system/notations/README.md"$'\n'
+commit_all "newline names"
+"$SCRIPT" sync "$TARGET" >"$TMP/newline-sync.out" 2>&1 && [ "$(cat "$TARGET/custom/notations/notes.md")" = "mine" ] \
+  && [ -f "$TARGET/custom/notations/notes.md"$'\n' ] && [ -f "$TARGET/custom/notations/README.md"$'\n' ]
+check $? "sync keeps names exactly (a trailing newline neither clashes nor counts as the README)"
+# a name echo would swallow (-n) or one of newlines only still counts as a clash
+commit_all "newline names moved"
+for odd in "-n" $'\n'; do
+  echo "mine" > "$TARGET/custom/notations/$odd"
+  mkdir -p "$TARGET/_system/notations" && echo "theirs" > "$TARGET/_system/notations/$odd"
+  commit_all "odd name"
+  ! "$SCRIPT" sync "$TARGET" >"$TMP/odd-sync.out" 2>&1 && [ "$(cat "$TARGET/custom/notations/$odd")" = "mine" ]
+  check $? "sync refuses a clash on an odd name ($(printf %q "$odd"))"
+  rm -rf "$TARGET/_system/notations" "$TARGET/custom/notations/$odd" && commit_all "odd name gone"
+done
+commit_all "dotted notation moved"
+# a linked old folder: moving out of it would change the folder it points to
+mkdir -p "$TMP/elsewhere" && echo "mine" > "$TMP/elsewhere/x.md" && echo "theirs" > "$TMP/elsewhere/README.md"
+ln -s "$TMP/elsewhere" "$TARGET/_system/notations"
+commit_all "linked notations"
+! "$SCRIPT" sync "$TARGET" >"$TMP/linked-sync.out" 2>&1 && grep -q 'symbolic link' "$TMP/linked-sync.out" \
+  && [ -f "$TMP/elsewhere/x.md" ] && [ -f "$TMP/elsewhere/README.md" ]
+check $? "sync refuses a linked _system/notations and leaves its target alone"
+rm "$TARGET/_system/notations" && commit_all "unlinked"
+# the old README is a product file sync deletes: an uncommitted edit there blocks it
+mkdir -p "$TARGET/_system/notations" && echo "old readme" > "$TARGET/_system/notations/README.md"
+commit_all "old readme"
+echo "local edit" >> "$TARGET/_system/notations/README.md"
+! "$SCRIPT" sync "$TARGET" >"$TMP/readme-sync.out" 2>&1 && grep -q '_system/notations/README.md' "$TMP/readme-sync.out" \
+  && grep -q 'local edit' "$TARGET/_system/notations/README.md"
+check $? "sync refuses an uncommitted edit to the old notations README"
+rm -rf "$TARGET/_system/notations" && commit_all "old readme gone"
 # an uncommitted file only the project has, in a mirrored folder: sync would delete it
 echo "mine" > "$TARGET/_templates/local-only.md"
 ! "$SCRIPT" sync "$TARGET" >"$TMP/sync-delete.out" 2>&1; check $? "sync refuses to delete an uncommitted file in a mirrored folder"
@@ -262,7 +328,7 @@ grep -q 'DR-002-risk-registers — Risk registers as a content type' "$TMP/harve
 ! grep -q 'DR-001-record-architecture-decisions' "$TMP/harvest.out"; check $? "does not list this repository's decision records"
 grep -q 'as DR-[0-9][0-9][0-9] onward' "$TMP/harvest.out"; check $? "names the next free DR number here"
 ! grep -q 'decisions/DR-' "$TMP/h.patch"; check $? "patch carries no decision record"
-! grep -q '_system/notations/' "$TMP/h.patch"; check $? "patch carries no project notation"
+! grep -q 'custom-theme-story\|notations/agile\.md' "$TMP/h.patch"; check $? "patch carries no project notation"
 "$SCRIPT" harvest "$TARGET" >"$TMP/harvest2.out" 2>&1; check $? "harvest without --out succeeds"
 ls "$SRC_ROOT"/harvest-foo-shop-[0-9]*.patch >/dev/null 2>&1; check $? "default patch lands in the source root, named after the project (no yaml comment in the name)"
 rm -f "$SRC_ROOT"/harvest-foo-shop-*.patch

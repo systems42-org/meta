@@ -79,7 +79,7 @@ file and apply any Capture guidance at the step it concerns.
    in `notation:` and never change it later without asking. The page is the shared
    frontmatter of `_templates/functional-requirement.md` plus the body of the
    notation file (`_system/metamodel/notations/notation-<name>.md`, or
-   `_system/notations/<name>.md` for a project notation), keeping only the
+   `custom/notations/<name>.md` for a project notation), keeping only the
    blocks whose `levels:` marker names the page's `level:`. Set
    `building-blocks:` to the blocks the requirement concerns (FR-005).
    Before changing an FR with `delivery: implemented` or `partial`, tell the
