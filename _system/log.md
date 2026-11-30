@@ -432,3 +432,8 @@ greppable: `grep '^## \[' _system/log.md | tail -5`.
 - Selected by the human: [[FR-024-write-requirements-as-cockburn-style-use-cases|FR-024]]. Checked against commit `7f7d05a` (after meta#74 changed its criteria). Outcome: `implemented`, all six criteria pass; the human confirmed the result table.
 - Evidence: `notation-use-case.md` (Capture guidance, template blocks), `capture.md` (linking recorded answers), `inspect.md` (minimal guarantee check), and the [Shop Example MVP capture](https://github.com/systems42-org/shop-example/commit/3c55330179396227723cf231b073f431a224386d) with one Kite and three linked Sea use cases.
 - Not exercised in practice: deriving acceptance tests from a use case (criterion 4), an Inspect run flagging a missing minimal guarantee (criterion 5), and an Issue for an unanswered closing-round question (criterion 3).
+
+## [2026-11-30] issue | Rename the Clarify loop to Resolve?
+- Linked "clarify" at the end of [[DT-004-inspect|DT-004]]'s definition to [[DT-020-clarify|DT-020]] (`f481699`).
+- Raised [[ISS-022-rename-the-clarify-loop-to-resolve|ISS-022]] at the human's request: "Clarify" does not set the loop apart from Inspect. Options: rename to Resolve, or keep Clarify. Mirrored as [meta#75](https://github.com/systems42-org/meta/issues/75) with the migration plan; nobody runs the loop yet.
+- Found while planning: [[DT-020-clarify|DT-020]] says there is no `_system/workflows/clarify.md` yet, but that workflow exists. Left for the rename, listed in meta#75.

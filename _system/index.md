@@ -180,6 +180,7 @@ Former ADRs keep their number (ADR-NNNN → DR-NNN, see DR-034); gaps are record
 - [ISS-019](../wiki/issues/ISS-019-use-cases-folder-redundant.md) — Are Activity Models stored pages or should Activity Diagrams be projections? open, major, question (for Hruschka/Starke); use-case notation decision recorded.
 - [ISS-020](../wiki/issues/ISS-020-metric-definition-versus-glossary-term.md) — How does a metric definition relate to a glossary term of the same name? open, minor, question.
 - [ISS-021](../wiki/issues/ISS-021-final-wordmark.md) — What is the final systems42 wordmark? open, minor, gap.
+- [ISS-022](../wiki/issues/ISS-022-rename-the-clarify-loop-to-resolve.md) — Should the Clarify loop be renamed to Resolve? open, minor, ambiguity; migration plan in meta#75.
 
 ## Sources
 
