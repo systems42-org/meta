@@ -21,7 +21,9 @@ Unreleased changes sit at the top until the next Starter Kit release.
   Quality Requirements, C3 Constraints, C4 Stakeholders, C5 Domain Terms, C6
   Decisions, C7 Risks & Assumptions. The `block:` of eight type pages, the
   arc42 anchor and `AGENTS.md` follow. Meanings are unchanged. The dashboard
-  shows the new IDs from its next release. (meta#114)
+  shows the new IDs from release 0.17.0 on, which this wiki now uses.
+  Earlier releases show the wrong views for the renumbered sections.
+  (meta#114)
 - `docs/sections/` holds the sections graphic (SVG and PNG) and its
   generator, which checks every section against the framework pages.
   (meta#99)
