@@ -13,11 +13,11 @@
 #
 # `new`  copies the PRODUCT paths (schema, templates, anchors, workflows,
 #        skills, dashboard, docs) into an empty <target-dir>, resets the
-#        project files (wiki/, raw/, wiki.yaml, index.md, log.md), and makes
+#        project files (wiki/, raw/, wiki.yaml, index.md), and makes
 #        an initial git commit.
 # `sync` re-copies the product paths into an existing project so that method
 #        fixes made here flow forward. It never touches wiki/, raw/, wiki.yaml,
-#        index.md or log.md (decision records are wiki content, so they never
+#        index.md, nor an older project's log.md (decision records are wiki content, so they never
 #        travel either way), and keeps skills and docs the project added.
 #        A project's own notations stay in custom/notations/; an older
 #        project's _system/notations/ moves there, unchanged.
@@ -310,26 +310,6 @@ EOF
   } > "$target/_system/index.md"
 }
 
-write_log() {  # write_log <target> <name> <source-ref>
-  local target="$1" name="$2" ref="$3"
-  cat > "$target/_system/log.md" <<EOF
-# Log
-
-Append-only. One entry per operation. Keep the prefix exact so the log is
-greppable: \`grep '^## \[' _system/log.md | tail -5\`.
-
-<!-- Format (indented so the grep above does not match it):
-    ## [YYYY-MM-DD] <op> | <subject>
-    - Source / scope, grill gate, created, updated, issues, open questions
--->
-
-## [$(date +%Y-%m-%d)] new-project | $name
-- Created with \`_system/scripts/new-project.sh new\` from $ref.
-- Product paths copied (schema, templates, anchors, workflows, skills, dashboard, docs). No decision records are inherited: \`wiki/decisions/\` starts empty and this project's own decisions start at DR-001.
-- \`wiki/\` and \`raw/\` start empty. Next step: \`_system/workflows/bootstrap.md\`.
-EOF
-}
-
 write_wiki_yaml() {  # write_wiki_yaml <target> <name> <tagline>
   local target="$1" name="$2" tagline="$3" version
   # The new project runs the dashboard release this repository runs.
@@ -396,14 +376,14 @@ cmd_new() {
   write_wiki_yaml "$target" "$name" "$tagline"
   write_dashboard_yaml "$target"
   write_index "$target"
-  write_log "$target" "$name" "$ref"
 
   if [ "$do_git" -eq 1 ]; then
     if [ ! -d "$target/.git" ]; then git -C "$target" init -q; fi
     git -C "$target" add -A
     git -C "$target" -c user.name="${GIT_AUTHOR_NAME:-new-project.sh}" \
                      -c user.email="${GIT_AUTHOR_EMAIL:-new-project@localhost}" \
-                     commit -q -m "Create $name requirements wiki from Systems42 ($ref)"
+                     commit -q -m "New project: $name requirements wiki from Systems42 ($ref)" \
+                       -m "No decision records are inherited: wiki/decisions/ starts empty and this project's own decisions start at DR-001."
   fi
 
   cat <<EOF

@@ -49,8 +49,8 @@ that only imports it (`@AGENTS.md`), and `_system/`.
   Issue linking both sides and present options. Issues are a content type in
   `wiki/issues/` like any other; there is no standing dashboard — produce an
   open-issues report on demand.
-- Keep `_system/index.md` and `_system/log.md` current. Log prefix is exact:
-  `## [YYYY-MM-DD] <op> | <subject>`.
+- Keep `_system/index.md` current. One commit per run, subject
+  `<Operation>: <subject> (<main IDs>)`. There is no operations log.
 
 ## Operations (full steps in `_system/workflows/`)
 
@@ -58,7 +58,7 @@ that only imports it (`@AGENTS.md`), and `_system/`.
   `grill-requirements` skill and stress-test the source before writing anything —
   capture is gated on this pass (see `_system/workflows/capture.md`). Then record
   provenance (`SRC-NNN` + sha256), read, discuss takeaways, extend-don't-duplicate,
-  write pages, flag issues, update index, append log. Expect 8–15 pages touched.
+  write pages, flag issues, update index, commit. Expect 8–15 pages touched.
 - **Inspect** (formerly audit) — health-check: contradictions, stale claims, requirement delivery drift, orphans, broken links,
   untestable quality requirements, unsourced claims, source drift, coverage gaps.
   Auto-fix only mechanical issues; queue judgment calls as Issues.

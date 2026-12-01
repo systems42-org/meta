@@ -4,9 +4,9 @@ type: decision-record
 title: "Slim provenance records in raw/sources/"
 status: accepted
 created: 2026-05-24
-updated: 2026-10-17
+updated: 2026-12-01
 sources: []
-related: []
+related: ["[[DR-041-no-operations-log]]"]
 tags: [decision-record]
 aliases: [ADR-0006]
 kind: architecture
@@ -50,6 +50,8 @@ Provenance records remain **one node per source**, but are kept **slim**
 `raw/`.
 
 - **Narrative** (what happened, when) belongs exclusively in `_system/log.md`.
+  > Amended by [[DR-041-no-operations-log|DR-041]] (2026-12-01): there is no
+  > log any more. Commit messages and the source record carry the narrative.
 - **Provenance/traceability** (source, hash, affected pages) belongs in the
   SRC record.
 - `_system/index.md` gets a **`## Sources`** section as the registry of all

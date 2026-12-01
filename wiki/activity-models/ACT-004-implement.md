@@ -22,7 +22,7 @@ trigger: A human wants one or more functional requirements or a use-case slice i
 3. Human — confirms the readiness assessment and approves or edits the proposed plan. No implementation starts before approval.
 4. Agent — implements on a dedicated branch and records `Implements: <FR-ID>` on commits. It seeks renewed approval if the outcome, behaviour, dependencies or selected criteria change.
 5. Agent — checks every selected acceptance criterion and records pass, fail or not verified with evidence. A passing test suite alone does not establish coverage of every selected criterion.
-6. Agent — updates delivery status and timestamp, appends an Implement entry to the log, and prepares one PR containing the approved plan and criterion-by-criterion evidence.
+6. Agent — updates delivery status and timestamp and prepares one PR containing the approved plan and criterion-by-criterion evidence.
 7. Agent — updates the branch from `main`, reruns the drift check and rechecks affected criteria if a requirement changed.
 8. Human — reviews and merges the PR.
 

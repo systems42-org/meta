@@ -8,7 +8,7 @@ updated: 2026-12-01
 sources: ["[[raw/sources/SRC-005-capture-loop-definition]]", "[[SRC-013-implement-loop-definition]]"]
 related: ["[[DT-003-capture]]", "[[ACT-002-inspect]]", "[[DT-020-resolve]]", "[[ACT-003-resolve]]", "[[ISS-008-clarify-loop-is-referenced-but-undefined]]", "[[FR-029-implement-requirements]]", "[[FR-033-warn-on-changes-to-delivered-requirements]]", "[[ACT-005-recover]]", "[[FR-038-answer-recovery-gaps-in-a-closing-round]]"]
 tags: [activity-model]
-actors: []           # "Human" and "AI" — no [[STK-...]] pages exist yet; see open question in the log
+actors: []           # "Human" and "AI" — no [[STK-...]] pages exist yet
 trigger: A human provides raw input and triggers the AI to fill the Systems42 spec
 ---
 

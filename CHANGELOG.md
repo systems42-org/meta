@@ -5,7 +5,7 @@ with: `AGENTS.md`, templates, anchors, workflows, skills, dashboard, docs. One
 entry per user-visible change, newest first. Decisions behind the changes are
 decision records in the Systems42 meta repository's `wiki/decisions/` (cited
 here as DR-NNN; they do not ship); day-to-day operations on *this* wiki's content are in
-`_system/log.md`, not here.
+the git history, not here.
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Unreleased changes sit at the top until the next Starter Kit release.
@@ -13,6 +13,14 @@ Unreleased changes sit at the top until the next Starter Kit release.
 ## [Unreleased]
 
 ### Changed
+- **No operations log** (DR-041, meta#95, meta#94). New projects no longer get
+  `_system/log.md`, and no workflow or skill writes to it. Each run is one
+  commit with the subject `<Operation>: <subject> (<main IDs>)`, for example
+  `Capture: the systems42 logo (SRC-040, CON-006)`. The source template gains
+  **Closing round** and **Decisions while grilling**, which hold the human's
+  answers from a capture. Capture finds the next free ID, retired ones
+  included, in the git history. An existing project may delete its log. `sync`
+  leaves it alone.
 - The req42 and commons section IDs are renumbered. req42: R1 Vision &
   Goals, R2 Functional Requirements, R3 Supporting Models, R4 Resources &
   Team(s), R5 Roadmap. Functional Requirements is R2, matching arc42's A2.

@@ -149,8 +149,16 @@ never block or silently rewrite. The human decides.
 
 The `status` field carries a page's maturity, so a commit to `main` does not mean
 "agreed". Delivery follows the status the content is entering. Keep one commit per
-capture or inspect run, with a message naming it, so `git revert` stays clean; the
-`_system/log.md` entry is the review trail.
+run (capture, inspect, resolve, implement, …), so `git revert` stays clean. The
+commit message is the review trail. There is no operations log.
+
+- **Subject:** `<Operation>: <subject> (<main IDs>)`, e.g.
+  `Capture: the systems42 logo (SRC-040, CON-006)`. `git log --grep '^Capture:'`
+  lists every capture.
+- **Body:** optional and short. It never holds the only copy of a decision.
+  Grilling and closing-round answers go into the source record, an Issue's
+  decision into its **Resolution**, Implement results into the FR's delivery
+  fields and the PR.
 
 | Change | Delivery |
 |--------|----------|
@@ -187,12 +195,10 @@ bootstrap hands off, proceed with `capture.md` as normal.
 - **`_system/index.md`** — content catalog, grouped by type, one line each. Update
   on every capture. Decision records are listed under **Decisions** like any other
   type.
-- **`_system/log.md`** — append-only. Every capture / inspect / report appends one
-  entry with the prefix `## [YYYY-MM-DD] <op> | <subject>` so it stays greppable.
 
 ## Operating principle
 
 The human curates sources, asks questions, and decides. You do the bookkeeping:
 summarizing, typing, cross-referencing, filing, flagging contradictions, keeping
-the index and log current. A single capture typically touches 8–15 pages.
+the index current. A single capture typically touches 8–15 pages.
 Stay disciplined; the value of this wiki is that the maintenance cost is near zero.

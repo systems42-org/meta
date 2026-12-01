@@ -19,4 +19,4 @@ Produce a view over the wiki for a specific audience or question. Reports are
 2. Synthesize with citations (link the `TYPE-NNN` pages and `SRC-NNN` sources).
 3. Choose the form: markdown page, comparison table, or chat response.
 4. If the report has lasting value, file it as a page and link it from `_system/index.md`.
-5. Append to `_system/log.md`: `## [YYYY-MM-DD] report | <title>`.
+5. If you filed a page, commit it as `Report: <title>`. A chat answer needs no commit.
