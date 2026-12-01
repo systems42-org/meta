@@ -27,7 +27,7 @@ ingested-pages:
   - "[[FR-016-spec-inspection]]"
   - "[[ACT-001-capture]]"
   - "[[ACT-002-inspect]]"
-  - "[[ACT-003-clarify]]"
+  - "[[ACT-003-resolve]]"
   - "[[FR-005-link-a-requirement-to-a-building-block]]"
   - "[[FR-007-record-the-level-1-building-block-view]]"
 ---

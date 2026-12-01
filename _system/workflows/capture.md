@@ -9,7 +9,7 @@ loop (see [[DT-003-capture]] and [[ACT-001-capture]]).
 > Humans provide raw input and trigger the AI to fill the spec.
 > 1. The input is transformed into clean, uniform markdown so the AI can process it.
 > 2a. Input that fits one or more spec chapters is put into those sections and cross-linked.
-> 2b. Input that does not fit becomes questions or Issues for a human to answer (→ clarify).
+> 2b. Input that does not fit becomes questions or Issues for a human to answer (→ resolve).
 
 Steps 1–2 below realise loop step 1, steps 3–5 realise 2a, step 6 realises 2b.
 Steps 7–9 are the bookkeeping that keeps the wiki navigable.
@@ -79,7 +79,7 @@ file and apply any Capture guidance at the step it concerns.
    in `notation:` and never change it later without asking. The page is the shared
    frontmatter of `_templates/functional-requirement.md` plus the body of the
    notation file (`_system/metamodel/notations/notation-<name>.md`, or
-   `_system/notations/<name>.md` for a project notation), keeping only the
+   `custom/notations/<name>.md` for a project notation), keeping only the
    blocks whose `levels:` marker names the page's `level:`. Set
    `building-blocks:` to the blocks the requirement concerns (FR-005).
    Before changing an FR with `delivery: implemented` or `partial`, tell the

@@ -4,7 +4,7 @@ type: functional-requirement
 title: Verify the delivery of a story that is already built
 status: draft
 created: 2026-11-25
-updated: 2026-11-25
+updated: 2026-12-01
 sources: ["[[SRC-039-verify-delivery-of-already-built-stories]]"]
 related: ["[[FR-029-implement-requirements]]", "[[FR-031-track-requirement-delivery]]", "[[FR-036-recover-a-scope-into-a-recovery-report]]", "[[DT-021-implement-loop]]", "[[DT-022-delivery-status]]", "[[ACT-004-implement]]", "[[ACT-005-recover]]", "[[ACT-001-capture]]", "[[CON-001-human-decides-agent-proposes]]", "[[STK-002-requirements-engineers]]"]
 tags: [functional-requirement]
@@ -18,7 +18,7 @@ lane: backbone
 order:
 goal: ["[[GOAL-004-spec-and-code-in-sync]]"]
 delivery: implemented
-delivery-checked: 2026-11-25T17:17:17+01:00
+delivery-checked: 2026-12-01T08:57:25+01:00
 ---
 
 # Verify the delivery of a story that is already built
@@ -33,7 +33,7 @@ As a [[STK-002-requirements-engineers|requirements engineer]] I want **a verify 
 
 - **Given** stories with acceptance criteria, **when** a verify run starts, **then** the human selects the stories, one or several; the agent never selects them.
 - **Given** a story with `delivery: outdated` whose code has not changed, **when** the human selects it, **then** the verify run is its human-confirmed recheck ([[FR-031-track-requirement-delivery|FR-031]]), and the commit sets the new baseline.
-- **Given** a selected feature without stories, **when** the run starts, **then** the agent reports it and writes no stories; stories are written through [[DT-003-capture|Capture]] or [[DT-020-clarify|Clarify]] first.
+- **Given** a selected feature without stories, **when** the run starts, **then** the agent reports it and writes no stories; stories are written through [[DT-003-capture|Capture]] or [[DT-020-resolve|Resolve]] first.
 - **Given** a verify run, **when** it runs, **then** there is no plan to approve, no build branch and no change to any deliverable.
 - **Given** a selected story, **when** the agent checks it, **then** every acceptance criterion is recorded as `pass`, `fail` or `not verified`, each with evidence. A test, a command or a code review counts; a code review names the place in the code that meets this criterion, and an impression of the whole feature is not evidence.
 - **Given** all criteria of a story pass, **when** the human confirms the result table in the conversation, **then** the agent sets `delivery: implemented` and `delivery-checked`, and commits to `main` with the result table in the commit message. The log entry is part of that commit.

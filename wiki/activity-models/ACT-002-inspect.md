@@ -4,9 +4,9 @@ type: activity-model
 title: Inspect the spec against its guardrails
 status: draft
 created: 2026-10-06
-updated: 2026-10-16
+updated: 2026-12-01
 sources: ["[[raw/sources/SRC-006-inspect-loop-definition]]", "[[SRC-013-implement-loop-definition]]"]
-related: ["[[DT-004-inspect]]", "[[ACT-001-capture]]", "[[ISS-009-inspect-vocabulary-collides-with-constraint-type]]", "[[DT-020-clarify]]", "[[ACT-003-clarify]]", "[[ISS-008-clarify-loop-is-referenced-but-undefined]]", "[[FR-029-implement-requirements]]", "[[FR-032-detect-requirement-drift]]", "[[ACT-005-recover]]"]
+related: ["[[DT-004-inspect]]", "[[ACT-001-capture]]", "[[ISS-009-inspect-vocabulary-collides-with-constraint-type]]", "[[DT-020-resolve]]", "[[ACT-003-resolve]]", "[[ISS-008-clarify-loop-is-referenced-but-undefined]]", "[[FR-029-implement-requirements]]", "[[FR-032-detect-requirement-drift]]", "[[ACT-005-recover]]"]
 tags: [activity-model]
 actors: []           # "Human" and "AI" — no [[STK-...]] pages exist yet; same open question as ACT-001
 trigger: Automatic (after a capture, or at fixed intervals) or an explicit human request
@@ -21,7 +21,7 @@ trigger: Automatic (after a capture, or at fixed intervals) or an explicit human
 
 **Flow.**
 1. AI — checks the content of the spec against the predefined rules / guardrails (see [[ISS-009-inspect-vocabulary-collides-with-constraint-type]] for what "constraints" means here).
-2. AI — adds every consistency finding to the list of Issues, to be clarified by a human (→ [[ACT-003-clarify|Clarify]]).
+2. AI — adds every consistency finding to the list of Issues, to be resolved by a human (→ [[ACT-003-resolve|Resolve]]).
 3. AI — runs the delivery drift check for requirements marked `implemented` or `partial`; when requirement content changed after its implementation baseline, it marks delivery `outdated` and reports the diff.
 
 **Outcome.** Requirement content is unchanged; the list of Issues holds one entry per consistency finding, and changed delivered requirements are marked `outdated` with their diffs available for review.

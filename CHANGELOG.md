@@ -13,6 +13,20 @@ Unreleased changes sit at the top until the next Starter Kit release.
 ## [Unreleased]
 
 ### Changed
+- The third loop, Clarify, is renamed to **Resolve** ("Inspect finds,
+  Resolve decides"). `_system/workflows/clarify.md` becomes `resolve.md`, and
+  its log entries use the prefix `resolve`. A stub `clarify.md` points to
+  `resolve.md` for one release, so links in a project keep working until the
+  project renames them. It is removed in the release after that. `capture.md`,
+  `inspect.md`, `implement.md`, `_system/README.md` and the
+  `requirements-wiki` skill use the new name. (ISS-022, meta#75)
+- A project's own requirement notations move from `_system/notations/` to
+  `custom/notations/`, so that what a project customizes sits outside the
+  product files in `_system/`. `make sync` moves an existing project's
+  notations there unchanged and refuses if a name is in both folders;
+  `metamodel-lint.py` reads `custom/notations/` and flags notations left in the
+  old folder. The dashboard reads the new folder from release 0.16.0 on, and
+  the old one as a fallback. (FR-023, meta#96)
 - `recover.md` and the `recover` skill compare the pinned revision with the
   default branch before reading the code. If it is behind, the agent says by
   how many commits, how many touch the scope, and asks whether to update. The

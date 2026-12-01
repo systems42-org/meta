@@ -22,7 +22,7 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [DT-016](../wiki/domain-terms/DT-016-ears-requirement.md) — EARS requirement: one testable sentence in one of five EARS patterns; obligation in the sentence, priority separate. draft.
 - [DT-017](../wiki/domain-terms/DT-017-report-brief.md) — Report brief: an information need described by purpose, audience and content. draft.
 - [DT-019](../wiki/domain-terms/DT-019-metric-definition.md) — Metric definition: what one figure means and how it is computed; calculation rule and worked example mandatory. draft.
-- [DT-020](../wiki/domain-terms/DT-020-clarify.md) — Clarify: the human-driven third loop; pick an Issue, discuss with the AI, update the spec or its rules. draft.
+- [DT-020](../wiki/domain-terms/DT-020-resolve.md) — Resolve (formerly Clarify): the human-driven third loop; pick an Issue, discuss with the AI, update the spec or its rules. draft.
 - [DT-021](../wiki/domain-terms/DT-021-implement-loop.md) — Implement loop: human-selected requirement → approved plan → deliverable with checked evidence. draft.
 - [DT-022](../wiki/domain-terms/DT-022-delivery-status.md) — Delivery status: direct implementation state of an FR, separate from page maturity. draft.
 - [DT-023](../wiki/domain-terms/DT-023-implementation-baseline.md) — Implementation baseline: latest active-delivery Git baseline; an outdated transition preserves it. draft.
@@ -62,7 +62,7 @@ every capture (`_system/workflows/capture.md`, step 7).
 
 - [ACT-001](../wiki/activity-models/ACT-001-capture.md) — Capture raw input into the spec: normalise → file & cross-link, or → questions/Issues. draft.
 - [ACT-002](../wiki/activity-models/ACT-002-inspect.md) — Inspect the spec against its guardrails: automatic or on request → check → findings become Issues. draft.
-- [ACT-003](../wiki/activity-models/ACT-003-clarify.md) — Clarify open Issues and update the spec: dashboard → human picks and discusses an Issue → AI updates the spec. draft.
+- [ACT-003](../wiki/activity-models/ACT-003-resolve.md) — Resolve open Issues and update the spec: dashboard → human picks and discusses an Issue → AI updates the spec. draft.
 - [ACT-004](../wiki/activity-models/ACT-004-implement.md) — Implement a functional requirement: human selects → readiness and plan → approved build → evidence and PR. draft.
 - [ACT-005](../wiki/activity-models/ACT-005-recover.md) — Recover a specification from existing code: human names scope → wiki first, pinned revision → top-down to level 1 → report and closing round → Capture. draft.
 
@@ -92,12 +92,12 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [FR-025](../wiki/functional-requirements/FR-025-write-requirements-as-ears-sentences.md) — Write requirements in EARS notation (story, Should; parent FR-023).
 - [FR-026](../wiki/functional-requirements/FR-026-write-requirements-in-prose-with-acceptance-criteria.md) — Write requirements in prose notation with acceptance criteria (story, Could; parent FR-023).
 - [FR-027](../wiki/functional-requirements/FR-027-specify-an-information-need-as-report-brief-and-metric-definitions.md) — Specify information needs in report-brief notation, with metric definitions (story, Could; parent FR-023).
-- [FR-028](../wiki/functional-requirements/FR-028-clarify-open-issues-with-the-ai.md) — Clarify open Issues with the AI (feature, Should).
+- [FR-028](../wiki/functional-requirements/FR-028-resolve-open-issues-with-the-ai.md) — Resolve open Issues with the AI (feature, Should).
 - [FR-029](../wiki/functional-requirements/FR-029-implement-requirements.md) — Implement requirements (feature, Should; approved, traceable implementation loop).
 - [FR-030](../wiki/functional-requirements/FR-030-approve-and-build-a-requirement-slice.md) — Approve and build a requirement slice (story, Should; parent FR-029).
 - [FR-031](../wiki/functional-requirements/FR-031-track-requirement-delivery.md) — Track requirement delivery (story, Should; active Git baseline preserved through drift; use-case delivery checks refining stories; parent FR-029).
 - [FR-032](../wiki/functional-requirements/FR-032-detect-requirement-drift.md) — Detect requirement drift (story, Should; Inspect marks changed pages outdated; parent FR-029).
-- [FR-033](../wiki/functional-requirements/FR-033-warn-on-changes-to-delivered-requirements.md) — Warn on changes to delivered requirements (story, Should; Capture and Clarify; parent FR-029).
+- [FR-033](../wiki/functional-requirements/FR-033-warn-on-changes-to-delivered-requirements.md) — Warn on changes to delivered requirements (story, Should; Capture and Resolve; parent FR-029).
 - [FR-035](../wiki/functional-requirements/FR-035-recover-requirements-and-architecture-from-existing-code.md) — Recover requirements and architecture from existing code (feature, Should; the Recover loop; goals GOAL-004, GOAL-006).
 - [FR-036](../wiki/functional-requirements/FR-036-recover-a-scope-into-a-recovery-report.md) — Recover a scope into a recovery report (story, Should; level 1 by default, one level deeper for a named element; abstractions, evidence labels, observed checks, cited IDs; parent FR-035).
 - [FR-038](../wiki/functional-requirements/FR-038-answer-recovery-gaps-in-a-closing-round.md) — Answer recovery gaps in a closing round (story, Should; answers go into the report; parent FR-035).
@@ -180,7 +180,7 @@ Former ADRs keep their number (ADR-NNNN → DR-NNN, see DR-034); gaps are record
 - [ISS-019](../wiki/issues/ISS-019-use-cases-folder-redundant.md) — Are Activity Models stored pages or should Activity Diagrams be projections? open, major, question (for Hruschka/Starke); use-case notation decision recorded.
 - [ISS-020](../wiki/issues/ISS-020-metric-definition-versus-glossary-term.md) — How does a metric definition relate to a glossary term of the same name? open, minor, question.
 - [ISS-021](../wiki/issues/ISS-021-final-wordmark.md) — What is the final systems42 wordmark? open, minor, gap.
-- [ISS-022](../wiki/issues/ISS-022-rename-the-clarify-loop-to-resolve.md) — Should the Clarify loop be renamed to Resolve? open, minor, ambiguity; migration plan in meta#75.
+- [ISS-022](../wiki/issues/ISS-022-rename-the-clarify-loop-to-resolve.md) — Should the Clarify loop be renamed to Resolve? resolved 2026-12-01 (option 1, renamed to Resolve; meta#75).
 
 ## Sources
 
