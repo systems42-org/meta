@@ -70,17 +70,29 @@ translations. Long term the product should support several languages.
      markers proposed on #77 (`<!-- stereotypes: vision -->`). No guidance, no
      meta information.
 4. **Templates live in one folder per language: `_system/templates/<lang>/<type>.md`.**
-   `_templates/` moves under `_system/` (the original question of #77). An
-   agent reads the template at `_system/templates/<language>/<type>.md`, else
-   the English one. A new language is a copy of `templates/en/`, translated.
-5. **Notations get the same split.** A notation page
-   (`_system/metamodel/notations/notation-<name>.md`) keeps rules and guidance;
-   its page skeleton becomes a template per language next to the type
-   templates. Projects' own notations (`_system/notations/`) follow the same
-   rule.
+   `_templates/` moves under `_system/` (the original question of #77). The
+   type page's existing `template:` field points to the canonical English
+   skeleton (`_system/templates/en/<type>.md`). An agent reads
+   `_system/templates/<language>/<type>.md`, else the English one. A new
+   language is a copy of `templates/en/`, translated.
+5. **Product notations get the same split; project notations stay as they
+   are.**
+   - A product notation page (`_system/metamodel/notations/notation-<name>.md`)
+     keeps rules and guidance; its page skeleton moves to
+     `_system/templates/<lang>/notations/<name>.md`.
+   - A **project notation** (`custom/notations/<name>.md`) belongs to the
+     project and stays outside every product mirror. It keeps its skeleton
+     embedded in the one file, written in the project's language, and sync
+     does not touch it. Capture reads a project notation's skeleton from that
+     file, as today; only product notations use the template folders.
 6. **Frontmatter keys stay English in every language copy.** They are keys,
-   not content. The lint checks they are identical to the English template and
-   to the type page's `fields:`. Deriving the frontmatter from `fields:`, so
+   not content. The English skeleton keeps today's schema check against the
+   type page's `fields:` (universal fields added where they apply, optional
+   universal keys allowed to be absent); each translation must then have
+   exactly the English skeleton's keys. For functional requirements this is the
+   shared skeleton only: the fields a notation defines come from the notation
+   page and are added when the page is assembled, as today; the lint checks
+   them against the notation, not against the type. Deriving the frontmatter from `fields:`, so
    templates hold only the body, is a possible later step, not part of this
    proposal.
 
@@ -125,13 +137,30 @@ translations. Long term the product should support several languages.
 
 12. **`metamodel-lint.py` checks every translation against its English
     original:**
-    - templates: same frontmatter keys, same headings in the same order, same
-      stereotype markers (structural, by position; no section ids needed);
-    - label catalogs: no missing and no orphaned keys against type names and
-      block ids;
-    - reading copies: lists, per language, which files have no translation.
-    When an English template changes, the lint names every translation that
-    has to follow.
+    - **shape** of templates: the same frontmatter keys, and the same sequence
+      of structural elements — headings with their depth, and every
+      `<!-- stereotypes: … -->` or `<!-- levels: … -->` marker with its values,
+      including marked blocks without a heading (the Agile notation marks
+      acceptance criteria and metrics under one `## Story`). The lint checks
+      shape, not meaning: two translated sections of identical shape that were
+      swapped pass. Whether a translation says the right thing is a review
+      matter.
+    - **drift:** each language folder has a manifest,
+      `_system/templates/<lang>/TRANSLATIONS.yaml`, recording for every file the
+      sha256 of the English template it was translated from. When an English
+      template changes, the lint names every translation whose recorded hash no
+      longer matches. The manifest keeps this out of the templates themselves.
+    - **ownership:** every English type template is claimed by a type page's
+      `template:`, every notation template by a product notation page, and
+      every file in another language folder has an English counterpart.
+    - **coverage:** a language folder the product ships must cover every
+      English template. A file may be missing only if the manifest says so
+      (`missing: [<file>, …]`); then Capture's fallback to English is
+      intended, and the lint lists it. An undeclared gap fails.
+    - **label catalogs:** no missing and no orphaned keys against type names
+      and block ids;
+    - **reading copies:** lists, per language, which files have no
+      translation.
 
 ## Delivery
 
@@ -139,24 +168,30 @@ Designed together, delivered as **two stacked PRs**, with **one decision
 record** ("Templates split from type pages, one copy per language") that
 amends DR-035 (explicit metamodel) and DR-031 (export via allow-list).
 
-**PR 1 — restructure (#77), English only:**
-- guidance moves from templates into type and notation pages; templates
-  become bare skeletons with stereotype markers;
+**PR 1 — restructure (#77) and the language setting:**
+- **the project language setting first** (items 1–2): `language:` in
+  `wiki.yaml`, the `sync` stop when it is missing, and the instructions that
+  defer to it. PR 1 already rewrites and syncs `AGENTS.md`, which can hold a
+  non-English vault's only record of its language (bootstrap step 2 edits the
+  convention there). Moving the setting into PR 1 means `sync` stops and asks
+  before that record is overwritten;
+- guidance moves from templates into type and product notation pages;
+  templates become bare skeletons with stereotype and level markers;
 - `_templates/` → `_system/templates/en/`, added to `PRODUCT_DIRS_MIRROR` in
   `new-project.sh` and to `test-new-project.sh`; every reference to
   `_templates/` (workflows, skills, AGENTS.md, scripts, tests; about 55 files)
-  is updated;
+  is updated; project notations in `custom/notations/` are untouched;
 - the structural lint, run against the single English copy;
-- the one `sync` path migration for derived projects (see *Retired paths*).
+- retiring `_templates/` (see *Retired paths*).
 
 **PR 2 — languages (#65), on top of PR 1:**
-- `language:` in `wiki.yaml` and the instructions that defer to it;
 - `label_de`/`title_de` → `_system/i18n/de.yaml`, added to the mirror list;
 - `_system/templates/de/`;
 - `reference:` on framework pages and the move to `docs/req42/<lang>/`;
 - a dashboard release that reads `language` and the catalogs.
 
-PR 2 mostly adds files; besides the `language:` stop it needs little migration.
+PR 2 mostly adds files; its only migration is retiring the old req42 reading
+copies.
 
 ### Compatibility safeguards
 
@@ -178,20 +213,35 @@ PR 2 mostly adds files; besides the `language:` stop it needs little migration.
 
 `sync` never deletes what it no longer ships: `docs` is a merge directory, and
 a mirror directory that leaves the list (`_templates/`) is simply no longer
-touched. The product therefore gains a short **retired paths** list
-(`_templates/`, `docs/req42/README.md`, `docs/req42/req42-framework-DE.md`).
+touched. The product therefore gains a short **retired paths** list,
+`_system/retired-paths.yaml`.
 
-- A retired path is a **planned deletion** and goes through the same sync
-  preflight as every other deletion: dirty, staged, ignored and untracked
-  files block it.
-- On top of that a file is removed only when it is byte-identical to the last
-  shipped version; `sync` reports any it kept because the project changed it.
+- **Each retirement lands with its replacement.** PR 1 adds `_templates/`;
+  PR 2 adds `docs/req42/README.md` and `docs/req42/req42-framework-DE.md`.
+  A version of the product never retires a path it still ships or references.
+- **The list carries its own baseline.** For every retired file it records
+  the sha256 of each version the product ever shipped. `sync` compares the
+  project's file against that list; it needs no commit history, because `new`
+  can export without an initial commit.
+
+- **Candidates first, preflight second.** `sync` first matches each file under
+  a retired path against the recorded hashes; only files whose hash is a
+  shipped version become deletion candidates. Those candidates then go
+  through the same sync preflight as every other deletion: dirty, staged,
+  ignored and untracked candidates block it. Files that do not match (changed
+  by the project, or added by it) are never candidates, so they neither block
+  sync nor get deleted; `sync` reports them.
+  Retirement works **file by file**: a retired directory such as `_templates/`
+  is removed only once it is empty, so a template the project added there
+  survives (and is reported).
 - Wiki pages that link an old path (in meta: ISS-004, ISS-005, ISS-019) are
   updated in the same change; in derived wikis `sync` lists such links for the
   human and does not rewrite project pages.
 - The export and dirty-file fixtures in `test-new-project.sh` move to the new
   paths, and a separate test covers retired-path cleanup (removed when
-  unchanged, kept and reported when changed, blocked when dirty).
+  unchanged, kept and reported when changed, blocked when dirty, and a
+  project-added file in a retired directory kept with the directory, also when
+  it is untracked).
 
 ## Scope of "English-only"
 
@@ -230,7 +280,8 @@ the template split.
 - Does the dashboard read `_templates/` or locate sections in wiki pages by
   heading text? Its source is in a separate repository. If it does, PR 1 or 2
   must include the matching dashboard change.
-- Where exactly do notation templates live: `_system/templates/<lang>/` next
-  to the type templates (e.g. `notation-ears.md`), or a folder of their own?
+- Can a project translate a product notation's skeleton, or only use the
+  languages the product ships? (Today: only the shipped ones, falling back to
+  English.)
 - Deriving the frontmatter skeleton from `fields:` (#77 option C): later, or
   never?
