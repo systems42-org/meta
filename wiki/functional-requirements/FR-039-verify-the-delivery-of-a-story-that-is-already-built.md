@@ -18,7 +18,7 @@ lane: backbone
 order:
 goal: ["[[GOAL-004-spec-and-code-in-sync]]"]
 delivery: outdated
-delivery-checked: 2026-12-01T08:57:25+01:00
+delivery-checked: 2026-12-01T16:43:54+01:00
 ---
 
 # Verify the delivery of a story that is already built
