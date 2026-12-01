@@ -13,6 +13,18 @@ Unreleased changes sit at the top until the next Starter Kit release.
 ## [Unreleased]
 
 ### Changed
+- The req42 and commons section IDs are renumbered. req42: R1 Vision &
+  Goals, R2 Functional Requirements, R3 Supporting Models, R4 Resources &
+  Team(s), R5 Roadmap. Functional Requirements is R2, matching arc42's A2.
+  Team Structure (old R5) is part of R4, which was "Resources & Staff". commons
+  follows the reading order of the sections graphic: C1 Scope & Context, C2
+  Quality Requirements, C3 Constraints, C4 Stakeholders, C5 Domain Terms, C6
+  Decisions, C7 Risks & Assumptions. The `block:` of eight type pages, the
+  arc42 anchor and `AGENTS.md` follow. Meanings are unchanged. The dashboard
+  shows the new IDs from its next release. (meta#114)
+- `docs/sections/` holds the sections graphic (SVG and PNG) and its
+  generator, which checks every section against the framework pages.
+  (meta#99)
 - The third loop, Clarify, is renamed to **Resolve** ("Inspect finds,
   Resolve decides"). `_system/workflows/clarify.md` becomes `resolve.md`, and
   its log entries use the prefix `resolve`. A stub `clarify.md` points to

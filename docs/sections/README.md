@@ -22,9 +22,9 @@ framework pages in `_system/metamodel/frameworks/` (`fw-req42`, `fw-arc42`,
 ## Layout and colour
 
 - Everything sits on one four-column grid. The legend uses the same columns.
-- req42 and arc42 mirror each other: a wide drawer on top, the tall drawer (R3, A2)
+- req42 and arc42 mirror each other: a wide drawer on top, the tall drawer (R2, A2)
   on the inner column, three drawers on the outer column.
-- C7 Decisions spans the two middle columns, so it sits centred under both cabinets.
+- C6 Decisions spans the two middle columns, so it sits centred under both cabinets.
 - Colours are the systems42.org tokens (`_sass/_tokens.scss` in the website
   repository): green for req42, blue for arc42, teal (`fuse`) for commons.
   Fill, text and border use the same shades as the section cards on the website.

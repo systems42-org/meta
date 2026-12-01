@@ -4,7 +4,7 @@ commons sections.
 Usage: python3 docs/sections/generate.py
 
 The layout is a strict four-column grid: req42 and arc42 mirror each other (a wide
-drawer on top, the tall drawer on the inner column), and C7 Decisions sits centred
+drawer on top, the tall drawer on the inner column), and C6 Decisions sits centred
 under both. Colours are the systems42.org tokens (systems42.org-site, _sass/_tokens.scss).
 Every drawer's id and title is checked against the framework pages in
 _system/metamodel/frameworks/ before anything is written.
@@ -52,10 +52,10 @@ C = {
 # (id, lines, colour, x-span cols, y-row start, rows spanned, out_of_scope)
 req = [
   ('R1', ['Vision & Goals'],               'req', (0,1), 0, 1, False),
-  ('R4', ['Supporting', 'Models'],         'req', (0,0), 1, 1, False),
-  ('R2', ['Resources &', 'Staff'],         'req', (0,0), 2, 1, False),
-  ('R6', ['Roadmap'],                      'req', (0,0), 3, 1, False),
-  ('R3', ['Functional', 'Requirements'],   'req', (1,1), 1, 3, False),
+  ('R3', ['Supporting', 'Models'],         'req', (0,0), 1, 1, False),
+  ('R4', ['Resources &', 'Team(s)'],       'req', (0,0), 2, 1, False),
+  ('R5', ['Roadmap'],                      'req', (0,0), 3, 1, False),
+  ('R2', ['Functional', 'Requirements'],   'req', (1,1), 1, 3, False),
 ]
 arc = [
   ('A1', ['Solution Strategy'],            'arc', (2,3), 0, 1, False),
@@ -65,13 +65,13 @@ arc = [
   ('A5', ['Crosscutting', 'Concepts'],     'arc', (3,3), 3, 1, False),
 ]
 com = [
-  ('C1', ['Quality Requirements'],         'fuse', (0,0), 0, 1, False),
-  ('C2', ['Constraints'],                  'fuse', (1,1), 0, 1, False),
-  ('C3', ['Scope & Context'],              'fuse', (2,2), 0, 1, False),
+  ('C1', ['Scope & Context'],              'fuse', (0,0), 0, 1, False),
+  ('C2', ['Quality Requirements'],         'fuse', (1,1), 0, 1, False),
+  ('C3', ['Constraints'],                  'fuse', (2,2), 0, 1, False),
   ('C4', ['Stakeholders'],                 'fuse', (3,3), 0, 1, False),
   ('C5', ['Domain Terms'],                 'fuse', (0,0), 1, 1, False),
-  ('C7', ['Decisions'],                    'fuse', (1,2), 1, 1, False),
-  ('C6', ['Risks &', 'Assumptions'],       'fuse',(3,3), 1, 1, False),
+  ('C6', ['Decisions'],                    'fuse', (1,2), 1, 1, False),
+  ('C7', ['Risks &', 'Assumptions'],       'fuse',(3,3), 1, 1, False),
 ]
 
 def check_against_frameworks():
@@ -95,7 +95,7 @@ def esc(s): return s.replace('&', '&amp;')
 o = []
 o.append(f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" font-family="'Atkinson Hyperlegible Next', 'Atkinson Hyperlegible', 'Helvetica Neue', Helvetica, Arial, sans-serif" role="img" aria-labelledby="s42-title s42-desc">
   <title id="s42-title">systems42 sections: req42, arc42 and commons</title>
-  <desc id="s42-desc">Two mirrored cabinets above a shared one. req42 (problem space): R1 Vision &amp; Goals, R3 Functional Requirements, R4 Supporting Models, R2 Resources &amp; Staff, R6 Roadmap. arc42 (solution space): A1 Solution Strategy, A2 Building Block View, A3 Deployment View, A4 Runtime View, A5 Crosscutting Concepts. commons (shared by both): C1 Quality Requirements, C2 Constraints, C3 Scope &amp; Context, C4 Stakeholders, C5 Domain Terms, C6 Risks &amp; Assumptions, C7 Decisions, centred under both cabinets. Colour: green = req42 requirements, blue = arc42 architecture, teal = common to both.</desc>
+  <desc id="s42-desc">Two mirrored cabinets above a shared one. req42 (problem space): R1 Vision &amp; Goals, R2 Functional Requirements, R3 Supporting Models, R4 Resources &amp; Team(s), R5 Roadmap. arc42 (solution space): A1 Solution Strategy, A2 Building Block View, A3 Deployment View, A4 Runtime View, A5 Crosscutting Concepts. R2 and A2, the central sections, face each other across the axis. commons (shared by both): C1 Scope &amp; Context, C2 Quality Requirements, C3 Constraints, C4 Stakeholders, C5 Domain Terms, C6 Decisions, centred under both cabinets, C7 Risks &amp; Assumptions. Colour: green = req42 requirements, blue = arc42 architecture, teal = common to both.</desc>
   <rect width="{W}" height="{H}" fill="#F5F8FB"/>''')
 
 def cabinet(x, y, wd, ht, name, sub, k):

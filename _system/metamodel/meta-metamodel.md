@@ -42,7 +42,7 @@ A kind of page the wiki stores: one folder, one template, one ID prefix.
 | `folder` | where instances live, e.g. `wiki/functional-requirements` |
 | `template` | the `_templates/` file instances are written from |
 | `label`, `label_de` | English and German display names |
-| `block` | the framework block it belongs to (`R3`, `C4`, …) or `null` |
+| `block` | the framework block it belongs to (`R2`, `C4`, …) or `null` |
 | `lifecycle` | which status list applies: `content`, `issue`, `source` |
 | `stereotypes` | closed list of sub-kinds inside the one type, or `[]` |
 | `naming` | title grammar, in words |
