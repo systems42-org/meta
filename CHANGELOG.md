@@ -13,6 +13,11 @@ Unreleased changes sit at the top until the next Starter Kit release.
 ## [Unreleased]
 
 ### Changed
+- Framework pages carry URLs, so agents can look up req42 and arc42. Each
+  framework has `links:` (site, docs, examples, template, …), and each block
+  has `docs:` where the method documents it: the arc42 section page, the req42
+  tips for its keyword, or both for a commons block. `metamodel-lint.py`
+  checks that they are `https://` URLs. (meta#98)
 - **No operations log** (DR-041, meta#95, meta#94). New projects no longer get
   `_system/log.md`, and no workflow or skill writes to it. Each run is one
   commit with the subject `<Operation>: <subject> (<main IDs>)`, for example
