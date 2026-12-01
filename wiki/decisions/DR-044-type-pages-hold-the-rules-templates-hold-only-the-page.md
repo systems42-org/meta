@@ -36,14 +36,14 @@ superseded-by: []
 
 ## Considered Options
 
-1. Keep type page and template as they are and extend the consistency check.
+1. Move the templates under `_system/` and keep the guidance in them (#77 option A).
 2. Merge the template into the type page, one file per type (#77 option B).
 3. Keep both files with separate jobs: the type page holds the rules, the template holds only the page.
 4. Option 3, and derive the template's frontmatter from the type page's fields (#77 option C).
 
 ## Decision Outcome
 
-Chosen option: **3**, because it states every rule once, keeps the template small enough to translate by copying it, and lets an agent load only the template when it writes a page.
+Chosen option: **3**, because it states every rule once, and keeps the template small enough to translate by copying it. An agent writing a page loads the type page and one template. The type page exists only in English, so this context does not grow with languages.
 
 1. **The type page says what a type is:** its fields, rules, stereotypes and all guidance for writing a page. Guidance in template comments or headings moves there.
 2. **The template holds only what ends up on a page:** the frontmatter keys, headings and placeholder text. No guidance and no meta information.
@@ -51,7 +51,9 @@ Chosen option: **3**, because it states every rule once, keeps the template smal
 4. **Frontmatter keys stay English in every template.** They are keys, not content.
 5. **The consistency check compares the template to its type page** and flags a field or section used outside its stereotype, and a stereotype that changes neither fields nor sections ([[FR-041-check-the-metamodel-for-consistency|FR-041]]).
 
-Where the templates live and how languages are selected is decided with [meta#65](https://github.com/systems42-org/meta/issues/65).
+6. **The templates move from `_templates/` to `_system/templates/en/<type>.md`.** That answers the original question of #77, why templates sit at the top level. Sync migrates existing projects to the new path.
+
+How a project selects its language, and further language folders, are decided with [meta#65](https://github.com/systems42-org/meta/issues/65).
 
 ### Consequences
 
@@ -66,7 +68,7 @@ The consistency check passes, and no template contains guidance comments.
 
 ## Pros and Cons of the Options
 
-- **Option 1** changes nothing for maintainers, but keeps the guidance spread out and every translation a copy of it.
+- **Option 1** is a path rename only and answers where templates live. But it keeps the guidance spread over template comments and headings, and every translation would copy that guidance.
 - **Option 2** has one file per type, but a translation would copy the whole type page, rules and guidance included.
 - **Option 4** states the keys once, but makes templates generated files; possible later.
 
