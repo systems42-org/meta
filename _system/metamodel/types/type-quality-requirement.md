@@ -8,7 +8,7 @@ folder: wiki/quality-requirements
 template: _templates/quality-requirement.md
 label: Quality requirement
 label_de: Qualitätsanforderung
-block: C1
+block: C2
 lifecycle: content
 stereotypes: []
 naming: "quality goal"
@@ -23,4 +23,4 @@ projections: []
 # Type: quality requirement
 
 req42 block 06: ISO 25010 attribute plus an ATAM-style scenario (stimulus,
-response, measure). Shared with arc42 (commons block C1).
+response, measure). Shared with arc42 (commons block C2).
