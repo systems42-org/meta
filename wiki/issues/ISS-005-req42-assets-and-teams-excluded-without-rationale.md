@@ -2,9 +2,9 @@
 id: ISS-005
 type: issue
 title: Why are req42 sections 09 Assets and 10 Teams out of scope?
-status: open
+status: in-progress
 created: 2026-10-07
-updated: 2026-10-13
+updated: 2026-12-01
 sources: ["[[SRC-003-assets-and-team]]"]
 related: ["[[ISS-004-term-asset-is-ambiguous]]", "[[STK-008-founders-and-maintainers]]", "[[req42]]"]
 tags: [issue]
@@ -47,3 +47,15 @@ Whichever is chosen needs a decision record and an update of the req42 anchor an
 Related: the meaning of "asset" itself — [[ISS-004-term-asset-is-ambiguous|ISS-004]].
 
 **Resolution.**
+Decided by the human on 2026-12-01, a variant of option 1: blocks 09 and
+10 come into scope as **one** type, `resource`, in section R4 Resources &
+Team(s). R4 says what the project can afford and when: budget, time,
+infrastructure and teams side by side. A team is a resource page and links its
+members to stakeholders where they are stakeholders. Stakeholders get no team
+hierarchy ([meta#103](https://github.com/systems42-org/meta/issues/103) closed). Fields: `kind`, `amount`, `unit`,
+`available`, `members`. A resource is something given that the project uses
+up. A constraint narrows the choice of solutions, so a fixed deadline is a
+resource. Roadmap elements (R5) link the resources they draw on with
+`uses:` ([meta#104](https://github.com/systems42-org/meta/issues/104)). Block 11 Roadmaps follows in [meta#104](https://github.com/systems42-org/meta/issues/104). The human
+chose no decision record: the issue text in [meta#100](https://github.com/systems42-org/meta/issues/100) carries the
+choice. Resolve this Issue when [meta#100](https://github.com/systems42-org/meta/issues/100) merges.

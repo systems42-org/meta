@@ -2,9 +2,9 @@
 id: ISS-004
 type: issue
 title: The term "asset" is ambiguous
-status: open
+status: in-progress
 created: 2026-10-07
-updated: 2026-10-13
+updated: 2026-12-01
 sources: ["[[SRC-003-assets-and-team]]"]
 related: ["[[STK-008-founders-and-maintainers]]", "[[GOAL-001-systems42-vision]]", "[[req42]]"]
 tags: [issue]
@@ -42,3 +42,8 @@ Raised at the request of the human during the capture of SRC-003.
 3. Avoid the bare word entirely in wiki content; always use a qualified term.
 
 **Resolution.**
+Decided by the human on 2026-12-01, close to option 3: the type for req42
+block 09 is called **resource** (`RES-NNN`, `wiki/resources/`), matching the
+section title R4 Resources & Team(s). Wiki content avoids the bare word
+"asset". `raw/assets/` keeps its name. Applied by
+[meta#100](https://github.com/systems42-org/meta/issues/100); resolve this Issue when that change merges.
