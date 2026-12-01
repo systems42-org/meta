@@ -75,9 +75,13 @@ types that live in it and whether it is captured.
 | key | meaning |
 |-----|---------|
 | `area` | the dashboard area key (`requirements`, `architecture`, `commons`) |
-| `blocks` | `{id, number?, title, title_de?, types, projections?, scope}` with `scope` ∈ `in` (captured), `out` (deliberately not), `planned` |
+| `links` | optional map of name → `https://` URL for the method itself: `site`, `docs`, `examples`, `template` and others such as `faq` |
+| `blocks` | `{id, number?, title, title_de?, types, projections?, scope, docs?}` with `scope` ∈ `in` (captured), `out` (deliberately not), `planned`. `docs` lists `https://` URLs that explain this block in the method's own documentation; omit it where no page exists |
 
 Every wiki folder belongs to exactly one block across all frameworks.
+
+An agent that needs more than the template says looks up a block's `docs` first,
+then the framework's `links`.
 
 ## 4. `projection` — a derived view
 Something rendered from pages and never stored (context diagram, story map, goal

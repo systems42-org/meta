@@ -4,10 +4,16 @@ construct: framework
 name: req42
 aliases: [fw-req42]
 area: requirements
+links:
+  site: https://req42.de/en
+  overview: https://req42.de/en/req42-at-a-glance
+  docs: https://docs.req42.de/category_a/   # tips, grouped by req42 section number
+  template: https://github.com/Hruschka/req42-framework
+  download: https://req42.de/en/download
 blocks:
-  - {id: R1, number: "01", title: "Vision & Goals", title_de: "Visionen und Ziele", types: [goal], scope: in}
+  - {id: R1, number: "01", title: "Vision & Goals", title_de: "Visionen und Ziele", types: [goal], scope: in, docs: ["https://docs.req42.de/keywords/#goals"]}
   - {id: R2, number: "04", title: "Functional Requirements", title_de: "Funktionale Anforderungen", types: [functional-requirement], scope: in, note: "called Product Backlog until the 2026 edition"}
-  - {id: R3, number: "05", title: "Supporting Models", title_de: "Modelle zur Unterstützung", types: [activity-model], projections: [entity-diagram], scope: in}
+  - {id: R3, number: "05", title: "Supporting Models", title_de: "Modelle zur Unterstützung", types: [activity-model], projections: [entity-diagram], scope: in, docs: ["https://docs.req42.de/keywords/#activity-diagrams", "https://docs.req42.de/keywords/#data-models"]}
   - {id: R4, number: "09", title: "Resources & Team(s)", title_de: "Ressourcen und Team(s)", types: [], scope: out, note: "includes req42 block 10, Team Structure"}
   - {id: R5, number: "11", title: "Roadmap", title_de: "Roadmaps", types: [], scope: out}
 ---

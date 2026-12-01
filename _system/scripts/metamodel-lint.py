@@ -14,7 +14,7 @@ raises when they drift, so this script diffs them:
   * every `relation`: `from` / `to` types exist (or `any`), and every `from`
     type declares a field for it;
   * every `framework`: block types exist, every wiki folder sits in exactly
-    one block;
+    one block; `links` and block `docs` hold https:// URLs;
   * every `projection`: the types and fields it reads exist;
   * notation definitions: `extends` names a type; levels, extra fields,
     relations, level-scoped anchors and `<!-- levels: … -->` body markers agree;
@@ -305,7 +305,18 @@ def main() -> int:
     folder_owner: dict[str, str] = {}
     for fw_name, fw in frameworks.items():
         where = fw["_path"].relative_to(ROOT)
+        links = fw.get("links") or {}
+        if not isinstance(links, dict):
+            fail(f"{where}: links must be a map of name to URL")
+        else:
+            for key, url in links.items():
+                if not (isinstance(url, str) and url.startswith("https://")):
+                    fail(f"{where}: links.{key} is not an https:// URL")
         for b in fw.get("blocks", []):
+            docs = b.get("docs", [])
+            if not isinstance(docs, list) or not all(
+                    isinstance(u, str) and u.startswith("https://") for u in docs):
+                fail(f"{where}: block {b['id']} docs must be a list of https:// URLs")
             for projection in b.get("projections", []):
                 if projection not in projections:
                     fail(f"{where}: block {b['id']} lists unknown projection {projection}")
