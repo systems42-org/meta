@@ -16,5 +16,5 @@ Resolve an open Issue with the human and update the affected requirements.
 5. Resolve the Issue (`resolved` or `wontfix`) only when the answer is applied.
    If the decision changes functional-requirement content, Inspect's
    `delivery.py` check marks any checked implementation `outdated`.
-6. Append `## [YYYY-MM-DD] resolve | <issue title>` to `_system/log.md` and
+6. Commit as `Resolve: <issue title> (ISS-NNN)` and
    report the changed pages and remaining open questions.

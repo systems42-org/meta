@@ -33,4 +33,4 @@ trigger: Automatic (after a capture, or at fixed intervals) or an explicit human
 **Related.** [[DT-004-inspect]], [[FR-029-implement-requirements]] and [[FR-032-detect-requirement-drift]]. The wiki's own instance of this loop is `_system/workflows/inspect.md`, with `_system/workflows/relations.md` as its edge-graph sub-check.
 
 > [!assumption]
-> The actors are a generic "Human" and "the AI"; the source does not say which stakeholder roles may trigger an inspection. The wiki's own instance also auto-fixes high-confidence mechanical findings (exact-match broken links) instead of filing them, which the source does not provide for — put to the human as an open question, see the log.
+> The actors are a generic "Human" and "the AI"; the source does not say which stakeholder roles may trigger an inspection. The wiki's own instance also auto-fixes high-confidence mechanical findings (exact-match broken links) instead of filing them, which the source does not provide for — put to the human as an open question.

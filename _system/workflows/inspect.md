@@ -70,4 +70,4 @@ realises loop step 2. Run after a capture, periodically, or on request.
 2. New/updated `ISS-NNN` for every finding worth tracking.
 3. Auto-fix only high-confidence, mechanical issues (exact-match broken link to an
    existing page). Everything judgmental → queue as an Issue for the human.
-4. Append to `_system/log.md`: `## [YYYY-MM-DD] inspect | <scope>` + finding counts.
+4. Commit as `Inspect: <scope> (<n> findings, ISS-NNN, …)`.

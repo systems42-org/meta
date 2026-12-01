@@ -4,9 +4,9 @@ type: decision-record
 title: "Product and project content are separated by an export script over an explicit allow-list"
 status: accepted
 created: 2026-10-10
-updated: 2026-11-19
+updated: 2026-12-01
 sources: []
-related: ["[[DR-028-systems42-built-with-itself]]", "[[ISS-006-separate-product-from-project-content]]", "[[CON-003-systems42-is-built-with-systems42]]"]
+related: ["[[DR-028-systems42-built-with-itself]]", "[[ISS-006-separate-product-from-project-content]]", "[[CON-003-systems42-is-built-with-systems42]]", "[[DR-041-no-operations-log]]"]
 tags: [decision-record]
 aliases: [ADR-0031]
 kind: architecture
@@ -70,6 +70,9 @@ We will separate product from project content with a script,
    initial commit. All ADRs are inherited as schema history, because
    `CLAUDE.md` cites them by number; the new project numbers its own from the
    next free number.
+
+   > Amended 2026-12-01 by [[DR-041-no-operations-log|DR-041]]: there is no
+   > operations log, so `new` no longer creates `_system/log.md`.
 3. **`sync`** refreshes the mirrored and merged paths in an existing project.
    It never touches project content, keeps skills and docs the project added,
    and does not sync ADRs: from creation on, the project owns its decision

@@ -163,6 +163,7 @@ Former ADRs keep their number (ADR-NNNN → DR-NNN, see DR-034); gaps are record
 - [DR-038](../wiki/decisions/DR-038-functional-requirement-notations-and-levels.md) — Model functional requirements through notation-specific levels, with one FR type and use cases as a notation; whole-system scope may name the context; amends DR-012 and DR-035. draft.
 - [DR-039](../wiki/decisions/DR-039-one-domain-term-type.md) — Use one Domain Term type for terminology and structured models. Draft.
 - [DR-040](../wiki/decisions/DR-040-arc42-sections-4-6-7-8-as-content-types.md) — Model arc42 sections 4, 6, 7 and 8 as one content type each (solution strategy, runtime scenario, deployment node, crosscutting concept). Draft.
+- [DR-041](../wiki/decisions/DR-041-no-operations-log.md) — No operations log: commits, source records and resolutions carry the history. Amends DR-006. Draft.
 
 ## Issues
 

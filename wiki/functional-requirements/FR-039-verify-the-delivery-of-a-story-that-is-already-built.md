@@ -17,7 +17,7 @@ release: backlog
 lane: backbone
 order:
 goal: ["[[GOAL-004-spec-and-code-in-sync]]"]
-delivery: implemented
+delivery: outdated
 delivery-checked: 2026-12-01T08:57:25+01:00
 ---
 
@@ -36,7 +36,7 @@ As a [[STK-002-requirements-engineers|requirements engineer]] I want **a verify 
 - **Given** a selected feature without stories, **when** the run starts, **then** the agent reports it and writes no stories; stories are written through [[DT-003-capture|Capture]] or [[DT-020-resolve|Resolve]] first.
 - **Given** a verify run, **when** it runs, **then** there is no plan to approve, no build branch and no change to any deliverable.
 - **Given** a selected story, **when** the agent checks it, **then** every acceptance criterion is recorded as `pass`, `fail` or `not verified`, each with evidence. A test, a command or a code review counts; a code review names the place in the code that meets this criterion, and an impression of the whole feature is not evidence.
-- **Given** all criteria of a story pass, **when** the human confirms the result table in the conversation, **then** the agent sets `delivery: implemented` and `delivery-checked`, and commits to `main` with the result table in the commit message. The log entry is part of that commit.
+- **Given** all criteria of a story pass, **when** the human confirms the result table in the conversation, **then** the agent sets `delivery: implemented` and `delivery-checked`, and commits to `main` with the result table in the commit message.
 - **Given** a criterion fails, **when** the run ends, **then** the story keeps its delivery fields as they are (absent after a first check, `outdated` after a recheck), and the agent asks the human whether the code or the criterion is wrong. Only an unanswered question becomes an Issue.
 - **Given** no criterion fails but some are `not verified`, for example because they are hard to measure, **when** the human explicitly accepts the story, **then** it gets `delivery: implemented`, and the commit message names the criteria that were not verified. Without that acceptance, its delivery fields stay as they are.
 - **Given** Capture of a recovery report ([[FR-036-recover-a-scope-into-a-recovery-report|FR-036]]) has finished, **when** the report lists delivery candidates that have stories, **then** Capture names them and offers a verify run; it does not start one.
