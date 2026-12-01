@@ -24,6 +24,8 @@ Unreleased changes sit at the top until the next Starter Kit release.
   shows the new IDs from release 0.17.0 on, which this wiki now uses.
   Earlier releases show the wrong views for the renumbered sections.
   (meta#114)
+- R4's German title is "Ressourcen und Team(s)", matching the English title
+  and the planned type `resource` (meta#100). (meta#114)
 - `docs/sections/` holds the sections graphic (SVG and PNG) and its
   generator, which checks every section against the framework pages.
   (meta#99)
