@@ -14,7 +14,7 @@ decision-makers: [Gernot Starke]
 consulted: []
 informed: []
 drivers: []
-amends: ["[[DR-006-provenance-records-location]]"]
+amends: ["[[DR-006-provenance-records-location]]", "[[DR-031-product-export-via-allow-list-script]]"]
 superseded-by: []
 ---
 
@@ -64,7 +64,8 @@ The existing `_system/log.md` is deleted, not frozen. Git keeps its history.
 Projects created earlier keep their own log until they delete it. `sync`
 leaves it alone.
 
-This amends DR-006: narrative no longer belongs in `_system/log.md`. Its
+This amends [[DR-031-product-export-via-allow-list-script|DR-031]], whose
+`new` no longer creates a log, and DR-006: narrative no longer belongs in `_system/log.md`. Its
 provenance rule is unchanged, and the source record stays slim apart from
 the two answer lists.
 
