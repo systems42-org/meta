@@ -11,7 +11,7 @@ source of intent; the implementation PR records the plan and evidence.
    and every open Issue linked to the selected scope.
 2. **Check readiness.** List selected criteria, open Issues, and applicable
    quality requirements and constraints. Mark each blocking or non-blocking for
-   this slice. A blocking question goes to [[ACT-003-clarify|Clarify]]; do not
+   this slice. A blocking question goes to [[ACT-003-resolve|Resolve]]; do not
    implement around it. A maturity value (`draft`, `review`, `accepted`) is not
    a gate. The human's explicit approval of the concrete plan is the gate.
 3. **Plan.** Present a short summary first. For every selected criterion, name
@@ -75,11 +75,11 @@ Use-case slices always go through the normal loop, where `partial` is defined.
    them yourself. A story qualifies when it has acceptance criteria and no
    delivery record, or `delivery: outdated` while its code has not changed.
    Report a selected feature without stories and write no stories for it.
-   They come through [[ACT-001-capture|Capture]] or [[ACT-003-clarify|Clarify]]
+   They come through [[ACT-001-capture|Capture]] or [[ACT-003-resolve|Resolve]]
    first.
 2. **Check readiness.** As step 2 above: list open Issues, constraints and
    quality requirements that apply. A blocking question goes to
-   [[ACT-003-clarify|Clarify]], and that story gets no delivery in this run.
+   [[ACT-003-resolve|Resolve]], and that story gets no delivery in this run.
 3. **Check.** As step 5 above: every criterion `pass`, `fail` or
    `not verified`, with evidence. Note the commit you checked against. Show
    the result table per story.

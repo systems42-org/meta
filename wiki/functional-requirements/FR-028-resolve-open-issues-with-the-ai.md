@@ -1,13 +1,14 @@
 ---
 id: FR-028
 type: functional-requirement
-title: Clarify open Issues with the AI
+title: Resolve open Issues with the AI
 status: draft
 created: 2026-10-16
-updated: 2026-10-16
+updated: 2026-12-01
 sources: ["[[SRC-010-clarify-loop-definition]]"]
-related: ["[[DT-020-clarify]]", "[[ACT-003-clarify]]", "[[FR-010-requirements-dashboard]]", "[[FR-017-define-consistency-rules-as-checkable-guardrails]]", "[[STK-002-requirements-engineers]]", "[[STK-001-business-analysts]]", "[[CON-001-human-decides-agent-proposes]]"]
+related: ["[[DT-020-resolve]]", "[[ACT-003-resolve]]", "[[FR-010-requirements-dashboard]]", "[[FR-017-define-consistency-rules-as-checkable-guardrails]]", "[[STK-002-requirements-engineers]]", "[[STK-001-business-analysts]]", "[[CON-001-human-decides-agent-proposes]]", "[[ISS-022-rename-the-clarify-loop-to-resolve]]"]
 tags: [functional-requirement]
+aliases: [FR-028-clarify-open-issues-with-the-ai, Clarify open Issues with the AI]
 notation: agile
 level: feature
 parent: []
@@ -18,7 +19,7 @@ order:
 goal: ["[[GOAL-002-reliable-specifications-faster]]"]
 ---
 
-# Clarify open Issues with the AI
+# Resolve open Issues with the AI
 
 ## Story
 
@@ -26,7 +27,7 @@ As a [[STK-002-requirements-engineers|requirements engineer]] I want **to pick a
 
 **PROBLEM / GOAL**
 
-[[DT-003-capture|Capture]] and [[DT-004-inspect|Inspect]] both end in a list of Issues. Without the third loop, [[DT-020-clarify|Clarify]] ([[ACT-003-clarify]]), nothing turns an Issue into a spec change. The dashboard ([[FR-010-requirements-dashboard]]) presents the Issues; this feature adds the discuss-and-update step.
+[[DT-003-capture|Capture]] and [[DT-004-inspect|Inspect]] both end in a list of Issues. Without the third loop, [[DT-020-resolve|Resolve]] ([[ACT-003-resolve]]), nothing turns an Issue into a spec change. The dashboard ([[FR-010-requirements-dashboard]]) presents the Issues; this feature adds the discuss-and-update step.
 
 **Success metric(s).** Time from an Issue being opened to its resolution.
 

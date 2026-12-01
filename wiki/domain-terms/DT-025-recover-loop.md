@@ -4,13 +4,13 @@ type: domain-term
 title: Recover loop
 status: draft
 created: 2026-11-21
-updated: 2026-11-21
+updated: 2026-12-01
 sources:
 - '[[SRC-037-recover-loop-definition]]'
 related:
 - '[[DT-003-capture]]'
 - '[[DT-004-inspect]]'
-- '[[DT-020-clarify]]'
+- '[[DT-020-resolve]]'
 - '[[DT-021-implement-loop]]'
 - '[[DT-026-abstraction]]'
 - '[[ACT-005-recover]]'

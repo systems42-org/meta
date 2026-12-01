@@ -4,7 +4,7 @@ type: functional-requirement
 title: Approve and build a requirement slice
 status: draft
 created: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-01
 sources: ["[[SRC-013-implement-loop-definition]]"]
 related: ["[[FR-029-implement-requirements]]", "[[ACT-004-implement]]", "[[DT-024-use-case-slice]]", "[[CON-001-human-decides-agent-proposes]]", "[[STK-002-requirements-engineers]]", "[[STK-005-development-teams]]"]
 tags: [functional-requirement]
@@ -28,7 +28,7 @@ As a [[STK-005-development-teams|development team]] I want **an implementation r
 
 **Acceptance criteria.** > follows [[acceptance-criteria]]
 - Given a selected directly implementable FR or use-case slice, when the agent checks readiness, then it lists the selected criteria, every open Issue, and every applicable quality requirement and constraint, marking each as blocking or non-blocking for this slice.
-- Given a blocking question for the selected slice, when readiness is reviewed, then the agent routes it to [[ACT-003-clarify|Clarify]] and does not implement around it.
+- Given a blocking question for the selected slice, when readiness is reviewed, then the agent routes it to [[ACT-003-resolve|Resolve]] and does not implement around it.
 - Given the readiness assessment, when the agent proposes a plan, then the plan starts with a short summary and names the selected criteria, intended files, approach and check for each criterion, and out-of-scope work.
 - Given a plan that the human has not approved, when the implementation run begins, then no deliverable is changed.
 - Given the human has approved the plan, when the agent builds the selected slice, then every commit carries an `Implements: FR-NNN` trailer and the work is on a branch named `implement/<id>-<slug>`.

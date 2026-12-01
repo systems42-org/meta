@@ -434,6 +434,14 @@ greppable: `grep '^## \[' _system/log.md | tail -5`.
 - Not exercised in practice: deriving acceptance tests from a use case (criterion 4), an Inspect run flagging a missing minimal guarantee (criterion 5), and an Issue for an unanswered closing-round question (criterion 3).
 
 ## [2026-11-30] issue | Rename the Clarify loop to Resolve?
-- Linked "clarify" at the end of [[DT-004-inspect|DT-004]]'s definition to [[DT-020-clarify|DT-020]] (`f481699`).
+- Linked "clarify" at the end of [[DT-004-inspect|DT-004]]'s definition to [[DT-020-resolve|DT-020]] (`f481699`).
 - Raised [[ISS-022-rename-the-clarify-loop-to-resolve|ISS-022]] at the human's request: "Clarify" does not set the loop apart from Inspect. Options: rename to Resolve, or keep Clarify. Mirrored as [meta#75](https://github.com/systems42-org/meta/issues/75) with the migration plan; nobody runs the loop yet.
-- Found while planning: [[DT-020-clarify|DT-020]] says there is no `_system/workflows/clarify.md` yet, but that workflow exists. Left for the rename, listed in meta#75.
+- Found while planning: [[DT-020-resolve|DT-020]] says there is no `_system/workflows/clarify.md` yet, but that workflow exists. Left for the rename, listed in meta#75.
+
+## [2026-12-01] resolve | Should the Clarify loop be renamed to Resolve?
+- Decision: option 1, taken by the team in Munich on 2026-11-30 ([meta#75](https://github.com/systems42-org/meta/issues/75#issuecomment-7286026033)). [[ISS-022-rename-the-clarify-loop-to-resolve|ISS-022]] resolved.
+- Renamed, IDs unchanged, old file names and titles kept as aliases: [[DT-020-resolve|DT-020]], [[ACT-003-resolve|ACT-003]], [[FR-028-resolve-open-issues-with-the-ai|FR-028]]. DT-020 now says the loop ends in `resolved` or `wontfix` and names its workflow, which already existed.
+- Links and loop names updated in [[DT-003-capture|DT-003]], [[DT-004-inspect|DT-004]], [[DT-021-implement-loop|DT-021]], [[DT-025-recover-loop|DT-025]], [[ACT-001-capture|ACT-001]], [[ACT-002-inspect|ACT-002]], [[ACT-004-implement|ACT-004]], [[FR-029-implement-requirements|FR-029]], [[FR-030-approve-and-build-a-requirement-slice|FR-030]], [[FR-033-warn-on-changes-to-delivered-requirements|FR-033]], [[FR-039-verify-the-delivery-of-a-story-that-is-already-built|FR-039]]. [[ISS-008-clarify-loop-is-referenced-but-undefined|ISS-008]]: links only, text unchanged as history. SRC-010, SRC-013 and two earlier log lines: link targets only.
+- Delivery warning: [[FR-039-verify-the-delivery-of-a-story-that-is-already-built|FR-039]] has delivery `implemented`; the change replaces one link (Clarify → Resolve) in an acceptance criterion. The human decides whether the meaning is unchanged.
+- Machinery (by PR): `workflows/clarify.md` → `resolve.md` plus a one-release stub under the old name; `capture.md`, `inspect.md`, `implement.md`, `_system/README.md`, `requirements-wiki` skill, `CHANGELOG.md`.
+- Downstream issues opened for the dashboard and the website.
