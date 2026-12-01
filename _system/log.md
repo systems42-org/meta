@@ -445,3 +445,8 @@ greppable: `grep '^## \[' _system/log.md | tail -5`.
 - Delivery warning: [[FR-039-verify-the-delivery-of-a-story-that-is-already-built|FR-039]] has delivery `implemented`; the change replaces one link (Clarify → Resolve) in an acceptance criterion. The human decides whether the meaning is unchanged.
 - Machinery (by PR): `workflows/clarify.md` → `resolve.md` plus a one-release stub under the old name; `capture.md`, `inspect.md`, `implement.md`, `_system/README.md`, `requirements-wiki` skill, `CHANGELOG.md`.
 - Downstream issues opened for the dashboard and the website.
+
+## [2026-12-01] implement | verify run: FR-039
+- Selected by the human: [[FR-039-verify-the-delivery-of-a-story-that-is-already-built|FR-039]], a recheck after [meta#112](https://github.com/systems42-org/meta/pull/112) renamed Clarify to Resolve in one of its criteria. The human confirmed that the meaning is unchanged.
+- The deliverables changed in five commits since the last check (2026-11-25), so every criterion was checked again against `768b09c`. Outcome: `implemented`, all nine criteria pass; the human confirmed the result table.
+- Evidence: `implement.md` (verify run steps 1–6, main loop step 5, delivery fields, stop conditions), the `implement` skill, `capture.md` (offering a verify run after a recovery report) and `recover.md` (delivery candidates).
