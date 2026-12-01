@@ -4,9 +4,9 @@ type: quality-requirement
 title: Model independence
 status: draft
 created: 2026-10-07
-updated: 2026-10-07
-sources: ["[[SRC-004-additional-requirements]]"]
-related: ["[[QR-002-harness-independence]]", "[[DT-002-starter-kit]]", "[[ISS-003-standard-definition-for-review-ready-spec]]", "[[ISS-007-pass-thresholds-for-model-and-harness-independence]]"]
+updated: 2026-12-01
+sources: ["[[SRC-004-additional-requirements]]", "[[SRC-042-requirements-for-types-and-templates]]"]
+related: ["[[QR-002-harness-independence]]", "[[QR-010-small-agent-context]]", "[[DT-002-starter-kit]]", "[[ISS-003-standard-definition-for-review-ready-spec]]", "[[ISS-007-pass-thresholds-for-model-and-harness-independence]]"]
 tags: [quality-requirement]
 attribute: portability
 priority: should
@@ -39,4 +39,6 @@ bound to one LLM vendor.
 
 **Applies to.** The Starter Kit and the capture workflow (no FR pages yet).
 **Tensions.** Weaker local models may lower output quality — trades off against
-[[GOAL-002-reliable-specifications-faster|GOAL-002]].
+[[GOAL-002-reliable-specifications-faster|GOAL-002]]. Smaller models also have
+smaller context windows; [[QR-010-small-agent-context|QR-010]] sets the context
+budget for them.

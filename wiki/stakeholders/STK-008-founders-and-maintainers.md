@@ -4,9 +4,9 @@ type: stakeholder
 title: Founders and maintainers
 status: draft
 created: 2026-10-07
-updated: 2026-10-13
-sources: ["[[SRC-003-assets-and-team]]"]
-related: ["[[CON-002-open-source]]", "[[GOAL-001-systems42-vision]]", "[[ISS-004-term-asset-is-ambiguous]]", "[[ISS-005-req42-assets-and-teams-excluded-without-rationale]]", "[[ISS-019-use-cases-folder-redundant]]"]
+updated: 2026-12-01
+sources: ["[[SRC-003-assets-and-team]]", "[[SRC-042-requirements-for-types-and-templates]]"]
+related: ["[[CON-002-open-source]]", "[[FR-040-evolve-the-method]]", "[[GOAL-001-systems42-vision]]", "[[ISS-004-term-asset-is-ambiguous]]", "[[ISS-005-req42-assets-and-teams-excluded-without-rationale]]", "[[ISS-019-use-cases-folder-redundant]]"]
 tags: [stakeholder]
 aliases: ["maintainers", "founders"]
 role: Founders and maintainers of Systems42
@@ -39,7 +39,10 @@ modelled — [[ISS-005-req42-assets-and-teams-excluded-without-rationale|ISS-005
 **Concerns / pains.**
 - Ongoing maintenance is only possible if consulting and training succeed.
 
-**Interactions.** None captured yet — no direct requirement links are recorded.
+**Interactions.** As maintainers they evolve the method
+([[FR-040-evolve-the-method|FR-040]]): they check the metamodel for consistency
+([[FR-041-check-the-metamodel-for-consistency|FR-041]]) and carry method
+changes into derived projects ([[FR-042-carry-method-changes-into-derived-projects|FR-042]]).
 
 > [!note] Not a beneficiary
 > Deliberately absent from every goal's `beneficiary:` (human decision,

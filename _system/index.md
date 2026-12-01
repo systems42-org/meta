@@ -29,6 +29,7 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [DT-024](../wiki/domain-terms/DT-024-use-case-slice.md) — Use-case slice: part of a use-case flow implemented and checked in one run. draft.
 - [DT-025](../wiki/domain-terms/DT-025-recover-loop.md) — Recover loop (alias Archeology): the fifth loop; existing code at a fixed revision → top-down abstractions, evidence and gaps in a report for Capture. draft.
 - [DT-026](../wiki/domain-terms/DT-026-abstraction.md) — Abstraction: a capability, boundary, building block or quality the code implements but never names; the opposite of duplicating code. draft.
+- [DT-027](../wiki/domain-terms/DT-027-metamodel.md) — Metamodel: the method's types, relations, frameworks and notations, one page each, with the page templates. `agreed: false`.
 
 ## Goals
 
@@ -104,6 +105,9 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [FR-036](../wiki/functional-requirements/FR-036-recover-a-scope-into-a-recovery-report.md) — Recover a scope into a recovery report (story, Should; level 1 by default, one level deeper for a named element; abstractions, evidence labels, observed checks, cited IDs; parent FR-035).
 - [FR-038](../wiki/functional-requirements/FR-038-answer-recovery-gaps-in-a-closing-round.md) — Answer recovery gaps in a closing round (story, Should; answers go into the report; parent FR-035).
 - [FR-039](../wiki/functional-requirements/FR-039-verify-the-delivery-of-a-story-that-is-already-built.md) — Verify the delivery of a story that is already built (story, Should; verify run: human selects, criteria checked, human confirms, commit to `main`; parent FR-029).
+- [FR-040](../wiki/functional-requirements/FR-040-evolve-the-method.md) — Evolve the method (epic, Must; maintainers change the method and deliver it to derived projects).
+- [FR-041](../wiki/functional-requirements/FR-041-check-the-metamodel-for-consistency.md) — Check the metamodel for consistency (story, Must; parent FR-040).
+- [FR-042](../wiki/functional-requirements/FR-042-carry-method-changes-into-derived-projects.md) — Carry method changes into derived projects (story, Must; sync keeps or reports project changes; parent FR-040).
 
 ## Quality requirements
 
@@ -111,6 +115,11 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [QR-002](../wiki/quality-requirements/QR-002-harness-independence.md) — Harness independence (compatibility; Claude Code, Copilot, Codex, AGY, OpenCode). testable: false.
 - [QR-003](../wiki/quality-requirements/QR-003-sub-index-navigability.md) — Sub-index navigability (maintainability; ≤ 2 reads from root, ≤ ~100 entries per sub-index). testable: true.
 - [QR-005](../wiki/quality-requirements/QR-005-the-brand-is-legible.md) — The brand is legible (usability; text ≥ 4.5:1, logo and favicon strands ≥ 3:1, WCAG 2.2). testable: true.
+- [QR-006](../wiki/quality-requirements/QR-006-every-fact-in-one-place.md) — Every fact in one place (maintainability; each fact stated once, forgotten files named). testable: true.
+- [QR-007](../wiki/quality-requirements/QR-007-understandable-for-maintainers.md) — Understandable for maintainers (maintainability; ≤ 2 reads per type). testable: true.
+- [QR-008](../wiki/quality-requirements/QR-008-safe-evolution-of-derived-projects.md) — Safe evolution of derived projects (portability; sync loses no project change, such as its language setting). testable: true.
+- [QR-009](../wiki/quality-requirements/QR-009-translatable.md) — Translatable (portability; stub, to be detailed from meta#65). testable: false.
+- [QR-010](../wiki/quality-requirements/QR-010-small-agent-context.md) — Small agent context (performance, Could; method files < 32,000 tokens for a local 64K model). testable: true.
 
 ## Constraints
 
@@ -124,6 +133,9 @@ every capture (`_system/workflows/capture.md`, step 7).
 ## Building blocks
 
 - [BB-001](../wiki/building-blocks/BB-001-dashboard.md) — Dashboard: a top-level block directly under CTX-001; FR-010 is its driver; its requirements, quality requirements and decisions are in systems42-dashboard. Block code unset. draft.
+- [BB-002](../wiki/building-blocks/BB-002-metamodel.md) — Metamodel: types, relations, frameworks, notations and page templates; level 1. current.
+- [BB-003](../wiki/building-blocks/BB-003-metamodel-check.md) — Metamodel check: the automatic consistency check (`metamodel-lint.py`); uses BB-002; level 1. current.
+- [BB-004](../wiki/building-blocks/BB-004-product-export-and-sync.md) — Product export and sync: `new-project.sh` with `new` and `sync`; uses BB-002; level 1. current.
 
 ## Solution strategy
 
@@ -184,6 +196,7 @@ Former ADRs keep their number (ADR-NNNN → DR-NNN, see DR-034); gaps are record
 - [ISS-020](../wiki/issues/ISS-020-metric-definition-versus-glossary-term.md) — How does a metric definition relate to a glossary term of the same name? open, minor, question.
 - [ISS-021](../wiki/issues/ISS-021-final-wordmark.md) — What is the final systems42 wordmark? open, minor, gap.
 - [ISS-022](../wiki/issues/ISS-022-rename-the-clarify-loop-to-resolve.md) — Should the Clarify loop be renamed to Resolve? resolved 2026-12-01 (option 1, renamed to Resolve; meta#75).
+- [ISS-023](../wiki/issues/ISS-023-no-goal-for-maintainers-evolving-the-method.md) — Which goal does evolving the method serve? (gap, minor; FR-040 has no goal). open.
 
 ## Sources
 
@@ -208,3 +221,4 @@ Former ADRs keep their number (ADR-NNNN → DR-NNN, see DR-034); gaps are record
 - [SRC-039](../raw/sources/SRC-039-verify-delivery-of-already-built-stories.md) — Verify the delivery of stories that are already built. Origin: `raw/ingested/verify-delivery-of-already-built-stories.md`.
 - [SRC-040](../raw/sources/SRC-040-systems42-logo.md) — The systems42 logo, its files and rules. Origin: `raw/ingested/systems42-logo/`.
 - [SRC-041](../raw/sources/SRC-041-systems42-site-product-users.md) — systems42.org PRODUCT.md, section "Users". Origin: `raw/ingested/systems42-site-product-users.md`.
+- [SRC-042](../raw/sources/SRC-042-requirements-for-types-and-templates.md) — Requirements for the method's types and templates (inspired by meta#77). Origin: `raw/ingested/issue-77-types-and-templates.md`.

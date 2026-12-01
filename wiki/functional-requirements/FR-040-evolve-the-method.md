@@ -1,0 +1,44 @@
+---
+id: FR-040
+type: functional-requirement
+title: Evolve the method
+status: draft
+created: 2026-12-01
+updated: 2026-12-01
+sources: ["[[SRC-042-requirements-for-types-and-templates]]"]
+related: ["[[ISS-023-no-goal-for-maintainers-evolving-the-method]]", "[[DT-027-metamodel]]", "[[STK-008-founders-and-maintainers]]", "[[QR-007-understandable-for-maintainers]]", "[[FR-041-check-the-metamodel-for-consistency]]", "[[FR-042-carry-method-changes-into-derived-projects]]"]
+tags: [functional-requirement]
+notation: agile
+level: epic
+parent: []
+building-blocks: ["[[BB-002-metamodel]]", "[[BB-003-metamodel-check]]", "[[BB-004-product-export-and-sync]]"]
+priority: Must
+release: backlog
+lane: backbone
+order:
+goal: []
+---
+
+# Evolve the method
+
+## Story
+
+As a [[STK-008-founders-and-maintainers|maintainer]] I want **to change the method and deliver the change to the projects built on it**, so that **the method improves without breaking itself or those projects**.
+
+**PROBLEM / GOAL**
+
+Maintainers change the method's types, templates, frameworks, notations and workflows (the [[DT-027-metamodel|metamodel]] and what surrounds it). Until now no requirement described this work. A change can leave contradictions behind, and it has to reach existing projects without destroying their work.
+
+**Success metric(s).** Not yet defined.
+
+**Scope.** in: changing the metamodel, checking it for consistency, delivering method changes to derived projects. · out: the content of a project's own wiki.
+
+## Hierarchy
+
+- **Parent:** none.
+- **Children:** [[FR-041-check-the-metamodel-for-consistency|FR-041]], [[FR-042-carry-method-changes-into-derived-projects|FR-042]].
+
+> [!note] Open points
+> - No goal is linked: a goal for the maintainers is missing, see
+>   [[ISS-023-no-goal-for-maintainers-evolving-the-method|ISS-023]].
+> - No success metric yet.
