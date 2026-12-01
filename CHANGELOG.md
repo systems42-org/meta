@@ -25,8 +25,8 @@ Unreleased changes sit at the top until the next Starter Kit release.
   product files in `_system/`. `make sync` moves an existing project's
   notations there unchanged and refuses if a name is in both folders;
   `metamodel-lint.py` reads `custom/notations/` and flags notations left in the
-  old folder. The dashboard reads the new folder from its next release after 0.15.0, and the old
-  one as a fallback. (FR-023, meta#96)
+  old folder. The dashboard reads the new folder from release 0.16.0 on, and
+  the old one as a fallback. (FR-023, meta#96)
 - `recover.md` and the `recover` skill compare the pinned revision with the
   default branch before reading the code. If it is behind, the agent says by
   how many commits, how many touch the scope, and asks whether to update. The
