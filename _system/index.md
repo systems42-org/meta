@@ -32,7 +32,7 @@ every capture (`_system/workflows/capture.md`, step 7).
 
 ## Goals
 
-- [GOAL-001](../wiki/goals/GOAL-001-systems42-vision.md) — Systems42 Vision (stereotype: vision). Faster product delivery with AI via spec-driven development, for IT management + analysts/REs/architects.
+- [GOAL-001](../wiki/goals/GOAL-001-systems42-vision.md) — Systems42 Vision (stereotype: vision). Faster product delivery with AI via spec-driven development, for IT management + analysts/REs/architects, vibe coders (power users) and people new to code.
 - [GOAL-007](../wiki/goals/GOAL-007-faster-product-delivery-with-ai.md) — Faster product delivery with AI (objective, **most prominent**). Metric: lead time from agreed requirement to shipped feature.
 - [GOAL-002](../wiki/goals/GOAL-002-reliable-specifications-faster.md) — Reliable specifications, produced faster (objective). Metric: time to a review-ready spec.
 - [GOAL-003](../wiki/goals/GOAL-003-current-spec-at-near-zero-maintenance.md) — Current specification at near-zero maintenance cost (objective). Metric: human effort per captured source.
@@ -48,9 +48,11 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [STK-004](../wiki/stakeholders/STK-004-software-system-architects.md) — Software/System Architects (merged from two source entries). influence: high, interest: medium.
 - [STK-005](../wiki/stakeholders/STK-005-development-teams.md) — Development Teams. influence: medium, interest: high.
 - [STK-006](../wiki/stakeholders/STK-006-it-management.md) — IT Management. influence: high, interest: medium.
-- [STK-007](../wiki/stakeholders/STK-007-subject-matter-experts.md) — Subject Matter Experts ("power users"). influence: medium, interest: high.
+- [STK-007](../wiki/stakeholders/STK-007-subject-matter-experts.md) — Subject Matter Experts: read and review the spec without a developer background. influence: medium, interest: high.
 - [STK-008](../wiki/stakeholders/STK-008-founders-and-maintainers.md) — Founders and maintainers (Starke, Hruschka, Gerstbach). influence: high, interest: high. Not a goal beneficiary.
 - [STK-009](../wiki/stakeholders/STK-009-workshop-facilitator.md) — Workshop facilitator: runs a workshop and the shared dashboard; often the same person as a BA/RE. influence: medium, interest: high.
+- [STK-010](../wiki/stakeholders/STK-010-people-new-to-code.md) — People new to code: a system in mind, no code, Git or coding agents yet. influence: low, interest: medium.
+- [STK-011](../wiki/stakeholders/STK-011-power-users.md) — Power users (key users): domain experts who build with AI agents ad hoc (vibe coding). influence: medium, interest: high.
 
 ## Context
 
@@ -205,3 +207,4 @@ Former ADRs keep their number (ADR-NNNN → DR-NNN, see DR-034); gaps are record
 - [SRC-038](../raw/sources/SRC-038-arc42-template-v9-en-with-help.md) — arc42 template 9.1, EN, with help; sections 4, 6, 7, 8 only. Origin: `raw/ingested/arc42-template-EN-withhelp-markdown/arc42-template-EN.md`.
 - [SRC-039](../raw/sources/SRC-039-verify-delivery-of-already-built-stories.md) — Verify the delivery of stories that are already built. Origin: `raw/ingested/verify-delivery-of-already-built-stories.md`.
 - [SRC-040](../raw/sources/SRC-040-systems42-logo.md) — The systems42 logo, its files and rules. Origin: `raw/ingested/systems42-logo/`.
+- [SRC-041](../raw/sources/SRC-041-systems42-site-product-users.md) — systems42.org PRODUCT.md, section "Users". Origin: `raw/ingested/systems42-site-product-users.md`.

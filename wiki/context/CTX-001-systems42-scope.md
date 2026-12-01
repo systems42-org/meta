@@ -4,9 +4,9 @@ type: context
 title: Systems42 scope
 status: draft
 created: 2026-10-07
-updated: 2026-10-07
-sources: ["[[SRC-004-additional-requirements]]"]
-related: ["[[DT-002-starter-kit]]", "[[CON-002-open-source]]", "[[CON-003-systems42-is-built-with-systems42]]", "[[STK-001-business-analysts]]", "[[STK-002-requirements-engineers]]", "[[STK-003-product-owners]]", "[[STK-004-software-system-architects]]", "[[STK-005-development-teams]]", "[[STK-006-it-management]]", "[[STK-007-subject-matter-experts]]"]
+updated: 2026-12-01
+sources: ["[[SRC-004-additional-requirements]]", "[[SRC-041-systems42-site-product-users]]"]
+related: ["[[DT-002-starter-kit]]", "[[CON-002-open-source]]", "[[CON-003-systems42-is-built-with-systems42]]", "[[STK-001-business-analysts]]", "[[STK-002-requirements-engineers]]", "[[STK-003-product-owners]]", "[[STK-004-software-system-architects]]", "[[STK-005-development-teams]]", "[[STK-006-it-management]]", "[[STK-007-subject-matter-experts]]", "[[STK-010-people-new-to-code]]", "[[STK-011-power-users]]"]
 tags: [context]
 kind: business
 diagram: generated
@@ -37,7 +37,9 @@ user roles' `provides:`/`receives:` edges ([[DR-013-data-flows-as-edges-context-
   sources and maintain the specification.
 - [[STK-005-development-teams|Development Teams]] — implement from the spec.
 - [[STK-006-it-management|IT Management]] — decides on adoption, receives reports.
-- [[STK-007-subject-matter-experts|Subject Matter Experts]] — contribute sources, adopt the method.
+- [[STK-007-subject-matter-experts|Subject Matter Experts]] — contribute sources, review the specification.
+- [[STK-011-power-users|Power users]] — contribute sources, adopt the method.
+- [[STK-010-people-new-to-code|People new to code]] — describe a system or a domain, adopt the method.
 
 **Explanation.** Systems42 is a method plus tooling; the product boundary is
 what ships openly (kit, guide, examples). Commercial services sit outside it.

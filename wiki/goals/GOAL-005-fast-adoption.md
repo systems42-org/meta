@@ -4,13 +4,13 @@ type: goal
 title: Fast adoption by new users
 status: draft
 created: 2026-10-07
-updated: 2026-10-07
-sources: ["[[SRC-002-visions-and-goals]]"]
+updated: 2026-12-01
+sources: ["[[SRC-002-visions-and-goals]]", "[[SRC-041-systems42-site-product-users]]"]
 related: ["[[DT-002-starter-kit]]"]
 tags: [goal]
 stereotype: objective
 parent: ["[[GOAL-001-systems42-vision]]"]
-beneficiary: ["[[STK-007-subject-matter-experts]]", "[[STK-001-business-analysts]]", "[[STK-002-requirements-engineers]]"]
+beneficiary: ["[[STK-011-power-users]]", "[[STK-010-people-new-to-code]]", "[[STK-001-business-analysts]]", "[[STK-002-requirements-engineers]]"]
 metric: Time from first contact to the first captured source
 baseline:
 target: "≤ 5 min"
@@ -42,5 +42,7 @@ tile_claim:
 
 > [!note] Open points
 > - The 5-minute target comes from the source and is kept as a **stretch target**,
->   to be validated with the first pilot user (human decision, 2026-10-07).
+>   to be validated with the first pilot user (human decision, 2026-10-07), and
+>   also with a person new to code ([[STK-010-people-new-to-code|STK-010]],
+>   human decision, 2026-12-01, [[SRC-041-systems42-site-product-users|SRC-041]] closing round 1).
 > - Reframed from the source's "Purpose 3: Provide a method guide" (a deliverable).

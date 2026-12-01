@@ -4,42 +4,40 @@ type: stakeholder
 title: Subject Matter Experts
 status: draft
 created: 2026-10-06
-updated: 2026-10-06
-sources: ["[[SRC-001-stakeholder-initial-version]]"]
-related: []
+updated: 2026-12-01
+sources: ["[[SRC-001-stakeholder-initial-version]]", "[[SRC-041-systems42-site-product-users]]"]
+related: ["[[STK-011-power-users]]", "[[STK-010-people-new-to-code]]"]
 tags: [stakeholder]
-aliases: ["power users"]
+aliases: ["SME"]
 role: Subject Matter Expert
 influence: medium
 interest: high
-provides: ["domain expertise", "informal (\"vibe coded\") prototypes and prior attempts"]
-receives: ["a systematic method to replace ad hoc AI-assisted coding"]
+provides: ["domain expertise", "review feedback on the specification"]
+receives: ["the specification, readable in the dashboard, in Obsidian or as the wiki itself"]
 nature: person
 context_role:
 ---
 
 # Subject Matter Experts
 
-**Snapshot.** Domain experts who, per
-[[SRC-001-stakeholder-initial-version|SRC-001]], "made initial experiences in
-_vibe coding_ and need more reliable/stable/systematic approaches to
-development" — i.e. they've already tried unstructured AI-assisted coding and
-hit its limits.
+**Snapshot.** Domain experts without a developer background. They read and
+review the specification in the dashboard, in Obsidian or directly in the wiki,
+and contribute sources. They need no code, Git or coding agent for this (human,
+capture of [[SRC-041-systems42-site-product-users|SRC-041]] on 2026-12-01,
+decision 4). Key users among them who build with AI themselves are
+[[STK-011-power-users|power users]]. The vibe-coding description from
+[[SRC-001-stakeholder-initial-version|SRC-001]] moved there on that date.
 
 **Goals.** > follows [[PAM]]
-- Move from ad hoc, unstructured ("vibe coded") AI use to a disciplined,
-  repeatable method — without losing the speed AI assistance gives them.
-- Be able to start working with the method quickly (compare the "5 minutes to
-  start working" claim in `raw/Visions and Goals.md`, not yet formally ingested).
+- Check that the specification states their domain correctly, without
+  developer tools.
 
 **Concerns / pains.**
-- Learning-curve cost of a structured method eating the speed advantage that
-  drew them to AI-assisted coding in the first place.
-- Losing the low-friction feel of vibe coding for something that feels like
-  bureaucracy.
+- Specification pages that only make sense to someone who knows Git, markdown
+  or the agent's workflow.
 
-**Interactions.** None captured yet — no direct requirement links are recorded in
-this vault yet.
+**Interactions.** [[FR-010-requirements-dashboard|FR-010]] (dashboard for
+readers without Obsidian).
 
-> [!assumption] Goals/concerns above are inferred from the one line of context
-> the source gives this role. Correct or replace as needed.
+> [!assumption] Goals and concerns are inferred from the human's description of
+> the role in the capture of 2026-12-01. Correct or replace as needed.

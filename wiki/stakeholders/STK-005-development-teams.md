@@ -4,9 +4,9 @@ type: stakeholder
 title: Development Teams
 status: draft
 created: 2026-10-06
-updated: 2026-10-06
-sources: ["[[SRC-001-stakeholder-initial-version]]"]
-related: ["[[DT-001-living-spec]]"]
+updated: 2026-12-01
+sources: ["[[SRC-001-stakeholder-initial-version]]", "[[SRC-041-systems42-site-product-users]]"]
+related: ["[[DT-001-living-spec]]", "[[STK-011-power-users]]"]
 tags: [stakeholder]
 aliases: []
 role: Development Team
@@ -24,6 +24,11 @@ context_role:
 [[SRC-001-stakeholder-initial-version|SRC-001]] as a target user group of
 Systems42; modeled here as a team unit (`nature: organization`) rather than an
 individual persona.
+
+This includes developers who already build with AI agents, ad hoc as vibe
+coders or as agentic coding teams, and lack discipline in requirements and
+architecture ([[SRC-041-systems42-site-product-users|SRC-041]]). Vibe coders
+with a domain background are [[STK-011-power-users|STK-011]].
 
 **Goals.** > follows [[PAM]]
 - Implement from unambiguous, testable stories ([[INVEST]], [[acceptance-criteria]])
