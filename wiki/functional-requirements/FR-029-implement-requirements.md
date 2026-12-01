@@ -4,7 +4,7 @@ type: functional-requirement
 title: Implement requirements
 status: draft
 created: 2026-10-27
-updated: 2026-11-25
+updated: 2026-12-01
 sources: ["[[SRC-013-implement-loop-definition]]"]
 related: ["[[DT-021-implement-loop]]", "[[DT-022-delivery-status]]", "[[ACT-004-implement]]", "[[FR-003-configurable-requirements-hierarchy]]", "[[FR-005-link-a-requirement-to-a-building-block]]", "[[FR-007-record-the-level-1-building-block-view]]", "[[FR-010-requirements-dashboard]]", "[[FR-016-spec-inspection]]", "[[FR-023-requirements-schemas]]", "[[FR-024-write-requirements-as-cockburn-style-use-cases]]", "[[GOAL-004-spec-and-code-in-sync]]", "[[GOAL-007-faster-product-delivery-with-ai]]", "[[CON-001-human-decides-agent-proposes]]", "[[CON-003-systems42-is-built-with-systems42]]", "[[FR-035-recover-requirements-and-architecture-from-existing-code]]", "[[FR-039-verify-the-delivery-of-a-story-that-is-already-built]]"]
 tags: [functional-requirement]
@@ -26,11 +26,11 @@ As a [[STK-002-requirements-engineers|requirements engineer]] I want **an AI age
 
 **PROBLEM / GOAL**
 
-[[DT-003-capture|Capture]], [[DT-004-inspect|Inspect]] and [[DT-020-clarify|Clarify]] maintain the specification, but they do not turn a requirement into a deliverable. Existing implementation notes and tags, such as the marker on the former FR-011 (now [systems42-dashboard FR-046](https://github.com/systems42-org/systems42-dashboard/blob/main/wiki/functional-requirements/FR-046-shared-session-in-a-workshop.md)), do not reliably show which version was checked or what evidence supports the claim.
+[[DT-003-capture|Capture]], [[DT-004-inspect|Inspect]] and [[DT-020-resolve|Resolve]] maintain the specification, but they do not turn a requirement into a deliverable. Existing implementation notes and tags, such as the marker on the former FR-011 (now [systems42-dashboard FR-046](https://github.com/systems42-org/systems42-dashboard/blob/main/wiki/functional-requirements/FR-046-shared-session-in-a-workshop.md)), do not reliably show which version was checked or what evidence supports the claim.
 
 **Success metric(s).** Share of Implement PRs that contain an approved plan and criterion-by-criterion results with evidence; target 100% (the proposal requires this for every Implement PR). Baseline is not yet measured.
 
-**Scope.** in: human-selected, directly implementable functional requirements and use-case slices; readiness, approved plan, branch implementation, criterion-level evidence, delivery status, Git-based drift detection, warnings from Capture and Clarify, and dashboard visibility. · out: non-Git operation, per-criterion snapshots or fingerprints, change records in the vault, automatic tests on every merge, independent verification, and GitHub Actions automation.
+**Scope.** in: human-selected, directly implementable functional requirements and use-case slices; readiness, approved plan, branch implementation, criterion-level evidence, delivery status, Git-based drift detection, warnings from Capture and Resolve, and dashboard visibility. · out: non-Git operation, per-criterion snapshots or fingerprints, change records in the vault, automatic tests on every merge, independent verification, and GitHub Actions automation.
 
 ## Hierarchy
 

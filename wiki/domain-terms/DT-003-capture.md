@@ -4,13 +4,13 @@ type: domain-term
 title: Capture
 status: draft
 created: 2026-10-06
-updated: 2026-10-16
+updated: 2026-12-01
 sources:
 - '[[raw/sources/SRC-005-capture-loop-definition]]'
 related:
 - '[[ACT-001-capture]]'
 - '[[DT-004-inspect]]'
-- '[[DT-020-clarify]]'
+- '[[DT-020-resolve]]'
 - '[[ISS-008-clarify-loop-is-referenced-but-undefined]]'
 - '[[DT-025-recover-loop]]'
 tags:
@@ -31,7 +31,7 @@ stereotype: null
 
 **In context.** Capture is the entry point of all requirements knowledge into a Systems42 spec. This wiki runs its own instance of the loop as `_system/workflows/capture.md`; the loop's flow is modelled in [[ACT-001-capture]]. Until ADR-0029 the loop was called *ingest*; the storage folder `raw/ingested/` still carries that name.
 
-**Distinguish from.** [[DT-004-inspect|Inspect]] — checks the spec against its guardrails and raises findings; never adds knowledge, only judges what Capture filed. [[DT-020-clarify|Clarify]] — the human-driven loop that answers the questions Capture leaves behind ([[ISS-008-clarify-loop-is-referenced-but-undefined]]).
+**Distinguish from.** [[DT-004-inspect|Inspect]] — checks the spec against its guardrails and raises findings; never adds knowledge, only judges what Capture filed. [[DT-020-resolve|Resolve]] — the human-driven loop that answers the questions Capture leaves behind ([[ISS-008-clarify-loop-is-referenced-but-undefined]]).
 
 > [!note] Notes
 > "Spec chapters" in the source are read as the req42 sections ([[req42]]) and arc42 sections; confirmation from the team is pending.
