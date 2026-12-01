@@ -181,6 +181,7 @@ Former ADRs keep their number (ADR-NNNN → DR-NNN, see DR-034); gaps are record
 - [DR-041](../wiki/decisions/DR-041-no-operations-log.md) — No operations log: commits, source records and resolutions carry the history. Amends DR-006. Draft.
 - [DR-042](../wiki/decisions/DR-042-diagrams-in-a-text-syntax-replace-activity-models.md) — Diagrams in a text syntax (PlantUML, Mermaid) replace activity models: one page, one fenced block, `shows:` keeps them current. draft.
 - [DR-043](../wiki/decisions/DR-043-q42-dimensions-classify-quality-requirements.md) — Q42 dimensions, one or more, classify quality requirements instead of the ISO 25010 attribute (meta#35). draft.
+- [DR-044](../wiki/decisions/DR-044-type-pages-hold-the-rules-templates-hold-only-the-page.md) — Type pages hold the rules, templates hold only the page; fields and sections can be bound to a stereotype. Amends DR-035. Draft.
 
 ## Issues
 
