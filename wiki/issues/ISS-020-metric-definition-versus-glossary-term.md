@@ -2,16 +2,16 @@
 id: ISS-020
 type: issue
 title: How does a metric definition relate to a glossary term of the same name?
-status: open
+status: resolved
 created: 2026-10-15
-updated: 2026-10-27
+updated: 2026-12-02
 sources: ["[[SRC-009-additional-requirement-types]]", "[[SRC-012-functional-requirement-level-and-notation]]"]
 related: ["[[DT-019-metric-definition]]", "[[DT-017-report-brief]]", "[[FR-027-specify-an-information-need-as-report-brief-and-metric-definitions]]", "[[FR-023-requirements-schemas]]", "[[DR-027-data-model-projected-from-two-carriers]]"]
 tags: [issue]
 severity: minor
 kind: question
 raised-by: agent
-resolved: null
+resolved: 2026-12-02
 ---
 
 # How does a metric definition relate to a glossary term of the same name?
@@ -28,4 +28,11 @@ resolved: null
 3. **Metrics only in the report-brief notation.** The glossary holds no metrics; a metric name never becomes a glossary term.
 4. **Stub and supersede ([[DR-027-data-model-projected-from-two-carriers|DR-027]] pattern).** A glossary term may name a metric until a metric definition exists, which then supersedes it.
 
-**Resolution.** <open>
+**Resolution.** Option 2, decided by the human on 2026-12-02: a metric is a
+domain term with `stereotype: metric` and the extra fields of a metric
+definition (calculation rule, unit, aggregation, worked example and the
+rest listed in [[DT-019-metric-definition|DT-019]]). One page carries one
+meaning, and a report brief links the metrics it shows. This follows the
+merge of data-model pages into domain terms, which left one carrier per
+concept. The stereotype is built together with
+[[FR-027-specify-an-information-need-as-report-brief-and-metric-definitions|FR-027]].
