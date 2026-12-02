@@ -123,6 +123,11 @@ existing projects.
   `ears` and `prose`, are left out of this example; they follow the same
   pattern.
 
+## Real pages
+
+[pages/](pages/README.md) shows four existing wiki pages from meta, shop-example and
+isaqb-atrium as they would look after the change.
+
 ## Files in this example
 
 - Goal: [type.goal.md](_system/metamodel/types/type.goal.md),

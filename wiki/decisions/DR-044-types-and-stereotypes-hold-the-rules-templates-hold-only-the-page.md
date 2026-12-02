@@ -115,6 +115,7 @@ Whether a page in a project uses a field outside its stereotype is checked by In
 
 23. **One migration, `migrate-stereotypes`, carries a project over** ([[FR-042-carry-method-changes-into-derived-projects|FR-042]]). It follows the existing migrations of `new-project.sh`: sync refuses a project that still needs it and names the command, and the migration leaves its changes uncommitted for the project to review. It
     - renames `notation:` to `stereotype:` on every FR page;
+    - is preceded by `migrate-requirements` where a project still has FR pages from before DR-038. Those carry `stereotype: epic | feature | story`, which held the level. `migrate-requirements` recognises them by these values, not by the key alone, because after this migration every FR page carries `stereotype:`;
     - replaces `default_notation` in `wiki.yaml` with `default_stereotypes:`, keeping the project's value for `functional-requirement`;
     - moves `custom/notations/<name>.md` to `custom/stereotypes/` and sets `construct: stereotype` and `extends: functional-requirement`; the body with its level markers stays unchanged;
     - deletes `_templates/` and the metamodel files under their old names, which sync would otherwise leave behind.
