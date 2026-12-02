@@ -4,20 +4,20 @@ type: quality-requirement
 title: Small agent context
 status: draft
 created: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-02
 sources: ["[[SRC-042-requirements-for-types-and-templates]]"]
 related: ["[[QR-001-model-independence]]", "[[QR-009-translatable]]", "[[FR-022-hierarchical-sub-indexes]]"]
 tags: [quality-requirement]
-attribute: performance
+dimensions: [efficient]
 priority: could
 testable: true
 ---
 
 # Small agent context
 
-**Quality attribute.** Performance efficiency (ISO 25010: resource utilisation). An agent loads only what its task needs.
+**Q42 dimensions.** Efficient. An agent loads only what its task needs.
 
-**Scenario (ATAM style).**
+**Scenario (Q42 quality scenario).**
 - **Source.** A team running Systems42 with a smaller, locally hosted model ([[QR-001-model-independence|QR-001]]).
 - **Stimulus.** The agent runs a workflow, for example a capture.
 - **Environment.** A reference model of the class Gemma 4 26B (e.g. `gemma4:26b-nvfp4` via Ollama), run locally with a practical 64K context window.

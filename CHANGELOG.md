@@ -26,6 +26,14 @@ Unreleased changes sit at the top until the next Starter Kit release.
   states the gap rule as decided: an objective is a gap only when no
   requirement serves it at all. Its `implemented:` names the goal-coverage
   matrix ([meta#37](https://github.com/systems42-org/meta/issues/37)).
+- Quality requirements name one or more Q42 dimensions in `dimensions:`
+  (reliable, flexible, maintainable, efficient, usable, safe, secure,
+  suitable, operable) instead of one ISO 25010 `attribute:`, and their
+  scenario is a Q42 quality scenario. New anchor `_system/anchors/q42.md`. The
+  template, the type page, AGENTS.md and the req42 anchor follow. The lint
+  checks the dimensions, and `sync` refuses a project whose quality
+  requirements still use `attribute:`. meta's nine quality requirements are
+  migrated (DR-043, [meta#35](https://github.com/systems42-org/meta/issues/35)).
 - **Diagrams reach other pages through `shows:`** (meta#102, decision 13). A
   diagram lives only on a diagram page. An FR or any other page gets its
   diagram through the diagram's `shows:`, and the dashboard draws it there

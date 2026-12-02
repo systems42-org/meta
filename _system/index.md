@@ -112,15 +112,15 @@ every capture (`_system/workflows/capture.md`, step 7).
 
 ## Quality requirements
 
-- [QR-001](../wiki/quality-requirements/QR-001-model-independence.md) — Model independence (portability; reference set: 2 frontier models, 1 local LLM). testable: true.
-- [QR-002](../wiki/quality-requirements/QR-002-harness-independence.md) — Harness independence (compatibility; reference set: Claude Code, Codex, OpenCode). testable: true.
-- [QR-003](../wiki/quality-requirements/QR-003-sub-index-navigability.md) — Sub-index navigability (maintainability; ≤ 2 reads from root, ≤ ~100 entries per sub-index). testable: true.
-- [QR-005](../wiki/quality-requirements/QR-005-the-brand-is-legible.md) — The brand is legible (usability; text ≥ 4.5:1, logo and favicon strands ≥ 3:1, WCAG 2.2). testable: true.
-- [QR-006](../wiki/quality-requirements/QR-006-every-fact-in-one-place.md) — Every fact in one place (maintainability; each fact stated once, forgotten files named). testable: true.
-- [QR-007](../wiki/quality-requirements/QR-007-understandable-for-maintainers.md) — Understandable for maintainers (maintainability; ≤ 2 reads per type). testable: true.
-- [QR-008](../wiki/quality-requirements/QR-008-safe-evolution-of-derived-projects.md) — Safe evolution of derived projects (portability; sync loses no project change, such as its language setting). testable: true.
-- [QR-009](../wiki/quality-requirements/QR-009-translatable.md) — Translatable (portability; stub, to be detailed from meta#65). testable: false.
-- [QR-010](../wiki/quality-requirements/QR-010-small-agent-context.md) — Small agent context (performance, Could; method files < 32,000 tokens for a local 64K model). testable: true.
+- [QR-001](../wiki/quality-requirements/QR-001-model-independence.md) — Model independence (flexible; reference set: 2 frontier models, 1 local LLM). testable: true.
+- [QR-002](../wiki/quality-requirements/QR-002-harness-independence.md) — Harness independence (flexible; reference set: Claude Code, Codex, OpenCode). testable: true.
+- [QR-003](../wiki/quality-requirements/QR-003-sub-index-navigability.md) — Sub-index navigability (maintainable, usable; ≤ 2 reads from root, ≤ ~100 entries per sub-index). testable: true.
+- [QR-005](../wiki/quality-requirements/QR-005-the-brand-is-legible.md) — The brand is legible (usable; text ≥ 4.5:1, logo and favicon strands ≥ 3:1, WCAG 2.2). testable: true.
+- [QR-006](../wiki/quality-requirements/QR-006-every-fact-in-one-place.md) — Every fact in one place (maintainable; each fact stated once, forgotten files named). testable: true.
+- [QR-007](../wiki/quality-requirements/QR-007-understandable-for-maintainers.md) — Understandable for maintainers (maintainable; ≤ 2 reads per type). testable: true.
+- [QR-008](../wiki/quality-requirements/QR-008-safe-evolution-of-derived-projects.md) — Safe evolution of derived projects (flexible, operable; sync loses no project change, such as its language setting). testable: true.
+- [QR-009](../wiki/quality-requirements/QR-009-translatable.md) — Translatable (flexible; stub, to be detailed from meta#65). testable: false.
+- [QR-010](../wiki/quality-requirements/QR-010-small-agent-context.md) — Small agent context (efficient, Could; method files < 32,000 tokens for a local 64K model). testable: true.
 
 ## Constraints
 
@@ -180,6 +180,7 @@ Former ADRs keep their number (ADR-NNNN → DR-NNN, see DR-034); gaps are record
 - [DR-040](../wiki/decisions/DR-040-arc42-sections-4-6-7-8-as-content-types.md) — Model arc42 sections 4, 6, 7 and 8 as one content type each (solution strategy, runtime scenario, deployment node, crosscutting concept). Draft.
 - [DR-041](../wiki/decisions/DR-041-no-operations-log.md) — No operations log: commits, source records and resolutions carry the history. Amends DR-006. Draft.
 - [DR-042](../wiki/decisions/DR-042-diagrams-in-a-text-syntax-replace-activity-models.md) — Diagrams in a text syntax (PlantUML, Mermaid) replace activity models: one page, one fenced block, `shows:` keeps them current. draft.
+- [DR-043](../wiki/decisions/DR-043-q42-dimensions-classify-quality-requirements.md) — Q42 dimensions, one or more, classify quality requirements instead of the ISO 25010 attribute (meta#35). draft.
 
 ## Issues
 

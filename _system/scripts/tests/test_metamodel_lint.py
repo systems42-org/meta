@@ -283,3 +283,21 @@ def test_shipped_projections_cite_no_decision_records():
     assert "Traceback" not in r.stderr, r.stderr
     assert "proj-goal-tree.md: shipped metamodel pages cite no decision records" in r.stdout, r.stdout
 
+
+def test_quality_requirements_name_q42_dimensions():
+    """meta#35: Q42 dimensions, one or more, replace the ISO 25010 attribute."""
+    def setup(root):
+        qr = root / "wiki" / "quality-requirements"
+        qr.mkdir(parents=True)
+        head = "---\nid: {id}\ntype: quality-requirement\ntitle: x\n{extra}---\n"
+        (qr / "QR-001-ok.md").write_text(head.format(id="QR-001", extra="dimensions: [usable, secure]\n"), encoding="utf-8")
+        (qr / "QR-002-iso.md").write_text(head.format(id="QR-002", extra="attribute: usability\n"), encoding="utf-8")
+        (qr / "QR-003-unknown.md").write_text(head.format(id="QR-003", extra="dimensions: [fast]\n"), encoding="utf-8")
+    r = _lint_copy(setup)
+    assert "Traceback" not in r.stderr, r.stderr
+    out = r.stdout
+    assert "QR-002-iso.md: attribute is replaced by dimensions (Q42)" in out, out
+    assert "QR-002-iso.md: dimensions must name one or more Q42 dimensions" in out, out
+    assert "QR-003-unknown.md: dimension fast is not one of reliable" in out, out
+    assert "QR-001-ok" not in out, out
+

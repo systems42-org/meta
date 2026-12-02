@@ -449,6 +449,14 @@ that type with diagram (meta#102). Move each page to wiki/diagrams/ under the sa
 type: diagram, diagram-type, syntax, shows instead of actors and trigger, and its flow as one
 diagram block (see the pages there in this repository). Then commit and sync again."
   fi
+  if [ -n "$(grep -l '^attribute:' "$target"/wiki/quality-requirements/*.md 2>/dev/null)" ]; then
+    die "sync: $target still classifies quality requirements by ISO 25010 attribute:. The synced
+metamodel uses Q42 dimensions instead (meta#35). In each page under wiki/quality-requirements/
+replace attribute: with dimensions: [...], one or more of reliable, flexible, maintainable,
+efficient, usable, safe, secure, suitable, operable (see _system/anchors/q42.md and
+https://quality.arc42.org for which dimensions an ISO characteristic belongs to). Then commit
+and sync again."
+  fi
   if [ -L "$target/_system" ] || [ -L "$target/$OLD_NOTATIONS" ]; then
     die "sync: $target/$OLD_NOTATIONS is a symbolic link (or sits below one). sync moves the project's
 notations out of it to $NOTATIONS/ and would change the folder it points to.

@@ -4,22 +4,21 @@ type: quality-requirement
 title: The brand is legible
 status: draft
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-02
 sources: ["[[SRC-040-systems42-logo]]"]
 related: ["[[CON-006-the-systems42-logo]]", "[[DR-024-graphical-brand-requirements]]"]
 tags: [quality-requirement, brand]
-attribute: usability
+dimensions: [usable]
 priority: must
 testable: true
 ---
 
 # The brand is legible
 
-**Quality attribute.** Usability (ISO 25010: user interface aesthetics,
-accessibility) — the logo, the wordmark and every text in the brand colours can
+**Q42 dimensions.** Usable. The logo, the wordmark and every text in the brand colours can
 be read, on light and dark backgrounds.
 
-**Scenario (ATAM style).**
+**Scenario (Q42 quality scenario).**
 - **Source.** A maintainer changes a colour of the logo or of a palette derived
   from it ([[CON-006-the-systems42-logo|CON-006]], rule 6).
 - **Stimulus.** The change is about to be released on the website or in the

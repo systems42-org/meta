@@ -188,6 +188,15 @@ commit_all "old activity model"
   && [ -e "$TARGET/wiki/activity-models/ACT-001-x.md" ]
 check $? "sync refuses a project that still has activity models, and keeps them"
 rm -rf "$TARGET/wiki/activity-models" && commit_all "activity models migrated"
+# quality requirements with the ISO 25010 attribute: the synced metamodel uses Q42 dimensions
+mkdir -p "$TARGET/wiki/quality-requirements"
+printf -- '---\nid: QR-001\ntype: quality-requirement\nattribute: usability\n---\n' > "$TARGET/wiki/quality-requirements/QR-001-x.md"
+commit_all "old quality requirement"
+! "$SCRIPT" sync "$TARGET" >"$TMP/qr-sync.out" 2>&1 && grep -q 'dimensions:' "$TMP/qr-sync.out" \
+  && grep -q '^attribute: usability' "$TARGET/wiki/quality-requirements/QR-001-x.md"
+check $? "sync refuses a project whose quality requirements still use attribute:, and keeps them"
+sed -i.bak 's/^attribute: usability$/dimensions: [usable]/' "$TARGET/wiki/quality-requirements/QR-001-x.md" \
+  && rm -f "$TARGET/wiki/quality-requirements/QR-001-x.md.bak" && commit_all "quality requirements migrated"
 # a dangling link with the same name counts as a clash too: mv would replace it
 mkdir -p "$TARGET/_system/notations" && echo "mine" > "$TARGET/_system/notations/linked.md"
 ln -s nowhere.md "$TARGET/custom/notations/linked.md"

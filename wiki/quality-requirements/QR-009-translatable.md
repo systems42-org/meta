@@ -4,20 +4,20 @@ type: quality-requirement
 title: Translatable
 status: draft
 created: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-02
 sources: ["[[SRC-042-requirements-for-types-and-templates]]"]
 related: ["[[DT-027-metamodel]]", "[[QR-010-small-agent-context]]"]
 tags: [quality-requirement]
-attribute: portability
+dimensions: [flexible]
 priority: must
 testable: false
 ---
 
 # Translatable
 
-**Quality attribute.** Portability (ISO 25010: adaptability). The method is easy to translate into another language.
+**Q42 dimensions.** Flexible. The method is easy to translate into another language.
 
-**Scenario (ATAM style).**
+**Scenario (Q42 quality scenario).**
 - **Source.** A translator.
 - **Stimulus.** They add a new language to the method.
 - **Environment.** The method as shipped in English.
