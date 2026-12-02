@@ -91,7 +91,7 @@ grep -q '^tagline: "Buy foo, fast."' "$TARGET/_system/wiki.yaml"; check $? "wiki
 ! grep -q 'Systems42' "$TARGET/_system/wiki.yaml"; check $? "wiki.yaml no longer says Systems42"
 [ -f "$TARGET/_system/dashboard.yaml" ]; check $? "dashboard.yaml created on new"
 grep -q '^hidden: \[\]' "$TARGET/_system/dashboard.yaml"; check $? "dashboard.yaml starts with nothing hidden"
-for h in "Domain terms" Goals Stakeholders Context "External interfaces" "Activity models" \
+for h in "Domain terms" Goals Stakeholders Context "External interfaces" Diagrams \
          "Functional requirements" "Quality requirements" Constraints "Building blocks" Decisions Issues Sources; do
   grep -q "^## $h\$" "$TARGET/_system/index.md"; check $? "index.md has heading '$h'"
 done
@@ -133,6 +133,9 @@ echo "mine" > "$TARGET/_system/notations/custom-theme-story.md"
 echo "mine" > "$TARGET/_system/notations/agile.md"
 # a project from before the arc42 types (DR-040): their folders do not exist yet
 rm -rf "$TARGET/wiki/deployment-nodes" "$TARGET/wiki/runtime-scenarios"
+# a project from before meta#102: an empty activity-models folder, no diagrams folder
+rm -rf "$TARGET/wiki/diagrams"
+mkdir -p "$TARGET/wiki/activity-models" && touch "$TARGET/wiki/activity-models/.gitkeep"
 # uncommitted edits to product files: sync would destroy them, so it refuses
 ! "$SCRIPT" sync "$TARGET" >"$TMP/dirty-sync.out" 2>&1; check $? "sync refuses uncommitted changes to product files"
 grep -q 'CLAUDE.md' "$TMP/dirty-sync.out" && grep -q -- '--force' "$TMP/dirty-sync.out" && grep -q 'harvest' "$TMP/dirty-sync.out"
@@ -145,6 +148,8 @@ git -C "$TARGET" add -A && git -C "$TARGET" -c user.name=test -c user.email=test
 [ "$(cat "$TARGET/wiki/goals/GOAL-001-foo.md")" = "planted" ]; check $? "sync keeps wiki pages"
 [ -e "$TARGET/wiki/deployment-nodes/.gitkeep" ] && [ -e "$TARGET/wiki/runtime-scenarios/.gitkeep" ]
 check $? "sync creates the folders of content types added since"
+[ -e "$TARGET/wiki/diagrams/.gitkeep" ] && [ ! -e "$TARGET/wiki/activity-models" ]
+check $? "sync replaces the empty activity-models folder with diagrams (meta#102)"
 cmp -s "$SRC_ROOT/CLAUDE.md" "$TARGET/CLAUDE.md"; check $? "sync refreshes CLAUDE.md from the source"
 cmp -s "$SRC_ROOT/AGENTS.md" "$TARGET/AGENTS.md"; check $? "sync refreshes AGENTS.md from the source"
 cmp -s "$SRC_ROOT/_system/writing-style.md" "$TARGET/_system/writing-style.md"; check $? "sync refreshes the writing style from the source"
@@ -176,6 +181,13 @@ rm -rf "$TARGET/_system/notations"
 commit_all() { git -C "$TARGET" add -A && git -C "$TARGET" -c user.name=test -c user.email=test@example.invalid \
   commit -q -m "$1"; }
 commit_all "synced"
+# activity models with pages: the synced metamodel no longer knows the type
+mkdir -p "$TARGET/wiki/activity-models" && echo "page" > "$TARGET/wiki/activity-models/ACT-001-x.md"
+commit_all "old activity model"
+! "$SCRIPT" sync "$TARGET" >"$TMP/act-sync.out" 2>&1 && grep -q 'wiki/diagrams' "$TMP/act-sync.out" \
+  && [ -e "$TARGET/wiki/activity-models/ACT-001-x.md" ]
+check $? "sync refuses a project that still has activity models, and keeps them"
+rm -rf "$TARGET/wiki/activity-models" && commit_all "activity models migrated"
 # a dangling link with the same name counts as a clash too: mv would replace it
 mkdir -p "$TARGET/_system/notations" && echo "mine" > "$TARGET/_system/notations/linked.md"
 ln -s nowhere.md "$TARGET/custom/notations/linked.md"

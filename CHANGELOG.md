@@ -13,6 +13,19 @@ Unreleased changes sit at the top until the next Starter Kit release.
 ## [Unreleased]
 
 ### Changed
+- **Diagrams replace activity models** (DR-042, meta#102). The new type
+  `diagram` (prefix `DIA`, folder `wiki/diagrams/`, R3) holds one diagram in a
+  text syntax: exactly one fenced ` ```plantuml ` or ` ```mermaid ` block,
+  with `diagram-type` and `syntax` as closed lists. `shows:` names the pages a
+  diagram shows, and capture, resolve and implement update those diagrams in
+  the same commit. Inspect reports stale diagrams and diagrams that duplicate
+  a projection. `metamodel-lint.py` checks the structure of every diagram
+  page. The type `activity-model`, its template and the relation `actors` are
+  gone, and `realizes:` names only the FR. `sync` refuses a project that still
+  has pages in `wiki/activity-models/` and removes the folder when it is
+  empty. Move each page to `wiki/diagrams/` under the same name first. Needs a
+  dashboard release that knows `diagram`
+  ([systems42-dashboard#250](https://github.com/systems42-org/systems42-dashboard/issues/250)).
 - Framework pages carry URLs, so agents can look up req42 and arc42. Each
   framework has `links:` (site, docs, examples, template, …), and each block
   has `docs:` where the method documents it: the arc42 section page, the req42

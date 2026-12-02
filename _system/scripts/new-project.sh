@@ -291,7 +291,7 @@ every capture (`_system/workflows/capture.md`, step 7).
 
 ## External interfaces
 
-## Activity models
+## Diagrams
 
 ## Functional requirements
 
@@ -443,6 +443,12 @@ Migrate them first:  $0 migrate-requirements \"$target\"   (then review, commit,
 $legacy
 Migrate it first:  $0 migrate-domain-terms \"$target\"   (then review, commit, and sync again)"
   fi
+  if [ -n "$(find "$target/wiki/activity-models" -name '*.md' 2>/dev/null)" ]; then
+    die "sync: $target still has activity models in wiki/activity-models/. The synced metamodel replaces
+that type with diagram (meta#102). Move each page to wiki/diagrams/ under the same file name, with
+type: diagram, diagram-type, syntax, shows instead of actors and trigger, and its flow as one
+diagram block (see the pages there in this repository). Then commit and sync again."
+  fi
   if [ -L "$target/_system" ] || [ -L "$target/$OLD_NOTATIONS" ]; then
     die "sync: $target/$OLD_NOTATIONS is a symbolic link (or sits below one). sync moves the project's
 notations out of it to $NOTATIONS/ and would change the folder it points to.
@@ -500,6 +506,7 @@ or run again with --force to overwrite them."
   migrate_notations "$target"
   copy_product "$target" mirror
   ensure_type_folders "$target"
+  retire_type_folders "$target"
   echo
   echo "Done. Review with: git -C \"$target\" status"
 }
@@ -541,6 +548,16 @@ ensure_type_folders() {  # <target>: every content type's wiki folder exists (a 
     [ -n "$folder" ] && [ ! -d "$1/$folder" ] || continue
     mkdir -p "$1/$folder" && touch "$1/$folder/.gitkeep"
     echo "  created $folder/ (new content type)"
+  done
+}
+
+retire_type_folders() {  # <target>: drop the empty folder of a content type that is gone (meta#102)
+  local folder
+  for folder in wiki/activity-models; do
+    [ -d "$1/$folder" ] || continue
+    [ -z "$(find "$1/$folder" -mindepth 1 ! -name .gitkeep -print -quit)" ] || continue
+    rm -rf "${1:?}/$folder"
+    echo "  removed the empty $folder/ (type replaced by diagram, meta#102)"
   done
 }
 

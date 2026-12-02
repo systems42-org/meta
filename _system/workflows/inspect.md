@@ -60,6 +60,15 @@ realises loop step 2. Run after a capture, periodically, or on request.
   consistent, and `build_context_diagram()` renders valid mermaid. There is no
   drift by construction (a pure projection, nothing persisted) — so this is a
   consistency check only, not a redraw loop.
+- **Diagrams** — `metamodel-lint.py` checks the structure of every page in
+  `wiki/diagrams/` (one diagram block in the language `syntax:` names, values
+  from the lists, existing `shows:` targets). Then report every diagram whose
+  `updated:` date is older than that of a page it shows, and raise an Issue
+  for a diagram that draws what a projection already shows (context diagram,
+  entity diagram, white box, sequence diagram, deployment diagram, goal tree).
+  Run the dashboard's diagram check
+  ([systems42-dashboard#250](https://github.com/systems42-org/systems42-dashboard/issues/250))
+  for syntax errors. A stale diagram is a finding, never a silent redraw.
 - **Relationship / graph edges** — reciprocal `related:`, concept-identity links across
   types (e.g. domain term ⇄ building block of the same slug), entity ⇄ import-format. This
   is a structural check over the edge graph; run the dedicated **`relations.md`** (the

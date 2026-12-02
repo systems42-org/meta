@@ -59,7 +59,7 @@ file and apply any Capture guidance at the step it concerns.
    human which findings no longer hold before asking about them.
 4. **Extract by type.** For each piece of requirements knowledge, decide its type
    (domain-term / goal / stakeholder / context / external-interface /
-   activity-model / functional-requirement with `notation:` and `level:` /
+   diagram / functional-requirement with `notation:` and `level:` /
    quality-requirement / constraint / building-block / solution-strategy /
    runtime-scenario / deployment-node / crosscutting-concept). Prefer extending an existing page
    over creating a near-duplicate — check `_system/index.md` first.
@@ -74,6 +74,15 @@ file and apply any Capture guidance at the step it concerns.
    in `sources:` and add the page to the source's `ingested-pages:`. Apply the relevant
    `_system/anchors/` standard (goal frame, story format/quality, priority) and
    cite it; flag conformance gaps as Issues per step 6.
+   **Diagrams follow their pages.** For every page you change, find the
+   diagrams that show it (`shows:` on `wiki/diagrams/` pages) and update them
+   in the same commit, or put the change to the human in the closing round
+   when it is unclear. A new diagram never draws what a projection already
+   shows (context diagram, entity diagram, white box, sequence diagram,
+   deployment diagram, goal tree). Before the commit, run the dashboard's
+   diagram check
+   ([systems42-dashboard#250](https://github.com/systems42-org/systems42-dashboard/issues/250))
+   on every diagram you wrote or changed.
    A **functional requirement** takes its notation in this order: one the human
    chose explicitly for it; else `default_notation` in `_system/wiki.yaml`; else
    `agile` (FR-004, FR-023). Building-block defaults (FR-019) are not configurable

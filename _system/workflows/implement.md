@@ -22,7 +22,9 @@ source of intent; the implementation PR records the plan and evidence.
    `Implements: FR-NNN` (for a use-case slice, include the slice name). Ask for
    renewed approval if the outcome changes: selected criteria, behaviour,
    dependencies, or removed behaviour. A different file list alone does not
-   change the outcome; list the actual files in the PR.
+   change the outcome; list the actual files in the PR. When the build changes
+   a wiki page, update the diagrams that show it (`shows:`) in the same commit,
+   as in `capture.md` step 5.
 5. **Check.** Walk each selected criterion and record `pass`, `fail`, or
    `not verified`, with specific evidence (test, command, or code review).
    A code review names the place in the code that meets this criterion. An

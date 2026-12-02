@@ -233,3 +233,40 @@ if __name__ == "__main__":
     test_use_case_implemented_only_with_its_refining_stories()
     test_use_case_delivery_ignores_withdrawn_stories_and_resolves_path_links()
     print("ALL PASSED")
+
+
+def test_diagram_pages_hold_one_block_in_their_syntax():
+    def page(root, name, fields, body):
+        (root / "wiki" / "diagrams" / f"{name}.md").write_text(
+            f"---\nid: {name[:7]}\ntype: diagram\ntitle: x\n{fields}---\n\n# x\n\n{body}", encoding="utf-8")
+
+    uml = "```plantuml\n@startuml\nstart\nstop\n@enduml\n```\n"
+    mmd = "```mermaid\nflowchart LR\n  a --> b\n```\n"
+
+    def setup(root):
+        (root / "wiki" / "diagrams").mkdir(parents=True)
+        (root / "wiki" / "stakeholders").mkdir(parents=True)
+        (root / "wiki" / "stakeholders" / "STK-001-x.md").write_text("---\nid: STK-001\n---\n", encoding="utf-8")
+        ok = 'diagram-type: activity\nsyntax: plantuml\nshows: ["[[STK-001-x]]"]\n'
+        page(root, "DIA-001-ok", ok, uml)
+        page(root, "ACT-001-old-prefix", ok, "Some text.\n\n" + uml + "\n```yaml\nnot: a diagram\n```\n")
+        page(root, "DIA-002-two-blocks", ok, uml + mmd)
+        page(root, "DIA-003-wrong-language", ok, mmd)
+        page(root, "DIA-004-no-block", ok, "Only prose.\n")
+        page(root, "DIA-005-bad-values", "diagram-type: picture\nsyntax: svg\n", uml)
+        page(root, "DIA-006-missing-target", 'diagram-type: state\nsyntax: plantuml\nshows: ["[[FR-999-gone]]"]\n', uml)
+        page(root, "DIA-007-actors", ok + "actors: []\n", uml)
+        page(root, "XYZ-001-wrong-prefix", ok, uml)
+    r = _lint_copy(setup)
+    assert "Traceback" not in r.stderr, r.stderr
+    out = r.stdout
+    assert "DIA-001-ok" not in out, out
+    assert "ACT-001-old-prefix" not in out, out
+    assert "DIA-002-two-blocks.md: needs exactly one diagram block (plantuml or mermaid), found 2" in out, out
+    assert "DIA-003-wrong-language.md: the diagram block is mermaid, but syntax says plantuml" in out, out
+    assert "DIA-004-no-block.md: needs exactly one diagram block (plantuml or mermaid), found 0" in out, out
+    assert "DIA-005-bad-values.md: diagram-type picture is not one of" in out, out
+    assert "DIA-005-bad-values.md: syntax svg is not one of plantuml, mermaid" in out, out
+    assert "DIA-006-missing-target.md: shows FR-999-gone, which is no page" in out, out
+    assert "DIA-007-actors.md: field actors is not declared by diagram" in out, out
+    assert "XYZ-001-wrong-prefix.md: ID and filename must use the prefix DIA or ACT" in out, out
