@@ -9,6 +9,7 @@ sources: []
 related: []
 tags: [domain-term]
 aliases: []
+translations: {}       # optional: the term in other languages, e.g. {de: Schulungsanbieter}
 bounded-context: <context name>
 agreed: false
 stereotype:            # optional: entity | value-object | sum-type

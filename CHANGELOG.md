@@ -13,6 +13,26 @@ Unreleased changes sit at the top until the next Starter Kit release.
 ## [Unreleased]
 
 ### Changed
+- A project keeps its own rules for agents in `custom/conventions.md`.
+  `AGENTS.md` tells agents to read it, its rules add to `AGENTS.md` and win
+  where they contradict it, and `sync` never touches it. Bootstrap writes a
+  non-English project language there instead of editing `AGENTS.md`, which
+  the next sync overwrote
+  ([meta#142](https://github.com/systems42-org/meta/issues/142)).
+- **Translations, metamodel version 0.4**
+  ([meta#143](https://github.com/systems42-org/meta/issues/143)). Any page may
+  carry `translations:`, its title in other languages keyed by ISO 639-1 code,
+  e.g. `translations: {de: Schulungsanbieter}`. It stays apart from
+  `aliases:`, which holds other names in the wiki's own language. The
+  domain-term and stakeholder templates show it. The new field kind `map`
+  carries it, and `metamodel-lint.py` checks codes and text. A project that
+  added a field for one language, such as atrium's `german:`, rewrites it as
+  `translations: {de: …}`. Needs a dashboard release that supports 0.4.
+- A project's `README.md` and `CHANGELOG.md` are its own. `new` starts the
+  README as a copy of this one and writes a fresh, empty changelog, no longer
+  this repository's history. `sync` and `harvest` leave both alone. Before,
+  every sync replaced a project's changelog with this one
+  ([meta#141](https://github.com/systems42-org/meta/issues/141)).
 - **The deployment node is cleaned up, metamodel version 0.3**
   ([meta#106](https://github.com/systems42-org/meta/issues/106)):
   - The four stereotypes say what they mean. environment groups nodes and runs

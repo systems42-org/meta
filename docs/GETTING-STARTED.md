@@ -136,8 +136,8 @@ Ask for what you need, e.g.:
 ├── .claude/skills/     ← links to the same skills, for Claude Code
 ├── AGENTS.md           ← the AI's schema/rules (read first if curious)
 ├── CLAUDE.md           ← one line: imports AGENTS.md for Claude Code
-├── README.md           ← repo overview
-├── CHANGELOG.md        ← what changed in the method, templates, skills and dashboard
+├── README.md           ← repo overview, the project's own after creation
+├── CHANGELOG.md        ← what changed in this wiki's setup and conventions
 ├── Makefile            ← make dev / down / clean (dashboard); the meta repo adds new / sync / harvest
 └── dashboard.sh        ← starts the live, browsable dashboard release (Docker)
 ```
