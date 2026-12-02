@@ -71,9 +71,14 @@ never block or silently rewrite. The human decides.
 
 ## Conventions
 
+- **Project conventions**: if `custom/conventions.md` exists, read it before
+  any run. It holds this project's own rules, which a method sync never
+  overwrites. They add to this file. Where one contradicts this file, it
+  wins, and it names the decision record or constraint behind it.
 - **Writing style**: Follow `_system/writing-style.md` for new and changed text.
 - **Language**: The ubiquitous language of this wiki is **English**
-  — a per-project choice, recorded as a Constraint. Every requirement page —
+  — a per-project choice, recorded as a Constraint. A project that works in
+  another language says so in `custom/conventions.md`. Every requirement page —
   domain terms, goals, stakeholders, diagrams, use cases, stories,
   features, quality requirements, constraints, decision records, issues — is
   written in English. You may

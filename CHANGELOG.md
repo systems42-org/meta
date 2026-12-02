@@ -13,6 +13,12 @@ Unreleased changes sit at the top until the next Starter Kit release.
 ## [Unreleased]
 
 ### Changed
+- A project keeps its own rules for agents in `custom/conventions.md`.
+  `AGENTS.md` tells agents to read it, its rules add to `AGENTS.md` and win
+  where they contradict it, and `sync` never touches it. Bootstrap writes a
+  non-English project language there instead of editing `AGENTS.md`, which
+  the next sync overwrote
+  ([meta#142](https://github.com/systems42-org/meta/issues/142)).
 - **The deployment node is cleaned up, metamodel version 0.3**
   ([meta#106](https://github.com/systems42-org/meta/issues/106)):
   - The four stereotypes say what they mean. environment groups nodes and runs
