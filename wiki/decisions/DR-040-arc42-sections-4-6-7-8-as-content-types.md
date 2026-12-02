@@ -4,9 +4,9 @@ type: decision-record
 title: Model arc42 sections 4, 6, 7 and 8 as one content type each
 status: draft
 created: 2026-11-21
-updated: 2026-11-22
+updated: 2026-12-02
 sources: ["[[SRC-038-arc42-template-v9-en-with-help]]"]
-related: ["[[CON-004-architecture-documented-with-arc42]]", "[[DR-036-arc42-building-blocks-and-drivers]]", "[[DR-035-explicit-metamodel]]"]
+related: ["[[CON-004-architecture-documented-with-arc42]]", "[[DR-036-arc42-building-blocks-and-drivers]]", "[[DR-035-explicit-metamodel]]", "[[DR-042-diagrams-in-a-text-syntax-replace-activity-models]]"]
 tags: [decision-record]
 kind: architecture
 decided: 2026-11-21
@@ -68,6 +68,8 @@ Not taken over, and why:
   glossary concept is a domain term. The dashboard has to follow.
 - the runtime scenario's `drivers:` → `realizes:`, limited to the FR or
   activity model it carries out; it names the bridge between the two views.
+  > Amended by [[DR-042-diagrams-in-a-text-syntax-replace-activity-models|DR-042]]
+  > (2026-12-02): activity models became diagrams, and `realizes:` names only the FR.
 - section 4 is new: atrium had none. A solution strategy is hand-written,
   because a projection cannot explain why; it links the decision records and
   never restates them. A current and a target strategy are two pages.

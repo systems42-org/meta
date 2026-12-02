@@ -11,7 +11,7 @@ description: >
   coverage", mentions of glossary/ubiquitous language, stakeholders/personas, use
   cases, epics/features/stories, quality requirements, constraints, building blocks, traceability from requirements to architecture. Content types:
   domain term, goal, stakeholder, context, external interface,
-  activity model, functional requirement (notation-specific levels; Agile and
+  diagram (PlantUML or Mermaid), functional requirement (notation-specific levels; Agile and
   Cockburn use-case forms), quality requirement, constraint, decision record, building block (arc42
   section 5; `drivers:` traces it to requirements), solution strategy, runtime scenario, deployment node, crosscutting concept (arc42 sections 4, 6, 7, 8), and issue (a first-class meta-type).
 ---

@@ -39,6 +39,7 @@ A kind of page the wiki stores: one folder, one template, one ID prefix.
 |-----|---------|
 | `name` | the value instances carry in `type:` |
 | `prefix` | ID prefix, e.g. `FR` |
+| `old_prefixes` | optional: prefixes that pages of this type kept from an earlier type, e.g. `[ACT]` on `diagram`. New pages never use them |
 | `folder` | where instances live, e.g. `wiki/functional-requirements` |
 | `template` | the `_templates/` file instances are written from |
 | `label`, `label_de` | English and German display names |
@@ -59,7 +60,7 @@ Prose wikilinks in the body are untyped edges and are not declared.
 |-----|---------|
 | `field` | the frontmatter key |
 | `direction` | `directed` or `symmetric` |
-| `semantics` | one word: `hierarchy`, `association`, `provenance`, `serves`, `actor`, `beneficiary`, `structure`, `origin`, `revision`, `rationale`, `dependency`, `interaction` |
+| `semantics` | one word: `hierarchy`, `association`, `provenance`, `serves`, `actor`, `beneficiary`, `structure`, `origin`, `revision`, `rationale`, `dependency`, `interaction`, `depicts` |
 | `inverse` | the name of the reverse reading (e.g. `children`) |
 | `inverse_stored` | `false` ⇒ the reverse is a **projection**; `true` ⇒ stored as `inverse_field` on the target |
 | `reciprocity` | `enforced` (the relations linter repairs missing back-links) or `none` |

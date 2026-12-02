@@ -61,13 +61,13 @@ every capture (`_system/workflows/capture.md`, step 7).
 
 ## External interfaces
 
-## Activity models
+## Diagrams
 
-- [ACT-001](../wiki/activity-models/ACT-001-capture.md) — Capture raw input into the spec: normalise → file & cross-link, or → questions/Issues. draft.
-- [ACT-002](../wiki/activity-models/ACT-002-inspect.md) — Inspect the spec against its guardrails: automatic or on request → check → findings become Issues. draft.
-- [ACT-003](../wiki/activity-models/ACT-003-resolve.md) — Resolve open Issues and update the spec: dashboard → human picks and discusses an Issue → AI updates the spec. draft.
-- [ACT-004](../wiki/activity-models/ACT-004-implement.md) — Implement a functional requirement: human selects → readiness and plan → approved build → evidence and PR. draft.
-- [ACT-005](../wiki/activity-models/ACT-005-recover.md) — Recover a specification from existing code: human names scope → wiki first, pinned revision → top-down to level 1 → report and closing round → Capture. draft.
+- [ACT-001](../wiki/diagrams/ACT-001-capture.md) — Capture raw input into the spec: PlantUML activity diagram, normalise → file & cross-link, or → questions/Issues. draft.
+- [ACT-002](../wiki/diagrams/ACT-002-inspect.md) — Inspect the spec against its guardrails: PlantUML activity diagram, check → findings become Issues → delivery drift. draft.
+- [ACT-003](../wiki/diagrams/ACT-003-resolve.md) — Resolve open Issues and update the spec: PlantUML activity diagram, dashboard → human picks and discusses an Issue → AI updates the spec. draft.
+- [ACT-004](../wiki/diagrams/ACT-004-implement.md) — Implement a functional requirement: PlantUML activity diagram, human selects → readiness and plan → approved build → evidence and PR. draft.
+- [ACT-005](../wiki/diagrams/ACT-005-recover.md) — Recover a specification from existing code: PlantUML activity diagram, human names scope → pinned revision → top-down → report and closing round → Capture. draft.
 
 ## Functional requirements
 
@@ -178,6 +178,7 @@ Former ADRs keep their number (ADR-NNNN → DR-NNN, see DR-034); gaps are record
 - [DR-039](../wiki/decisions/DR-039-one-domain-term-type.md) — Use one Domain Term type for terminology and structured models. Draft.
 - [DR-040](../wiki/decisions/DR-040-arc42-sections-4-6-7-8-as-content-types.md) — Model arc42 sections 4, 6, 7 and 8 as one content type each (solution strategy, runtime scenario, deployment node, crosscutting concept). Draft.
 - [DR-041](../wiki/decisions/DR-041-no-operations-log.md) — No operations log: commits, source records and resolutions carry the history. Amends DR-006. Draft.
+- [DR-042](../wiki/decisions/DR-042-diagrams-in-a-text-syntax-replace-activity-models.md) — Diagrams in a text syntax (PlantUML, Mermaid) replace activity models: one page, one fenced block, `shows:` keeps them current. draft.
 
 ## Issues
 

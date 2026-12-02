@@ -20,7 +20,10 @@ raises when they drift, so this script diffs them:
     relations, level-scoped anchors and `<!-- levels: … -->` body markers agree;
     `default_notation` in wiki.yaml names one of them;
   * functional-requirement pages: a known notation, one of its levels, only
-    declared fields, required fields present and not empty.
+    declared fields, required fields present and not empty;
+  * diagram pages: the type's prefix or an old one, only declared fields,
+    `diagram-type` and `syntax` from their lists, exactly one diagram block
+    in the language `syntax` names, every `shows:` target an existing page.
 
 Run from the repo root:  python3 _system/scripts/metamodel-lint.py
 Exit status 1 on any finding. Requires PyYAML.
@@ -206,6 +209,69 @@ def lint_domain_terms(spec: dict, universal: list[str]) -> None:
                     fail(f"{where}: a term cannot generalize itself")
                 if relation_kind == "generalization" and "multiplicity" in entry:
                     fail(f"{where}: generalization does not carry multiplicity")
+
+
+_FENCE = re.compile(r"^(`{3,}|~{3,})\s*([\w+-]*)")
+_LINK = re.compile(r"\[\[([^\]#|]+)(?:[|#][^\]]*)?\]\]")
+
+
+def fenced_languages(body: str) -> list[str]:
+    """The info-string language of every fenced code block in a page body."""
+    languages, open_fence = [], None
+    for line in body.splitlines():
+        match = _FENCE.match(line.strip())
+        if not match:
+            continue
+        if open_fence is None:
+            open_fence = match[1]
+            languages.append(match[2].lower())
+        elif match[1][0] == open_fence[0] and len(match[1]) >= len(open_fence) and not match[2]:
+            open_fence = None
+    return languages
+
+
+def lint_diagrams(spec: dict, universal: list[str]) -> None:
+    folder = ROOT / spec["folder"]
+    fields = {f["name"]: f for f in spec.get("fields", [])}
+    allowed = set(universal) | set(fields)
+    prefixes = [str(spec["prefix"])] + [str(p) for p in spec.get("old_prefixes") or []]
+    syntaxes = [str(v) for v in fields.get("syntax", {}).get("values") or []]
+    stems = {path.stem for path in (ROOT / "wiki").rglob("*.md")} | \
+            {path.stem for path in (ROOT / "raw" / "sources").glob("*.md")}
+    for path in sorted(folder.glob("*.md")) if folder.is_dir() else []:
+        where = path.relative_to(ROOT)
+        data = frontmatter(path)
+        page_id = str(data.get("id") or "")
+        if not any(re.fullmatch(rf"{re.escape(p)}-\d{{3,}}", page_id) for p in prefixes) \
+                or not path.stem.startswith(f"{page_id}-"):
+            fail(f"{where}: ID and filename must use the prefix {' or '.join(prefixes)}")
+        if data.get("type") != spec["name"]:
+            fail(f"{where}: type must be {spec['name']}")
+        for key in sorted(set(data) - allowed):
+            fail(f"{where}: field {key} is not declared by {spec['name']}")
+        for name, field in fields.items():
+            value = data.get(name)
+            if field.get("required") and empty(value):
+                fail(f"{where}: required field {name} is missing or empty")
+            elif field.get("kind") == "enum" and not empty(value) and value not in (field.get("values") or []):
+                fail(f"{where}: {name} {value} is not one of {', '.join(map(str, field.get('values') or []))}")
+        text = path.read_text(encoding="utf-8")
+        body = text[_FM.match(text).end():] if _FM.match(text) else text
+        blocks = [lang for lang in fenced_languages(body) if lang in syntaxes]
+        if len(blocks) != 1:
+            fail(f"{where}: needs exactly one diagram block ({' or '.join(syntaxes)}), found {len(blocks)}")
+        elif data.get("syntax") in syntaxes and blocks[0] != data.get("syntax"):
+            fail(f"{where}: the diagram block is {blocks[0]}, but syntax says {data.get('syntax')}")
+        shows = data.get("shows") or []
+        if not isinstance(shows, list):
+            fail(f"{where}: shows must be a list of wikilinks")
+            continue
+        for link in shows:
+            match = _LINK.fullmatch(str(link).strip())
+            if not match:
+                fail(f"{where}: shows entry {link} is not a wikilink")
+            elif match[1].rsplit("/", 1)[-1] not in stems:
+                fail(f"{where}: shows {match[1]}, which is no page")
 
 
 def main() -> int:
@@ -417,6 +483,8 @@ def main() -> int:
 
     if "domain-term" in types:
         lint_domain_terms(types["domain-term"], universal)
+    if "diagram" in types:
+        lint_diagrams(types["diagram"], universal)
 
     # --- functional-requirement instances -------------------------------
     fr_dir = ROOT / str(fr_type.get("folder") or "wiki/functional-requirements")

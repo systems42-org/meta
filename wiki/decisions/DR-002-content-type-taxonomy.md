@@ -4,9 +4,9 @@ type: decision-record
 title: "Content-type taxonomy"
 status: accepted
 created: 2026-05-23
-updated: 2026-10-17
+updated: 2026-12-02
 sources: []
-related: []
+related: ["[[DR-042-diagrams-in-a-text-syntax-replace-activity-models]]"]
 tags: [decision-record]
 aliases: [ADR-0002]
 kind: architecture
@@ -37,6 +37,10 @@ We will use ten wiki content types — glossary term, stakeholder, data model,
 activity model, use case, user story, feature, quality requirement, constraint,
 issue — plus a `source` provenance type in `raw/`. Each has a template in
 `_templates/` and a folder in `wiki/`. IDs follow `TYPE-NNN`.
+
+> Amended by [[DR-042-diagrams-in-a-text-syntax-replace-activity-models|DR-042]]
+> (2026-12-02): the activity model is no longer a type. Diagrams in a text
+> syntax took its place.
 
 ### Consequences
 Predictable filing and strong cross-linking. The taxonomy is opinionated; adding or
