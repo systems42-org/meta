@@ -25,4 +25,4 @@ testable: true
 - **Measure.** Each fact is stated once, or, where a second copy is deliberate, the check verifies that both agree. Every forgotten file is named.
 
 **Applies to.** [[FR-041-check-the-metamodel-for-consistency|FR-041]].
-**Tensions.** [[QR-010-small-agent-context|QR-010]]: an agent should find what it needs on the pages it loads anyway, which can call for a second copy. [[DR-044-types-and-stereotypes-hold-the-rules-templates-hold-only-the-page|DR-044]] allows one in the metamodel when the check guards it, never on wiki pages.
+**Tensions.** [[QR-010-small-agent-context|QR-010]]: an agent should find what it needs on the pages it loads anyway, which can call for a second copy. [[DR-044-types-and-stereotypes-hold-the-rules-templates-hold-only-the-page|DR-044]] allows one in the metamodel when the check guards it, and on wiki pages only where a relation declares its reverse as stored.

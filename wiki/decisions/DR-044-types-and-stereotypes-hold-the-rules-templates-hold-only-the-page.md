@@ -129,13 +129,14 @@ Inspect checks the pages themselves ([[FR-017-define-consistency-rules-as-checka
     - is preceded by `migrate-requirements` where a project still has FR pages from before DR-038. Those carry `stereotype: epic | feature | story`, which held the level. `migrate-requirements` recognises such a page by one of these values together with a missing `level:`, which a migrated page always has; a page it cannot classify stays as it is for review;
     - removes empty keys that belong neither to a page's type nor to its stereotype, such as `metric:` on a vision; a filled one stays for Inspect to report;
     - replaces `default_notation` in `wiki.yaml` with `default_stereotypes:`, keeping the project's value for `functional-requirement`;
-    - splits each `custom/notations/<name>.md` into a stereotype page and a template in the form of point 12;
+    - splits each project notation into a stereotype page and a template in the form of point 12, reading both `custom/notations/` and the older `_system/notations/` with sync's existing collision check;
+    - rewrites wikilinks to metamodel files under their old names, such as `[[notation-use-case]]` or `[[rel-goal]]`, to the new names from a table of old and new names; the check reports any such link left;
     - deletes `_templates/` and the metamodel files under their old names, which sync would otherwise leave behind;
     - sets `dashboard_version` in `wiki.yaml` to the first dashboard release that reads the new layout, since sync leaves a project's pin alone.
 
-    After the migration, a verify run checks every delivered FR again: the renamed key makes each one differ from its delivery baseline, and the run confirms that nothing else changed.
+    A delivered FR keeps its delivery state. `delivery.py` compares a page with its delivery baseline as the migration would have rewritten it, so the migration's own changes are no drift, and any other change still is. This holds for every stereotype, including a `partial` use case.
 29. **The change is the metamodel's next version step** (0.5 as of today, see `metamodel-version.md`), and the dashboard makes a hard cut on it. The dashboard release that reads the new layout supports only the new version; for an older one, its warning names `migrate-stereotypes`. It does not read old and new side by side. This holds while Systems42 has no users outside the founders' projects; once it does, a change of this kind needs a transition period.
-30. **The change is delivered in three steps:** first meta (metamodel, templates, script, check and migration), then a dashboard release, then the migration in each project. The worked example in `docs/proposals/stereotypes/` is removed before the first step is merged, so it never reaches a project. A project that missed earlier migrations runs those first.
+30. **The change is delivered in three steps:** first meta (metamodel, templates, script, check and migration), then a dashboard release, then the migration in each project. The worked example in `docs/proposals/stereotypes/` is removed before the first step is merged, so it never reaches a project. A project that missed earlier migrations runs those first. A project that keeps its own rules in `AGENTS.md`, such as isaqb-atrium's language rules, has them in `custom/conventions.md` before its step, since sync replaces `AGENTS.md`; how they get there is settled on [meta#65](https://github.com/systems42-org/meta/issues/65).
 
 ### Consequences
 
