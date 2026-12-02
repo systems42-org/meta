@@ -20,6 +20,12 @@ Unreleased changes sit at the top until the next Starter Kit release.
   framework block or projection. The version moves to 0.2 for the renumbered
   sections and the `diagram` type
   ([meta#39](https://github.com/systems42-org/meta/issues/39)).
+- Shipped projection pages no longer name decision records (`decision:`),
+  and the lint rejects the field. A derived project has its own decisions, so
+  the references pointed at pages it does not have. `proj-goal-coverage`
+  states the gap rule as decided: an objective is a gap only when no
+  requirement serves it at all. Its `implemented:` names the goal-coverage
+  matrix ([meta#37](https://github.com/systems42-org/meta/issues/37)).
 - **Diagrams reach other pages through `shows:`** (meta#102, decision 13). A
   diagram lives only on a diagram page. An FR or any other page gets its
   diagram through the diagram's `shows:`, and the dashboard draws it there

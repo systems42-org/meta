@@ -270,3 +270,16 @@ def test_diagram_pages_hold_one_block_in_their_syntax():
     assert "DIA-006-missing-target.md: shows FR-999-gone, which is no page" in out, out
     assert "DIA-007-actors.md: field actors is not declared by diagram" in out, out
     assert "XYZ-001-wrong-prefix.md: ID and filename must use the prefix DIA or ACT" in out, out
+
+
+def test_shipped_projections_cite_no_decision_records():
+    """Shipped metamodel pages cite no decision records: a derived project has
+    its own (systems42-dashboard ISS-003, meta#37)."""
+    def setup(root):
+        p = root / "_system" / "metamodel" / "projections" / "proj-goal-tree.md"
+        p.write_text(p.read_text(encoding="utf-8").replace(
+            "stored: false\n", "stored: false\ndecision: DR-016-goals-content-type\n", 1), encoding="utf-8")
+    r = _lint_copy(setup)
+    assert "Traceback" not in r.stderr, r.stderr
+    assert "proj-goal-tree.md: shipped metamodel pages cite no decision records" in r.stdout, r.stdout
+

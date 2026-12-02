@@ -45,7 +45,7 @@ block list — the meta-meta level does not change.
 - Filenames carry a construct prefix (`type-`, `rel-`, `fw-`, `proj-`, `notation-`, `rule-`) so
   that Obsidian basenames never collide with `_templates/` or `_system/anchors/`.
 - Frontmatter keys are the contract (`meta-metamodel.md` lists them); the body is
-  explanation and may cite decision records and anchors with wikilinks.
+  explanation and may cite anchors with wikilinks, never decision records (a derived project has its own).
 - Universal fields (`id, type, title, status, created, updated, sources, related, tags`,
   and the optional `aliases`) are declared once in `meta-metamodel.md`, not repeated
   on every type page. An `optional: true` universal field may sit on any page; a

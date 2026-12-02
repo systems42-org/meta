@@ -404,9 +404,8 @@ def main() -> int:
         where = pr["_path"].relative_to(ROOT)
         if pr.get("stored") is not False:
             fail(f"{where}: a projection is never stored")
-        for d in str(pr.get("decision") or "").split(","):
-            if re.fullmatch(r"DR-\d{3}", d.strip()):
-                fail(f"{where}: decision {d.strip()} is a bare ID; name the full stem (DR-NNN-slug)")
+        if pr.get("decision"):
+            fail(f"{where}: shipped metamodel pages cite no decision records (field decision)")
         for rd in pr.get("reads", []):
             tn = rd.get("type")
             if tn not in types:
