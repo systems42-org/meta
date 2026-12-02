@@ -193,7 +193,7 @@ Former ADRs keep their number (ADR-NNNN → DR-NNN, see DR-034); gaps are record
 - [ISS-009](../wiki/issues/ISS-009-inspect-vocabulary-collides-with-constraint-type.md) — Inspect's "rules/guardrails/constraints" collides with the Constraint content type. open, minor, ambiguity.
 - [ISS-017](../wiki/issues/ISS-017-id-allocation-across-parallel-branches.md) — How are IDs allocated when pages are created on parallel branches? open, major, gap; "no IDs for requirements" recorded as an idea (2026-10-12 meeting); option 7 block-scoped IDs (FR-020); second collision 2026-10-13 recorded.
 - [ISS-018](../wiki/issues/ISS-018-several-adrs-are-requirements-in-disguise.md) — Several ADRs are requirements or conventions in disguise, and the ADR rule is too soft. resolved 2026-10-17 by DR-034 (FR-009 built), major, gap.
-- [ISS-019](../wiki/issues/ISS-019-use-cases-folder-redundant.md) — Are Activity Models stored pages or should Activity Diagrams be projections? open, major, question (for Hruschka/Starke); use-case notation decision recorded.
+- [ISS-019](../wiki/issues/ISS-019-use-cases-folder-redundant.md) — Are Activity Models stored pages or should Activity Diagrams be projections? resolved 2026-12-02: stored diagram pages (DR-042).
 - [ISS-020](../wiki/issues/ISS-020-metric-definition-versus-glossary-term.md) — How does a metric definition relate to a glossary term of the same name? open, minor, question.
 - [ISS-021](../wiki/issues/ISS-021-final-wordmark.md) — What is the final systems42 wordmark? open, minor, gap.
 - [ISS-022](../wiki/issues/ISS-022-rename-the-clarify-loop-to-resolve.md) — Should the Clarify loop be renamed to Resolve? resolved 2026-12-01 (option 1, renamed to Resolve; meta#75).
