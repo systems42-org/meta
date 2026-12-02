@@ -13,6 +13,11 @@ Unreleased changes sit at the top until the next Starter Kit release.
 ## [Unreleased]
 
 ### Changed
+- A project's `README.md` and `CHANGELOG.md` are its own. `new` starts the
+  README as a copy of this one and writes a fresh, empty changelog, no longer
+  this repository's history. `sync` and `harvest` leave both alone. Before,
+  every sync replaced a project's changelog with this one
+  ([meta#141](https://github.com/systems42-org/meta/issues/141)).
 - **The deployment node is cleaned up, metamodel version 0.3**
   ([meta#106](https://github.com/systems42-org/meta/issues/106)):
   - The four stereotypes say what they mean. environment groups nodes and runs
