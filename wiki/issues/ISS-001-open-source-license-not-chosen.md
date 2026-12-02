@@ -2,7 +2,7 @@
 id: ISS-001
 type: issue
 title: Which open-source license does Systems42 use?
-status: in-progress
+status: resolved
 created: 2026-10-07
 updated: 2026-12-02
 sources: ["[[SRC-002-visions-and-goals]]"]
@@ -11,7 +11,7 @@ tags: [issue]
 severity: minor
 kind: gap
 raised-by: agent
-resolved: null
+resolved: 2026-12-02
 ---
 
 # Which open-source license does Systems42 use?
@@ -33,5 +33,8 @@ licensing of derived method content.
 
 **Resolution.** Option 2, decided by the human on 2026-12-02: MIT for code,
 CC BY-SA 4.0 for method content, because req42's ShareAlike clause applies to
-content derived from it. Resolve this Issue when the `LICENSE` files are in
-the repositories ([meta#85](https://github.com/systems42-org/meta/issues/85)).
+content derived from it. The files are in place: `LICENSE` states the split by
+folder, `LICENSE-MIT` and `LICENSE-CC-BY-SA-4.0` hold the licence texts, and
+`ABOUT-SYSTEMS42.md` carries the attribution that a new project gets, as
+arc42's "About arc42" does. Copyright holder: systems42 contributors (human
+decision, 2026-12-02). Closed by [meta#85](https://github.com/systems42-org/meta/issues/85).
