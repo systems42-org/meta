@@ -106,7 +106,7 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [FR-036](../wiki/functional-requirements/FR-036-recover-a-scope-into-a-recovery-report.md) — Recover a scope into a recovery report (story, Should; level 1 by default, one level deeper for a named element; abstractions, evidence labels, observed checks, cited IDs; parent FR-035).
 - [FR-038](../wiki/functional-requirements/FR-038-answer-recovery-gaps-in-a-closing-round.md) — Answer recovery gaps in a closing round (story, Should; answers go into the report; parent FR-035).
 - [FR-039](../wiki/functional-requirements/FR-039-verify-the-delivery-of-a-story-that-is-already-built.md) — Verify the delivery of a story that is already built (story, Should; verify run: human selects, criteria checked, human confirms, commit to `main`; parent FR-029).
-- [FR-040](../wiki/functional-requirements/FR-040-evolve-the-method.md) — Evolve the method (epic, Must; maintainers change the method and deliver it to derived projects).
+- [FR-040](../wiki/functional-requirements/FR-040-evolve-the-method.md) — Evolve the method (epic, Must, enabler; maintainers change the method and deliver it to derived projects).
 - [FR-041](../wiki/functional-requirements/FR-041-check-the-metamodel-for-consistency.md) — Check the metamodel for consistency (story, Must; parent FR-040).
 - [FR-042](../wiki/functional-requirements/FR-042-carry-method-changes-into-derived-projects.md) — Carry method changes into derived projects (story, Must; sync keeps or reports project changes; parent FR-040).
 
@@ -198,7 +198,7 @@ Former ADRs keep their number (ADR-NNNN → DR-NNN, see DR-034); gaps are record
 - [ISS-020](../wiki/issues/ISS-020-metric-definition-versus-glossary-term.md) — How does a metric definition relate to a glossary term of the same name? open, minor, question.
 - [ISS-021](../wiki/issues/ISS-021-final-wordmark.md) — What is the final systems42 wordmark? open, minor, gap.
 - [ISS-022](../wiki/issues/ISS-022-rename-the-clarify-loop-to-resolve.md) — Should the Clarify loop be renamed to Resolve? resolved 2026-12-01 (option 1, renamed to Resolve; meta#75).
-- [ISS-023](../wiki/issues/ISS-023-no-goal-for-maintainers-evolving-the-method.md) — Which goal does evolving the method serve? (gap, minor; FR-040 has no goal). open.
+- [ISS-023](../wiki/issues/ISS-023-no-goal-for-maintainers-evolving-the-method.md) — Which goal does evolving the method serve? Resolved 2026-12-02: FR-040 is an enabler (`lane: platform`).
 
 ## Sources
 
