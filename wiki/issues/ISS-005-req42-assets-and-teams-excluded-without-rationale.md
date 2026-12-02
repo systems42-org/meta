@@ -4,7 +4,7 @@ type: issue
 title: Why are req42 sections 09 Assets and 10 Teams out of scope?
 status: in-progress
 created: 2026-10-07
-updated: 2026-12-01
+updated: 2026-12-02
 sources: ["[[SRC-003-assets-and-team]]"]
 related: ["[[ISS-004-term-asset-is-ambiguous]]", "[[STK-008-founders-and-maintainers]]", "[[req42]]"]
 tags: [issue]
@@ -55,7 +55,11 @@ members to stakeholders where they are stakeholders. Stakeholders get no team
 hierarchy ([meta#103](https://github.com/systems42-org/meta/issues/103) closed). Fields: `kind`, `amount`, `unit`,
 `available`, `members`. A resource is something given that the project uses
 up. A constraint narrows the choice of solutions, so a fixed deadline is a
-resource. Roadmap elements (R5) link the resources they draw on with
+resource. On 2026-12-02 the human confirmed this against req42's
+[Tip A-1-02](https://docs.req42.de/tips/A-1-2/) ("Deadlines and budget limits
+are not goals, but constraints"): the tip separates goals from everything
+else and does not place deadlines in section 07. The `resource` type page
+names the tip and this reading. Roadmap elements (R5) link the resources they draw on with
 `uses:` ([meta#104](https://github.com/systems42-org/meta/issues/104)). Block 11 Roadmaps follows in [meta#104](https://github.com/systems42-org/meta/issues/104). The human
 chose no decision record: the issue text in [meta#100](https://github.com/systems42-org/meta/issues/100) carries the
 choice. Resolve this Issue when [meta#100](https://github.com/systems42-org/meta/issues/100) merges.
