@@ -4,7 +4,7 @@ type: quality-requirement
 title: Every fact in one place
 status: draft
 created: 2026-12-01
-updated: 2026-12-02
+updated: 2026-12-03
 sources: ["[[SRC-042-requirements-for-types-and-templates]]"]
 related: ["[[DT-027-metamodel]]", "[[FR-041-check-the-metamodel-for-consistency]]", "[[QR-007-understandable-for-maintainers]]", "[[QR-010-small-agent-context]]", "[[DR-044-types-and-stereotypes-hold-the-rules-templates-hold-only-the-page]]"]
 tags: [quality-requirement]
@@ -15,7 +15,7 @@ testable: true
 
 # Every fact in one place
 
-**Q42 dimensions.** Maintainable. Each fact about the method is stated once.
+**Q42 dimensions.** Maintainable. Each fact about the method is stated once, or a second copy is checked.
 
 **Scenario (Q42 quality scenario).**
 - **Source.** A [[STK-008-founders-and-maintainers|maintainer]].

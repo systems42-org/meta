@@ -4,9 +4,9 @@ type: quality-requirement
 title: Small agent context
 status: draft
 created: 2026-12-01
-updated: 2026-12-02
+updated: 2026-12-03
 sources: ["[[SRC-042-requirements-for-types-and-templates]]"]
-related: ["[[QR-001-model-independence]]", "[[QR-009-translatable]]", "[[FR-022-hierarchical-sub-indexes]]"]
+related: ["[[QR-001-model-independence]]", "[[QR-009-translatable]]", "[[FR-022-hierarchical-sub-indexes]]", "[[QR-006-every-fact-in-one-place]]"]
 tags: [quality-requirement]
 dimensions: [efficient]
 priority: could

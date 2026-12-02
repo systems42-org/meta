@@ -4,9 +4,9 @@ type: decision-record
 title: Types and stereotypes hold the rules, templates hold only the page
 status: draft
 created: 2026-12-01
-updated: 2026-12-02
+updated: 2026-12-03
 sources: []
-related: ["[[DT-027-metamodel]]", "[[DT-013-requirement-notation]]", "[[BB-002-metamodel]]", "[[BB-003-metamodel-check]]", "[[BB-004-product-export-and-sync]]", "[[FR-042-carry-method-changes-into-derived-projects]]", "[[FR-017-define-consistency-rules-as-checkable-guardrails]]"]
+related: ["[[DT-027-metamodel]]", "[[DT-013-requirement-notation]]", "[[QR-006-every-fact-in-one-place]]", "[[BB-002-metamodel]]", "[[BB-003-metamodel-check]]", "[[BB-004-product-export-and-sync]]", "[[FR-042-carry-method-changes-into-derived-projects]]", "[[FR-017-define-consistency-rules-as-checkable-guardrails]]"]
 tags: [decision-record]
 aliases: []
 kind: architecture
@@ -130,8 +130,8 @@ Inspect checks the pages themselves ([[FR-017-define-consistency-rules-as-checka
     - removes empty keys that belong neither to a page's type nor to its stereotype, such as `metric:` on a vision; a filled one stays for Inspect to report;
     - replaces `default_notation` in `wiki.yaml` with `default_stereotypes:`, keeping the project's value for `functional-requirement`;
     - splits each project notation into a stereotype page and a template in the form of point 12, reading both `custom/notations/` and the older `_system/notations/` with sync's existing collision check;
-    - rewrites wikilinks to metamodel files under their old names, such as `[[notation-use-case]]` or `[[rel-goal]]`, to the new names from a table of old and new names; the check reports any such link left;
-    - deletes `_templates/` and the metamodel files under their old names, which sync would otherwise leave behind;
+    - rewrites links to metamodel files under their old names to the new names from a table of old and new names: wikilinks such as `[[notation-use-case]]` or `[[rel-goal]]`, and Markdown links and repository URLs to the files; the check reports any such link left;
+    - deletes `_templates/` and the metamodel files under their old names, which sync would otherwise leave behind. Before it changes any file, it applies sync's check for uncommitted and Git-ignored files to this list, and stops and names the paths if one would be lost, since Git could not bring it back;
     - sets `dashboard_version` in `wiki.yaml` to the first dashboard release that reads the new layout, since sync leaves a project's pin alone.
 
     A delivered FR keeps its delivery state. `delivery.py` compares a page with its delivery baseline as the migration would have rewritten it, so the migration's own changes are no drift, and any other change still is. This holds for every stereotype, including a `partial` use case.
