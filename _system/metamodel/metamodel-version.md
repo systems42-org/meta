@@ -16,5 +16,6 @@ changed.
 **History.**
 - 0.2 (2026-12-02): sections renumbered (meta#114), `diagram` replaces
   `activity-model`, `shows` replaces `actors` (DR-042), `old_prefixes` on type
-  pages, `links` and `docs` on framework pages.
+  pages, `links` and `docs` on framework pages, Q42 `dimensions` replace the
+  ISO 25010 `attribute` on quality requirements (meta#35).
 - 0.1: the first explicit metamodel (DR-035).
