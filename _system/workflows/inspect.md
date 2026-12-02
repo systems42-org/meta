@@ -11,7 +11,7 @@ until 2026-10; "inspect" is the Systems42 name for the same loop (see
 > 1. The content of the spec is checked against predefined rules / guardrails.
 > 2. Every finding is added to the list of Issues for humans to resolve (→ resolve).
 
-The **Checks** below are this wiki's guardrails (loop step 1); the **Output** section
+The **Checks** below are this wiki's rules ([[DT-028-rule|DT-028]], loop step 1); the **Output** section
 realises loop step 2. Run after a capture, periodically, or on request.
 
 ## Checks
