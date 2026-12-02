@@ -2,16 +2,16 @@
 id: ISS-007
 type: issue
 title: How many models and harnesses must pass QR-001/QR-002?
-status: open
+status: resolved
 created: 2026-10-07
-updated: 2026-10-07
+updated: 2026-12-02
 sources: ["[[SRC-004-additional-requirements]]"]
 related: ["[[QR-001-model-independence]]", "[[QR-002-harness-independence]]"]
 tags: [issue]
 severity: minor
 kind: question
 raised-by: agent
-resolved: null
+resolved: 2026-12-02
 ---
 
 # How many models and harnesses must pass QR-001/QR-002?
@@ -33,4 +33,9 @@ would be a guess.
 2. A "reference set" (e.g. 3 harnesses, 2 frontier models, 1 local LLM), revisited each release — pragmatic.
 3. Decide after a first cross-model/cross-harness trial run — evidence-based.
 
-**Resolution.**
+**Resolution.** Option 2, decided by the human on 2026-12-02: a reference set,
+revisited at each release. Harnesses: Claude Code, Codex and OpenCode.
+Models: two frontier models of different vendors and one local LLM. The
+reference capture must pass in every combination run. A first cross run
+confirms the set. [[QR-001-model-independence|QR-001]] and
+[[QR-002-harness-independence|QR-002]] are now `testable: true`.

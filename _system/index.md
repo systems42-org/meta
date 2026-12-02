@@ -112,8 +112,8 @@ every capture (`_system/workflows/capture.md`, step 7).
 
 ## Quality requirements
 
-- [QR-001](../wiki/quality-requirements/QR-001-model-independence.md) — Model independence (portability; frontier + local LLMs). testable: false.
-- [QR-002](../wiki/quality-requirements/QR-002-harness-independence.md) — Harness independence (compatibility; Claude Code, Copilot, Codex, AGY, OpenCode). testable: false.
+- [QR-001](../wiki/quality-requirements/QR-001-model-independence.md) — Model independence (portability; reference set: 2 frontier models, 1 local LLM). testable: true.
+- [QR-002](../wiki/quality-requirements/QR-002-harness-independence.md) — Harness independence (compatibility; reference set: Claude Code, Codex, OpenCode). testable: true.
 - [QR-003](../wiki/quality-requirements/QR-003-sub-index-navigability.md) — Sub-index navigability (maintainability; ≤ 2 reads from root, ≤ ~100 entries per sub-index). testable: true.
 - [QR-005](../wiki/quality-requirements/QR-005-the-brand-is-legible.md) — The brand is legible (usability; text ≥ 4.5:1, logo and favicon strands ≥ 3:1, WCAG 2.2). testable: true.
 - [QR-006](../wiki/quality-requirements/QR-006-every-fact-in-one-place.md) — Every fact in one place (maintainability; each fact stated once, forgotten files named). testable: true.
@@ -189,7 +189,7 @@ Former ADRs keep their number (ADR-NNNN → DR-NNN, see DR-034); gaps are record
 - [ISS-004](../wiki/issues/ISS-004-term-asset-is-ambiguous.md) — The term "asset" is ambiguous. open, minor, ambiguity.
 - [ISS-005](../wiki/issues/ISS-005-req42-assets-and-teams-excluded-without-rationale.md) — Why are req42 sections 09 Assets and 10 Teams out of scope? open, major, gap.
 - [ISS-006](../wiki/issues/ISS-006-separate-product-from-project-content.md) — How are product files separated from project content? resolved 2026-10-10 by [[DR-031-product-export-via-allow-list-script|DR-031]] (export script over an allow-list), major, risk.
-- [ISS-007](../wiki/issues/ISS-007-pass-thresholds-for-model-and-harness-independence.md) — How many models and harnesses must pass QR-001/QR-002? open, minor, question.
+- [ISS-007](../wiki/issues/ISS-007-pass-thresholds-for-model-and-harness-independence.md) — How many models and harnesses must pass QR-001/QR-002? Resolved 2026-12-02: a reference set of 3 harnesses, 2 frontier models and 1 local LLM.
 - [ISS-008](../wiki/issues/ISS-008-clarify-loop-is-referenced-but-undefined.md) — The Clarify loop is referenced by Capture and Inspect but nowhere defined. resolved 2026-10-16 (option 3; GLO-020, ACT-003, FR-028), major, gap.
 - [ISS-009](../wiki/issues/ISS-009-inspect-vocabulary-collides-with-constraint-type.md) — Inspect's "rules/guardrails/constraints" collides with the Constraint content type. Resolved 2026-12-02: the term is "rule" (DT-028).
 - [ISS-017](../wiki/issues/ISS-017-id-allocation-across-parallel-branches.md) — How are IDs allocated when pages are created on parallel branches? open, major, gap; "no IDs for requirements" recorded as an idea (2026-10-12 meeting); option 7 block-scoped IDs (FR-020); second collision 2026-10-13 recorded.

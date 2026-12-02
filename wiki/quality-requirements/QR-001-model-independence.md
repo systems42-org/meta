@@ -4,13 +4,13 @@ type: quality-requirement
 title: Model independence
 status: draft
 created: 2026-10-07
-updated: 2026-12-01
+updated: 2026-12-02
 sources: ["[[SRC-004-additional-requirements]]", "[[SRC-042-requirements-for-types-and-templates]]"]
 related: ["[[QR-002-harness-independence]]", "[[QR-010-small-agent-context]]", "[[DT-002-starter-kit]]", "[[ISS-003-standard-definition-for-review-ready-spec]]", "[[ISS-007-pass-thresholds-for-model-and-harness-independence]]"]
 tags: [quality-requirement]
 attribute: portability
 priority: should
-testable: false
+testable: true
 ---
 
 # Model independence
@@ -28,8 +28,11 @@ bound to one LLM vendor.
   completes without changes to Systems42 beyond model configuration.
 - **Measure.** The resulting wiki **passes the audit without contradictions**
   (cf. [[ISS-003-standard-definition-for-review-ready-spec|ISS-003]]) — not an
-  identical result (human decision, 2026-10-07). *Open:* how many models must pass,
-  incl. at least one local LLM — [[ISS-007-pass-thresholds-for-model-and-harness-independence|ISS-007]].
+  identical result (human decision, 2026-10-07). It passes with every model of
+  the reference set, revisited at each release: Claude Code, Codex and
+  OpenCode as harnesses, two frontier models of different vendors and one
+  local LLM. A first cross run confirms the set (human decision, 2026-12-02,
+  [[ISS-007-pass-thresholds-for-model-and-harness-independence|ISS-007]]).
 
 > [!note] Evidence
 > The human observed that a run with Claude Sonnet ignored the req42 [[PAM]]
