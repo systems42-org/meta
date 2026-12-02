@@ -83,7 +83,7 @@ If it is unclear, ask. Don't guess from the presence of a directory.
    refreshed; the project's own notation files there are never touched. A project from before meta#96 keeps
    them in `_system/notations/`; `sync` moves them to `custom/notations/` unchanged, and refuses if a name is in both. Skills and docs the project added are
    kept; its `wiki/` (decision records included), `raw/`, `wiki.yaml`,
-   `index.md`, `README.md` and `CHANGELOG.md` are never touched. If the user edited any of the overwritten
+   `index.md`, `README.md`, `CHANGELOG.md` and `custom/conventions.md` are never touched. If the user edited any of the overwritten
    files in the target, those edits are lost — the fix belongs here, then sync.
    The script therefore refuses when a file it would overwrite or delete has
    uncommitted changes in the target, or when it would change any file in a
@@ -138,6 +138,10 @@ a new template or content type should look like. `harvest` is the way back.
   spawned project is raw material for *this* wiki: a notes file dropped into
   this repository's `raw/` inbox and captured like any other source.
   `harvest` carries files; sources carry the reasoning.
+- **A project's own rules for agents stay local.** They go in
+  `custom/conventions.md`, which `AGENTS.md` tells agents to read and which
+  neither `sync` nor `harvest` touches. Never edit a project's `AGENTS.md`
+  for them: the next sync overwrites it.
 - **Project-specific FR notations stay local.** Put definitions in
   `custom/notations/`; `sync` preserves them, while `harvest` carries only the
   product README, never project-specific notation files.
