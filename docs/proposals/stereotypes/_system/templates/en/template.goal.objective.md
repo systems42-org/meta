@@ -1,5 +1,4 @@
 ---
-stereotype: objective
 parent: []
 metric:
 baseline:

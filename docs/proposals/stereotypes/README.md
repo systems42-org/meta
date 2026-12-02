@@ -27,11 +27,16 @@ become one concept.
 ## How a page is put together
 
 - **Frontmatter:** the type template's keys, then the stereotype template's
-  keys.
+  own keys. A stereotype template holds only the stereotype's own fields; the
+  `stereotype:` key comes from the type and gets the stereotype's name.
 - **Body:** the stereotype template replaces the type template's body. Where
   it writes `<!-- super -->`, the type's body is inserted, like `super()` in a
   Java constructor.
-- **Without a stereotype:** the type template alone.
+- **Without a stereotype,** or with one that has no template of its own: the
+  type template alone.
+- **Markers:** templates carry no guidance, but two assembly markers are
+  allowed: `<!-- super -->` and `<!-- levels: … -->`. A levels marker keeps
+  the block that follows it only on pages of the named levels.
 
 The three cases in this example:
 
@@ -39,7 +44,7 @@ The three cases in this example:
 |---|---|---|---|
 | Vision | Impact, Open points | Title, Vision, then `<!-- super -->` | [assembled/goal-vision.md](assembled/goal-vision.md) |
 | Entity | Title, Definition, In context, Distinguish from | `<!-- super -->`, then Identity, Attributes, Invariants | [assembled/domain-term-entity.md](assembled/domain-term-entity.md) |
-| Use case | none | the whole body, no `super` | the template itself |
+| Use case (kite) | none | the whole body, no `super`; levels markers | [assembled/functional-requirement-use-case.md](assembled/functional-requirement-use-case.md): Preconditions, Trigger and Special requirements dropped |
 
 ## What goes where
 
@@ -48,7 +53,8 @@ The three cases in this example:
 | `_system/metamodel/types/type.<type>.md` | fields all pages share, rules, guidance | English only |
 | `_system/metamodel/stereotypes/stereotype.<type>.<stereotype>.md` | the stereotype's own fields, rules, levels, guidance | English only |
 | `_system/templates/en/template.<type>.md` | only what ends up on the page | one copy per language |
-| `_system/templates/en/template.<type>.<stereotype>.md` | the same, for the stereotype | one copy per language |
+| `_system/templates/en/template.<type>.<stereotype>.md` | the stereotype's own keys and its body; optional | one copy per language |
+| `custom/stereotypes/<name>.md` | a project's own stereotype, template embedded if it has one | the project's language |
 
 Templates carry no guidance. An agent writing a vision loads the type page,
 the vision's stereotype page and the two templates. The metamodel pages exist
@@ -61,7 +67,8 @@ The dot separates the segments; hyphens stay inside names (`domain-term`,
 `use-case`). Construct names are written out: `type`, `stereotype`, `relation`,
 `framework`, `projection`, `rule`, `template`. Filenames stay unique, so
 wikilinks such as `[[stereotype.goal.vision]]` resolve (tested in Obsidian,
-see [link-test.md](link-test.md)).
+see [link-test.md](link-test.md)). In frontmatter, metamodel pages refer to
+each other by `name:` (`extends: goal`); in prose, wikilinks are fine.
 
 The anchors (`_system/anchors/PAM.md` and so on) keep their names: they are
 named after the standard and cited as `[[PAM]]` across the wiki.
@@ -72,10 +79,12 @@ named after the standard and cited as `[[PAM]]` across the wiki.
   `stereotypes:` list has a stereotype page.
 - A stereotype without its own fields and without its own template is
   reported as a plain classification.
-- A template's keys are the type's fields, plus the stereotype's fields for a
-  stereotype template.
+- A type template's keys are the type's fields; a stereotype template's keys
+  are only the stereotype's own fields. The assembled keys are the universal
+  fields, the type's and the stereotype's, with no key twice.
 - A `<!-- super -->` marker appears at most once, and only in a stereotype
   template.
+- Every `<!-- levels: … -->` marker names only levels the stereotype declares.
 
 Whether a page in a project uses a field outside its stereotype is checked by
 Inspect ([FR-017](../../../wiki/functional-requirements/FR-017-define-consistency-rules-as-checkable-guardrails.md)), not by this check.
@@ -100,8 +109,6 @@ existing projects.
 
 ## Open points
 
-- The FR `stereotype:` field lists the product's stereotypes as allowed values.
-  A project's own stereotypes have to be allowed too.
 - The goal's Impact section follows the stereotype's own section. A type body
   can only be inserted in one place; if a type ever needs shared parts at the
   top and at the bottom, `super` is not enough.

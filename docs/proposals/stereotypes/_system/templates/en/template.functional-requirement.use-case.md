@@ -1,5 +1,4 @@
 ---
-stereotype: use-case
 primary-actor:
 scope-building-block:
 ---

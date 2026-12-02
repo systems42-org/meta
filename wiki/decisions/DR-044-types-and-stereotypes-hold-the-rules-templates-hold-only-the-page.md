@@ -68,32 +68,33 @@ Chosen options: **3, 6 and 9**.
 The rules are stated once and the template stays small enough to translate by copying it. An agent writing a page loads the metamodel pages of its type and stereotype and their templates. The metamodel pages exist only in English, so this context does not grow with languages.
 
 1. **The type page says what all pages of a type share:** fields, rules and guidance. Guidance in template comments or headings moves there.
-2. **A template holds only what ends up on a page:** frontmatter keys, headings and placeholder text. No guidance and no meta information.
+2. **A template holds only what ends up on a page:** frontmatter keys, headings and placeholder text. No guidance and no meta information, except the two assembly markers `<!-- super -->` (point 11) and `<!-- levels: … -->`, which keeps the block that follows it only on pages of the named levels.
 3. **Frontmatter keys stay English in every template.** They are keys, not content.
 4. **The templates move from `_templates/` to `_system/templates/en/`.** That answers the original question of #77, why templates sit at the top level. How a project selects its language, and further language folders, are decided with [meta#65](https://github.com/systems42-org/meta/issues/65).
 
 ### Stereotypes (option 6)
 
-5. **A stereotype extends exactly one type**, never another stereotype. Its metamodel page names the type in `extends:` and adds its own fields, rules and guidance. It has its own template.
+5. **A stereotype extends exactly one type**, never another stereotype. Its metamodel page names the type in `extends:` and adds its own fields, rules and guidance. It may have its own template; without one, its pages use the type template alone.
 6. **Today's notations become the stereotypes of the functional requirement.** The `notation` construct is renamed `stereotype`. Levels stay a property of a stereotype; only the FR stereotypes have them.
 7. **A page chooses its stereotype in the `stereotype:` field.** On FR pages this replaces `notation:`.
 8. **A type says whether a stereotype is required** and which one is the default. Every goal is a vision or an objective, and every FR has a stereotype. A domain term without a stereotype is a plain term.
 9. **A project chooses its own default per type** in `wiki.yaml` under `default_stereotypes:`, e.g. `functional-requirement: agile`. It replaces `default_notation`.
-10. **A type can be open.** An open type lets a project add its own stereotypes under `custom/stereotypes/`, which replaces `custom/notations/`. Today only the FR type is open. Sync never touches a project's stereotypes.
-11. **A page is assembled from both templates.** Its frontmatter is the type template's keys, then the stereotype template's keys. The stereotype template's body replaces the type template's body. Where it contains `<!-- super -->`, the type's body is inserted there, like `super()` in a Java constructor. Without a stereotype, the type template applies alone.
+10. **A type can be open.** An open type lets a project add its own stereotypes under `custom/stereotypes/`, which replaces `custom/notations/`. Today only the FR type is open. Sync never touches a project's stereotypes. A project stereotype may keep its template embedded in its one file, written in the project's language, so existing project notations need no split. On an open type, `stereotype:` accepts the product's stereotypes and the project's.
+11. **A page is assembled from both templates.** Its frontmatter is the type template's keys, then the stereotype template's keys. A stereotype template holds only the stereotype's own fields; the `stereotype:` key belongs to the type and gets the stereotype's name. The stereotype template's body replaces the type template's body. Where it contains `<!-- super -->`, the type's body is inserted there, like `super()` in a Java constructor. Without a stereotype, the type template applies alone.
 
 ### File names (option 9)
 
 12. **Every metamodel file and template is named `<construct>.<name>.md`,** a stereotype `<construct>.<type>.<stereotype>.md`: `type.goal.md`, `stereotype.goal.vision.md`, `relation.parent.md`, `framework.req42.md`, `projection.goal-tree.md`, `rule.fr-traces-to-goal.md`, `template.goal.vision.md`. Hyphens stay inside names.
 13. **The anchors keep their names.** They are named after the standard and cited as `[[PAM]]` across the wiki.
-14. **Metamodel pages refer to each other by name, not by wikilink.** `extends: goal` and `stereotype-default: agile` use the `name:` of the target page. A name survives a file rename, and a template's name repeats in every language folder, so a wikilink to it would be ambiguous.
+14. **In frontmatter, metamodel pages refer to each other by name, not by wikilink.** `extends: goal` and `stereotype-default: agile` use the `name:` of the target page. In prose, wikilinks stay the rule. A name survives a file rename, and a template's name repeats in every language folder, so a wikilink to it would be ambiguous.
 
 ### What the consistency check verifies
 
 15. Every stereotype extends an existing type.
-16. A stereotype without its own fields and without its own template is reported as a plain classification.
-17. A template's keys are its type's fields, plus the stereotype's fields for a stereotype template.
+16. A stereotype without its own fields and without its own template is a plain classification. It is allowed and reported as a note.
+17. A type template's keys are its type's fields; a stereotype template's keys are only the stereotype's own fields. The assembled keys are the universal fields, the type's and the stereotype's, with no key twice.
 18. `<!-- super -->` appears at most once, and only in a stereotype template.
+19. Every `<!-- levels: … -->` marker names only levels its stereotype declares, so a misspelled level cannot drop a section unnoticed.
 
 Whether a page in a project uses a field outside its stereotype is checked by Inspect ([[FR-017-define-consistency-rules-as-checkable-guardrails|FR-017]]), not by this check.
 
@@ -103,7 +104,8 @@ Whether a page in a project uses a field outside its stereotype is checked by In
 - Good: everything about a stereotype is on one page, and the check can verify it from the declarations.
 - Good: a new language is a translated copy of the templates; the metamodel pages stay English.
 - Good: file names are unique and unambiguous, so wikilinks such as `[[stereotype.goal.vision]]` resolve (tested in Obsidian, 2026-12-01).
-- Bad: more files. Goal and domain term get one metamodel page and one template per stereotype.
+- Bad: more files. Goal and domain term get one metamodel page per stereotype, and a template for each that changes the page.
+- Neutral: project stereotypes keep the one-file layout of today's project notations, so they differ from the product's split.
 - Bad: the frontmatter keys are still in two places, the metamodel page and the template. The check keeps them in step. Option 4 would remove this; it is left for later.
 - Bad: renames across the product: `notation:` on every FR page, `default_notation`, `custom/notations/`, all metamodel file names. The dashboard reads the old prefixes and `notation:` in its Python, Go and Swift code and needs a matching change. Existing projects need one sync migration ([[FR-042-carry-method-changes-into-derived-projects|FR-042]]).
 - Bad: the word *stereotype* now also names what [[DT-013-requirement-notation|DT-013]] calls a requirement notation. The term and the FR pages that use it follow the rename.
@@ -123,7 +125,7 @@ The consistency check passes with the points above, and no template contains gui
 
 ## More Information
 
-Discussed on [meta#77](https://github.com/systems42-org/meta/issues/77) and [meta#65](https://github.com/systems42-org/meta/issues/65), building on the discussion in Munich. A worked example with goal, domain term and use case is in `docs/proposals/stereotypes/`.
+Discussed on [meta#77](https://github.com/systems42-org/meta/issues/77) and [meta#65](https://github.com/systems42-org/meta/issues/65), building on the discussion in Munich. A worked example with goal, domain term and use case, each also shown assembled, is in `docs/proposals/stereotypes/`.
 
 Amends [[DR-035-explicit-metamodel|DR-035]]: templates no longer carry the prose the agent writes from (its "Neutral" consequence), the construct `notation` becomes `stereotype`, and file names follow point 12. Amends [[DR-038-functional-requirement-notations-and-levels|DR-038]]: a notation is now an FR stereotype, and its template is a file of its own.
 

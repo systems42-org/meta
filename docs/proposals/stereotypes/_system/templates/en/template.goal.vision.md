@@ -1,5 +1,4 @@
 ---
-stereotype: vision
 tile_claim:
 ---
 

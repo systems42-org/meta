@@ -1,5 +1,4 @@
 ---
-stereotype: entity
 source-of-truth:
 attributes: []
 relationships: []
