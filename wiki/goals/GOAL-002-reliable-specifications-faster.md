@@ -4,17 +4,17 @@ type: goal
 title: Reliable specifications, produced faster
 status: draft
 created: 2026-10-07
-updated: 2026-10-07
+updated: 2026-12-02
 sources: ["[[SRC-002-visions-and-goals]]"]
-related: ["[[GOAL-003-current-spec-at-near-zero-maintenance]]"]
+related: ["[[GOAL-003-current-spec-at-near-zero-maintenance]]", "[[ISS-002-goal-baselines-missing]]"]
 tags: [goal]
 stereotype: objective
 parent: ["[[GOAL-001-systems42-vision]]"]
 beneficiary: ["[[STK-001-business-analysts]]", "[[STK-002-requirements-engineers]]", "[[STK-004-software-system-architects]]", "[[STK-003-product-owners]]"]
 metric: Time to a review-ready specification
-baseline:
-target:
-horizon:
+baseline: "about 4 weeks for a mid-sized system"
+target: "1 week"
+horizon: "2027-12"
 short_title: Reliable specs, faster
 tile_claim:
 ---
@@ -32,6 +32,9 @@ tile_claim:
   get a more reliable basis for demanding, long-lived products — the benefit
   holds even without any implementation.
 - **Metric.** Time to a review-ready specification.
+
+> [!assumption]
+> Baseline, target and horizon are estimates (human decision, 2026-12-02), to be revised after the first pilot ([[ISS-002-goal-baselines-missing|ISS-002]]). What counts as review-ready is open in [[ISS-003-standard-definition-for-review-ready-spec|ISS-003]].
 
 **Parent.** [[GOAL-001-systems42-vision|GOAL-001]].
 

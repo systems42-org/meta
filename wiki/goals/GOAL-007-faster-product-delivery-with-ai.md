@@ -4,17 +4,17 @@ type: goal
 title: Faster product delivery with AI
 status: draft
 created: 2026-10-07
-updated: 2026-10-07
+updated: 2026-12-02
 sources: ["[[SRC-004-additional-requirements]]"]
-related: ["[[GOAL-002-reliable-specifications-faster]]", "[[GOAL-004-spec-and-code-in-sync]]", "[[GOAL-006-predictable-change-effort]]", "[[FR-001-order-objectives-by-importance]]"]
+related: ["[[GOAL-002-reliable-specifications-faster]]", "[[GOAL-004-spec-and-code-in-sync]]", "[[GOAL-006-predictable-change-effort]]", "[[FR-001-order-objectives-by-importance]]", "[[ISS-002-goal-baselines-missing]]"]
 tags: [goal]
 stereotype: objective
 parent: ["[[GOAL-001-systems42-vision]]"]
 beneficiary: ["[[STK-006-it-management]]", "[[STK-005-development-teams]]"]
 metric: Lead time from an agreed requirement to a shipped feature
-baseline:
-target:
-horizon:
+baseline: "0.9 days, median"
+target: "≤ 2 days, median"
+horizon: "2027-06"
 short_title: Faster delivery with AI
 tile_claim:
 ---
@@ -31,6 +31,9 @@ tile_claim:
   promises without losing reliability, because delivery runs on a sound
   specification.
 - **Metric.** Lead time from an agreed requirement to a shipped feature.
+
+> [!note] Baseline measured
+> Median 0.9 days from the creation of an FR to `delivery: implemented` (meta, 5 FRs, from 0 to 44 days, Git history on 2026-12-02). The sample is small ([[ISS-002-goal-baselines-missing|ISS-002]]).
 
 **Parent.** [[GOAL-001-systems42-vision|GOAL-001]]. The **most prominent**
 objective (human decision, 2026-10-07): it leads the vision's key benefit and

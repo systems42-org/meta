@@ -4,17 +4,17 @@ type: goal
 title: Fast adoption by new users
 status: draft
 created: 2026-10-07
-updated: 2026-12-01
+updated: 2026-12-02
 sources: ["[[SRC-002-visions-and-goals]]", "[[SRC-041-systems42-site-product-users]]"]
-related: ["[[DT-002-starter-kit]]"]
+related: ["[[DT-002-starter-kit]]", "[[ISS-002-goal-baselines-missing]]"]
 tags: [goal]
 stereotype: objective
 parent: ["[[GOAL-001-systems42-vision]]"]
 beneficiary: ["[[STK-011-power-users]]", "[[STK-010-people-new-to-code]]", "[[STK-001-business-analysts]]", "[[STK-002-requirements-engineers]]"]
 metric: Time from first contact to the first captured source
-baseline:
+baseline: "about 30 min"
 target: "≤ 5 min"
-horizon:
+horizon: "2027-03"
 short_title: Fast adoption
 tile_claim:
 ---
@@ -30,6 +30,9 @@ tile_claim:
   moving from vibe coding to a systematic approach, and for analysts trying the
   method for the first time.
 - **Metric.** Time from first contact to the first captured source; target ≤ 5 min.
+
+> [!assumption]
+> The baseline is an estimate (human decision, 2026-12-02), to be revised with the first pilot user ([[ISS-002-goal-baselines-missing|ISS-002]]).
 
 **Parent.** [[GOAL-001-systems42-vision|GOAL-001]].
 

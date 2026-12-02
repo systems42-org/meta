@@ -4,17 +4,17 @@ type: goal
 title: Predictable change effort for long-lived products
 status: draft
 created: 2026-10-07
-updated: 2026-10-07
+updated: 2026-12-02
 sources: ["[[SRC-002-visions-and-goals]]"]
-related: ["[[GOAL-004-spec-and-code-in-sync]]"]
+related: ["[[GOAL-004-spec-and-code-in-sync]]", "[[ISS-002-goal-baselines-missing]]"]
 tags: [goal]
 stereotype: objective
 parent: ["[[GOAL-001-systems42-vision]]"]
 beneficiary: ["[[STK-006-it-management]]"]
 metric: Deviation of actual from estimated effort for changes
-baseline:
-target:
-horizon:
+baseline: "±50 %"
+target: "±20 %"
+horizon: "2027-12"
 short_title: Predictable change effort
 tile_claim:
 ---
@@ -30,6 +30,9 @@ tile_claim:
 - **Advantage.** IT management can plan and budget the evolution of long-lived
   products with confidence instead of absorbing surprise rework.
 - **Metric.** Deviation of actual from estimated effort for changes.
+
+> [!assumption]
+> Baseline, target and horizon are estimates (human decision, 2026-12-02), to be revised after the first pilot ([[ISS-002-goal-baselines-missing|ISS-002]]).
 
 **Parent.** [[GOAL-001-systems42-vision|GOAL-001]].
 

@@ -4,17 +4,17 @@ type: goal
 title: Current specification at near-zero maintenance cost
 status: draft
 created: 2026-10-07
-updated: 2026-10-07
+updated: 2026-12-02
 sources: ["[[SRC-002-visions-and-goals]]"]
-related: ["[[DT-001-living-spec]]", "[[GOAL-002-reliable-specifications-faster]]", "[[GOAL-004-spec-and-code-in-sync]]"]
+related: ["[[DT-001-living-spec]]", "[[GOAL-002-reliable-specifications-faster]]", "[[GOAL-004-spec-and-code-in-sync]]", "[[ISS-002-goal-baselines-missing]]"]
 tags: [goal]
 stereotype: objective
 parent: ["[[GOAL-001-systems42-vision]]"]
 beneficiary: ["[[STK-001-business-analysts]]", "[[STK-002-requirements-engineers]]", "[[STK-004-software-system-architects]]", "[[STK-003-product-owners]]"]
 metric: Human effort per captured source
-baseline:
-target:
-horizon:
+baseline: "about 60 min per source; 1.5 follow-up commits per capture"
+target: "≤ 15 min per source"
+horizon: "2027-06"
 short_title: Current spec, low upkeep
 tile_claim:
 ---
@@ -32,6 +32,9 @@ tile_claim:
   staleness, even when no code is involved.
 - **Metric.** Human effort per captured source (time from a new source to
   integrated, consistent pages).
+
+> [!assumption]
+> The 60 minutes are an estimate. The follow-up commits are measured: median 1.5 commits within 7 days that change a page a capture created (meta, 8 captures, Git history on 2026-12-02), a proxy for rework, not for effort ([[ISS-002-goal-baselines-missing|ISS-002]]).
 
 **Parent.** [[GOAL-001-systems42-vision|GOAL-001]].
 
