@@ -13,6 +13,9 @@ Unreleased changes sit at the top until the next Starter Kit release.
 ## [Unreleased]
 
 ### Changed
+- This wiki uses dashboard 0.19.0. It knows the `diagram` type and renders
+  PlantUML and Mermaid (systems42-dashboard#250), shows the diagrams that show
+  a page, and supports metamodel version 0.2 (meta#39).
 - The metamodel declares its version in
   `_system/metamodel/metamodel-version.md`, no longer in `meta-metamodel.md`,
   together with the rule for when it goes up: whenever a dashboard or a synced
