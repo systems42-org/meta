@@ -53,7 +53,7 @@ The three cases in this example:
 | `_system/metamodel/types/type.<type>.md` | fields all pages share, rules, guidance | English only |
 | `_system/metamodel/stereotypes/stereotype.<type>.<stereotype>.md` | the stereotype's own fields, rules, levels, guidance | English only |
 | `_system/templates/en/template.<type>.md` | only what ends up on the page | one copy per language |
-| `_system/templates/en/template.<type>.<stereotype>.md` | the stereotype's own keys and its body; optional | one copy per language |
+| `_system/templates/en/template.<type>.<stereotype>.md` | the stereotype's own keys and its body; required if the stereotype declares fields | one copy per language |
 | `custom/stereotypes/<name>.md` | a project's own stereotype, template embedded if it has one | the project's language |
 
 Templates carry no guidance. An agent writing a vision loads the type page,
@@ -77,11 +77,13 @@ named after the standard and cited as `[[PAM]]` across the wiki.
 
 - Every stereotype extends an existing type, and every value in a type's
   `stereotypes:` list has a stereotype page.
-- A stereotype without its own fields and without its own template is
-  reported as a plain classification.
-- A type template's keys are the type's fields; a stereotype template's keys
-  are only the stereotype's own fields. The assembled keys are the universal
-  fields, the type's and the stereotype's, with no key twice.
+- A stereotype that declares fields has a template. One without fields and
+  without a template is a plain classification, allowed and reported as a
+  note.
+- A type template's keys are the type's fields and the required universal
+  fields (`id`, `status`, …); optional ones such as `aliases` may be added, and
+  a type with `universal: false` has none. A stereotype template's keys are
+  only the stereotype's own fields. No key appears in both.
 - A `<!-- super -->` marker appears at most once, and only in a stereotype
   template.
 - Every `<!-- levels: … -->` marker names only levels the stereotype declares.
@@ -98,7 +100,7 @@ Inspect ([FR-017](../../../wiki/functional-requirements/FR-017-define-consistenc
 | `type-`, `rel-`, `fw-`, `proj-`, `rule-` prefixes | `type.`, `relation.`, `framework.`, `projection.`, `rule.` |
 | `notation:` on FR pages | `stereotype:` |
 | `default_notation` in `wiki.yaml` | `default_stereotypes:` with one entry per type, e.g. `functional-requirement: agile` |
-| `custom/notations/` | `custom/stereotypes/` |
+| `custom/notations/<name>.md` with `construct: notation` | `custom/stereotypes/<name>.md` with `construct: stereotype` and `extends: functional-requirement`; body unchanged (one sync migration) |
 
 The product's own default is `stereotype-default:` on the type page (`agile`
 for FR). A project overrides it per type in `default_stereotypes:`.

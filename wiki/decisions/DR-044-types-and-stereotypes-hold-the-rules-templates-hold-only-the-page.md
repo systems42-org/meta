@@ -74,12 +74,12 @@ The rules are stated once and the template stays small enough to translate by co
 
 ### Stereotypes (option 6)
 
-5. **A stereotype extends exactly one type**, never another stereotype. Its metamodel page names the type in `extends:` and adds its own fields, rules and guidance. It may have its own template; without one, its pages use the type template alone.
+5. **A stereotype extends exactly one type**, never another stereotype. Its metamodel page names the type in `extends:` and adds its own fields, rules and guidance. A stereotype that declares fields has its own template. One without fields may have none; its pages then use the type template alone.
 6. **Today's notations become the stereotypes of the functional requirement.** The `notation` construct is renamed `stereotype`. Levels stay a property of a stereotype; only the FR stereotypes have them.
 7. **A page chooses its stereotype in the `stereotype:` field.** On FR pages this replaces `notation:`.
 8. **A type says whether a stereotype is required** and which one is the default. Every goal is a vision or an objective, and every FR has a stereotype. A domain term without a stereotype is a plain term.
 9. **A project chooses its own default per type** in `wiki.yaml` under `default_stereotypes:`, e.g. `functional-requirement: agile`. It replaces `default_notation`.
-10. **A type can be open.** An open type lets a project add its own stereotypes under `custom/stereotypes/`, which replaces `custom/notations/`. Today only the FR type is open. Sync never touches a project's stereotypes. A project stereotype may keep its template embedded in its one file, written in the project's language, so existing project notations need no split. On an open type, `stereotype:` accepts the product's stereotypes and the project's.
+10. **A type can be open.** An open type lets a project add its own stereotypes under `custom/stereotypes/`, which replaces `custom/notations/`. Today only the FR type is open. Sync never touches a project's stereotypes. A project stereotype may keep its template embedded in its one file, written in the project's language, so existing project notations need no split. One sync migration ([[FR-042-carry-method-changes-into-derived-projects|FR-042]]) moves `custom/notations/<name>.md` to `custom/stereotypes/` and sets `construct: stereotype` and `extends: functional-requirement`; the body with its level markers stays unchanged. After that, sync leaves project stereotypes alone again. On an open type, `stereotype:` accepts the product's stereotypes and the project's.
 11. **A page is assembled from both templates.** Its frontmatter is the type template's keys, then the stereotype template's keys. A stereotype template holds only the stereotype's own fields; the `stereotype:` key belongs to the type and gets the stereotype's name. The stereotype template's body replaces the type template's body. Where it contains `<!-- super -->`, the type's body is inserted there, like `super()` in a Java constructor. Without a stereotype, the type template applies alone.
 
 ### File names (option 9)
@@ -91,8 +91,8 @@ The rules are stated once and the template stays small enough to translate by co
 ### What the consistency check verifies
 
 15. Every stereotype extends an existing type.
-16. A stereotype without its own fields and without its own template is a plain classification. It is allowed and reported as a note.
-17. A type template's keys are its type's fields; a stereotype template's keys are only the stereotype's own fields. The assembled keys are the universal fields, the type's and the stereotype's, with no key twice.
+16. A stereotype that declares fields has a template. One without fields and without a template is a plain classification; it is allowed and reported as a note.
+17. A type template's keys are its type's fields and the required universal fields; it may add the optional ones, such as `aliases`. A type with `universal: false` has no universal fields. A stereotype template's keys are only the stereotype's own fields. No key appears in both.
 18. `<!-- super -->` appears at most once, and only in a stereotype template.
 19. Every `<!-- levels: … -->` marker names only levels its stereotype declares, so a misspelled level cannot drop a section unnoticed.
 
