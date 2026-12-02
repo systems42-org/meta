@@ -411,6 +411,14 @@ def test_translations_map_language_codes_to_text():
         assert ok not in out, out
 
 
+def test_a_type_block_and_its_framework_block_agree():
+    def setup(root):
+        t = root / "_system" / "metamodel" / "types" / "type.goal.md"
+        t.write_text(t.read_text(encoding="utf-8").replace("\nblock: R1\n", "\nblock: R2\n"), encoding="utf-8")
+    r = _lint_copy(setup)
+    assert "type.goal.md: block R2, but the framework lists goal under R1" in r.stdout, r.stdout
+
+
 if __name__ == "__main__":
     test_metamodel_lint_passes()
     test_broken_input_is_a_finding_not_a_crash()
@@ -430,4 +438,5 @@ if __name__ == "__main__":
     test_quality_requirements_name_q42_dimensions()
     test_two_pages_never_share_an_id()
     test_translations_map_language_codes_to_text()
+    test_a_type_block_and_its_framework_block_agree()
     print("ALL PASSED")

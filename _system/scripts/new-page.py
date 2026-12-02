@@ -20,20 +20,25 @@ instead of writing it.
   - Variables: `{{id}}` (the next free ID of the type, unless --id),
     `{{title}}` and `{{date}}` (today).
 
-The stereotype defaults to `default_stereotypes` in wiki.yaml, then the
-type's `default-stereotype`; the level to the stereotype's first level.
+The stereotype defaults to `default_stereotypes` in wiki.yaml, then, where
+the type requires a stereotype, the type's `default-stereotype`; the level to
+the stereotype's first level. `--id` must be of the form `<PREFIX>-NNN` and
+unused.
 The language comes from `language:` in wiki.yaml, else `en`.
 Requires PyYAML.
 """
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import subprocess
 import sys
 import unicodedata
 from datetime import date
 from pathlib import Path
+
+import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import metamodel as mm  # noqa: E402
@@ -44,6 +49,17 @@ ROOT = Path(__file__).resolve().parents[2]
 def slug(title: str) -> str:
     text = unicodedata.normalize("NFKD", title).encode("ascii", "ignore").decode()
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")[:60].rstrip("-") or "page"
+
+
+def yaml_string(value: str) -> str:
+    """`value` as a YAML scalar that reads back as the same string: plain
+    where that is safe, double-quoted otherwise (`Yes`, `a: b`, `"quoted"`)."""
+    try:
+        if yaml.safe_load(f"k: {value}") == {"k": value} and "{{" not in value:
+            return value
+    except yaml.YAMLError:
+        pass
+    return json.dumps(value, ensure_ascii=False)
 
 
 def next_id(model: mm.Metamodel, type_name: str) -> str:
@@ -128,8 +144,12 @@ def main(argv: list[str]) -> int:
         return 2
     values = model.stereotype_values(args.type)
     field = model.stereotype_field(args.type)
-    stereotype = args.stereotype if args.stereotype is not None else (model.default_stereotype(args.type)
-                                                                      if field and field.get("required") else "")
+    if args.stereotype is not None:
+        stereotype = args.stereotype
+    elif field and (field.get("required") or model.project_default_stereotype(args.type)):
+        stereotype = model.default_stereotype(args.type)
+    else:
+        stereotype = ""
     if stereotype and stereotype not in values:
         print(f"new-page: {stereotype} is not a stereotype of {args.type}; one of {', '.join(values)}",
               file=sys.stderr)
@@ -143,12 +163,21 @@ def main(argv: list[str]) -> int:
         print(f"new-page: level {args.level} is not one of {', '.join(levels) or '(none)'}", file=sys.stderr)
         return 2
 
+    prefix = str(model.types[args.type]["prefix"])
+    folder = model.root / str(model.types[args.type]["folder"])
+    if args.page_id:
+        if not re.fullmatch(rf"{re.escape(prefix)}-\d{{3,}}", args.page_id):
+            print(f"new-page: --id {args.page_id} is not of the form {prefix}-NNN", file=sys.stderr)
+            return 2
+        taken = [p.name for p in folder.glob(f"{args.page_id}*.md")
+                 if re.match(rf"{re.escape(args.page_id)}(?:-|\.md$)", p.name)] if folder.is_dir() else []
+        if taken:
+            print(f"new-page: {args.page_id} is taken by {taken[0]}; IDs are never reused", file=sys.stderr)
+            return 1
     page_id = args.page_id or next_id(model, args.type)
     text = assemble(model, args.type, stereotype, level, args.language)
-    title = args.title.replace('"', "'")
     fm, body = mm.split(text)
-    if re.search(r"[:#\[\]{}&*!|>'%@`]", title) or title != title.strip():
-        fm = fm.replace("title: {{title}}", f'title: "{title}"')
+    fm = fm.replace("title: {{title}}", f"title: {yaml_string(args.title)}")
     text = f"---\n{fm}\n---\n{body}"
     today = date.today().isoformat()
     text = text.replace("{{id}}", page_id).replace("{{title}}", args.title).replace("{{date}}", today)

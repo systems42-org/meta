@@ -225,6 +225,33 @@ def test_the_stereotype_migration_is_no_drift():
     _vault(run)
 
 
+def test_the_migration_of_a_project_notation_is_no_drift():
+    """The real migration on a delivered page that links its project
+    notation: the baseline gets the same link rewrite, so no drift."""
+    sys.path.insert(0, str(REPO / "_system" / "scripts"))
+    import stereotype_migration as sm
+
+    def run(v):
+        notations = v.root / "custom" / "notations"
+        notations.mkdir(parents=True)
+        (notations / "shall.md").write_text(
+            "---\ntype: metamodel\nconstruct: notation\nname: shall\nextends: functional-requirement\n"
+            "levels: [requirement]\nimplementable_levels: [requirement]\n"
+            "delivery_states: [implemented, outdated, removed]\nfields: []\nanchors: []\n---\n\n"
+            "# {{title}}\n\n## Requirement\n\nThe <system> shall <response>.\n", encoding="utf-8")
+        page = v.wiki / "FR-001-ship-orders.md"
+        old = PAGE.replace("stereotype: agile", "notation: shall").replace("level: story", "level: requirement") \
+                  .replace("my order shipped.", "my order shipped, as [[shall]] says.")
+        page.write_text(old, encoding="utf-8")
+        v.commit("delivered before the migration")
+        sm.migrate(v.root, REPO, log=lambda *_: None)
+        assert "[[stereotype.functional-requirement.shall]]" in page.read_text(encoding="utf-8")
+        v.commit("migrate-stereotypes")
+        out = v.check("--dry-run")
+        assert out.startswith("OK FR-001"), out
+    _vault(run)
+
+
 if __name__ == "__main__":
     test_page_added_with_delivery_is_its_own_baseline()
     test_body_lines_that_look_like_delivery_fields_are_content()
@@ -236,4 +263,5 @@ if __name__ == "__main__":
     test_targeted_use_case_check_includes_its_stories()
     test_targeted_check_ignores_unrelated_use_cases()
     test_the_stereotype_migration_is_no_drift()
+    test_the_migration_of_a_project_notation_is_no_drift()
     print("ALL PASSED")

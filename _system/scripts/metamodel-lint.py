@@ -691,6 +691,7 @@ def main() -> int:
 
     # --- frameworks vs wiki folders ---------------------------------------
     folder_owner: dict[str, str] = {}
+    listed_in: dict[str, list[str]] = {}
     for fw_name, fw in frameworks.items():
         where = fw["_path"].relative_to(ROOT)
         links = fw.get("links") or {}
@@ -716,6 +717,15 @@ def main() -> int:
                 if folder in folder_owner:
                     fail(f"{where}: folder {folder} is in {folder_owner[folder]} and {b['id']}")
                 folder_owner[folder] = b["id"]
+                listed_in.setdefault(tn, []).append(b["id"])
+    # A type's `block:` and the framework block that lists it agree (DR-044 point 21).
+    for tn, t in types.items():
+        where = t["_path"].relative_to(ROOT)
+        listed = listed_in.get(tn, [])
+        if t.get("block") is not None and listed and t["block"] not in listed:
+            fail(f"{where}: block {t['block']}, but the framework lists {tn} under {', '.join(listed)}")
+        elif t.get("block") is not None and not listed:
+            fail(f"{where}: block {t['block']}, but no framework block lists {tn}")
     wiki = ROOT / "wiki"
     for d in sorted(wiki.iterdir()) if wiki.is_dir() else []:
         if d.is_dir() and d.name not in folder_owner:

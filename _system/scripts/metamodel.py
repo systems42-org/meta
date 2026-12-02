@@ -67,10 +67,11 @@ OLD_FOLDERS = {"notations": "stereotypes"}  # _system/metamodel/notations/ → s
 def old_name_pattern(extra: dict[str, str] | None = None) -> re.Pattern:
     """Matches an old metamodel file name used as a link target or a path:
     `[[type-goal]]`, `[[rel-goal|goal]]`, `types/type-goal.md`, and the same
-    inside a URL. Group `dir` is an optional `notations/` before it."""
+    inside a URL. Group `dir` is an optional `notations/` or
+    `_system/notations/` before it."""
     names = sorted({**OLD_NAMES, **(extra or {})}, key=len, reverse=True)
     alternation = "|".join(re.escape(n) for n in names)
-    return re.compile(rf"(?<![\w.-])(?P<dir>notations/)?(?P<stem>{alternation})(?=\.md\b|\]\]|\||#)")
+    return re.compile(rf"(?<![\w.-])(?P<dir>(?:_system/)?notations/)?(?P<stem>{alternation})(?=\.md\b|\]\]|\||#)")
 
 
 def rewrite_old_names(text: str, extra: dict[str, str] | None = None) -> str:
@@ -79,7 +80,11 @@ def rewrite_old_names(text: str, extra: dict[str, str] | None = None) -> str:
     table = {**OLD_NAMES, **(extra or {})}
 
     def repl(m: re.Match) -> str:
-        return ("stereotypes/" if m["dir"] else "") + table[m["stem"]]
+        # A project notation under the older _system/notations/ moves to
+        # custom/stereotypes/, like one under custom/notations/.
+        folder = {"": "", "notations/": "stereotypes/",
+                  "_system/notations/": "custom/stereotypes/"}[m["dir"] or ""]
+        return folder + table[m["stem"]]
 
     text = old_name_pattern(extra).sub(repl, text)
     return re.sub(r"(?<![\w.-])_templates/([a-z0-9-]+)\.md\b",
@@ -190,12 +195,15 @@ class Metamodel:
                        if t == type_name and s.get("_custom") and n not in values]
         return values
 
+    def project_default_stereotype(self, type_name: str) -> str:
+        """The project's default from `default_stereotypes` in wiki.yaml."""
+        project = self.config.get("default_stereotypes") or {}
+        return str(project.get(type_name) or "") if isinstance(project, dict) else ""
+
     def default_stereotype(self, type_name: str) -> str:
         """An explicit project default from wiki.yaml, else the type's."""
-        project = self.config.get("default_stereotypes") or {}
-        if isinstance(project, dict) and project.get(type_name):
-            return str(project[type_name])
-        return str((self.types.get(type_name) or {}).get("default-stereotype") or "")
+        return self.project_default_stereotype(type_name) or \
+            str((self.types.get(type_name) or {}).get("default-stereotype") or "")
 
     def fields(self, type_name: str, stereotype: str = "") -> list[dict]:
         """The type's fields that apply to this stereotype, then the
