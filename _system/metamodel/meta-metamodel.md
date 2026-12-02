@@ -3,7 +3,6 @@ type: metamodel
 construct: meta-metamodel
 name: meta-metamodel
 aliases: [meta-metamodel, metamodel-language]
-version: 0.1
 universal_fields:
   - {name: id,      kind: scalar, doc: "TYPE-NNN, stable, never reused"}
   - {name: type,    kind: scalar, doc: "the type page's `name`"}
