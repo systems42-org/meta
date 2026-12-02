@@ -80,7 +80,7 @@ that only imports it (`@AGENTS.md`), and `_system/`.
   the human, but capture content in English. `_system/anchors/` and machinery stay
   English too.
 - Domain terms record the DDD ubiquitous language; one canonical meaning per bounded context.
-- Quality requirements use ISO 25010 attributes + an ATAM scenario
+- Quality requirements carry one or more [[Q42]] dimensions + a Q42 quality scenario
   (source/stimulus/environment/response/**measure**). No measure ⇒ `testable: false`
   ⇒ Issue.
 - Constraints follow arc42 categories (technical/organizational/legal/...).

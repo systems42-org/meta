@@ -8,17 +8,16 @@ updated: 2026-12-02
 sources: ["[[SRC-004-additional-requirements]]"]
 related: ["[[QR-001-model-independence]]", "[[DT-002-starter-kit]]", "[[ISS-003-standard-definition-for-review-ready-spec]]", "[[ISS-007-pass-thresholds-for-model-and-harness-independence]]"]
 tags: [quality-requirement]
-attribute: compatibility
+dimensions: [flexible]
 priority: should
 testable: true
 ---
 
 # Harness independence
 
-**Quality attribute.** Compatibility (ISO 25010: interoperability / co-existence)
-— Systems42 runs inside the mainstream agentic coding harnesses.
+**Q42 dimensions.** Flexible. Systems42 runs inside the mainstream agentic coding harnesses.
 
-**Scenario (ATAM style).**
+**Scenario (Q42 quality scenario).**
 - **Source.** A team adopting Systems42.
 - **Stimulus.** The team uses Systems42 in its harness of choice: Claude Code,
   GitHub Copilot, Codex, AGY, or OpenCode.

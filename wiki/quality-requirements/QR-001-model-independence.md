@@ -8,17 +8,17 @@ updated: 2026-12-02
 sources: ["[[SRC-004-additional-requirements]]", "[[SRC-042-requirements-for-types-and-templates]]"]
 related: ["[[QR-002-harness-independence]]", "[[QR-010-small-agent-context]]", "[[DT-002-starter-kit]]", "[[ISS-003-standard-definition-for-review-ready-spec]]", "[[ISS-007-pass-thresholds-for-model-and-harness-independence]]"]
 tags: [quality-requirement]
-attribute: portability
+dimensions: [flexible]
 priority: should
 testable: true
 ---
 
 # Model independence
 
-**Quality attribute.** Portability (ISO 25010: adaptability) — Systems42 is not
+**Q42 dimensions.** Flexible. Systems42 is not
 bound to one LLM vendor.
 
-**Scenario (ATAM style).**
+**Scenario (Q42 quality scenario).**
 - **Source.** A team adopting Systems42.
 - **Stimulus.** The team runs Systems42 with a different LLM — another frontier
   model (e.g. Claude, Mistral, Gemini) or a locally hosted LLM.

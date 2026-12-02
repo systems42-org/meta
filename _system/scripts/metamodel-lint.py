@@ -274,6 +274,29 @@ def lint_diagrams(spec: dict, universal: list[str]) -> None:
                 fail(f"{where}: shows {match[1]}, which is no page")
 
 
+def lint_quality_requirements(spec: dict) -> None:
+    """Every quality requirement names one or more Q42 dimensions from the
+    type's list. The ISO 25010 `attribute:` it replaced is a finding."""
+    folder = ROOT / spec["folder"]
+    field = next((f for f in spec.get("fields", []) if f.get("name") == "dimensions"), None)
+    if field is None:
+        return
+    allowed = [str(v) for v in field.get("values") or []]
+    for path in sorted(folder.glob("*.md")) if folder.is_dir() else []:
+        where = path.relative_to(ROOT)
+        data = frontmatter(path)
+        if "attribute" in data:
+            fail(f"{where}: attribute is replaced by dimensions (Q42)")
+        dims = data.get("dimensions")
+        dims = [dims] if isinstance(dims, str) else dims
+        if not isinstance(dims, list) or not [d for d in dims if not empty(d)]:
+            fail(f"{where}: dimensions must name one or more Q42 dimensions")
+            continue
+        for d in dims:
+            if str(d) not in allowed:
+                fail(f"{where}: dimension {d} is not one of {', '.join(allowed)}")
+
+
 def main() -> int:
     meta = frontmatter(MM / "meta-metamodel.md")
     universal = [f["name"] for f in meta.get("universal_fields", [])]
@@ -484,6 +507,8 @@ def main() -> int:
         lint_domain_terms(types["domain-term"], universal)
     if "diagram" in types:
         lint_diagrams(types["diagram"], universal)
+    if "quality-requirement" in types:
+        lint_quality_requirements(types["quality-requirement"])
 
     # --- functional-requirement instances -------------------------------
     fr_dir = ROOT / str(fr_type.get("folder") or "wiki/functional-requirements")

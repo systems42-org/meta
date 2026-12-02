@@ -4,20 +4,20 @@ type: quality-requirement
 title: Every fact in one place
 status: draft
 created: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-02
 sources: ["[[SRC-042-requirements-for-types-and-templates]]"]
 related: ["[[DT-027-metamodel]]", "[[FR-041-check-the-metamodel-for-consistency]]", "[[QR-007-understandable-for-maintainers]]"]
 tags: [quality-requirement]
-attribute: maintainability
+dimensions: [maintainable]
 priority: must
 testable: true
 ---
 
 # Every fact in one place
 
-**Quality attribute.** Maintainability (ISO 25010: modifiability). Each fact about the method is stated once.
+**Q42 dimensions.** Maintainable. Each fact about the method is stated once.
 
-**Scenario (ATAM style).**
+**Scenario (Q42 quality scenario).**
 - **Source.** A [[STK-008-founders-and-maintainers|maintainer]].
 - **Stimulus.** They add a field to a type.
 - **Environment.** Normal evolution of the [[DT-027-metamodel|metamodel]].
