@@ -2,9 +2,9 @@
 id: ISS-001
 type: issue
 title: Which open-source license does Systems42 use?
-status: open
+status: in-progress
 created: 2026-10-07
-updated: 2026-10-07
+updated: 2026-12-02
 sources: ["[[SRC-002-visions-and-goals]]"]
 related: ["[[CON-002-open-source]]", "[[DT-002-starter-kit]]"]
 tags: [issue]
@@ -31,4 +31,7 @@ licensing of derived method content.
 2. Copyleft for method content (CC BY-SA 4.0, aligned with req42) plus a permissive code license.
 3. One copyleft license for everything — keeps derivatives open, may hinder corporate adoption.
 
-**Resolution.**
+**Resolution.** Option 2, decided by the human on 2026-12-02: MIT for code,
+CC BY-SA 4.0 for method content, because req42's ShareAlike clause applies to
+content derived from it. Resolve this Issue when the `LICENSE` files are in
+the repositories ([meta#85](https://github.com/systems42-org/meta/issues/85)).

@@ -183,7 +183,7 @@ Former ADRs keep their number (ADR-NNNN → DR-NNN, see DR-034); gaps are record
 
 ## Issues
 
-- [ISS-001](../wiki/issues/ISS-001-open-source-license-not-chosen.md) — Which open-source license does Systems42 use? open, minor, gap.
+- [ISS-001](../wiki/issues/ISS-001-open-source-license-not-chosen.md) — Which open-source license does Systems42 use? In progress: MIT for code, CC BY-SA 4.0 for method content (2026-12-02); LICENSE files pending (meta#85).
 - [ISS-002](../wiki/issues/ISS-002-goal-baselines-missing.md) — Objectives lack baselines, targets and horizons. Resolved 2026-12-02: three baselines measured from Git, the rest estimated, all with target and horizon.
 - [ISS-003](../wiki/issues/ISS-003-standard-definition-for-review-ready-spec.md) — Which standard defines "review-ready", "contradiction-free" and "traceable"? open, minor, question; ISO/IEC/IEEE 29148 added as option 5.
 - [ISS-004](../wiki/issues/ISS-004-term-asset-is-ambiguous.md) — The term "asset" is ambiguous. open, minor, ambiguity.
