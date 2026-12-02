@@ -2,9 +2,9 @@
 id: FR-020
 type: functional-requirement
 title: Block-scoped requirement IDs
-status: draft
+status: deprecated
 created: 2026-10-13
-updated: 2026-10-13
+updated: 2026-12-02
 sources: ["[[SRC-008-backlog-structuring-requirements]]"]
 related: ["[[ISS-017-id-allocation-across-parallel-branches]]", "[[DT-006-building-block]]", "[[STK-001-business-analysts]]", "[[DT-004-inspect]]", "[[FR-003-configurable-requirements-hierarchy]]", "[[FR-016-spec-inspection]]"]
 tags: [functional-requirement]
@@ -19,6 +19,11 @@ goal: ["[[GOAL-003-current-spec-at-near-zero-maintenance]]", "[[GOAL-007-faster-
 ---
 
 # Block-scoped requirement IDs
+
+> [!note] Deprecated 2026-12-02
+> The human decided against IDs per building block. IDs stay `TYPE-NNN`, and
+> `metamodel-lint` catches collisions, see
+> [[ISS-017-id-allocation-across-parallel-branches|ISS-017]].
 
 ## Story
 
