@@ -3,11 +3,8 @@ type: metamodel
 construct: stereotype
 name: entity
 extends: domain-term
-template: _system/templates/en/template.domain-term.entity.md
 fields:
   - {name: source-of-truth, kind: scalar, doc: "the system that owns the entity's data"}
-  - {name: attributes, kind: structured-list, doc: "{name, type, multiplicity, identifier}"}
-  - {name: relationships, kind: structured-list, relation: relationships, doc: "{to, label, kind, multiplicity}"}
 rules:
   - "at least one attribute is an identifier"
 anchors: []

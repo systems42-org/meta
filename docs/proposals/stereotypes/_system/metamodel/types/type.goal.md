@@ -5,12 +5,10 @@ name: goal
 aliases: [type-goal, GOAL]
 prefix: GOAL
 folder: wiki/goals
-template: _system/templates/en/template.goal.md
 label: Goal
 label_de: Ziel
 block: R1
 lifecycle: content
-stereotype-required: true
 naming: "noun phrase, outcome-oriented"
 fields:
   - {name: stereotype, kind: enum, values: [vision, objective], required: true, doc: "the product stereotypes"}

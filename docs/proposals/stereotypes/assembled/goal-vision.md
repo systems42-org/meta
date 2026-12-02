@@ -1,7 +1,7 @@
 ---
-id: GOAL-NNN
+id: {{id}}
 type: goal
-title: <Name>
+title: {{title}}
 status: draft
 created: {{date}}
 updated: {{date}}
@@ -18,11 +18,11 @@ tile_claim:
 
 ## Vision
 
-For **<target group>** who **<need / problem>**, **<system>** is a
-**<category>** that **<key benefit>**.
+For **{target group}** who **{need or problem}**, **{system}** is a
+**{category}** that **{key benefit}**.
 
-<Unlike <alternative>, <differentiator>. Only when positioning against
-concrete alternatives is part of the vision; otherwise delete this line.>
+{A contrast clause "Unlike …, …". Only when positioning against concrete
+alternatives is part of the vision; otherwise delete this line.}
 
 **Objectives.** see `parent:` backlinks.
 
@@ -32,4 +32,4 @@ concrete alternatives is part of the vision; otherwise delete this line.>
 - **Served by:** projected from the FRs that name this goal.
 
 > [!note] Open points
-> <missing baseline, untestable metric, unclear horizon>
+> {links to open Issues}

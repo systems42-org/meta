@@ -3,7 +3,6 @@ type: metamodel
 construct: stereotype
 name: objective
 extends: goal
-template: _system/templates/en/template.goal.objective.md
 fields:
   - {name: parent, kind: link-list, relation: parent, doc: "usually the vision"}
   - {name: metric, kind: scalar, doc: "the single PAM indicator"}

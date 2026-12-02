@@ -3,7 +3,6 @@ type: metamodel
 construct: stereotype
 name: vision
 extends: goal
-template: _system/templates/en/template.goal.vision.md
 fields:
   - {name: tile_claim, kind: scalar, doc: "one short line for the dashboard's Vision tile"}
 rules:

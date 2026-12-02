@@ -1,7 +1,7 @@
 ---
-id: GOAL-NNN
+id: {{id}}
 type: goal
-title: <Name>
+title: {{title}}
 status: draft
 created: {{date}}
 updated: {{date}}
@@ -19,4 +19,4 @@ short_title:
 - **Served by:** projected from the FRs that name this goal.
 
 > [!note] Open points
-> <missing baseline, untestable metric, unclear horizon>
+> {links to open Issues}

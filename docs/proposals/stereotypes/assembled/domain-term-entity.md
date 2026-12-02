@@ -1,7 +1,7 @@
 ---
-id: DT-NNN
+id: {{id}}
 type: domain-term
-title: <Term>
+title: {{title}}
 status: draft
 created: {{date}}
 updated: {{date}}
@@ -9,25 +9,26 @@ sources: []
 related: []
 tags: [domain-term]
 aliases: []
-bounded-context: <context name>
+bounded-context:
 agreed: false
 stereotype: entity
-source-of-truth:
+parent: []
 attributes: []
 relationships: []
+source-of-truth:
 ---
 
 # {{title}}
 
-**Definition.** <One canonical sentence.>
+**Definition.** {one canonical sentence}
 
-**In context.** <Where this meaning applies.>
+**In context.** {where this meaning applies}
 
-**Distinguish from.** <Related terms and how they differ.>
+**Distinguish from.** {related terms and how they differ}
 
-**Identity.** <What identifies the entity.>
+**Identity.** {what identifies the entity}
 
-**Attributes.** <Notes on the attributes listed in frontmatter.>
+**Attributes.** {notes on the attributes listed in frontmatter}
 
 **Invariants / rules.**
-- <Business rule.>
+- {a business rule that always holds}

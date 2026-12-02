@@ -1,7 +1,7 @@
 ---
-id: FR-NNN
+id: {{id}}
 type: functional-requirement
-title: <Name>
+title: {{title}}
 status: draft
 created: {{date}}
 updated: {{date}}

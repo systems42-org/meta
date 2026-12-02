@@ -1,14 +1,12 @@
 ---
 source-of-truth:
-attributes: []
-relationships: []
 ---
 
 <!-- super -->
 
-**Identity.** <What identifies the entity.>
+**Identity.** {what identifies the entity}
 
-**Attributes.** <Notes on the attributes listed in frontmatter.>
+**Attributes.** {notes on the attributes listed in frontmatter}
 
 **Invariants / rules.**
-- <Business rule.>
+- {a business rule that always holds}

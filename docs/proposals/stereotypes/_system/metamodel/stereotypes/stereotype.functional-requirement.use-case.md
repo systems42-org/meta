@@ -5,7 +5,6 @@ name: use-case
 aliases: [Cockburn, "Use case"]
 title: Cockburn use case
 extends: functional-requirement
-template: _system/templates/en/template.functional-requirement.use-case.md
 levels: [kite, sea, fish]
 implementable_levels: [sea, fish]
 delivery_states: [partial, implemented, outdated, removed]
@@ -24,8 +23,8 @@ Its template replaces the whole body; it does not use `<!-- super -->`.
 
 ## Writing a use case
 
-- Keep only the template blocks whose `levels:` marker names the page's level,
-  and drop the markers.
+- `new-page.py` keeps only the blocks for the page's level; the agent fills
+  the placeholders.
 - Title: the primary actor's goal as verb + object. New pages get `FR-NNN`
   IDs; migrated use cases keep their `UC-NNN` IDs.
 - At Kite level, include an extension only if it changes the Kite's outcome,
