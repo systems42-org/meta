@@ -13,6 +13,9 @@ Unreleased changes sit at the top until the next Starter Kit release.
 ## [Unreleased]
 
 ### Changed
+- This wiki uses dashboard 0.20.0. It supports metamodel version 0.3 and
+  calls the panel of crosscutting concepts on block and node pages "Concepts
+  applied" ([meta#106](https://github.com/systems42-org/meta/issues/106)).
 - A project's `README.md` and `CHANGELOG.md` are its own. `new` starts the
   README as a copy of this one and writes a fresh, empty changelog, no longer
   this repository's history. `sync` and `harvest` leave both alone. Before,
