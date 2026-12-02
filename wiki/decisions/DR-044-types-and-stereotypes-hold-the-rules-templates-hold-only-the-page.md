@@ -144,4 +144,4 @@ Discussed on [meta#77](https://github.com/systems42-org/meta/issues/77) and [met
 
 Amends [[DR-035-explicit-metamodel|DR-035]]: templates no longer carry the prose the agent writes from (its "Neutral" consequence), the construct `notation` becomes `stereotype`, and file names follow point 12. Amends [[DR-038-functional-requirement-notations-and-levels|DR-038]]: a notation is now an FR stereotype, and its template is a file of its own.
 
-Not part of this decision: other metamodel keys whose names mislead, e.g. `block` (req42 calls them sections), a rule's `source`, and bare `DR-NNN` citations in shipped metamodel pages. They are collected for a separate change.
+Not part of this decision: other metamodel keys whose names mislead, e.g. `block` (req42 calls them sections), a rule's `source`, and bare `DR-NNN` citations in shipped metamodel pages. They are collected for a separate change in [meta#140](https://github.com/systems42-org/meta/issues/140).
