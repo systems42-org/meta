@@ -1,7 +1,7 @@
 ---
 id: SRC-012
 type: source
-title: Functional requirements: separate level and notation
+title: "Functional requirements: separate level and notation"
 status: ingested
 created: 2026-10-27
 updated: 2026-10-27

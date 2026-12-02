@@ -301,3 +301,17 @@ def test_quality_requirements_name_q42_dimensions():
     assert "QR-003-unknown.md: dimension fast is not one of reliable" in out, out
     assert "QR-001-ok" not in out, out
 
+
+def test_two_pages_never_share_an_id():
+    """ISS-017: parallel branches can take the same number under different
+    slugs. Git stays silent, the lint does not."""
+    def setup(root):
+        _fr(root, "FR-001-checkout", "notation: agile\nlevel: story\n")
+        _fr(root, "FR-001-living-spec", "notation: agile\nlevel: story\n")
+        _fr(root, "FR-002-ok", "notation: agile\nlevel: story\n")
+    r = _lint_copy(setup)
+    assert "Traceback" not in r.stderr, r.stderr
+    assert ("FR-001-living-spec.md: duplicate ID FR-001, also "
+            "wiki/functional-requirements/FR-001-checkout.md") in r.stdout, r.stdout
+    assert "FR-002-ok" not in r.stdout, r.stdout
+

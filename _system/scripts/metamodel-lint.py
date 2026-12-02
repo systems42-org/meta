@@ -297,6 +297,30 @@ def lint_quality_requirements(spec: dict) -> None:
                 fail(f"{where}: dimension {d} is not one of {', '.join(allowed)}")
 
 
+def lint_unique_ids() -> None:
+    """Two pages must never share an ID (ISS-017). Branches that number in
+    parallel can take the same `TYPE-NNN` under different slugs, and Git
+    reports no conflict for that."""
+    paths = sorted((ROOT / "wiki").rglob("*.md")) if (ROOT / "wiki").is_dir() else []
+    paths += sorted((ROOT / "raw" / "sources").glob("*.md")) if (ROOT / "raw" / "sources").is_dir() else []
+    seen: dict[str, Path] = {}
+    for path in paths:
+        # pages without frontmatter, or with broken YAML, are other checks'
+        # concern: this one only compares the IDs it can read
+        m = _FM.match(path.read_text(encoding="utf-8"))
+        try:
+            data = (yaml.safe_load(m.group(1)) or {}) if m else {}
+        except yaml.YAMLError:
+            data = {}
+        page_id = str(data.get("id") or "").strip() if isinstance(data, dict) else ""
+        if not page_id:
+            continue
+        if page_id in seen:
+            fail(f"{path.relative_to(ROOT)}: duplicate ID {page_id}, also {seen[page_id].relative_to(ROOT)}")
+        else:
+            seen[page_id] = path
+
+
 def main() -> int:
     meta = frontmatter(MM / "meta-metamodel.md")
     universal = [f["name"] for f in meta.get("universal_fields", [])]
@@ -509,6 +533,9 @@ def main() -> int:
         lint_diagrams(types["diagram"], universal)
     if "quality-requirement" in types:
         lint_quality_requirements(types["quality-requirement"])
+
+
+    lint_unique_ids()
 
     # --- functional-requirement instances -------------------------------
     fr_dir = ROOT / str(fr_type.get("folder") or "wiki/functional-requirements")
