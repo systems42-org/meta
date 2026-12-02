@@ -13,6 +13,12 @@ Unreleased changes sit at the top until the next Starter Kit release.
 ## [Unreleased]
 
 ### Changed
+- **Diagrams reach other pages through `shows:`** (meta#102, decision 13). A
+  diagram lives only on a diagram page. An FR or any other page gets its
+  diagram through the diagram's `shows:`, and the dashboard draws it there
+  under "Shown in". Inspect reports a PlantUML or Mermaid block in the body
+  of any other page
+  ([systems42-dashboard#250](https://github.com/systems42-org/systems42-dashboard/issues/250)).
 - **Diagrams replace activity models** (DR-042, meta#102). The new type
   `diagram` (prefix `DIA`, folder `wiki/diagrams/`, R3) holds one diagram in a
   text syntax: exactly one fenced ` ```plantuml ` or ` ```mermaid ` block,
