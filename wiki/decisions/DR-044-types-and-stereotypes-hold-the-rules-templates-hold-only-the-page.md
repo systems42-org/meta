@@ -47,6 +47,7 @@ The decision has four parts. Each part had its own options, numbered by part: 1a
 - **1b** Merge the template into the type page, one file per type (#77 option B).
 - **1c** Keep both files with separate jobs: the metamodel page holds the rules, the template holds only the page, and a script assembles the empty page from them.
 - **1d** Option 1c, and derive the template's frontmatter from the metamodel page's fields (#77 option C).
+- **1e** Option 1c, and the script builds the frontmatter from the field declarations at assembly time, so templates hold only a body.
 
 **2. Stereotypes**
 
@@ -106,13 +107,13 @@ The rules are stated once and the template stays small enough to translate by co
 An agent writing a page loads the type page, the stereotype page and the assembled page. A fact it needs there must be on those pages, or it has to search the metamodel for it, which smaller models do unreliably. The metamodel is small and changed only by maintainers, so a second copy costs little once the check guards it.
 
 18. **In the metamodel, a fact may be stated on both sides** where an agent or the dashboard reads it on that side. The check verifies that both sides agree. The `values:` of a type's `stereotype` field list its stereotypes, next to each stereotype page's `extends:`. A type has no separate `stereotypes:` list, which would repeat the field's values on the same page (metamodel 0.3).
-19. **Wiki pages keep one direction.** A page stores the forward link, e.g. `parent:` or `goal:`; the reverse is a projection. Captures change pages often, and a second copy there would have to be kept in step on every change.
+19. **Wiki pages keep one direction,** unless a relation declares its reverse as stored. A page stores the forward link, e.g. `parent:` or `goal:`, and the reverse is a projection; `related` and the provenance pair `sources`/`ingested-pages` keep storing both sides, as their relation pages say. Captures change pages often, and a second copy there would have to be kept in step on every change.
 
 ### What the consistency check verifies
 
 20. Every stereotype page extends an existing type.
 21. The `values:` of a type's `stereotype` field name every product stereotype page that extends it. A value without a page is a plain classification and is reported as a note. Every other fact stated on both sides agrees too, e.g. a type's `block:` and the framework's `types:` for that block.
-22. A stereotype page that declares fields has a template.
+22. A stereotype page that declares fields has a template. On a type without a body of its own, such as the functional requirement, every stereotype has a template, in every language folder.
 23. A type template's keys are its type's fields and the required universal fields; it may add the optional ones, such as `aliases`. A type with `universal: false` has no universal fields. A stereotype template's keys are only the stereotype's own fields. No key appears in both.
 24. A field's `stereotypes:` names only values of its type's `stereotype` field.
 25. `<!-- super -->` appears at most once, only in a stereotype template, and before its first levels marker.
@@ -125,13 +126,16 @@ Inspect checks the pages themselves ([[FR-017-define-consistency-rules-as-checka
 
 28. **One migration, `migrate-stereotypes`, carries a project over** ([[FR-042-carry-method-changes-into-derived-projects|FR-042]]). It follows the existing migrations of `new-project.sh`: sync refuses a project that still needs it and names the command, and the migration leaves its changes uncommitted for the project to review. It
     - renames `notation:` to `stereotype:` on every FR page;
-    - is preceded by `migrate-requirements` where a project still has FR pages from before DR-038. Those carry `stereotype: epic | feature | story`, which held the level. `migrate-requirements` recognises them by these values, not by the key alone, because after this migration every FR page carries `stereotype:`;
+    - is preceded by `migrate-requirements` where a project still has FR pages from before DR-038. Those carry `stereotype: epic | feature | story`, which held the level. `migrate-requirements` recognises such a page by one of these values together with a missing `level:`, which a migrated page always has; a page it cannot classify stays as it is for review;
     - removes empty keys that belong neither to a page's type nor to its stereotype, such as `metric:` on a vision; a filled one stays for Inspect to report;
     - replaces `default_notation` in `wiki.yaml` with `default_stereotypes:`, keeping the project's value for `functional-requirement`;
     - splits each `custom/notations/<name>.md` into a stereotype page and a template in the form of point 12;
-    - deletes `_templates/` and the metamodel files under their old names, which sync would otherwise leave behind.
+    - deletes `_templates/` and the metamodel files under their old names, which sync would otherwise leave behind;
+    - sets `dashboard_version` in `wiki.yaml` to the first dashboard release that reads the new layout, since sync leaves a project's pin alone.
+
+    After the migration, a verify run checks every delivered FR again: the renamed key makes each one differ from its delivery baseline, and the run confirms that nothing else changed.
 29. **The change is the metamodel's next version step** (0.5 as of today, see `metamodel-version.md`), and the dashboard makes a hard cut on it. The dashboard release that reads the new layout supports only the new version; for an older one, its warning names `migrate-stereotypes`. It does not read old and new side by side. This holds while Systems42 has no users outside the founders' projects; once it does, a change of this kind needs a transition period.
-30. **The change is delivered in three steps:** first meta (metamodel, templates, script, check and migration), then a dashboard release, then the migration in each project. A project that missed earlier migrations runs those first.
+30. **The change is delivered in three steps:** first meta (metamodel, templates, script, check and migration), then a dashboard release, then the migration in each project. The worked example in `docs/proposals/stereotypes/` is removed before the first step is merged, so it never reaches a project. A project that missed earlier migrations runs those first.
 
 ### Consequences
 
@@ -149,13 +153,14 @@ Inspect checks the pages themselves ([[FR-017-define-consistency-rules-as-checka
 
 ### Confirmation
 
-The consistency check passes with points 20 to 27, and the script assembles every combination of type, stereotype and level in the worked example.
+The consistency check passes with points 20 to 27, and the script assembles every combination of type, stereotype and level in the worked example. A small local model then captures one representative source: the method files it loads stay within the budget of [[QR-010-small-agent-context|QR-010]], and the pages it writes have their required fields, the sections of their level and no placeholder left.
 
 ## Pros and Cons of the Options
 
 - **Option 1a** is a path rename only and answers where templates live. But the explanation of the method stays spread over template comments and headings, every translation would copy it, and agents leave such comments on the pages they write.
 - **Option 1b** has one file per type, as discussed in Munich. But a template inside the type page could only be translated through an ID for every text, not as a translated copy.
 - **Option 1d** states the keys once, but makes templates generated files; possible later.
+- **Option 1e** states the keys once without generated files, and translators maintain only bodies. It needs defaults for every field in its declaration; possible later, once the script exists.
 - **Option 2a** needs no new construct and keeps a type's page shape in one template. But a stereotype is spread over two places: fields are bound on the type page, sections by markers in the template. The check cannot tell a misplaced section marker from a correct one, and every language copy repeats the markers. A second mechanism would sit next to the notations. Its scoped fields are kept in point 7.
 - **Option 2c** keeps the word *stereotype* for values that change a page. But UML and arc42 call the deployment node's kinds stereotypes, and a value that later gains fields would have to move from `kind:` to `stereotype:` on every page that uses it.
 - **Option 3a** changes nothing. But `-` both ends the prefix and joins words, so `stereotype-domain-term-entity` does not show where the type ends, and the prefixes are written out in some places and shortened in others.
