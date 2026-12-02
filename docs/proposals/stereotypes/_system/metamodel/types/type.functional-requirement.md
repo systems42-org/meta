@@ -16,7 +16,7 @@ stereotypes-open: true
 stereotypes: [agile, use-case, ears, prose]
 naming: "Defined by the stereotype"
 fields:
-  - {name: stereotype, kind: enum, values: [agile, use-case, ears, prose], required: true, doc: "the product stereotypes; on an open type a stereotype under custom/stereotypes/ is valid too. An explicit choice, else default_stereotypes.functional-requirement in wiki.yaml, else stereotype-default"}
+  - {name: stereotype, kind: enum, required: true, doc: "one of `stereotypes:`; on an open type a stereotype under custom/stereotypes/ is valid too. An explicit choice, else default_stereotypes.functional-requirement in wiki.yaml, else stereotype-default"}
   - {name: level, kind: scalar, required: true, doc: "one of the stereotype's levels; independent of graph depth"}
   - {name: parent, kind: link-list, relation: parent, doc: "coarser item(s); several allowed, so the hierarchy is a graph"}
   - {name: building-blocks, kind: link-list, relation: concerns, doc: "building blocks this requirement concerns (FR-005)"}

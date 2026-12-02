@@ -75,8 +75,10 @@ named after the standard and cited as `[[PAM]]` across the wiki.
 
 ## What the consistency check can then check
 
-- Every stereotype extends an existing type, and every value in a type's
-  `stereotypes:` list has a stereotype page.
+- Every stereotype extends an existing type, and a type's `stereotypes:` list
+  names exactly the product stereotypes that extend it. The list stays on the
+  type page on purpose: an agent writing a page finds it there without
+  searching. The `stereotype` field has no `values:` of its own.
 - A stereotype that declares fields has a template. One without fields and
   without a template is a plain classification, allowed and reported as a
   note.

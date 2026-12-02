@@ -14,7 +14,7 @@ stereotype-required: true
 stereotypes: [vision, objective]
 naming: "noun phrase, outcome-oriented"
 fields:
-  - {name: stereotype, kind: enum, values: [vision, objective], required: true}
+  - {name: stereotype, kind: enum, required: true, doc: "one of `stereotypes:`"}
   - {name: beneficiary, kind: link-list, relation: beneficiary, doc: "who gets the benefit (PAM Advantage)"}
   - {name: short_title, kind: scalar, doc: "label for diagram nodes; empty = title"}
 anchors: [PAM, SMART, req42]

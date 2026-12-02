@@ -16,7 +16,7 @@ naming: One canonical term per meaning and bounded context.
 fields:
   - {name: bounded-context, kind: scalar}
   - {name: agreed, kind: bool}
-  - {name: stereotype, kind: enum, values: [entity, value-object, sum-type], required: false}
+  - {name: stereotype, kind: enum, required: false, doc: "one of `stereotypes:`; empty for a plain term"}
 anchors: [req42]
 projections: [terminology-graph, entity-diagram]
 ---
