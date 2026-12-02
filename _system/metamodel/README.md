@@ -18,7 +18,7 @@ path, DR-031). Adding arc42 means adding `types/` and a `frameworks/fw-arc42.md`
 block list — the meta-meta level does not change.
 
 ## Reading order
-1. `meta-metamodel.md` — the language.
+1. `meta-metamodel.md` — the language. Its version, and when the version goes up, are in `metamodel-version.md`.
 2. `frameworks/fw-req42.md` — which drawers exist and which types live in each.
 3. `types/type-*.md` — one page per content type; links to its relations and anchors.
 4. `relations/rel-*.md` — one page per frontmatter field that carries wikilinks.

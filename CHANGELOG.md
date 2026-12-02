@@ -13,6 +13,13 @@ Unreleased changes sit at the top until the next Starter Kit release.
 ## [Unreleased]
 
 ### Changed
+- The metamodel declares its version in
+  `_system/metamodel/metamodel-version.md`, no longer in `meta-metamodel.md`,
+  together with the rule for when it goes up: whenever a dashboard or a synced
+  project has to react to an added, removed or renamed type, field, relation,
+  framework block or projection. The version moves to 0.2 for the renumbered
+  sections and the `diagram` type
+  ([meta#39](https://github.com/systems42-org/meta/issues/39)).
 - **Diagrams reach other pages through `shows:`** (meta#102, decision 13). A
   diagram lives only on a diagram page. An FR or any other page gets its
   diagram through the diagram's `shows:`, and the dashboard draws it there
