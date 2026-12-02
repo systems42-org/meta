@@ -21,6 +21,9 @@ tile_claim:
 For **<target group>** who **<need / problem>**, **<system>** is a
 **<category>** that **<key benefit>**.
 
+<Unlike <alternative>, <differentiator>. Only when positioning against
+concrete alternatives is part of the vision; otherwise delete this line.>
+
 **Objectives.** see `parent:` backlinks.
 
 ## Impact

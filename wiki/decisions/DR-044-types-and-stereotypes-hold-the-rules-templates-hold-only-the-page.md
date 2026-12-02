@@ -72,8 +72,8 @@ Chosen options: **1c, 2b, 3c and 4b**.
 
 The rules are stated once and the template stays small enough to translate by copying it. An agent writing a page loads the metamodel pages of its type and stereotype and their templates. The metamodel pages exist only in English, so this context does not grow with languages.
 
-1. **The type page says what all pages of a type share:** fields, rules and guidance. Guidance in template comments or headings moves there.
-2. **A template holds only what ends up on a page:** frontmatter keys, headings and placeholder text. No guidance and no meta information, except the two assembly markers `<!-- super -->` (point 11) and `<!-- levels: … -->`, which keeps the block that follows it only on pages of the named levels.
+1. **The type page says what all pages of a type share:** fields, rules, and the explanation of the method, such as why a section is projected or how the types relate. That explanation moves out of template comments and headings.
+2. **A template holds what ends up on a page, and placeholders in `<…>`.** A placeholder says what belongs in its section, in what form, and when the section is left out, so that an agent finds what it needs to fill a section right where it fills it. Every placeholder is replaced or deleted when the page is written. A template has no other comments, except the two assembly markers `<!-- super -->` (point 11) and `<!-- levels: … -->`, which keeps the block that follows it only on pages of the named levels. Placeholders are translated with the template, so an agent writing in another language is led by hints in that language.
 3. **Frontmatter keys stay English in every template.** They are keys, not content.
 4. **The templates move from `_templates/` to `_system/templates/en/`.** That answers the original question of #77, why templates sit at the top level. How a project selects its language, and further language folders, are decided with [meta#65](https://github.com/systems42-org/meta/issues/65).
 
@@ -136,11 +136,11 @@ Whether a page in a project uses a field outside its stereotype is checked by In
 
 ### Confirmation
 
-The consistency check passes with the points above, and no template contains guidance comments.
+The consistency check passes with the points above, and no template contains a comment other than the two assembly markers.
 
 ## Pros and Cons of the Options
 
-- **Option 1a** is a path rename only and answers where templates live. But the guidance stays spread over template comments and headings, and every translation would copy it.
+- **Option 1a** is a path rename only and answers where templates live. But the explanation of the method stays spread over template comments and headings, every translation would copy it, and agents leave such comments on the pages they write.
 - **Option 1b** has one file per type. But a translation would copy the whole type page, rules and guidance included.
 - **Option 1d** states the keys once, but makes templates generated files; possible later.
 - **Option 2a** needs no new construct and keeps a type's page shape in one template. But a stereotype is spread over two places: fields are bound on the type page, sections by markers in the template. The check cannot tell a misplaced section marker from a correct one, and every language copy repeats the markers. A second mechanism would sit next to the notations.

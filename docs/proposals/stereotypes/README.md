@@ -34,7 +34,7 @@ become one concept.
   Java constructor.
 - **Without a stereotype,** or with one that has no template of its own: the
   type template alone.
-- **Markers:** templates carry no guidance, but two assembly markers are
+- **Markers:** templates carry no comments, but two assembly markers are
   allowed: `<!-- super -->` and `<!-- levels: … -->`. A levels marker keeps
   the block that follows it only on pages of the named levels.
 
@@ -50,13 +50,16 @@ The three cases in this example:
 
 | File | Holds | Language |
 |---|---|---|
-| `_system/metamodel/types/type.<type>.md` | fields all pages share, rules, guidance | English only |
-| `_system/metamodel/stereotypes/stereotype.<type>.<stereotype>.md` | the stereotype's own fields, rules, levels, guidance | English only |
+| `_system/metamodel/types/type.<type>.md` | fields all pages share, rules, the explanation of the method | English only |
+| `_system/metamodel/stereotypes/stereotype.<type>.<stereotype>.md` | the stereotype's own fields, rules, levels, the explanation of the method | English only |
 | `_system/templates/en/template.<type>.md` | only what ends up on the page | one copy per language |
 | `_system/templates/en/template.<type>.<stereotype>.md` | the stereotype's own keys and its body; required if the stereotype declares fields | one copy per language |
 | `custom/stereotypes/<name>.md` | a project's own stereotype, template embedded if it has one | the project's language |
 
-Templates carry no guidance. An agent writing a vision loads the type page,
+Templates carry what an agent needs to fill each section, as placeholders in
+`<…>` that are replaced or deleted when the page is written, and translated
+with the template. The explanation of the method stays on the metamodel
+pages. An agent writing a vision loads the type page,
 the vision's stereotype page and the two templates. The metamodel pages exist
 only in English, so this context does not grow with languages.
 

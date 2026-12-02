@@ -19,11 +19,9 @@ itself has no parent.
 
 ## Writing a vision
 
-- Follow the Geoffrey Moore format: for a target group with a need, the system
-  is a category that brings a key benefit.
-- The contrast clause ("Unlike …") is optional. Include it only when market
-  positioning against concrete alternatives is part of the vision. For a
-  positive, inviting vision, omit it.
+- The vision follows the Geoffrey Moore format: for a target group with a
+  need, the system is a category that brings a key benefit. The template's
+  placeholders say how to fill it, including when to drop the contrast clause.
 - `tile_claim:` is one short line (about 90 characters or fewer) for the
   dashboard's Vision tile and the req42 section-01 sub-headline. It is the
   pitch, not the whole Moore paragraph. Empty means no claim is shown.
