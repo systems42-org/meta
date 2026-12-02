@@ -10,7 +10,6 @@ label: Stakeholder
 label_de: Stakeholder
 block: C4
 lifecycle: content
-stereotypes: []
 naming: "role or persona name"
 fields:
   - {name: aliases, kind: list, doc: "other names, incl. former titles"}

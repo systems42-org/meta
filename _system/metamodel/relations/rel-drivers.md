@@ -23,8 +23,6 @@ edges:
   - {from: solution-strategy, to: constraint, cardinality: "0..*"}
   - {from: crosscutting-concept, to: quality-requirement, cardinality: "0..*"}
   - {from: crosscutting-concept, to: constraint, cardinality: "0..*"}
-  - {from: deployment-node, to: quality-requirement, cardinality: "0..*"}
-  - {from: deployment-node, to: constraint, cardinality: "0..*"}
 ---
 
 # Relation: drivers

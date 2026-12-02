@@ -10,7 +10,6 @@ label: Decision record
 label_de: Entscheidung
 block: C6
 lifecycle: content
-stereotypes: []
 naming: "the decision, as an active statement"
 fields:
   - {name: aliases, kind: list, doc: "former IDs, e.g. ADR-0012"}

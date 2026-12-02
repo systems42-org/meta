@@ -10,7 +10,6 @@ label: Context
 label_de: Kontext
 block: C1
 lifecycle: content
-stereotypes: []
 naming: "system context name"
 fields:
   - {name: kind, kind: enum, values: [business, technical]}

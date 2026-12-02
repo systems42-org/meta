@@ -10,7 +10,6 @@ label: Constraint
 label_de: Randbedingung
 block: C3
 lifecycle: content
-stereotypes: []
 naming: "constraint summary"
 fields:
   - {name: category, kind: enum, values: [technical, organizational, legal, political, economic]}

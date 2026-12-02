@@ -10,7 +10,6 @@ label: Domain term
 label_de: Domänenbegriff
 block: C5
 lifecycle: content
-stereotypes: [entity, value-object, sum-type]
 naming: One canonical term per meaning and bounded context.
 fields:
   - {name: bounded-context, kind: scalar}

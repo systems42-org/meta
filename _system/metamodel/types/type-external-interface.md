@@ -10,7 +10,6 @@ label: External interface
 label_de: Externe Schnittstelle
 block: C1
 lifecycle: content
-stereotypes: []
 naming: "interface / neighbour name"
 fields:
   - {name: partner, kind: scalar, doc: "the neighbouring SYSTEM; human roles are stakeholders, not EIFs (DR-013)"}

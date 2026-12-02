@@ -10,7 +10,6 @@ label: Goal
 label_de: Ziel
 block: R1
 lifecycle: content
-stereotypes: [vision, objective]
 naming: "noun phrase, outcome-oriented"
 fields:
   - {name: stereotype, kind: enum, values: [vision, objective], required: true, doc: "vision = the one roof; objective = a PAM sub-goal"}

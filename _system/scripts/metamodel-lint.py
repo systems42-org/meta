@@ -141,7 +141,7 @@ def lint_domain_terms(spec: dict, universal: list[str]) -> None:
     folder = ROOT / spec["folder"]
     pages = {path.stem: frontmatter(path) for path in sorted(folder.glob("*.md"))}
     allowed = set(universal) | {field["name"] for field in spec["fields"]}
-    stereotypes = spec.get("stereotypes", [])
+    stereotypes = next((f.get("values") or [] for f in spec["fields"] if f.get("name") == "stereotype"), [])
     ids = set()
     def resolve(reference):
         match = re.fullmatch(r"\[\[([^\]#|]+)(?:[|#][^\]]*)?\]\]", str(reference))

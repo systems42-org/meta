@@ -13,6 +13,23 @@ Unreleased changes sit at the top until the next Starter Kit release.
 ## [Unreleased]
 
 ### Changed
+- **The deployment node is cleaned up, metamodel version 0.3**
+  ([meta#106](https://github.com/systems42-org/meta/issues/106)):
+  - The four stereotypes say what they mean. environment groups nodes and runs
+    nothing, host is a machine with its own operating system, container runs
+    building blocks on a host, and service is infrastructure that someone else
+    runs for you.
+  - `technology` is one line, product and version (`PostgreSQL 16`). Sizing
+    goes in the body.
+  - A node no longer has `drivers:`, and rel-drivers loses its two edges from
+    deployment nodes. Why a node exists runs through `decisions:`, and the
+    decision record names the requirements.
+  - The projection `governed-by` is renamed `concepts-applied`. On a block or
+    node page it lists the crosscutting concepts that apply to it. The
+    dashboard heading is "Concepts applied".
+  - Type pages no longer carry a `stereotypes:` list. The values of the
+    `stereotype` field are the only list, and the lint reads them.
+  - DR-040 notes the change.
 - This wiki uses dashboard 0.19.0. It knows the `diagram` type and renders
   PlantUML and Mermaid (systems42-dashboard#250), shows the diagrams that show
   a page, and supports metamodel version 0.2 (meta#39).
