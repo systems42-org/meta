@@ -10,7 +10,7 @@ related: ["[[DT-002-starter-kit]]"]
 tags: [building-block]
 parent: "[[CTX-001-systems42-scope]]"
 drivers: ["[[FR-042-carry-method-changes-into-derived-projects]]", "[[QR-008-safe-evolution-of-derived-projects]]"]
-decisions: []
+decisions: ["[[DR-044-types-and-stereotypes-hold-the-rules-templates-hold-only-the-page]]"]
 uses: ["[[BB-002-metamodel]]"]
 location: _system/scripts/new-project.sh
 state: current

@@ -1,7 +1,7 @@
 # Proposal: stereotypes for every type
 
 A worked example for [meta#77](https://github.com/systems42-org/meta/issues/77)
-and [DR-044](../../../wiki/decisions/DR-044-type-pages-hold-the-rules-templates-hold-only-the-page.md).
+and [DR-044](../../../wiki/decisions/DR-044-types-and-stereotypes-hold-the-rules-templates-hold-only-the-page.md).
 Nothing here is live yet: the lint, the workflows, the dashboard and sync
 still read the current files. The folders mirror where the files would go.
 

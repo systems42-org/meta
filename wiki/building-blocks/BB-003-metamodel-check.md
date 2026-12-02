@@ -10,7 +10,7 @@ related: ["[[DT-027-metamodel]]"]
 tags: [building-block]
 parent: "[[CTX-001-systems42-scope]]"
 drivers: ["[[FR-041-check-the-metamodel-for-consistency]]", "[[QR-006-every-fact-in-one-place]]"]
-decisions: ["[[DR-035-explicit-metamodel]]", "[[DR-044-type-pages-hold-the-rules-templates-hold-only-the-page]]"]
+decisions: ["[[DR-035-explicit-metamodel]]", "[[DR-044-types-and-stereotypes-hold-the-rules-templates-hold-only-the-page]]"]
 uses: ["[[BB-002-metamodel]]"]
 location: _system/scripts/metamodel-lint.py
 state: current
