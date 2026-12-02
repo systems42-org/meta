@@ -39,7 +39,7 @@ file and apply any Capture guidance at the step it concerns.
 ## Steps
 
 1. **Capture provenance.** Confirm the human's source file is in the `raw/` **inbox**
-   (top level). Create a **slim** `SRC-NNN` provenance record from `_templates/source.md`
+   (top level). Create a **slim** `SRC-NNN` provenance record from `_system/templates/en/template.source.md`
    — only frontmatter plus a one-line summary — in **`raw/sources/`**. Compute
    a body sha256 for drift detection (`shasum -a 256 <file>`); record it in frontmatter.
    The record holds no narrative. Step 6 adds the closing round and the
@@ -88,7 +88,7 @@ file and apply any Capture guidance at the step it concerns.
    `agile` (FR-004, FR-023). Building-block defaults (FR-019) are not configurable
    yet; when the human names one, treat it as an explicit choice. Store the result
    in `notation:` and never change it later without asking. The page is the shared
-   frontmatter of `_templates/functional-requirement.md` plus the body of the
+   frontmatter of `_system/templates/en/template.functional-requirement.md` plus the body of the
    notation file (`_system/metamodel/notations/notation-<name>.md`, or
    `custom/notations/<name>.md` for a project notation), keeping only the
    blocks whose `levels:` marker names the page's `level:`. Set

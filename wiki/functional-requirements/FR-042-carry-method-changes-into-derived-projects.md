@@ -8,7 +8,7 @@ updated: 2026-12-01
 sources: ["[[SRC-042-requirements-for-types-and-templates]]"]
 related: ["[[QR-008-safe-evolution-of-derived-projects]]", "[[DT-002-starter-kit]]"]
 tags: [functional-requirement]
-notation: agile
+stereotype: agile
 level: story
 parent: ["[[FR-040-evolve-the-method]]"]
 building-blocks: ["[[BB-004-product-export-and-sync]]"]

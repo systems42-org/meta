@@ -8,7 +8,7 @@ updated: 2026-12-01
 sources: ["[[SRC-007-team-meeting-2026-10-12]]", "[[SRC-042-requirements-for-types-and-templates]]"]
 related: ["[[DT-004-inspect]]", "[[ISS-009-inspect-vocabulary-collides-with-constraint-type]]", "[[STK-002-requirements-engineers]]", "[[FR-041-check-the-metamodel-for-consistency]]"]
 tags: [functional-requirement]
-notation: agile
+stereotype: agile
 level: story
 parent: ["[[FR-016-spec-inspection]]"]
 priority: Could

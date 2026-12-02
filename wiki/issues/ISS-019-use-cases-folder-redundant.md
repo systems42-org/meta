@@ -18,7 +18,7 @@ resolved: 2026-12-02
 
 **What's unresolved.** Whether Activity Models remain stored pages in `wiki/activity-models/` or whether Activity Diagrams are generated as projections from flow information carried by requirements. The human wants to settle this with Peter Hruschka and Gernot Starke ([[STK-008-founders-and-maintainers|STK-008]]).
 
-**Affects.** `wiki/activity-models/`, `_templates/activity-model.md`, [[ACT-001-capture|ACT-001]], [[ACT-002-inspect|ACT-002]], the req42 mapping in `docs/req42/README.md` and [[req42]], and any future Activity Diagram projection.
+**Affects.** `wiki/activity-models/`, `_system/templates/en/template.activity-model.md`, [[ACT-001-capture|ACT-001]], [[ACT-002-inspect|ACT-002]], the req42 mapping in `docs/req42/README.md` and [[req42]], and any future Activity Diagram projection.
 
 **Context / evidence.**
 - [[SRC-008-backlog-structuring-requirements|SRC-008]] offers both Cockburn goal levels and the *Use Case → Activity → Subactivity* preset.

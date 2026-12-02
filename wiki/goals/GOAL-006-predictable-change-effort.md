@@ -16,7 +16,6 @@ baseline: "±50 %"
 target: "±20 %"
 horizon: "2027-12"
 short_title: Predictable change effort
-tile_claim:
 ---
 
 # Predictable change effort for long-lived products

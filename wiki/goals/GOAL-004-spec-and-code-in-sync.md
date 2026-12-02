@@ -16,7 +16,6 @@ baseline: "23 %"
 target: "80 %"
 horizon: "2027-06"
 short_title: Spec and code in sync
-tile_claim:
 ---
 
 # Specification and code in sync

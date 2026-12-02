@@ -8,7 +8,7 @@ updated: 2026-11-22
 sources: ["[[SRC-037-recover-loop-definition]]"]
 related: ["[[FR-035-recover-requirements-and-architecture-from-existing-code]]", "[[FR-036-recover-a-scope-into-a-recovery-report]]", "[[ACT-005-recover]]", "[[ACT-001-capture]]", "[[CON-001-human-decides-agent-proposes]]", "[[STK-002-requirements-engineers]]"]
 tags: [functional-requirement]
-notation: agile
+stereotype: agile
 level: story
 parent: ["[[FR-035-recover-requirements-and-architecture-from-existing-code]]"]
 building-blocks: []

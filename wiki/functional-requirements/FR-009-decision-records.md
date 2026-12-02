@@ -8,7 +8,7 @@ updated: 2026-11-19
 sources: ["[[SRC-007-team-meeting-2026-10-12]]"]
 related: ["[[DT-005-decision-record]]", "[[ISS-018-several-adrs-are-requirements-in-disguise]]", "[[DR-001-record-architecture-decisions]]", "[[STK-003-product-owners]]", "[[STK-004-software-system-architects]]", "[[FR-006-architecture-documentation-arc42]]", "[[DR-034-decisions-as-madr-records-in-the-wiki]]", "[[CON-005-ubiquitous-language-is-english]]"]
 tags: [functional-requirement]
-notation: agile
+stereotype: agile
 level: feature
 parent: []
 priority: Should

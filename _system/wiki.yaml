@@ -6,6 +6,6 @@ system_name: "Systems42"  # the system whose requirements this vault holds
 tagline: ""               # one line, shown under the name in the dashboard hero
 # about: docs/<folder>/README.md  # optional: a page under docs/ shown at /about (hero mark + link)
 # about_label: ""                  # optional: link text and page title; empty → "About <system_name>"
-# default_notation: agile          # optional: notation for new functional requirements (FR-004); empty → agile
+# default_stereotypes: {functional-requirement: agile}  # optional: the stereotype new pages get, per type (FR-004)
 brand: brand/  # the folder with this wiki's marks, favicon and intro (the systems42 logo)
 dashboard_version: "0.19.0"  # the dashboard release this wiki uses, quoted

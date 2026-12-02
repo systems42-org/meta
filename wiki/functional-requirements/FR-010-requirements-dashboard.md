@@ -8,7 +8,7 @@ updated: 2026-11-19
 sources: ["[[SRC-007-team-meeting-2026-10-12]]", "[[SRC-014-dashboard-building-block]]", "[[SRC-036-dashboard-requirements-one-home]]"]
 related: ["[[DT-002-starter-kit]]", "[[STK-001-business-analysts]]", "[[STK-007-subject-matter-experts]]", "[[STK-009-workshop-facilitator]]", "[[FR-029-implement-requirements]]"]
 tags: [functional-requirement]
-notation: agile
+stereotype: agile
 level: feature
 building-blocks: ["[[BB-001-dashboard]]"]
 parent: []

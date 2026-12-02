@@ -8,7 +8,7 @@ updated: 2026-10-27
 sources: ["[[SRC-007-team-meeting-2026-10-12]]", "[[SRC-013-implement-loop-definition]]"]
 related: ["[[STK-004-software-system-architects]]", "[[FR-005-link-a-requirement-to-a-building-block]]", "[[CON-004-architecture-documented-with-arc42]]", "[[DT-006-building-block]]", "[[FR-029-implement-requirements]]"]
 tags: [functional-requirement]
-notation: agile
+stereotype: agile
 level: story
 parent: ["[[FR-006-architecture-documentation-arc42]]"]
 priority: Must

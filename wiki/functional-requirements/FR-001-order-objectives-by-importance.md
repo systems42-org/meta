@@ -8,7 +8,7 @@ updated: 2026-10-24
 sources: ["[[SRC-004-additional-requirements]]"]
 related: ["[[GOAL-007-faster-product-delivery-with-ai]]", "[[STK-002-requirements-engineers]]", "[[STK-006-it-management]]"]
 tags: [functional-requirement]
-notation: agile
+stereotype: agile
 level: story
 parent: []
 priority: Should

@@ -16,7 +16,6 @@ baseline: "about 60 min per source; 1.5 follow-up commits per capture"
 target: "≤ 15 min per source"
 horizon: "2027-06"
 short_title: Current spec, low upkeep
-tile_claim:
 ---
 
 # Current specification at near-zero maintenance cost

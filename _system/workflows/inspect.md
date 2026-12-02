@@ -20,8 +20,8 @@ realises loop step 2. Run after a capture, periodically, or on request.
   (kind: contradiction) with both sides quoted; do not pick a winner.
 - **Stale claims** — pages a newer source has superseded. Flag and propose update.
 - **Orphans** — pages with no inbound wikilinks; decide link or deprecate.
-- **Domain terms** — apply [[rule-structure-needs-stereotype]] and
-  [[rule-one-term-per-meaning]]. Ask before changing a term’s classification.
+- **Domain terms** — apply [[rule.structure-needs-stereotype]] and
+  [[rule.one-term-per-meaning]]. Ask before changing a term’s classification.
 - **Missing pages** — concepts referenced but with no page (domain terms used
   but undefined, stakeholders mentioned but not profiled).
 - **Broken links** — wikilinks to nonexistent IDs.

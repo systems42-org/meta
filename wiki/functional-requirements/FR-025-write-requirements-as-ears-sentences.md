@@ -8,7 +8,7 @@ updated: 2026-10-27
 sources: ["[[SRC-009-additional-requirement-types]]", "[[SRC-012-functional-requirement-level-and-notation]]"]
 related: ["[[DT-016-ears-requirement]]", "[[DT-013-requirement-notation]]", "[[FR-026-write-requirements-in-prose-with-acceptance-criteria]]", "[[ISS-003-standard-definition-for-review-ready-spec]]", "[[STK-002-requirements-engineers]]"]
 tags: [functional-requirement]
-notation: agile
+stereotype: agile
 level: story
 parent: ["[[FR-023-requirements-schemas]]"]
 priority: Should

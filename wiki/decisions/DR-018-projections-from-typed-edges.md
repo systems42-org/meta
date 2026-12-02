@@ -122,9 +122,9 @@ first, then project.
 ### Consequences
 **Implemented immediately** (together with this ADR):
 
-- `_templates/functional-requirement.md` — the `goal:` field is retyped:
+- `_system/templates/en/template.functional-requirement.md` — the `goal:` field is retyped:
   `[[GOAL-...]]` instead of `[[STK-...]]`, multi-valued, `[]` = enabler.
-- `_templates/goal.md` — a "Served by" section projected from backlinks
+- `_system/templates/en/template.goal.md` — a "Served by" section projected from backlinks
   (explicitly documented, not to be maintained by hand).
 - `FR-001..008` — `goal:` backfilled against the coverage matrix agreed in
   conversation; old stakeholder pointers (a workaround from before `goal`

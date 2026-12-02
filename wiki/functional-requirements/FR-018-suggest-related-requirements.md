@@ -8,7 +8,7 @@ updated: 2026-10-13
 sources: ["[[SRC-007-team-meeting-2026-10-12]]"]
 related: ["[[DT-004-inspect]]", "[[CON-001-human-decides-agent-proposes]]", "[[STK-002-requirements-engineers]]"]
 tags: [functional-requirement]
-notation: agile
+stereotype: agile
 level: story
 parent: ["[[FR-016-spec-inspection]]"]
 priority: Could

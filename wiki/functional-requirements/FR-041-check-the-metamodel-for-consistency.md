@@ -8,7 +8,7 @@ updated: 2026-12-01
 sources: ["[[SRC-042-requirements-for-types-and-templates]]"]
 related: ["[[DT-027-metamodel]]", "[[QR-006-every-fact-in-one-place]]", "[[FR-017-define-consistency-rules-as-checkable-guardrails]]", "[[DR-035-explicit-metamodel]]"]
 tags: [functional-requirement]
-notation: agile
+stereotype: agile
 level: story
 parent: ["[[FR-040-evolve-the-method]]"]
 building-blocks: ["[[BB-003-metamodel-check]]", "[[BB-002-metamodel]]"]

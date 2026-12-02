@@ -8,7 +8,7 @@ updated: 2026-11-25
 sources: ["[[SRC-013-implement-loop-definition]]", "[[SRC-039-verify-delivery-of-already-built-stories]]"]
 related: ["[[FR-029-implement-requirements]]", "[[DT-022-delivery-status]]", "[[DT-023-implementation-baseline]]", "[[DT-024-use-case-slice]]", "[[DR-038-functional-requirement-notations-and-levels]]", "[[STK-002-requirements-engineers]]", "[[FR-039-verify-the-delivery-of-a-story-that-is-already-built]]"]
 tags: [functional-requirement]
-notation: agile
+stereotype: agile
 level: story
 parent: ["[[FR-029-implement-requirements]]"]
 priority: Should

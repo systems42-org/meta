@@ -8,7 +8,7 @@ updated: 2026-12-02
 sources: ["[[SRC-042-requirements-for-types-and-templates]]"]
 related: ["[[ISS-023-no-goal-for-maintainers-evolving-the-method]]", "[[DT-027-metamodel]]", "[[STK-008-founders-and-maintainers]]", "[[QR-007-understandable-for-maintainers]]", "[[FR-041-check-the-metamodel-for-consistency]]", "[[FR-042-carry-method-changes-into-derived-projects]]"]
 tags: [functional-requirement]
-notation: agile
+stereotype: agile
 level: epic
 parent: []
 building-blocks: ["[[BB-002-metamodel]]", "[[BB-003-metamodel-check]]", "[[BB-004-product-export-and-sync]]"]

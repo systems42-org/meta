@@ -28,7 +28,7 @@ Grilling resumes as normal from the first real `capture.md` run onward.
    Constraint. It overrides the **Language** convention in `AGENTS.md`, and a
    method sync never overwrites it. Otherwise proceed: English stays the
    default.
-3. **Capture the vision as `GOAL-001`.** Use `_templates/goal.md` with
+3. **Capture the vision as `GOAL-001`.** Use `_system/templates/en/template.goal.md` with
    `stereotype: vision`, following the Geoffrey Moore frame: *for [target group]
    who [need], [system] is a [category] that [key benefit]*. This is the one
    goal page with no `parent:`; every objective captured later points at it.
@@ -36,10 +36,10 @@ Grilling resumes as normal from the first real `capture.md` run onward.
    tile; leave it empty and the tile's claim line stays blank.
 4. **Capture the first domain terms.** Ask the group: "what's a word you've
    already disagreed about?" Write a `GLO-NNN` page per term from
-   `_templates/domain-term.md`, even if `agreed: false` for now — a contested
+   `_system/templates/en/template.domain-term.md`, even if `agreed: false` for now — a contested
    definition captured is worth more than a polished one deferred.
 5. **Capture the first stakeholder.** At least one `STK-NNN` from
-   `_templates/stakeholder.md` — whoever is in the room, or whoever they most
+   `_system/templates/en/template.stakeholder.md` — whoever is in the room, or whoever they most
    often argue on behalf of.
 6. **Update the bookkeeping.** Add every page created above to
    `_system/index.md` under its type heading, and commit them as
