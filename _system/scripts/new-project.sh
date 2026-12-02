@@ -376,6 +376,7 @@ cmd_new() {
   write_wiki_yaml "$target" "$name" "$tagline"
   write_dashboard_yaml "$target"
   write_index "$target"
+  ensure_about "$target"
 
   if [ "$do_git" -eq 1 ]; then
     if [ ! -d "$target/.git" ]; then git -C "$target" init -q; fi
@@ -515,6 +516,7 @@ or run again with --force to overwrite them."
   copy_product "$target" mirror
   ensure_type_folders "$target"
   retire_type_folders "$target"
+  ensure_about "$target"
   echo
   echo "Done. Review with: git -C \"$target\" status"
 }
@@ -547,6 +549,17 @@ migrate_notations() {  # <target>
   done < <(old_notations "$t")
   rmdir "$t/$OLD_NOTATIONS"
   echo "  moved $moved project notation(s) from $OLD_NOTATIONS/ to $NOTATIONS/ (meta#96)"
+}
+
+# The attribution of the method (CC BY-SA 4.0, as arc42's "About arc42"): a
+# project gets ABOUT-SYSTEMS42.md once. It is no product file, so sync adds it
+# when it is missing and never overwrites what the project made of it.
+ensure_about() {  # ensure_about <target>
+  local about=ABOUT-SYSTEMS42.md
+  if [ -f "$SRC_ROOT/$about" ] && [ ! -e "$1/$about" ]; then
+    cp "$SRC_ROOT/$about" "$1/$about"
+    echo "  added $about (the method's licence and attribution)"
+  fi
 }
 
 ensure_type_folders() {  # <target>: every content type's wiki folder exists (a new type added since)

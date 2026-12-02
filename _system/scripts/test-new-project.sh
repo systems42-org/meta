@@ -44,6 +44,10 @@ done
 cmp -s "$SRC_ROOT/AGENTS.md" "$TARGET/AGENTS.md"; check $? "AGENTS.md is byte-identical to the source"
 cmp -s "$SRC_ROOT/CLAUDE.md" "$TARGET/CLAUDE.md"; check $? "CLAUDE.md is byte-identical to the source"
 cmp -s "$SRC_ROOT/_system/writing-style.md" "$TARGET/_system/writing-style.md"; check $? "writing style is byte-identical to the source"
+# the method's attribution, as arc42's "About arc42"; the licence files stay in the source
+cmp -s "$SRC_ROOT/ABOUT-SYSTEMS42.md" "$TARGET/ABOUT-SYSTEMS42.md"; check $? "new writes ABOUT-SYSTEMS42.md"
+[ ! -e "$TARGET/LICENSE" ] && [ ! -e "$TARGET/LICENSE-MIT" ] && [ ! -e "$TARGET/LICENSE-CC-BY-SA-4.0" ]
+check $? "new ships no LICENSE files"
 # Skills live once in .agents/skills; Claude Code reaches each through a link (DR-037).
 for s in "$SRC_ROOT"/.agents/skills/*/; do
   s="$(basename "$s")"
@@ -120,6 +124,8 @@ printf -- '---\nid: DR-001\ntitle: "Own decision"\n---\n' > "$TARGET/wiki/decisi
 mkdir -p "$TARGET/.claude/skills/own-skill" && echo "mine" > "$TARGET/.claude/skills/own-skill/SKILL.md"
 mkdir -p "$TARGET/.agents/skills/own-agent-skill" && echo "mine" > "$TARGET/.agents/skills/own-agent-skill/SKILL.md"
 cp "$TARGET/_system/wiki.yaml" "$TMP/wiki.yaml.before"
+# the project adds a line of its own to the attribution note
+printf '\nOwn line of the project.\n' >> "$TARGET/ABOUT-SYSTEMS42.md"
 # an older project still has its log.md (meta#95): sync must leave it alone
 printf '# Log\n\n## [2026-01-01] capture | Old\n' > "$TARGET/_system/log.md"
 cp "$TARGET/_system/log.md" "$TMP/log.md.before"
@@ -156,6 +162,7 @@ cmp -s "$SRC_ROOT/_system/writing-style.md" "$TARGET/_system/writing-style.md"; 
 [ -L "$TARGET/.claude/skills/capture" ]; check $? "sync turns an old real skill folder into the link"
 cmp -s "$TMP/wiki.yaml.before" "$TARGET/_system/wiki.yaml"; check $? "sync leaves wiki.yaml alone"
 cmp -s "$TMP/log.md.before" "$TARGET/_system/log.md"; check $? "sync leaves an older project's log.md alone"
+grep -q 'Own line of the project.' "$TARGET/ABOUT-SYSTEMS42.md"; check $? "sync never overwrites ABOUT-SYSTEMS42.md"
 grep -q '^hidden: \[C6\]' "$TARGET/_system/dashboard.yaml"; check $? "sync leaves dashboard.yaml alone"
 [ -e "$TARGET/wiki/decisions/DR-001-own-decision.md" ]; check $? "sync keeps the project's own decision records"
 [ ! -e "$TARGET/wiki/decisions/DR-034-decisions-as-madr-records-in-the-wiki.md" ]; check $? "sync ships no decision record of this repository"
@@ -171,6 +178,10 @@ grep -q 'moved 2 project notation(s)' "$TMP/sync.out"; check $? "sync reports th
 # a second sync right after the first changes nothing, so the first one's
 # uncommitted result must not block it (openrsync lists unchanged files as transfers)
 "$SCRIPT" sync "$TARGET" >"$TMP/sync-again.out" 2>&1; check $? "a second sync with nothing to change is not blocked"
+# a project from before the note: sync adds it
+rm -f "$TARGET/ABOUT-SYSTEMS42.md"
+"$SCRIPT" sync "$TARGET" >"$TMP/sync-about.out" 2>&1 && cmp -s "$SRC_ROOT/ABOUT-SYSTEMS42.md" "$TARGET/ABOUT-SYSTEMS42.md"
+check $? "sync adds a missing ABOUT-SYSTEMS42.md"
 # a notation in both the old and the new folder: sync cannot tell which to keep
 mkdir -p "$TARGET/_system/notations" && echo "other" > "$TARGET/_system/notations/agile.md"
 ! "$SCRIPT" sync "$TARGET" >"$TMP/clash-sync.out" 2>&1; check $? "sync refuses a notation in both folders"

@@ -133,6 +133,12 @@ Unreleased changes sit at the top until the next Starter Kit release.
   checks that `new` leaves the source's `wiki.yaml` alone.
 
 ### Added
+- Licences: code under MIT (`LICENSE-MIT`), the method and the wiki under
+  CC BY-SA 4.0 (`LICENSE-CC-BY-SA-4.0`), with the split by folder in
+  `LICENSE`. `new` gives a project `ABOUT-SYSTEMS42.md`, the method's
+  attribution in the style of arc42's "About arc42", and `sync` adds it when
+  it is missing, never overwriting it
+  ([meta#85](https://github.com/systems42-org/meta/issues/85)).
 - A short writing guide in `_system/writing-style.md` applies to new and
   changed text. New projects and method syncs receive the guide.
 - **Recover**, the fifth loop (alias archeology): `_system/workflows/recover.md`

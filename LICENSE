@@ -1,0 +1,27 @@
+Copyright (c) 2026 systems42 contributors
+
+This repository holds the Systems42 method and its own requirements wiki.
+It is licensed in two parts.
+
+Code, under the MIT License (LICENSE-MIT):
+- _system/scripts/
+- docs/sections/generate.py
+- Makefile, meta.mk, dashboard.sh
+
+Everything else, under the Creative Commons Attribution-ShareAlike 4.0
+International License (LICENSE-CC-BY-SA-4.0,
+https://creativecommons.org/licenses/by-sa/4.0/). That covers the method
+(AGENTS.md, CLAUDE.md, _templates/, _system/ apart from the scripts, .agents/,
+docs/, custom/), this repository's own wiki (wiki/, raw/) and the brand files
+(brand/). Systems42 builds on req42 and arc42, which are CC BY-SA 4.0 as well,
+and the ShareAlike clause applies to content derived from them.
+
+Third-party files keep their own licences:
+- docs/req42/req42-framework-DE.md mirrors the req42 template
+  (https://github.com/Hruschka/req42-framework), CC BY-SA 4.0, by its authors.
+- .obsidian/plugins/terminal/ is the Obsidian Terminal plugin by polyipseity
+  (https://github.com/polyipseity/obsidian-terminal), under the licence its
+  repository states.
+
+A wiki created from Systems42 carries ABOUT-SYSTEMS42.md, which names the
+method's licence. The wiki's own requirements belong to that project.
