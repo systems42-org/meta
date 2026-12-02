@@ -2,16 +2,16 @@
 id: ISS-009
 type: issue
 title: Inspect's "rules/guardrails/constraints" collides with the Constraint content type
-status: open
+status: resolved
 created: 2026-10-06
-updated: 2026-10-06
+updated: 2026-12-02
 sources: ["[[raw/sources/SRC-006-inspect-loop-definition]]"]
-related: ["[[DT-004-inspect]]", "[[ACT-002-inspect]]"]
+related: ["[[DT-004-inspect]]", "[[ACT-002-inspect]]", "[[DT-028-rule]]"]
 tags: [issue]
 severity: minor
 kind: ambiguity
 raised-by: agent
-resolved: null
+resolved: 2026-12-02
 ---
 
 # Inspect's "rules/guardrails/constraints" collides with the Constraint content type
@@ -27,4 +27,8 @@ resolved: null
 2. Canonical term **inspection rule** — plainer, but the Clarify source already uses "guardrails".
 3. Keep all three words as synonyms — rejected by the one-meaning-per-term rule unless the human insists.
 
-**Resolution.** <open>
+**Resolution.** Decided by the human on 2026-12-02: the one term is
+**rule** ([[DT-028-rule|DT-028]]), a check Inspect runs against the spec,
+declared in the metamodel (`_system/metamodel/rules/`, `construct: rule`).
+"Guardrail" and "constraint" are not used in this sense. *Constraint* stays
+the content type.
