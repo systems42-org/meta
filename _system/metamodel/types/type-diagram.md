@@ -34,6 +34,11 @@ commit. A diagram never draws what a projection already shows (context
 diagram, entity diagram, white box, sequence diagram, deployment diagram, goal
 tree): those stay projections, and inspect raises an Issue on a duplicate.
 
+A diagram lives only on a diagram page. An FR, or a page of any other type,
+gets its diagram through the diagram's `shows:`, and the dashboard draws the
+diagram on that page under "Shown in". A diagram block in the body of another
+page stays a code block, and inspect reports it.
+
 `ACT` is an old prefix of this type: the activity models ACT-001 to ACT-005
 became diagrams and kept their IDs, as use cases kept `UC` when they became
 functional requirements. New diagrams take `DIA`.

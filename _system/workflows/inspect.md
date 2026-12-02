@@ -66,7 +66,12 @@ realises loop step 2. Run after a capture, periodically, or on request.
   `updated:` date is older than that of a page it shows, and raise an Issue
   for a diagram that draws what a projection already shows (context diagram,
   entity diagram, white box, sequence diagram, deployment diagram, goal tree).
-  Run the dashboard's diagram check
+  Report every fenced ` ```plantuml ` or ` ```mermaid ` block in the body of a
+  page that is not a diagram page: a diagram lives only on a diagram page and
+  reaches the page through that diagram's `shows:`
+  ([meta#102](https://github.com/systems42-org/meta/issues/102), decision 13).
+  Propose the diagram page that replaces the block. Run the dashboard's
+  diagram check
   ([systems42-dashboard#250](https://github.com/systems42-org/systems42-dashboard/issues/250))
   for syntax errors. A stale diagram is a finding, never a silent redraw.
 - **Relationship / graph edges** — reciprocal `related:`, concept-identity links across
