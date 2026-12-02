@@ -130,7 +130,7 @@ Inspect checks the pages themselves ([[FR-017-define-consistency-rules-as-checka
     - replaces `default_notation` in `wiki.yaml` with `default_stereotypes:`, keeping the project's value for `functional-requirement`;
     - splits each `custom/notations/<name>.md` into a stereotype page and a template in the form of point 12;
     - deletes `_templates/` and the metamodel files under their old names, which sync would otherwise leave behind.
-29. **The change is the metamodel's next version step** (0.4 as of today, see `metamodel-version.md`), and the dashboard makes a hard cut on it. The dashboard release that reads the new layout supports only the new version; for an older one, its warning names `migrate-stereotypes`. It does not read old and new side by side. This holds while Systems42 has no users outside the founders' projects; once it does, a change of this kind needs a transition period.
+29. **The change is the metamodel's next version step** (0.5 as of today, see `metamodel-version.md`), and the dashboard makes a hard cut on it. The dashboard release that reads the new layout supports only the new version; for an older one, its warning names `migrate-stereotypes`. It does not read old and new side by side. This holds while Systems42 has no users outside the founders' projects; once it does, a change of this kind needs a transition period.
 30. **The change is delivered in three steps:** first meta (metamodel, templates, script, check and migration), then a dashboard release, then the migration in each project. A project that missed earlier migrations runs those first.
 
 ### Consequences
@@ -168,6 +168,6 @@ Discussed on [meta#77](https://github.com/systems42-org/meta/issues/77) and [met
 
 Amends [[DR-035-explicit-metamodel|DR-035]]: templates no longer carry the prose the agent writes from (its "Neutral" consequence), the construct `notation` becomes `stereotype`, and file names follow point 15. Amends [[DR-038-functional-requirement-notations-and-levels|DR-038]]: a notation is now an FR stereotype, and its template is a file of its own.
 
-Open for [meta#65](https://github.com/systems42-org/meta/issues/65): type pages carry `label_de`, a translated text on an otherwise English page.
+Open for [meta#65](https://github.com/systems42-org/meta/issues/65): type pages carry `label_de`, a translated text on an otherwise English page. Metamodel 0.4 gave every page an optional `translations:` map for its title ([meta#143](https://github.com/systems42-org/meta/issues/143)); the metamodel pages could use the same instead of `label_de`.
 
 Not part of this decision: other metamodel keys whose names mislead, e.g. `block` (req42 calls them sections), a rule's `source`, and bare `DR-NNN` citations in shipped metamodel pages. They are collected for a separate change in [meta#140](https://github.com/systems42-org/meta/issues/140).

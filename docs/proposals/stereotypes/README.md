@@ -99,7 +99,7 @@ outside their stereotype, and placeholders left behind.
 that no longer belong to a page (such as `metric:` on a vision), moves
 `default_notation` to `default_stereotypes:`, splits project notations into
 page and template, and deletes the old files. It is the metamodel's next
-version step (0.4 as of today); the dashboard supports only the new version
+version step (0.5 as of today); the dashboard supports only the new version
 and names the migration for an older one. [pages/](pages/README.md) shows
 four real pages after it.
 
