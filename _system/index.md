@@ -88,8 +88,8 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [FR-017](../wiki/functional-requirements/FR-017-define-consistency-rules-as-checkable-guardrails.md) — Define consistency rules as checkable guardrails (story, Could; parent FR-016).
 - [FR-018](../wiki/functional-requirements/FR-018-suggest-related-requirements.md) — Suggest related requirements (story, Could; parent FR-016).
 - [FR-019](../wiki/functional-requirements/FR-019-choose-a-hierarchy-per-building-block.md) — Choose a notation per Building Block; ask when multiple defaults conflict (story, Could; parent FR-003).
-- [FR-020](../wiki/functional-requirements/FR-020-block-scoped-requirement-ids.md) — Block-scoped requirement IDs, `FR-DASH-001` (feature, Should).
-- [FR-021](../wiki/functional-requirements/FR-021-move-a-requirement-to-another-building-block.md) — Move a requirement to another building block, atomic and deterministic (story, Should; parent FR-020).
+- [FR-020](../wiki/functional-requirements/FR-020-block-scoped-requirement-ids.md) — Block-scoped requirement IDs, `FR-DASH-001` (feature, Should). deprecated 2026-12-02 (ISS-017).
+- [FR-021](../wiki/functional-requirements/FR-021-move-a-requirement-to-another-building-block.md) — Move a requirement to another building block, atomic and deterministic (story, Should; parent FR-020). deprecated 2026-12-02 (ISS-017).
 - [FR-022](../wiki/functional-requirements/FR-022-hierarchical-sub-indexes.md) — Hierarchical sub-indexes, generated from frontmatter (feature, Should).
 - [FR-023](../wiki/functional-requirements/FR-023-requirements-schemas.md) — Requirement notations: Agile, use-case, EARS, prose, report brief; each defines levels and form, with explicit per-FR override (feature, Should).
 - [FR-024](../wiki/functional-requirements/FR-024-write-requirements-as-cockburn-style-use-cases.md) — Write requirements in Cockburn use-case notation (`kite`, `sea`, `fish`; new IDs use FR prefix; story, Should).
@@ -193,7 +193,7 @@ Former ADRs keep their number (ADR-NNNN → DR-NNN, see DR-034); gaps are record
 - [ISS-007](../wiki/issues/ISS-007-pass-thresholds-for-model-and-harness-independence.md) — How many models and harnesses must pass QR-001/QR-002? Resolved 2026-12-02: a reference set of 3 harnesses, 2 frontier models and 1 local LLM.
 - [ISS-008](../wiki/issues/ISS-008-clarify-loop-is-referenced-but-undefined.md) — The Clarify loop is referenced by Capture and Inspect but nowhere defined. resolved 2026-10-16 (option 3; GLO-020, ACT-003, FR-028), major, gap.
 - [ISS-009](../wiki/issues/ISS-009-inspect-vocabulary-collides-with-constraint-type.md) — Inspect's "rules/guardrails/constraints" collides with the Constraint content type. Resolved 2026-12-02: the term is "rule" (DT-028).
-- [ISS-017](../wiki/issues/ISS-017-id-allocation-across-parallel-branches.md) — How are IDs allocated when pages are created on parallel branches? open, major, gap; "no IDs for requirements" recorded as an idea (2026-10-12 meeting); option 7 block-scoped IDs (FR-020); second collision 2026-10-13 recorded.
+- [ISS-017](../wiki/issues/ISS-017-id-allocation-across-parallel-branches.md) — How are IDs allocated when pages are created on parallel branches? Resolved 2026-12-02: `TYPE-NNN` stays, `git log --all` gives the next number, lint fails on a duplicate ID.
 - [ISS-018](../wiki/issues/ISS-018-several-adrs-are-requirements-in-disguise.md) — Several ADRs are requirements or conventions in disguise, and the ADR rule is too soft. resolved 2026-10-17 by DR-034 (FR-009 built), major, gap.
 - [ISS-019](../wiki/issues/ISS-019-use-cases-folder-redundant.md) — Are Activity Models stored pages or should Activity Diagrams be projections? resolved 2026-12-02: stored diagram pages (DR-042).
 - [ISS-020](../wiki/issues/ISS-020-metric-definition-versus-glossary-term.md) — How does a metric definition relate to a glossary term of the same name? Resolved 2026-12-02: a metric is a domain term with `stereotype: metric`.

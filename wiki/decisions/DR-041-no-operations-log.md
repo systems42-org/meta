@@ -1,7 +1,7 @@
 ---
 id: DR-041
 type: decision-record
-title: No operations log: commits, source records and resolutions carry the history
+title: "No operations log: commits, source records and resolutions carry the history"
 status: draft
 created: 2026-12-01
 updated: 2026-12-01

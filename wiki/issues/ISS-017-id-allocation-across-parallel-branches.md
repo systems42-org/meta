@@ -2,16 +2,16 @@
 id: ISS-017
 type: issue
 title: How are IDs allocated when pages are created on parallel branches?
-status: open
+status: resolved
 created: 2026-10-09
-updated: 2026-10-13
+updated: 2026-12-02
 sources: ["[[SRC-007-team-meeting-2026-10-12]]", "[[SRC-008-backlog-structuring-requirements]]"]
 related: ["[[DT-003-capture]]", "[[DT-004-inspect]]", "[[ISS-008-clarify-loop-is-referenced-but-undefined]]", "[[ISS-009-inspect-vocabulary-collides-with-constraint-type]]", "[[CON-003-systems42-is-built-with-systems42]]", "[[FR-003-configurable-requirements-hierarchy]]", "[[FR-009-decision-records]]", "[[FR-020-block-scoped-requirement-ids]]", "[[FR-021-move-a-requirement-to-another-building-block]]", "[[FR-022-hierarchical-sub-indexes]]"]
 tags: [issue]
 severity: major
 kind: gap
 raised-by: agent
-resolved: null
+resolved: 2026-12-02
 ---
 
 # How are IDs allocated when pages are created on parallel branches?
@@ -86,4 +86,12 @@ repo makes parallel branches the normal case.
 
 Separately: decide whether the ghost references in the ADRs are retired (and their numbers reserved forever) or rewritten.
 
-**Resolution.**
+**Resolution.** Options 1 and 2, decided by the human on 2026-12-02. IDs
+keep the form `TYPE-NNN`. The next number comes from `git log --all`, across
+every branch of the local clone
+([[DR-041-no-operations-log|DR-041]]). `metamodel-lint` fails when two pages
+share an ID, so a collision shows before a merge and gets renumbered by hand.
+The ghost numbers ISS-009 to ISS-016 cited by inherited decision records stay
+retired: the rule takes the highest number used, so it never hands them out
+again. Options 5 (no running numbers) and 7 (IDs per building block) are not
+taken.
