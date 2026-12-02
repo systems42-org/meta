@@ -13,11 +13,12 @@
 #
 # `new`  copies the PRODUCT paths (schema, templates, anchors, workflows,
 #        skills, dashboard, docs) into an empty <target-dir>, resets the
-#        project files (wiki/, raw/, wiki.yaml, index.md), and makes
-#        an initial git commit.
+#        project files (wiki/, raw/, wiki.yaml, index.md), starts the
+#        project's own README.md (a copy of this one) and CHANGELOG.md (empty),
+#        and makes an initial git commit.
 # `sync` re-copies the product paths into an existing project so that method
 #        fixes made here flow forward. It never touches wiki/, raw/, wiki.yaml,
-#        index.md, nor an older project's log.md (decision records are wiki content, so they never
+#        index.md, README.md, CHANGELOG.md, nor an older project's log.md (decision records are wiki content, so they never
 #        travel either way), and keeps skills and docs the project added.
 #        A project's own notations stay in custom/notations/; an older
 #        project's _system/notations/ moves there, unchanged.
@@ -58,8 +59,11 @@ SRC_ROOT="$(cd "$HERE/../.." && pwd)"
 # (its own requirement notations, FR-023): only the README there is product,
 # so the folder is neither mirrored, merged nor harvested. Projects from before
 # meta#96 kept them in _system/notations/; sync moves them (migrate_notations).
-PRODUCT_FILES=(AGENTS.md CLAUDE.md README.md CHANGELOG.md Makefile dashboard.sh .gitignore _system/README.md _system/writing-style.md
+PRODUCT_FILES=(AGENTS.md CLAUDE.md Makefile dashboard.sh .gitignore _system/README.md _system/writing-style.md
                custom/notations/README.md)
+# README.md and CHANGELOG.md belong to the project from its first commit on
+# (meta#141): `new` copies this README as a start and writes a fresh
+# changelog; `sync` and `harvest` never touch either.
 OLD_NOTATIONS=_system/notations
 NOTATIONS=custom/notations
 # Directories owned entirely by the product: mirrored, stale files removed on sync.
@@ -328,6 +332,21 @@ dashboard_version: "$version"  # the dashboard release this wiki runs; \`./dashb
 EOF
 }
 
+write_changelog() {  # write_changelog <target> <name> <ref>
+  cat > "$1/CHANGELOG.md" <<EOF
+# Changelog
+
+What changed in the $2 requirements wiki: its conventions, its setup and each
+sync of the method. Changes to requirements are in the git history.
+Changes to the method itself are in the changelog of the Systems42 repository
+this wiki was created from ($3).
+
+Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+## [Unreleased]
+EOF
+}
+
 write_dashboard_yaml() {  # write_dashboard_yaml <target>
   cat > "$1/_system/dashboard.yaml" <<'EOF'
 # Dashboard settings — written by the dashboard's Configure dialog (facilitator
@@ -373,6 +392,8 @@ cmd_new() {
   if git -C "$SRC_ROOT" rev-parse --short HEAD >/dev/null 2>&1; then
     ref="$(basename "$SRC_ROOT") @ $(git -C "$SRC_ROOT" rev-parse --short HEAD)"
   fi
+  rsync -a "$SRC_ROOT/README.md" "$target/README.md"
+  write_changelog "$target" "$name" "$ref"
   write_wiki_yaml "$target" "$name" "$tagline"
   write_dashboard_yaml "$target"
   write_index "$target"

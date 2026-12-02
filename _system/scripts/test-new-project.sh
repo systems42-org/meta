@@ -44,6 +44,10 @@ done
 cmp -s "$SRC_ROOT/AGENTS.md" "$TARGET/AGENTS.md"; check $? "AGENTS.md is byte-identical to the source"
 cmp -s "$SRC_ROOT/CLAUDE.md" "$TARGET/CLAUDE.md"; check $? "CLAUDE.md is byte-identical to the source"
 cmp -s "$SRC_ROOT/_system/writing-style.md" "$TARGET/_system/writing-style.md"; check $? "writing style is byte-identical to the source"
+cmp -s "$SRC_ROOT/README.md" "$TARGET/README.md"; check $? "new starts the project's README from the source's"
+grep -q '^## \[Unreleased\]$' "$TARGET/CHANGELOG.md" && grep -q 'Foo Shop' "$TARGET/CHANGELOG.md" \
+  && [ "$(grep -c '^## ' "$TARGET/CHANGELOG.md")" -eq 1 ]
+check $? "new writes a fresh CHANGELOG.md, not the source's history (meta#141)"
 # the method's attribution, as arc42's "About arc42"; the licence files stay in the source
 cmp -s "$SRC_ROOT/ABOUT-SYSTEMS42.md" "$TARGET/ABOUT-SYSTEMS42.md"; check $? "new writes ABOUT-SYSTEMS42.md"
 [ ! -e "$TARGET/LICENSE" ] && [ ! -e "$TARGET/LICENSE-MIT" ] && [ ! -e "$TARGET/LICENSE-CC-BY-SA-4.0" ]
@@ -117,6 +121,8 @@ echo "planted" > "$TARGET/wiki/goals/GOAL-001-foo.md"
 echo "project-specific edit" >> "$TARGET/CLAUDE.md"
 echo "project-specific edit" >> "$TARGET/AGENTS.md"
 echo "project-specific edit" >> "$TARGET/_system/writing-style.md"
+echo "project's own README" > "$TARGET/README.md"
+echo "project's own changelog" > "$TARGET/CHANGELOG.md"
 # a project from before DR-037: a real skill folder where a link now belongs
 rm "$TARGET/.claude/skills/capture" && mkdir -p "$TARGET/.claude/skills/capture" \
   && echo "old copy" > "$TARGET/.claude/skills/capture/SKILL.md"
@@ -164,6 +170,8 @@ cmp -s "$SRC_ROOT/_system/writing-style.md" "$TARGET/_system/writing-style.md"; 
 [ -L "$TARGET/.claude/skills/capture" ]; check $? "sync turns an old real skill folder into the link"
 cmp -s "$TMP/wiki.yaml.before" "$TARGET/_system/wiki.yaml"; check $? "sync leaves wiki.yaml alone"
 [ "$(cat "$TARGET/custom/conventions.md")" = "own rule" ]; check $? "sync keeps custom/conventions.md (meta#142)"
+[ "$(cat "$TARGET/README.md")" = "project's own README" ]; check $? "sync keeps the project's README (meta#141)"
+[ "$(cat "$TARGET/CHANGELOG.md")" = "project's own changelog" ]; check $? "sync keeps the project's CHANGELOG.md (meta#141)"
 cmp -s "$TMP/log.md.before" "$TARGET/_system/log.md"; check $? "sync leaves an older project's log.md alone"
 grep -q 'Own line of the project.' "$TARGET/ABOUT-SYSTEMS42.md"; check $? "sync never overwrites ABOUT-SYSTEMS42.md"
 grep -q '^hidden: \[C6\]' "$TARGET/_system/dashboard.yaml"; check $? "sync leaves dashboard.yaml alone"
@@ -341,6 +349,7 @@ grep -q '^+++ b/.claude/skills/own-skill/SKILL.md' "$TMP/h.patch"; check $? "pat
 grep -q '^+++ b/.agents/skills/own-agent-skill/SKILL.md' "$TMP/h.patch"; check $? "patch carries an .agents skill the project added"
 grep -q '^--- /dev/null' "$TMP/h.patch"; check $? "added files use /dev/null so git apply creates them"
 ! grep -q 'wiki.yaml\|GOAL-002\|identity: changed' "$TMP/h.patch"; check $? "patch excludes identity files and wiki content"
+! grep -q '^+++ b/README.md\|^+++ b/CHANGELOG.md' "$TMP/h.patch"; check $? "patch leaves the project's README and changelog out (meta#141)"
 ! grep -q '1970-01-01' "$TMP/h.patch"; check $? "no epoch timestamps left in the patch"
 [ "$(grep -c '^+# harvested skill tweak' "$TMP/h.patch")" -eq 1 ]; check $? "a skill edit appears once in the patch"
 grep -q '^+++ b/.agents/skills/capture/SKILL.md' "$TMP/h.patch"; check $? "the skill edit comes through its canonical .agents path"

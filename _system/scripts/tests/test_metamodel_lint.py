@@ -315,3 +315,27 @@ def test_two_pages_never_share_an_id():
             "wiki/functional-requirements/FR-001-checkout.md") in r.stdout, r.stdout
     assert "FR-002-ok" not in r.stdout, r.stdout
 
+
+
+def test_translations_map_language_codes_to_text():
+    """meta#143: the title in other languages, keyed by ISO 639-1 code."""
+    def setup(root):
+        dt = root / "wiki" / "domain-terms"
+        dt.mkdir(parents=True)
+        head = "---\nid: {id}\ntype: domain-term\ntitle: x\n{extra}---\n"
+        cases = {"DT-001-ok": "translations: {de: Schulungsanbieter, fr: Organisme}\n",
+                 "DT-002-list": "translations: [Schulungsanbieter]\n",
+                 "DT-003-code": "translations: {german: Schulungsanbieter}\n",
+                 "DT-004-empty": "translations: {de: ''}\n",
+                 "DT-005-none": "translations: {}\n"}
+        for i, (stem, extra) in enumerate(cases.items(), 1):
+            (dt / f"{stem}.md").write_text(head.format(id=f"DT-00{i}", extra=extra), encoding="utf-8")
+        _fr(root, "FR-001-ok", "notation: agile\nlevel: story\ntranslations: {de: Kasse}\n")
+    r = _lint_copy(setup)
+    assert "Traceback" not in r.stderr, r.stderr
+    out = r.stdout
+    assert "DT-002-list.md: translations must map language codes to text" in out, out
+    assert "DT-003-code.md: translations key german is not a two-letter language code" in out, out
+    assert "DT-004-empty.md: translations.de must be non-empty text" in out, out
+    for ok in ("DT-001-ok", "DT-005-none", "FR-001-ok"):
+        assert ok not in out, out
