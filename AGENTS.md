@@ -115,7 +115,9 @@ never block or silently rewrite. The human decides.
   Inside wiki pages, Obsidian wikilinks stay the rule (see *Links* above).
 - **Frontmatter**: YAML, every page. `id, type, title, status, created, updated,
   sources, related, tags` are universal; `aliases` (other names, Obsidian
-  aliases) is optional on any page; type-specific fields per template.
+  aliases) and `translations` (the title in other languages, keyed by
+  language code, e.g. `{de: Schulungsanbieter}`) are optional on any page;
+  type-specific fields per template.
 - **Status lifecycle**: `draft → review → accepted → deprecated`. Issues use
   `open → in-progress → resolved → wontfix`.
 - **Provenance**: every claim derived from a source links that source in

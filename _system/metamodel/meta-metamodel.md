@@ -14,11 +14,12 @@ universal_fields:
   - {name: related, kind: link-list, relation: related}
   - {name: tags,    kind: list}
   - {name: aliases, kind: list, optional: true, doc: "other names for the page (Obsidian aliases); any page may carry it, a template need not"}
+  - {name: translations, kind: map, optional: true, doc: "the page's title in other languages, keyed by ISO 639-1 code, e.g. `{de: Schulungsanbieter}`; kept apart from `aliases`; any page may carry it, a template need not"}
 lifecycles:
   content: [draft, review, accepted, deprecated]
   issue:   [open, in-progress, resolved, wontfix]
   source:  [ingested]
-field_kinds: [scalar, enum, bool, int, date, timestamp, list, link, link-list, structured-list]
+field_kinds: [scalar, enum, bool, int, date, timestamp, list, link, link-list, structured-list, map]
 constructs: [type, relation, framework, projection, anchor, notation, rule]
 ---
 
@@ -51,6 +52,7 @@ A kind of page the wiki stores: one folder, one template, one ID prefix.
 | `projections` | the projections that read this type |
 
 A field whose `kind` is `link` or `link-list` names the `relation` it instantiates.
+A `map` field maps short keys to text, as `translations: {de: Schulungsanbieter}`.
 Prose wikilinks in the body are untyped edges and are not declared.
 
 ## 2. `relation` — a frontmatter field that carries wikilinks

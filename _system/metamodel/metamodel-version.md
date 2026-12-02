@@ -1,5 +1,5 @@
 ---
-version: "0.3"
+version: "0.4"
 ---
 
 # Metamodel version
@@ -14,6 +14,8 @@ change the version. Each step gets an entry in `CHANGELOG.md` that names what
 changed.
 
 **History.**
+- 0.4 (2026-12-02): the optional universal field `translations` and the field
+  kind `map` (meta#143).
 - 0.3 (2026-12-02): `stereotypes:` leaves the type pages (the `stereotype`
   field's values are the list), the deployment node loses `drivers:`, and the
   projection `governed-by` is renamed `concepts-applied` (meta#106).
