@@ -78,12 +78,12 @@ If it is unclear, ask. Don't guess from the presence of a directory.
 2. **Warn once** that `sync` overwrites `AGENTS.md`, `CLAUDE.md`, `_templates/`,
    the product's skills (turning old real `.claude/skills/` folders into links),
    `_system/anchors/`, `_system/workflows/`, `_system/scripts/`,
-   `README.md`, `Makefile`, `dashboard.sh`, `.gitignore` and
+   `Makefile`, `dashboard.sh`, `.gitignore` and
    `_system/README.md` and `_system/writing-style.md` in the target. Of `custom/notations/` only the README is
    refreshed; the project's own notation files there are never touched. A project from before meta#96 keeps
    them in `_system/notations/`; `sync` moves them to `custom/notations/` unchanged, and refuses if a name is in both. Skills and docs the project added are
    kept; its `wiki/` (decision records included), `raw/`, `wiki.yaml`,
-   and `index.md` are never touched. If the user edited any of the overwritten
+   `index.md`, `README.md` and `CHANGELOG.md` are never touched. If the user edited any of the overwritten
    files in the target, those edits are lost — the fix belongs here, then sync.
    The script therefore refuses when a file it would overwrite or delete has
    uncommitted changes in the target, or when it would change any file in a
