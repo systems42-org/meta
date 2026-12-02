@@ -9,6 +9,7 @@ sources: []
 related: []
 tags: [stakeholder]
 aliases: []          # alternative names / user-category labels, e.g. "Backoffice"
+translations: {}     # optional: the name in other languages, e.g. {de: Schulungsanbieter}
 role: <job title or system role>
 influence: medium    # high | medium | low  (power to shape the system)
 interest: medium     # high | medium | low  (stake in the outcome)
