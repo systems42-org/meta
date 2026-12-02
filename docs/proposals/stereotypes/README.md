@@ -78,10 +78,11 @@ named after the standard and cited as `[[PAM]]` across the wiki.
 
 ## What the consistency check can then check
 
-- Every stereotype extends an existing type, and a type's `stereotypes:` list
-  names exactly the product stereotypes that extend it. The list stays on the
-  type page on purpose: an agent writing a page finds it there without
-  searching. The `stereotype` field has no `values:` of its own.
+- Every stereotype extends an existing type, and the `values:` of a type's
+  `stereotype` field name exactly the product stereotypes that extend it. The
+  list stays on the type page on purpose: an agent writing a page finds it
+  there without searching. Since metamodel 0.3 a type has no separate
+  `stereotypes:` list.
 - A stereotype that declares fields has a template. One without fields and
   without a template is a plain classification, allowed and reported as a
   note.

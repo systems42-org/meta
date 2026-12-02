@@ -61,7 +61,7 @@ The decision has four parts. Each part had its own options, numbered by part: 1a
 
 **4. Facts stated in both directions**
 
-- **4a** One side holds the fact, the other is derived, e.g. a type's list of stereotypes from the stereotypes' `extends:`.
+- **4a** One side holds the fact, the other is derived, e.g. the values of a type's `stereotype` field from the stereotypes' `extends:`.
 - **4b** Both sides may hold the fact where an agent or the dashboard reads it there, and the check verifies that they agree.
 
 ## Decision Outcome
@@ -97,13 +97,13 @@ The rules are stated once and the template stays small enough to translate by co
 
 An agent writing a page loads only the type page, the stereotype page and their templates (point 1). A fact it needs there must be on those pages, or it has to search the metamodel for it, which smaller models do unreliably. The metamodel is small and changed only by maintainers, so a second copy costs little once the check guards it.
 
-15. **In the metamodel, a fact may be stated on both sides** where an agent or the dashboard reads it on that side. The check verifies that both sides agree. A type keeps its `stereotypes:` list next to each stereotype's `extends:`; the `stereotype` field names no `values:` of its own, because they would repeat that list on the same page.
+15. **In the metamodel, a fact may be stated on both sides** where an agent or the dashboard reads it on that side. The check verifies that both sides agree. The `values:` of a type's `stereotype` field list its stereotypes, next to each stereotype's `extends:`. A type has no separate `stereotypes:` list, which would repeat the field's values on the same page (metamodel 0.3).
 16. **Wiki pages keep one direction.** A page stores the forward link, e.g. `parent:` or `goal:`; the reverse is a projection. Captures change pages often, and a second copy there would have to be kept in step on every change.
 
 ### What the consistency check verifies
 
 17. Every stereotype extends an existing type.
-18. A type's `stereotypes:` list names exactly the product stereotypes that extend it. Every other fact stated on both sides agrees too, e.g. a type's `block:` and the framework's `types:` for that block.
+18. The `values:` of a type's `stereotype` field name exactly the product stereotypes that extend it. Every other fact stated on both sides agrees too, e.g. a type's `block:` and the framework's `types:` for that block.
 19. A stereotype that declares fields has a template. One without fields and without a template is a plain classification; it is allowed and reported as a note.
 20. A type template's keys are its type's fields and the required universal fields; it may add the optional ones, such as `aliases`. A type with `universal: false` has no universal fields. A stereotype template's keys are only the stereotype's own fields. No key appears in both.
 21. `<!-- super -->` appears at most once, and only in a stereotype template.

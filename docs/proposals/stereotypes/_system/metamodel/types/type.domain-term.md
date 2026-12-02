@@ -11,12 +11,11 @@ label_de: Domänenbegriff
 block: C5
 lifecycle: content
 stereotype-required: false
-stereotypes: [entity, value-object, sum-type]
 naming: One canonical term per meaning and bounded context.
 fields:
   - {name: bounded-context, kind: scalar}
   - {name: agreed, kind: bool}
-  - {name: stereotype, kind: enum, required: false, doc: "one of `stereotypes:`; empty for a plain term"}
+  - {name: stereotype, kind: enum, values: [entity, value-object, sum-type], required: false, doc: "the product stereotypes; empty for a plain term"}
 anchors: [req42]
 projections: [terminology-graph, entity-diagram]
 ---
