@@ -21,6 +21,7 @@ raises when they drift, so this script diffs them:
     `default_notation` in wiki.yaml names one of them;
   * functional-requirement pages: a known notation, one of its levels, only
     declared fields, required fields present and not empty;
+  * `translations` on any page: two-letter language codes, non-empty text;
   * diagram pages: the type's prefix or an old one, only declared fields,
     `diagram-type` and `syntax` from their lists, exactly one diagram block
     in the language `syntax` names, every `shows:` target an existing page.
@@ -297,6 +298,34 @@ def lint_quality_requirements(spec: dict) -> None:
                 fail(f"{where}: dimension {d} is not one of {', '.join(allowed)}")
 
 
+_LANGUAGE_CODE = re.compile(r"^[a-z]{2}$")
+
+
+def lint_translations() -> None:
+    """`translations` maps ISO 639-1 codes to the page's title in that
+    language (meta#143). Any page may carry it."""
+    paths = sorted((ROOT / "wiki").rglob("*.md")) if (ROOT / "wiki").is_dir() else []
+    paths += sorted((ROOT / "raw" / "sources").glob("*.md")) if (ROOT / "raw" / "sources").is_dir() else []
+    for path in paths:
+        m = _FM.match(path.read_text(encoding="utf-8"))
+        try:
+            data = (yaml.safe_load(m.group(1)) or {}) if m else {}
+        except yaml.YAMLError:
+            data = {}
+        if not isinstance(data, dict) or data.get("translations") is None:
+            continue
+        where = path.relative_to(ROOT)
+        value = data["translations"]
+        if not isinstance(value, dict):
+            fail(f"{where}: translations must map language codes to text, e.g. {{de: Schulungsanbieter}}")
+            continue
+        for code, text in value.items():
+            if not isinstance(code, str) or not _LANGUAGE_CODE.match(code):
+                fail(f"{where}: translations key {code} is not a two-letter language code (ISO 639-1)")
+            elif not isinstance(text, str) or not text.strip():
+                fail(f"{where}: translations.{code} must be non-empty text")
+
+
 def lint_unique_ids() -> None:
     """Two pages must never share an ID (ISS-017). Branches that number in
     parallel can take the same `TYPE-NNN` under different slugs, and Git
@@ -536,6 +565,7 @@ def main() -> int:
 
 
     lint_unique_ids()
+    lint_translations()
 
     # --- functional-requirement instances -------------------------------
     fr_dir = ROOT / str(fr_type.get("folder") or "wiki/functional-requirements")
