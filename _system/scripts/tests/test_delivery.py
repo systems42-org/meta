@@ -227,21 +227,22 @@ def test_the_stereotype_migration_is_no_drift():
 
 def test_the_migration_of_a_project_notation_is_no_drift():
     """The real migration on a delivered page that links its project
-    notation: the baseline gets the same link rewrite, so no drift."""
+    notation by a file name other than its declared name: the baseline gets
+    the same link rewrite, so no drift."""
     sys.path.insert(0, str(REPO / "_system" / "scripts"))
     import stereotype_migration as sm
 
     def run(v):
         notations = v.root / "custom" / "notations"
         notations.mkdir(parents=True)
-        (notations / "shall.md").write_text(
+        (notations / "notation-shall.md").write_text(
             "---\ntype: metamodel\nconstruct: notation\nname: shall\nextends: functional-requirement\n"
             "levels: [requirement]\nimplementable_levels: [requirement]\n"
             "delivery_states: [implemented, outdated, removed]\nfields: []\nanchors: []\n---\n\n"
             "# {{title}}\n\n## Requirement\n\nThe <system> shall <response>.\n", encoding="utf-8")
         page = v.wiki / "FR-001-ship-orders.md"
         old = PAGE.replace("stereotype: agile", "notation: shall").replace("level: story", "level: requirement") \
-                  .replace("my order shipped.", "my order shipped, as [[shall]] says.")
+                  .replace("my order shipped.", "my order shipped, as [[notation-shall]] says.")
         page.write_text(old, encoding="utf-8")
         v.commit("delivered before the migration")
         sm.migrate(v.root, REPO, log=lambda *_: None)

@@ -181,7 +181,7 @@ def inspect_page(path: Path, dry_run: bool, root: Path) -> tuple[bool, str]:
     if re.search(r"^notation:", metadata_text(baseline_text), re.M):
         model = metamodel.Metamodel(root)
         baseline_text = stereotype_migration.migrate_page(
-            baseline_text, model, stereotype_migration.project_names(root, model))
+            baseline_text, model, stereotype_migration.project_names_at(root, baseline))
     old = strip_delivery_lines(baseline_text).splitlines(keepends=True)
     current = strip_delivery_lines(text).splitlines(keepends=True)
     if old == current:

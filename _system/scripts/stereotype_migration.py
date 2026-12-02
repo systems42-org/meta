@@ -9,12 +9,15 @@ since the migration runs from meta before sync brings the new files.
 from __future__ import annotations
 
 import re
+import os
 import subprocess
+import tempfile
 from pathlib import Path
 
-import yaml
 
 import metamodel as mm
+
+yaml = mm.yaml
 
 FR_FOLDER = "wiki/functional-requirements"
 LEGACY_LEVELS = ("epic", "feature", "story")
@@ -185,19 +188,35 @@ def split_notation(path: Path, language: str) -> tuple[str, str, str]:
     return name, page, head + template
 
 
-def project_names(root: Path, model: mm.Metamodel | None = None) -> dict[str, str]:
+def project_names(root: Path) -> dict[str, str]:
     """Old file names of a project's own notations and their new stereotype
-    names, for rewriting links. Before the migration they come from the
-    notation files, after it from the project's functional-requirement
-    stereotypes (the notation files are gone by then)."""
-    out = {p.stem: f"stereotype.functional-requirement.{_notation_name(p)}"
-           for p in old_notation_files(root)}
-    model = model or mm.Metamodel(root)
-    folder = root / "custom" / "stereotypes"
-    for p in sorted(folder.glob("stereotype.functional-requirement.*.md")) if folder.is_dir() else []:
-        name = p.stem.split(".", 2)[2]
-        if (model.stereotypes.get(("functional-requirement", name)) or {}).get("_custom"):
-            out.setdefault(name, p.stem)
+    names, for rewriting links, read from the notation files."""
+    return {p.stem: f"stereotype.functional-requirement.{_notation_name(p)}"
+            for p in old_notation_files(root)}
+
+
+def project_names_at(root: Path, commit: str) -> dict[str, str]:
+    """The same, from the notation files as they were at `commit`: after the
+    migration they are gone, and a notation's file name could differ from its
+    declared name."""
+    try:
+        listing = subprocess.run(["git", "-C", str(root), "ls-tree", "-r", "--name-only", commit, "--",
+                                  "custom/notations", "_system/notations"],
+                                 capture_output=True, text=True, check=True).stdout.split("\n")
+    except (OSError, subprocess.CalledProcessError):
+        return {}
+    out = {}
+    for rel in listing:
+        if not rel.endswith(".md") or rel.endswith("/README.md"):
+            continue
+        stem = Path(rel).stem
+        try:
+            text = subprocess.run(["git", "-C", str(root), "show", f"{commit}:{rel}"],
+                                  capture_output=True, text=True, check=True).stdout
+            name = str(mm.load_yaml(text).get("name") or stem)
+        except (OSError, subprocess.CalledProcessError, yaml.YAMLError):
+            name = stem
+        out[stem] = f"stereotype.functional-requirement.{name}"
     return out
 
 
@@ -206,17 +225,41 @@ def _notation_name(path: Path) -> str:
 
 
 def _inside(root: Path, path: Path) -> bool:
-    """`path` is a regular file whose real location is inside `root`."""
+    """`path` lies inside `root`, and neither it nor a folder between them is
+    a symbolic link, so writing it cannot reach outside the project. `path`
+    need not exist yet."""
     try:
-        return not path.is_symlink() and path.resolve().is_relative_to(root.resolve())
-    except OSError:
+        rel = path.relative_to(root)
+    except ValueError:
         return False
+    current = root
+    for part in rel.parts:
+        current = current / part
+        if current.is_symlink():
+            return False
+    return True
+
+
+def _write(path: Path, text: str) -> None:
+    """Replace `path` in one step: an interrupted run leaves the old file or
+    the new one, never a part of either."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(dir=path.parent, prefix=f".{path.name}.", suffix=".tmp")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            f.write(text)
+        os.replace(tmp, path)
+    except BaseException:
+        Path(tmp).unlink(missing_ok=True)
+        raise
 
 
 def migrate(root: Path, model_root: Path, log=print) -> list[str]:
     """Run the migration on `root`. Returns notes for the human; raises
     SystemExit with a message when it must not run."""
     root, model_root = Path(root), Path(model_root)
+    if yaml is None:
+        raise SystemExit("the migration needs PyYAML: pip install pyyaml")
     legacy = legacy_requirements(root)
     if legacy or (root / "wiki" / "use-cases").is_dir():
         raise SystemExit("functional requirements from before DR-038 (stereotype: epic|feature|story "
@@ -236,19 +279,21 @@ def migrate(root: Path, model_root: Path, log=print) -> list[str]:
     clashes = []
     extra_names: dict[str, str] = {}
     for p in notations:
+        extra_names.setdefault(p.stem, f"stereotype.functional-requirement.{_notation_name(p)}")
+    for p in notations:
         name = _notation_name(p)
         if name in names:
             clashes.append(f"{name} ({p.relative_to(root)} and {names[name].relative_to(root)})")
             continue
         names[name] = p
         _, page, template = split_notation(p, language)
+        page, template = mm.rewrite_old_names(page, extra_names), mm.rewrite_old_names(template, extra_names)
         dest = root / "custom" / "stereotypes" / f"stereotype.functional-requirement.{name}.md"
         tdest = root / "custom" / "templates" / language / f"template.functional-requirement.{name}.md"
         for target, text in ((dest, page), (tdest, template)):
             if target.exists() and _read(target) != text:
                 clashes.append(f"{name} ({target.relative_to(root)} exists)")
             writes[target] = text
-        extra_names[p.stem] = dest.stem
     if clashes:
         raise SystemExit("these project notations exist twice (custom/notations/, _system/notations/, "
                          "or already as a stereotype or template under custom/); keep one copy each, "
@@ -300,23 +345,6 @@ def migrate(root: Path, model_root: Path, log=print) -> list[str]:
         raise SystemExit("these pages have frontmatter that is not valid YAML; fix them and run again:\n"
                          + "\n".join(f"  {b}" for b in broken))
 
-    for target, text in writes.items():
-        if target.exists() and _read(target) == text:
-            continue
-        target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(text, encoding="utf-8")
-    notes: list[str] = []
-    for name, p in names.items():
-        dest = root / "custom" / "stereotypes" / f"stereotype.functional-requirement.{name}.md"
-        tdest = root / "custom" / "templates" / language / f"template.functional-requirement.{name}.md"
-        log(f"  split {p.relative_to(root)} into {dest.relative_to(root)} and {tdest.relative_to(root)}")
-        notes.append(f"check {dest.relative_to(root)}: its 'Writing a page' section came from template comments")
-    changed = len(writes) - 2 * len(names)
-    log(f"  rewrote {changed} file(s): notation: → stereotype:, empty keys outside type and stereotype, old metamodel links")
-    if outside:
-        notes.append("left alone, because they are symbolic links or lie outside the project; "
-                     "rewrite old metamodel links in them by hand: " + ", ".join(outside))
-
     wiki_yaml = root / "_system" / "wiki.yaml"
     cfg = _read(wiki_yaml)
     if cfg:
@@ -332,8 +360,32 @@ def migrate(root: Path, model_root: Path, log=print) -> list[str]:
                      new, flags=re.M)
         new = re.sub(r'^(dashboard_version:[ \t]*)"?[^"#\n]*"?', rf'\g<1>"{DASHBOARD_VERSION}"', new, flags=re.M)
         if new != cfg:
-            wiki_yaml.write_text(new, encoding="utf-8")
-            log("  updated _system/wiki.yaml: default_stereotypes, dashboard_version")
+            writes[wiki_yaml] = new
+
+    escaping = sorted(str(t.relative_to(root)) if t.is_relative_to(root) else str(t)
+                      for t in writes if not _inside(root, t))
+    if escaping:
+        raise SystemExit("these files would be written through a symbolic link, so possibly outside "
+                         "the project; replace the links with real files or folders and run again:\n"
+                         + "\n".join(f"  {e}" for e in escaping))
+
+    for target, text in writes.items():
+        if target.exists() and _read(target) == text:
+            continue
+        _write(target, text)
+    notes: list[str] = []
+    for name, p in names.items():
+        dest = root / "custom" / "stereotypes" / f"stereotype.functional-requirement.{name}.md"
+        tdest = root / "custom" / "templates" / language / f"template.functional-requirement.{name}.md"
+        log(f"  split {p.relative_to(root)} into {dest.relative_to(root)} and {tdest.relative_to(root)}")
+        notes.append(f"check {dest.relative_to(root)}: its 'Writing a page' section came from template comments")
+    if wiki_yaml in writes:
+        log("  updated _system/wiki.yaml: default_stereotypes, dashboard_version")
+    changed = len(writes) - 2 * len(names) - (wiki_yaml in writes)
+    log(f"  rewrote {changed} file(s): notation: → stereotype:, empty keys outside type and stereotype, old metamodel links")
+    if outside:
+        notes.append("left alone, because they are symbolic links or lie outside the project; "
+                     "rewrite old metamodel links in them by hand: " + ", ".join(outside))
 
     for p in doomed:
         if p.exists():

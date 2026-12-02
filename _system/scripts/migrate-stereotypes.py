@@ -52,6 +52,9 @@ def main(argv: list[str]) -> int:
     if not todo:
         print("Nothing to migrate: the project already uses types and stereotypes.")
         return 0
+    if sm.yaml is None:
+        print("migrate-stereotypes: the migration needs PyYAML: pip install pyyaml", file=sys.stderr)
+        return 2
     print(f"Migrating {root} to types and stereotypes (DR-044):")
     try:
         notes = sm.migrate(root, PRODUCT_ROOT)

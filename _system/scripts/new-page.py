@@ -62,7 +62,8 @@ def yaml_string(value: str) -> str:
     return json.dumps(value, ensure_ascii=False)
 
 
-def next_id(model: mm.Metamodel, type_name: str) -> str:
+def used_ids(model: mm.Metamodel, type_name: str) -> dict[str, str]:
+    """Every ID of the type in use or once used, with a file that had it."""
     spec = model.types[type_name]
     prefix = str(spec["prefix"])
     folder = model.root / str(spec["folder"])
@@ -74,8 +75,17 @@ def next_id(model: mm.Metamodel, type_name: str) -> str:
                                 capture_output=True, text=True, check=True).stdout.split()
     except (OSError, subprocess.CalledProcessError):
         pass
-    numbers = [int(m.group(1)) for name in names
-               if (m := re.match(rf"{re.escape(prefix)}-(\d+)", name.rsplit("/", 1)[-1]))]
+    out: dict[str, str] = {}
+    for name in names:
+        base = name.rsplit("/", 1)[-1]
+        if m := re.match(rf"({re.escape(prefix)}-\d+)(?:-|\.md$)", base):
+            out.setdefault(m.group(1), base)
+    return out
+
+
+def next_id(model: mm.Metamodel, type_name: str) -> str:
+    prefix = str(model.types[type_name]["prefix"])
+    numbers = [int(i.rsplit("-", 1)[1]) for i in used_ids(model, type_name)]
     return f"{prefix}-{max(numbers, default=0) + 1:03d}"
 
 
@@ -169,10 +179,10 @@ def main(argv: list[str]) -> int:
         if not re.fullmatch(rf"{re.escape(prefix)}-\d{{3,}}", args.page_id):
             print(f"new-page: --id {args.page_id} is not of the form {prefix}-NNN", file=sys.stderr)
             return 2
-        taken = [p.name for p in folder.glob(f"{args.page_id}*.md")
-                 if re.match(rf"{re.escape(args.page_id)}(?:-|\.md$)", p.name)] if folder.is_dir() else []
+        taken = used_ids(model, args.type).get(args.page_id)
         if taken:
-            print(f"new-page: {args.page_id} is taken by {taken[0]}; IDs are never reused", file=sys.stderr)
+            print(f"new-page: {args.page_id} is taken by {taken} (now or in Git history); "
+                  "IDs are never reused", file=sys.stderr)
             return 1
     page_id = args.page_id or next_id(model, args.type)
     text = assemble(model, args.type, stereotype, level, args.language)

@@ -162,7 +162,7 @@ def lint_template(path: Path, stereotype: bool, levels: list[str] | None) -> Non
         if line.strip().startswith("#") or re.search(r"\s#", line):
             fail(f"{where}: comment in frontmatter; explanations belong on the metamodel page")
             break
-    stripped = body.replace("{{", "").replace("}}", "")
+    stripped = strip_code(body).replace("{{", "").replace("}}", "")
     depth = 0
     for ch in stripped:
         depth += ch == "{"
@@ -419,6 +419,18 @@ def lint_unique_ids() -> None:
 
 _OLD_LINK_SCOPE = ("wiki", "_system", ".agents", "docs", "custom")
 _CODE_SPAN = re.compile(r"`[^`\n]*`")
+
+
+def strip_code(text: str) -> str:
+    """`text` without fenced blocks and code spans, which hold literal text."""
+    out, in_fence = [], False
+    for line in text.splitlines():
+        if _FENCE.match(line.strip()):
+            in_fence = not in_fence
+            continue
+        if not in_fence:
+            out.append(_CODE_SPAN.sub("", line))
+    return "\n".join(out)
 
 
 def lint_old_names() -> None:

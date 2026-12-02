@@ -9,14 +9,17 @@ File names follow `<construct>.<name>.md`, and a stereotype's
 `_system/templates/<language>/template.<type>.md` and
 `template.<type>.<stereotype>.md`; a project's own stereotypes and their
 templates in `custom/stereotypes/` and `custom/templates/<language>/`.
-Requires PyYAML.
+Requires PyYAML, except for the old-name table and `split`.
 """
 from __future__ import annotations
 
 import re
 from pathlib import Path
 
-import yaml
+try:
+    import yaml
+except ImportError:  # the light checks (old names, reasons) run without it
+    yaml = None
 
 FM = re.compile(r"^---[ \t]*\n(.*?)\n?---[ \t]*(?:\n|$)", re.DOTALL)
 KEY = re.compile(r"^([a-zA-Z][a-zA-Z0-9_-]*)\s*:", re.MULTILINE)

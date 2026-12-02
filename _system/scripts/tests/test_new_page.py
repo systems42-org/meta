@@ -96,6 +96,15 @@ def test_an_explicit_id_is_checked():
         r = new_page("constraint", "--title", "New title", "--id", "CON-007", root=root)
         assert r.returncode == 1 and "CON-007-old-title.md" in r.stderr, r.stderr
         assert not (folder / "CON-007-new-title.md").exists()
+        # a retired ID, deleted from the folder but known to Git, stays retired
+        env = {"GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@localhost",
+               "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@localhost"}
+        git = lambda *a: subprocess.run(["git", "-C", str(root), *a], check=True, capture_output=True,
+                                        env={**__import__("os").environ, **env})
+        git("init", "-q"); git("add", "-A"); git("commit", "-q", "-m", "c")
+        git("rm", "-q", "wiki/constraints/CON-007-old-title.md"); git("commit", "-q", "-m", "retire")
+        r = new_page("constraint", "--title", "New title", "--id", "CON-007", root=root)
+        assert r.returncode == 1 and "CON-007-old-title.md" in r.stderr, r.stderr
         r = new_page("constraint", "--title", "New title", "--id", "CON-070", root=root)
         assert r.returncode == 0 and (folder / "CON-070-new-title.md").is_file(), r.stderr
 
