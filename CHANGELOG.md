@@ -13,6 +13,14 @@ Unreleased changes sit at the top until the next Starter Kit release.
 ## [Unreleased]
 
 ### Changed
+- **The product is English, metamodel version 0.5**
+  ([meta#65](https://github.com/systems42-org/meta/issues/65), DR-044).
+  `label_de` leaves the type pages and `title_de` the framework blocks.
+  `new` and `sync` no longer ship `docs/req42/req42-framework-DE.md`, and
+  `docs/req42/README.md`, the `req42` anchor and the goal type page name the
+  req42 sections in English only. A project that wants the German template
+  keeps its copy: `sync` does not delete it. Needs a dashboard release that
+  supports 0.5.
 - A project keeps its own rules for agents in `custom/conventions.md`.
   `AGENTS.md` tells agents to read it, its rules add to `AGENTS.md` and win
   where they contradict it, and `sync` never touches it. Bootstrap writes a

@@ -73,6 +73,8 @@ check $? "no shipped Markdown links a decision record"
 
 # project content NOT shipped
 [ ! -e "$TARGET/docs/superpowers" ]; check $? "docs/superpowers (meta's own dev specs) not shipped"
+[ ! -e "$TARGET/docs/req42/req42-framework-DE.md" ] && [ -e "$TARGET/docs/req42/README.md" ]
+check $? "the German req42 template stays in meta (meta#65)"
 [ ! -e "$TARGET/.obsidian/workspace.json" ]; check $? "Obsidian workspace state not shipped"
 [ ! -e "$TARGET/_system/apps" ]; check $? "no dashboard code shipped (the launcher pulls a release)"
 grep -q '^dashboard_version: "[0-9]' "$TARGET/_system/wiki.yaml"; check $? "wiki.yaml names the dashboard release"
@@ -180,6 +182,7 @@ grep -q '^hidden: \[C6\]' "$TARGET/_system/dashboard.yaml"; check $? "sync leave
 [ -e "$TARGET/.claude/skills/own-skill/SKILL.md" ]; check $? "sync keeps the project's own skills"
 [ -e "$TARGET/.agents/skills/own-agent-skill/SKILL.md" ]; check $? "sync keeps the project's own .agents skills"
 [ ! -e "$TARGET/docs/superpowers" ]; check $? "sync still excludes docs/superpowers"
+[ ! -e "$TARGET/docs/req42/req42-framework-DE.md" ]; check $? "sync still leaves out the German req42 template"
 [ "$(cat "$TARGET/custom/notations/custom-theme-story.md")" = "mine" ]; check $? "sync moves the project's own notation to custom/notations"
 [ "$(cat "$TARGET/custom/notations/agile.md")" = "mine" ]; check $? "sync never overwrites a project notation file"
 cmp -s "$SRC_ROOT/custom/notations/README.md" "$TARGET/custom/notations/README.md"; check $? "sync ships the README to custom/notations"
@@ -481,8 +484,9 @@ for setting in "submodule.docs/req42.ignore=dirty" "submodule.docs/req42.ignore=
   git -C "$SUBP" config --unset "${setting%%=*}"
 done
 git -C "$SUBP/docs/req42" checkout -q -- README.md
-# a file the submodule's own repository ignores: only that repository can say so
-sm_file="$(cd "$SUBP/docs/req42" && ls | grep -v '^README.md$' | head -1)"
+# a file the submodule's own repository ignores: only that repository can say so.
+# README.md is the one product file in docs/req42 (meta#65).
+sm_file=README.md
 gitq -C "$SUBP/docs/req42" rm -q --cached -- "$sm_file" && gitq -C "$SUBP/docs/req42" commit -q -m untrack \
   && gitq -C "$SUBP" commit -q -am "submodule moved"
 printf '%s\n' "$sm_file" >> "$(git -C "$SUBP/docs/req42" rev-parse --absolute-git-dir)/info/exclude"

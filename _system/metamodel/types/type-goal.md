@@ -7,7 +7,6 @@ prefix: GOAL
 folder: wiki/goals
 template: _templates/goal.md
 label: Goal
-label_de: Ziel
 block: R1
 lifecycle: content
 naming: "noun phrase, outcome-oriented"
@@ -29,5 +28,5 @@ projections: [goal-tree, goal-coverage]
 
 req42 block 01. One type, two stereotypes: exactly one `vision` per wiki, any
 number of `objective`s hanging under it via [[rel-parent]]. Framed with [[PAM]]
-first; a filled `horizon` promotes the frame to [[SMART]]. "Ziele sind
-Anforderungen": goals are the requirements that should stay stable for their period.
+first; a filled `horizon` promotes the frame to [[SMART]]. Goals are
+requirements: the ones that should stay stable for their period.

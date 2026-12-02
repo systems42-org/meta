@@ -78,8 +78,10 @@ PRODUCT_DIRS_MERGE=(docs .agents/skills .claude/skills .obsidian)
 DR_DIR=wiki/decisions
 # Never shipped. Patterns are relative to each rsync'd directory, so the
 # anchored '/superpowers/' hits docs/superpowers (this repo's own dev specs and
-# plans) and nothing else.
-RSYNC_EXCLUDES=(--exclude '/superpowers/' --exclude '.venv/' --exclude '__pycache__/'
+# plans) and nothing else. The German req42 template stays in meta: the
+# product is English (meta#65).
+RSYNC_EXCLUDES=(--exclude '/superpowers/' --exclude '/req42/req42-framework-DE.md'
+                --exclude '.venv/' --exclude '__pycache__/'
                 --exclude '*.pyc' --exclude '.pytest_cache/' --exclude '.DS_Store'
                 --exclude 'workspace.json' --exclude 'workspace-mobile.json')
 
@@ -130,6 +132,7 @@ copy_product() {  # copy_product <target> <mirror|merge-only>
 is_excluded() {  # is_excluded <path relative to the copied folder>
   local rel="$1" part n i=0 IFS=/
   case "$rel" in superpowers/*) return 0 ;; esac          # '/superpowers/' (anchored)
+  case "$rel" in req42/req42-framework-DE.md) return 0 ;; esac  # anchored as well
   set -f; set -- $rel; set +f
   n=$#
   for part; do

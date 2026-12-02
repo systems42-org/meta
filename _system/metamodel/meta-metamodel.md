@@ -42,7 +42,7 @@ A kind of page the wiki stores: one folder, one template, one ID prefix.
 | `old_prefixes` | optional: prefixes that pages of this type kept from an earlier type, e.g. `[ACT]` on `diagram`. New pages never use them |
 | `folder` | where instances live, e.g. `wiki/functional-requirements` |
 | `template` | the `_templates/` file instances are written from |
-| `label`, `label_de` | English and German display names |
+| `label` | the display name |
 | `block` | the framework block it belongs to (`R2`, `C4`, …) or `null` |
 | `lifecycle` | which status list applies: `content`, `issue`, `source` |
 | `naming` | title grammar, in words |
@@ -77,7 +77,7 @@ types that live in it and whether it is captured.
 |-----|---------|
 | `area` | the dashboard area key (`requirements`, `architecture`, `commons`) |
 | `links` | optional map of name → `https://` URL for the method itself: `site`, `docs`, `examples`, `template` and others such as `faq` |
-| `blocks` | `{id, number?, title, title_de?, types, projections?, scope, docs?}` with `scope` ∈ `in` (captured), `out` (deliberately not), `planned`. `docs` lists `https://` URLs that explain this block in the method's own documentation; omit it where no page exists |
+| `blocks` | `{id, number?, title, types, projections?, scope, docs?}` with `scope` ∈ `in` (captured), `out` (deliberately not), `planned`. `docs` lists `https://` URLs that explain this block in the method's own documentation; omit it where no page exists |
 
 Every wiki folder belongs to exactly one block across all frameworks.
 

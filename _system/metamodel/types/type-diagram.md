@@ -8,7 +8,6 @@ old_prefixes: [ACT]
 folder: wiki/diagrams
 template: _templates/diagram.md
 label: Diagram
-label_de: Diagramm
 block: R3
 lifecycle: content
 naming: "what the diagram shows, as a noun phrase"

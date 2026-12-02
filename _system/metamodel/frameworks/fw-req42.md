@@ -11,11 +11,11 @@ links:
   template: https://github.com/Hruschka/req42-framework
   download: https://req42.de/en/download
 blocks:
-  - {id: R1, number: "01", title: "Vision & Goals", title_de: "Visionen und Ziele", types: [goal], scope: in, docs: ["https://docs.req42.de/category_a/#1"]}
-  - {id: R2, number: "04", title: "Functional Requirements", title_de: "Funktionale Anforderungen", types: [functional-requirement], scope: in, note: "called Product Backlog until the 2026 edition", docs: ["https://docs.req42.de/category_a/#4"]}
-  - {id: R3, number: "05", title: "Supporting Models", title_de: "Modelle zur Unterstützung", types: [diagram], projections: [entity-diagram], scope: in, docs: ["https://docs.req42.de/category_a/#5"]}
-  - {id: R4, number: "09", title: "Resources & Team(s)", title_de: "Ressourcen und Team(s)", types: [], scope: out, note: "includes req42 block 10, Team Structure", docs: ["https://docs.req42.de/category_a/#9", "https://docs.req42.de/category_a/#10"]}
-  - {id: R5, number: "11", title: "Roadmap", title_de: "Roadmaps", types: [], scope: out, docs: ["https://docs.req42.de/category_a/#11"]}
+  - {id: R1, number: "01", title: "Vision & Goals", types: [goal], scope: in, docs: ["https://docs.req42.de/category_a/#1"]}
+  - {id: R2, number: "04", title: "Functional Requirements", types: [functional-requirement], scope: in, note: "called Product Backlog until the 2026 edition", docs: ["https://docs.req42.de/category_a/#4"]}
+  - {id: R3, number: "05", title: "Supporting Models", types: [diagram], projections: [entity-diagram], scope: in, docs: ["https://docs.req42.de/category_a/#5"]}
+  - {id: R4, number: "09", title: "Resources & Team(s)", types: [], scope: out, note: "includes req42 block 10, Team Structure", docs: ["https://docs.req42.de/category_a/#9", "https://docs.req42.de/category_a/#10"]}
+  - {id: R5, number: "11", title: "Roadmap", types: [], scope: out, docs: ["https://docs.req42.de/category_a/#11"]}
 ---
 
 # Framework: req42

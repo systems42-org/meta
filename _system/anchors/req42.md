@@ -15,9 +15,9 @@ req42's sections, and the smaller anchors ([[SMART]], [[PAM]], [[INVEST]],
 [[MoSCoW]], [[user-story-format]]) are standards req42 uses *inside* those sections.
 Fuller reading copy: `docs/req42/`. Canonical source: <https://github.com/Hruschka/req42-framework>.
 
-Guiding stance (Hruschka): a **"Schrank" (cabinet) of ordered knowledge, not a
+Guiding stance (Hruschka): a **cabinet of ordered knowledge, not a
 document** — drawers are always open; put what you learn in the right one. Key
-principles: **"Ziele sind Anforderungen"** (goals are the requirements that shouldn't
+principles: **goals are requirements** (the ones that shouldn't
 keep changing within their period); functional requirements form a **hierarchy
 (Epic → Feature → Story)**, *not* a flat backlog, maintained as a [[story-mapping|story map]] — the *backlog* is a ranked projection over that hierarchy, not a drawer;
 *"Never work without explicit goals or visions."*
@@ -29,15 +29,12 @@ The 12 drawers fall into three groups: **Clean Start** (01 Business Goals · 09 
 
 ## The 12 sections → where they live here
 
-req42's own section names are German in origin (Hruschka & Meuten); this vault names
-them in English throughout, per its ubiquitous-language decision.
-
 | # | req42 section | Home in this vault |
 |---|-------------|--------------------|
 | 01 | Business Goals | `wiki/goals/` — one type, `stereotype: vision\|objective`; the vision is the roof, objectives hang under it via `parent:`; framed via [[PAM]] (req42's primary notation), promoted to [[SMART]] once a horizon is set |
 | 02 | Stakeholders | `wiki/stakeholders/` |
 | 03 | Scope | `wiki/context/` (boundary, in/out-of-scope) + `wiki/external-interfaces/` (neighbours) |
-| 04 | Functional Requirements (DE: Funktionale Anforderungen; called "Product Backlog" until the 2026 edition) | `wiki/functional-requirements/` — one type with notation-specific `level:` vocabularies; Agile defaults to **Epic → Feature → Story**, Cockburn use cases are FRs too; hierarchy via `parent:` and projected as a [[story-mapping\|story map]]; [[user-story-format]], [[acceptance-criteria]], [[INVEST]], [[MoSCoW]] |
+| 04 | Functional Requirements (called "Product Backlog" until the 2026 edition) | `wiki/functional-requirements/` — one type with notation-specific `level:` vocabularies; Agile defaults to **Epic → Feature → Story**, Cockburn use cases are FRs too; hierarchy via `parent:` and projected as a [[story-mapping\|story map]]; [[user-story-format]], [[acceptance-criteria]], [[INVEST]], [[MoSCoW]] |
 | 05 | Supporting Models | `wiki/diagrams/` (text-syntax diagrams, PlantUML or Mermaid) and [[proj-entity-diagram|entity diagram]] |
 | 06 | Quality Requirements | `wiki/quality-requirements/` ([[Q42]] dimensions and quality scenario) |
 | 07 | Constraints | `wiki/constraints/` (arc42 categories) |

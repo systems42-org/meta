@@ -7,7 +7,6 @@ prefix: FR
 folder: wiki/functional-requirements
 template: _templates/functional-requirement.md
 label: Functional requirement
-label_de: Funktionale Anforderung
 block: R2
 lifecycle: content
 naming: "Defined by notation; Agile defaults to epic/feature nouns and story verbs; Cockburn use cases express actor goals"
