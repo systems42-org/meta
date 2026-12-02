@@ -88,6 +88,7 @@ done
 [ -d "$TARGET/raw/assets" ]   && only_gitkeep "$TARGET/raw/assets";   check $? "raw/assets exists and is empty"
 [ -z "$(find "$TARGET/raw" -maxdepth 1 -type f ! -name .gitkeep -print -quit)" ]; check $? "raw/ inbox is empty"
 [ "$(ls -A "$TARGET/custom/notations")" = "README.md" ]; check $? "custom/notations ships only its README"
+[ ! -e "$TARGET/custom/conventions.md" ]; check $? "new ships no custom/conventions.md (meta#142)"
 [ ! -e "$TARGET/_system/notations" ]; check $? "no _system/notations in a new project (meta#96)"
 [ -z "$(grep -rl -E '\[\[(GOAL|STK|GLO|SRC|ISS|FR|QR|CON|CTX|EIF|DM|AM|UC|DR)-[0-9]{3}' "$TARGET/_system/index.md" 2>/dev/null)" ]
 check $? "index carries no page links from the source project"
@@ -139,6 +140,7 @@ printf 'hidden: [C6]\n' > "$TARGET/_system/dashboard.yaml"
 # project-specific notations (FR-023): one new, one shadowing a name the product might ship,
 # still in _system/notations/ as in a project from before meta#96
 rm -rf "$TARGET/custom"
+mkdir -p "$TARGET/custom" && echo "own rule" > "$TARGET/custom/conventions.md"
 mkdir -p "$TARGET/_system/notations"
 echo "old readme" > "$TARGET/_system/notations/README.md"
 echo "mine" > "$TARGET/_system/notations/custom-theme-story.md"
@@ -167,6 +169,7 @@ cmp -s "$SRC_ROOT/AGENTS.md" "$TARGET/AGENTS.md"; check $? "sync refreshes AGENT
 cmp -s "$SRC_ROOT/_system/writing-style.md" "$TARGET/_system/writing-style.md"; check $? "sync refreshes the writing style from the source"
 [ -L "$TARGET/.claude/skills/capture" ]; check $? "sync turns an old real skill folder into the link"
 cmp -s "$TMP/wiki.yaml.before" "$TARGET/_system/wiki.yaml"; check $? "sync leaves wiki.yaml alone"
+[ "$(cat "$TARGET/custom/conventions.md")" = "own rule" ]; check $? "sync keeps custom/conventions.md (meta#142)"
 [ "$(cat "$TARGET/README.md")" = "project's own README" ]; check $? "sync keeps the project's README (meta#141)"
 [ "$(cat "$TARGET/CHANGELOG.md")" = "project's own changelog" ]; check $? "sync keeps the project's CHANGELOG.md (meta#141)"
 cmp -s "$TMP/log.md.before" "$TARGET/_system/log.md"; check $? "sync leaves an older project's log.md alone"

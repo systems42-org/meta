@@ -13,6 +13,12 @@ Unreleased changes sit at the top until the next Starter Kit release.
 ## [Unreleased]
 
 ### Changed
+- A project keeps its own rules for agents in `custom/conventions.md`.
+  `AGENTS.md` tells agents to read it, its rules add to `AGENTS.md` and win
+  where they contradict it, and `sync` never touches it. Bootstrap writes a
+  non-English project language there instead of editing `AGENTS.md`, which
+  the next sync overwrote
+  ([meta#142](https://github.com/systems42-org/meta/issues/142)).
 - **Translations, metamodel version 0.4**
   ([meta#143](https://github.com/systems42-org/meta/issues/143)). Any page may
   carry `translations:`, its title in other languages keyed by ISO 639-1 code,
