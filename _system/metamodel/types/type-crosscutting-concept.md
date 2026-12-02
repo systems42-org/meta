@@ -10,7 +10,6 @@ label: Crosscutting concept
 label_de: Querschnittliches Konzept
 block: A5
 lifecycle: content
-stereotypes: []
 naming: "the topic, e.g. Logging, Error handling"
 fields:
   - {name: category, kind: enum, values: [domain, user-experience, safety-security, patterns, under-the-hood, development, operations], doc: "optional: arc42's concept topics"}
@@ -20,7 +19,7 @@ fields:
   - {name: state, kind: enum, values: [outdated, current, planned, target], doc: "outdated = historical, no longer in use; current = in use today; planned = decided, not built yet; target = the intended end state; empty = target"}
   - {name: superseded-by, kind: link, relation: superseded-by, doc: "on a replaced page: its successor"}
 anchors: [arc42]
-projections: [governed-by]
+projections: [concepts-applied]
 ---
 
 # Type: crosscutting concept

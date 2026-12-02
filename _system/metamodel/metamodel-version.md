@@ -1,5 +1,5 @@
 ---
-version: "0.2"
+version: "0.3"
 ---
 
 # Metamodel version
@@ -14,6 +14,9 @@ change the version. Each step gets an entry in `CHANGELOG.md` that names what
 changed.
 
 **History.**
+- 0.3 (2026-12-02): `stereotypes:` leaves the type pages (the `stereotype`
+  field's values are the list), the deployment node loses `drivers:`, and the
+  projection `governed-by` is renamed `concepts-applied` (meta#106).
 - 0.2 (2026-12-02): sections renumbered (meta#114), `diagram` replaces
   `activity-model`, `shows` replaces `actors` (DR-042), `old_prefixes` on type
   pages, `links` and `docs` on framework pages, Q42 `dimensions` replace the

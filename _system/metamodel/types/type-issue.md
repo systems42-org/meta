@@ -10,7 +10,6 @@ label: Issue
 label_de: Offener Punkt
 block: C7
 lifecycle: issue
-stereotypes: []
 naming: "the open question in one line"
 fields:
   - {name: severity, kind: enum, values: [blocker, major, minor]}

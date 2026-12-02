@@ -8,13 +8,12 @@ updated: {{date}}
 sources: []
 related: []
 tags: [deployment-node]
-stereotype:           # environment | host | container | service
+stereotype:           # environment (groups nodes, runs nothing) | host (a machine with an OS) | container (runs building blocks on a host) | service (infrastructure someone else runs for you)
 parent:               # [[DN-...]] the enclosing node; empty = level 1
 hosts: []             # [[BB-...]] deployed here
 connects: []          # - {to: "[[DN-...]]", protocol: "HTTPS", note: "optional"} (also [[EIF-...]])
-technology:           # optional: product, version, size
-drivers: []           # [[QR-...]], [[CON-...]], … this node answers
-decisions: []         # [[DR-...]] behind this node
+technology:           # optional: product and version, e.g. PostgreSQL 16; sizing goes in the body
+decisions: []         # [[DR-...]] behind this node; they name the requirements
 state: target         # outdated | current | planned | target; empty = target
 superseded-by:        # [[DN-...]] on a replaced page: its successor
 ---

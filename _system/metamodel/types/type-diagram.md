@@ -11,7 +11,6 @@ label: Diagram
 label_de: Diagramm
 block: R3
 lifecycle: content
-stereotypes: []
 naming: "what the diagram shows, as a noun phrase"
 fields:
   - {name: diagram-type, kind: enum, values: [activity, state, sequence, class, component, flowchart, mindmap, other], required: true, doc: "what kind of diagram the block draws"}

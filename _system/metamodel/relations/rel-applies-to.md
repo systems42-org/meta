@@ -6,7 +6,7 @@ aliases: [rel-applies-to]
 field: applies-to
 direction: directed
 semantics: association
-inverse: governed-by
+inverse: concepts-applied
 inverse_stored: false
 reciprocity: none
 edges:
@@ -17,4 +17,5 @@ edges:
 # Relation: applies to
 
 The blocks and nodes a crosscutting concept governs. Empty means the whole
-system. The inverse is projected onto their pages ([[proj-governed-by]]).
+system. The inverse is projected onto their pages as "Concepts applied"
+([[proj-concepts-applied]]).

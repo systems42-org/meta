@@ -10,7 +10,6 @@ label: Building block
 label_de: Baustein
 block: A2
 lifecycle: content
-stereotypes: []
 naming: "the block's name"
 fields:
   - {name: parent, kind: link, relation: parent, doc: "the enclosing block; empty or a [[type-context|context]] page = level 1"}
@@ -21,7 +20,7 @@ fields:
   - {name: state, kind: enum, values: [outdated, current, planned, target], doc: "outdated = historical, no longer in use; current = in use today; planned = decided, not built yet; target = the intended end state; empty = target"}
   - {name: superseded-by, kind: link, relation: superseded-by, doc: "on a replaced page: its successor"}
 anchors: [arc42]
-projections: [bb-tree, whitebox, governed-by]
+projections: [bb-tree, whitebox, concepts-applied]
 ---
 
 # Type: building block

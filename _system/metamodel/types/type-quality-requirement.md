@@ -10,7 +10,6 @@ label: Quality requirement
 label_de: Qualitätsanforderung
 block: C2
 lifecycle: content
-stereotypes: []
 naming: "the required quality, noun phrase"
 fields:
   - {name: dimensions, kind: list, values: [reliable, flexible, maintainable, efficient, usable, safe, secure, suitable, operable], doc: "Q42 dimensions, one or more"}

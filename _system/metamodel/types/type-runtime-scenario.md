@@ -10,7 +10,6 @@ label: Runtime scenario
 label_de: Laufzeitszenario
 block: A4
 lifecycle: content
-stereotypes: []
 naming: "what happens, as a verb phrase"
 fields:
   - {name: steps, kind: structured-list, relation: steps, doc: "ordered interactions {from, to, message, note?}; from/to link a building block, external interface, deployment node or stakeholder"}

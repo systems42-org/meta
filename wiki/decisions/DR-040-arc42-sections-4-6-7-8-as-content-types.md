@@ -58,6 +58,9 @@ Taken over from atrium DR-010:
   `technology:`, `connects: [{to, protocol?, note?}]`;
 - concept `category:` and `applies-to:` for blocks and nodes, with the
   inverse *governed by*;
+  > Amended 2026-12-02 ([meta#106](https://github.com/systems42-org/meta/issues/106)):
+  > the inverse is called *concepts applied*, and a deployment node names no
+  > `drivers:`; its rationale runs through `decisions:`.
 - `state: outdated | current | planned | target` (empty = target) and
   `superseded-by:` on every architecture page, building blocks included, so
   one diagram shows current and target. `status` stays the page's maturity.
