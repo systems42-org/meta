@@ -119,6 +119,10 @@ Unreleased changes sit at the top until the next Starter Kit release.
   report (meta#59).
 
 ### Fixed
+- `metamodel-lint` fails when two pages in `wiki/` or `raw/sources/` share an
+  ID, which parallel branches can cause without a Git conflict (ISS-017).
+  Two titles with an unquoted colon, in DR-041 and SRC-012, are quoted, so
+  their frontmatter parses.
 - `new-project.sh new`: the comment of `dashboard_version:` in the new wiki's
   `_system/wiki.yaml` ran `./dashboard.sh update` instead of naming it. It
   wrote the command's output into the comment and bumped the *source*
