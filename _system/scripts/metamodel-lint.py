@@ -440,10 +440,15 @@ def lint_old_names() -> None:
             if in_fence:
                 continue
             line = _CODE_SPAN.sub("", line)
-            m = pattern.search(line) or re.search(r"(?<![\w.-])_templates/[\w-]+\.md", line)
+            m = pattern.search(line)
+            old = m["stem"] if m else None
+            new = mmodel.OLD_NAMES.get(old or "")
+            if not m:
+                m = re.search(r"(?<![\w.-])_templates/([\w-]+)\.md", line)
+                old = m.group(0) if m else None
+                new = mmodel.rewrite_old_names(old) if m else None
             if m:
-                new = mmodel.rewrite_old_names(m.group(0))
-                fail(f"{path.relative_to(ROOT)}: links {m.group(0)}, now {new} "
+                fail(f"{path.relative_to(ROOT)}: links {old}, now {new} "
                      "(run new-project.sh migrate-stereotypes)")
                 break
 

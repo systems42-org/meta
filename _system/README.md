@@ -7,9 +7,12 @@ Internal machinery for the wiki. Not requirements content — this is *about* th
   (formerly audit; content lint), **resolve** (formerly clarify), **implement**, **recover** (alias archeology), **relations** (graph/link lint), **report**. `AGENTS.md` points here.
 - `metamodel/` — the explicit metamodel: `meta-metamodel.md` is the
   framework-agnostic language (type, relation, framework, projection, anchor,
-  notation, rule); `types/`, `relations/`, `frameworks/`, `projections/`,
-  `notations/`, `rules/` are the req42 instances. `scripts/metamodel-lint.py`
+  stereotype, rule); `types/`, `stereotypes/`, `relations/`, `frameworks/`,
+  `projections/`, `rules/` are the req42 instances. `scripts/metamodel-lint.py`
   keeps templates, wiki folders and anchors in agreement with it.
+- `templates/<language>/` — what ends up on a new page, one file per type and
+  per stereotype that brings fields or a body. `scripts/new-page.py`
+  assembles a page from them; agents always use it.
 - `anchors/` — reusable methodological standards (SMART, PAM, user-story-format,
   INVEST, MoSCoW) cited across content types. Method, not domain knowledge; see its
   own README.
