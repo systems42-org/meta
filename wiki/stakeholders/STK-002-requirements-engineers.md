@@ -15,7 +15,7 @@ interest: high
 provides: ["curation decisions on raw/ sources", "answers during grilling sessions"]
 receives: ["the full wiki/ — every typed page, Issues, decision records"]
 nature: person
-context_role:
+context-role:
 ---
 
 # Requirements Engineers

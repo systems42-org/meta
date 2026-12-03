@@ -15,7 +15,7 @@ metric: Lead time from an agreed requirement to a shipped feature
 baseline: "0.9 days, median"
 target: "≤ 2 days, median"
 horizon: "2027-06"
-short_title: Faster delivery with AI
+short-title: Faster delivery with AI
 ---
 
 # Faster product delivery with AI

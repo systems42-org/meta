@@ -15,7 +15,7 @@ interest: high
 provides: ["dashboard display settings (which areas and sections are shown)"]
 receives: []
 nature: person
-context_role:
+context-role:
 ---
 
 # Workshop facilitator

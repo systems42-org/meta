@@ -15,7 +15,7 @@ interest: high
 provides: ["the Systems42 method, framework and Starter Kit releases"]
 receives: []
 nature: organization
-context_role:
+context-role:
 ---
 
 # Founders and maintainers

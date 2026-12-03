@@ -15,7 +15,7 @@ metric: Time to a review-ready specification
 baseline: "about 4 weeks for a mid-sized system"
 target: "1 week"
 horizon: "2027-12"
-short_title: Reliable specs, faster
+short-title: Reliable specs, faster
 ---
 
 # Reliable specifications, produced faster

@@ -15,7 +15,7 @@ metric: Spec-first ratio — share of product changes that land in the spec befo
 baseline: "23 %"
 target: "80 %"
 horizon: "2027-06"
-short_title: Spec and code in sync
+short-title: Spec and code in sync
 ---
 
 # Specification and code in sync

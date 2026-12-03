@@ -15,7 +15,7 @@ interest: high
 provides: ["domain expertise", "informal (\"vibe coded\") prototypes and prior attempts"]
 receives: ["a systematic method to replace ad hoc AI-assisted coding"]
 nature: person
-context_role:
+context-role:
 ---
 
 # Power users

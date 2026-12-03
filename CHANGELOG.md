@@ -13,6 +13,31 @@ Unreleased changes sit at the top until the next Starter Kit release.
 ## [Unreleased]
 
 ### Changed
+- **Metamodel version 0.6: keys that misled or followed from others**
+  ([meta#140](https://github.com/systems42-org/meta/issues/140)). The
+  metamodel says what holds, once; what follows from other keys is derived.
+  Breaking for projects and the dashboard (needs dashboard 0.23.0):
+  - Framework `blocks:` are `sections:`. A type no longer names its section
+    (`block`), its projections (`projections`) or its title rule
+    (`naming`): the section lists its types, a projection's `reads` name the
+    types it reads, and the title rule is the first line of the type page's
+    *Writing a page*, with an example.
+  - Gone because they followed from other keys or belong to the dashboard:
+    `area` (framework), `scope` (section; a section with types is captured),
+    `stored` and `implemented` (projection), `reciprocity`,
+    `inverse_stored` and `inverse_field` (relation).
+  - Renamed: a rule's `source` is `derived-from`; `label_de` and `title_de`
+    are `translations: {de: …}`; snake_case keys are kebab-case
+    (`applies-to`, `old-prefixes`, `implementable-levels`,
+    `delivery-states`, `universal-fields`, `field-kinds`).
+  - On pages: `short_title` is `short-title`, `context_role` is
+    `context-role`, and the vision's `tile_claim` is gone (no dashboard
+    showed it any more).
+  - Shipped metamodel pages cite no `DR-NNN` or `FR-NNN` of meta: a project
+    numbers its own. The metamodel README points to meta's decision records
+    once. The lint checks both, and names every key from before 0.6.
+  - `new-project.sh migrate-keys` migrates a project's pages and pins
+    dashboard 0.23.0; sync refuses a project that still needs it.
 - `new` and `sync` take the launcher `dashboard.sh` from the dashboard
   release the project pins, no longer from an outdated copy here. Without
   network, `sync` keeps the project's launcher and `new` copies this one, with

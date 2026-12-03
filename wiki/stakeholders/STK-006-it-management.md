@@ -15,7 +15,7 @@ interest: medium
 provides: ["adoption mandate / rollout decisions across teams"]
 receives: ["coverage and traceability reports on how systematically teams adopt the method"]
 nature: person
-context_role:
+context-role:
 ---
 
 # IT Management

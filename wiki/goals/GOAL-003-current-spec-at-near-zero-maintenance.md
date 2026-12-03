@@ -15,7 +15,7 @@ metric: Human effort per captured source
 baseline: "about 60 min per source; 1.5 follow-up commits per capture"
 target: "≤ 15 min per source"
 horizon: "2027-06"
-short_title: Current spec, low upkeep
+short-title: Current spec, low upkeep
 ---
 
 # Current specification at near-zero maintenance cost

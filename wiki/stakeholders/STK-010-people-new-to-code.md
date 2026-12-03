@@ -15,7 +15,7 @@ interest: medium
 provides: ["a system idea or domain knowledge to describe"]
 receives: ["a first specification of their system"]
 nature: person
-context_role:
+context-role:
 ---
 
 # People new to code

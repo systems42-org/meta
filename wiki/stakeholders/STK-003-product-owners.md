@@ -15,7 +15,7 @@ interest: high
 provides: ["priority calls (MoSCoW) on the backlog", "goal/tradeoff decisions"]
 receives: ["the product backlog as a story map", "the current goal tree"]
 nature: person
-context_role:
+context-role:
 ---
 
 # Product Owners

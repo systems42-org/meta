@@ -15,7 +15,7 @@ interest: medium
 provides: ["quality attribute scenarios and constraints", "architecture decision records"]
 receives: ["quality requirements", "constraints", "the context/scope boundary"]
 nature: person
-context_role:
+context-role:
 ---
 
 # Software/System Architects

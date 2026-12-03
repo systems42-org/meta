@@ -15,7 +15,7 @@ interest: high
 provides: ["implementation feedback on whether a story was actually buildable as written"]
 receives: ["stories with acceptance criteria", "the current living spec"]
 nature: organization
-context_role:
+context-role:
 ---
 
 # Development Teams
