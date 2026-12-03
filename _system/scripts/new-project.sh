@@ -15,12 +15,15 @@
 # `new`  copies the PRODUCT paths (schema, templates, anchors, workflows,
 #        skills, dashboard, docs) into an empty <target-dir>, resets the
 #        project files (wiki/, raw/, wiki.yaml, index.md), starts the
-#        project's own README.md (a copy of this one) and CHANGELOG.md (empty),
-#        and makes an initial git commit.
+#        project's own README.md (a copy of this one), CHANGELOG.md (empty),
+#        Makefile and .gitignore, installs the launcher dashboard.sh of the
+#        dashboard release it pins, and makes an initial git commit.
 # `sync` re-copies the product paths into an existing project so that method
 #        fixes made here flow forward. It never touches wiki/, raw/, wiki.yaml,
-#        index.md, README.md, CHANGELOG.md, nor an older project's log.md (decision records are wiki content, so they never
+#        index.md, README.md, CHANGELOG.md, Makefile, .gitignore, nor an older project's log.md (decision records are wiki content, so they never
 #        travel either way), and keeps skills and docs the project added.
+#        It replaces dashboard.sh with the launcher of the dashboard release
+#        the project pins (meta#132).
 #        A project's own stereotypes stay in custom/stereotypes/ and
 #        custom/templates/.
 #        It overwrites (and, in the mirrored folders, deletes) the project's
@@ -66,11 +69,19 @@ SRC_ROOT="$(cd "$HERE/../.." && pwd)"
 # Single files, copied as-is. custom/stereotypes/ and custom/templates/
 # belong to the project (its own stereotypes, FR-023, DR-044): only the READMEs
 # there are product, so the folders are neither mirrored, merged nor harvested.
-PRODUCT_FILES=(AGENTS.md CLAUDE.md Makefile dashboard.sh .gitignore _system/README.md _system/writing-style.md
+PRODUCT_FILES=(AGENTS.md CLAUDE.md _system/README.md _system/writing-style.md
                custom/stereotypes/README.md custom/templates/README.md)
 # README.md and CHANGELOG.md belong to the project from its first commit on
 # (meta#141): `new` copies this README as a start and writes a fresh
 # changelog; `sync` and `harvest` never touch either.
+# Makefile and .gitignore belong to the project too (meta#132): `new` copies
+# them as a start, `sync` adds one only when it is missing.
+PROJECT_STARTER_FILES=(Makefile .gitignore)
+# The launcher dashboard.sh is developed in systems42-dashboard. `new` and
+# `sync` take it from the dashboard release the project pins, never from a
+# copy here (meta#132). DASH_LAUNCHER_URL overrides the address, with %s for
+# the version (the tests use file://).
+LAUNCHER_URL="${DASH_LAUNCHER_URL:-https://raw.githubusercontent.com/systems42-org/systems42-dashboard/v%s/dashboard.sh}"
 # Directories owned entirely by the product: mirrored, stale files removed on sync.
 PRODUCT_DIRS_MIRROR=(_system/templates _system/anchors _system/metamodel _system/workflows _system/scripts raw/examples)
 # Directories the product ships but a project may add to: merged, nothing removed.
@@ -119,6 +130,32 @@ copy_product() {  # copy_product <target> <mirror|merge-only>
     [ -d "$SRC_ROOT/$p" ] || continue
     mkdir -p "$target/$p"
     rsync -a "${RSYNC_EXCLUDES[@]}" "$SRC_ROOT/$p/" "$target/$p/"
+  done
+}
+
+# The launcher of dashboard release <version> into <out>. Fails for an empty
+# version, for `local`, without curl, or when the download fails.
+fetch_launcher() {  # fetch_launcher <version> <out>
+  local version="$1" out="$2"
+  case "$version" in ""|local) return 1 ;; esac
+  command -v curl >/dev/null 2>&1 || return 1
+  # shellcheck disable=SC2059  # the address is the format
+  curl -fsSL "$(printf "$LAUNCHER_URL" "$version")" -o "$out" 2>/dev/null || return 1
+  head -n 1 "$out" | grep -q '^#!' || return 1
+  chmod +x "$out"
+}
+
+pinned_version() {  # pinned_version <wiki.yaml>
+  sed -n 's/^dashboard_version:[[:space:]]*"\{0,1\}\([^"#[:space:]]*\).*/\1/p' "$1" | head -n 1
+}
+
+ensure_starter_files() {  # ensure_starter_files <target>: add a missing Makefile or .gitignore
+  local p
+  for p in "${PROJECT_STARTER_FILES[@]}"; do
+    if [ -f "$SRC_ROOT/$p" ] && [ ! -e "$1/$p" ]; then
+      cp "$SRC_ROOT/$p" "$1/$p"
+      echo "  added $p"
+    fi
   done
 }
 
@@ -322,7 +359,7 @@ EOF
 write_wiki_yaml() {  # write_wiki_yaml <target> <name> <tagline>
   local target="$1" name="$2" tagline="$3" version
   # The new project runs the dashboard release this repository runs.
-  version="$(sed -n 's/^dashboard_version:[[:space:]]*"\{0,1\}\([^"#[:space:]]*\).*/\1/p' "$SRC_ROOT/_system/wiki.yaml" | head -n 1)"
+  version="$(pinned_version "$SRC_ROOT/_system/wiki.yaml")"
   cat > "$target/_system/wiki.yaml" <<EOF
 # Project identity for this requirements wiki.
 #
@@ -404,6 +441,14 @@ cmd_new() {
   write_dashboard_yaml "$target"
   write_index "$target"
   ensure_about "$target"
+  ensure_starter_files "$target"
+  local version
+  version="$(pinned_version "$target/_system/wiki.yaml")"
+  if ! fetch_launcher "$version" "$target/dashboard.sh"; then
+    rsync -a "$SRC_ROOT/dashboard.sh" "$target/dashboard.sh"
+    echo "  WARNING: could not download the launcher of dashboard $version; copied this repository's dashboard.sh instead." >&2
+    echo "           Replace it later: $0 sync from a machine that reaches GitHub." >&2
+  fi
 
   if [ "$do_git" -eq 1 ]; then
     if [ ! -d "$target/.git" ]; then git -C "$target" init -q; fi
@@ -498,9 +543,18 @@ Migrate it first:  $0 migrate-stereotypes \"$target\"   (then review, commit, an
   # excluded folders (docs/superpowers/) are never touched and never block.
   # Files git ignores count as uncommitted: git status hides them, and git
   # could not restore them either.
+  local launcher version
+  launcher="$(mktemp)"
+  trap 'rm -f "${launcher:-}"' EXIT   # a refusal below exits through die
+  version="$(pinned_version "$target/_system/wiki.yaml")"
+  if ! fetch_launcher "$version" "$launcher"; then
+    rm -f "$launcher"; launcher=""
+  fi
   if [ "$force" -eq 0 ]; then
     local touched dirty at_risk rc=0
-    touched="$({ changed_paths "$target" || exit 1; } | LC_ALL=C sort -u)" \
+    touched="$({ changed_paths "$target" || exit 1
+                 if [ -n "$launcher" ] && ! cmp -s "$launcher" "$target/dashboard.sh"; then echo dashboard.sh; fi
+               } | LC_ALL=C sort -u)" \
       || die "sync: could not work out which files sync would change in $target"
     dirty="$(dirty_paths "$target")" || rc=$?
     if [ "$rc" -eq 2 ]; then
@@ -533,6 +587,16 @@ or run again with --force to overwrite them."
   ensure_type_folders "$target"
   retire_type_folders "$target"
   ensure_about "$target"
+  ensure_starter_files "$target"
+  if [ -n "$launcher" ]; then
+    if ! cmp -s "$launcher" "$target/dashboard.sh"; then
+      cp "$launcher" "$target/dashboard.sh" && chmod +x "$target/dashboard.sh"
+      echo "  dashboard.sh is now the launcher of dashboard $version"
+    fi
+    rm -f "$launcher"
+  else
+    echo "  dashboard.sh unchanged: no launcher for dashboard_version \"${version:-}\" could be downloaded" >&2
+  fi
   echo
   echo "Done. Review with: git -C \"$target\" status"
 }
