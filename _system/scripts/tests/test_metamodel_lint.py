@@ -361,7 +361,7 @@ def test_keys_from_before_metamodel_0_6_are_findings():
         t = root / "_system" / "metamodel" / "types" / "type.goal.md"
         t.write_text(t.read_text(encoding="utf-8").replace("\nprefix: GOAL\n", "\nprefix: GOAL\nblock: R1\nnaming: x\n"), encoding="utf-8")
         p = root / "_system" / "metamodel" / "projections" / "projection.goal-tree.md"
-        p.write_text(p.read_text(encoding="utf-8").replace("\noutput: mermaid\n", "\noutput: mermaid\nstored: false\n"), encoding="utf-8")
+        p.write_text(p.read_text(encoding="utf-8").replace("\noutput: tree\n", "\noutput: tree\nstored: false\n"), encoding="utf-8")
         r = root / "_system" / "metamodel" / "rules" / "rule.fr-traces-to-goal.md"
         r.write_text(r.read_text(encoding="utf-8").replace("applies-to:", "applies_to:"), encoding="utf-8")
     r = _lint_copy(setup)
@@ -370,6 +370,16 @@ def test_keys_from_before_metamodel_0_6_are_findings():
     assert "type.goal.md: naming is gone" in r.stdout, r.stdout
     assert "projection.goal-tree.md: stored is gone" in r.stdout, r.stdout
     assert "rule.fr-traces-to-goal.md: applies_to is now applies-to" in r.stdout, r.stdout
+
+
+def test_a_projection_names_its_shape_not_a_format():
+    """meta#97: `output` says what a projection shows, never how a tool draws it."""
+    def setup(root):
+        p = root / "_system" / "metamodel" / "projections" / "projection.goal-tree.md"
+        p.write_text(p.read_text(encoding="utf-8").replace("\noutput: tree\n", "\noutput: mermaid\n"), encoding="utf-8")
+    r = _lint_copy(setup)
+    assert "Traceback" not in r.stderr, r.stderr
+    assert "projection.goal-tree.md: output mermaid is no shape" in r.stdout, r.stdout
 
 
 def test_quality_requirements_name_q42_dimensions():

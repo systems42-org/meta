@@ -13,6 +13,12 @@ Unreleased changes sit at the top until the next Starter Kit release.
 ## [Unreleased]
 
 ### Changed
+- A projection's `output` names the shape of what it shows (`list`,
+  `nested-list`, `table`, `matrix`, `tree`, `graph`, `diagram`), never a
+  format: `mermaid` becomes `diagram` or `tree`, `tree + diagram` becomes
+  `tree`. How a tool draws a shape is the tool's business. The lint checks
+  the value. Metamodel version stays 0.6: no dashboard or project has to
+  react ([meta#97](https://github.com/systems42-org/meta/issues/97)).
 - **Metamodel version 0.6: keys that misled or followed from others**
   ([meta#140](https://github.com/systems42-org/meta/issues/140)). The
   metamodel says what holds, once; what follows from other keys is derived.

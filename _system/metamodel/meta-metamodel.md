@@ -107,7 +107,7 @@ coverage). Declaring what it **reads** is what makes "no drift by construction" 
 | key | meaning |
 |-----|---------|
 | `reads` | `{type, fields}` — the fields the projection depends on |
-| `output` | `mermaid`, `table`, `nested-list`, `matrix`, `graph` |
+| `output` | the shape of what it shows: `list`, `nested-list`, `table`, `matrix`, `tree`, `graph` or `diagram`. Never a format such as Mermaid: how a tool draws the shape is the tool's business |
 | `anchor` | method reference |
 
 A projection is never stored: one that gets persisted has become a type.
