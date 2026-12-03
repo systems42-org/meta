@@ -2,7 +2,7 @@
 id: DR-044
 type: decision-record
 title: Types and stereotypes hold the rules, templates hold only the page
-status: draft
+status: accepted
 created: 2026-12-01
 updated: 2026-12-03
 sources: []

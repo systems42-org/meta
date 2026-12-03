@@ -2,9 +2,9 @@
 id: DR-042
 type: decision-record
 title: Diagrams in a text syntax replace activity models
-status: draft
+status: accepted
 created: 2026-12-02
-updated: 2026-12-02
+updated: 2026-12-03
 sources: []
 related: ["[[ACT-001-capture]]", "[[ACT-002-inspect]]", "[[ACT-003-resolve]]", "[[ACT-004-implement]]", "[[ACT-005-recover]]", "[[DR-038-functional-requirement-notations-and-levels]]", "[[DR-018-projections-from-typed-edges]]", "[[ISS-019-use-cases-folder-redundant]]"]
 tags: [decision-record]

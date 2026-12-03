@@ -2,9 +2,9 @@
 id: DR-036
 type: decision-record
 title: "arc42 enters the metamodel with building blocks and a typed drivers link"
-status: draft
+status: accepted
 created: 2026-10-19
-updated: 2026-11-19
+updated: 2026-12-03
 sources: []
 related: ["[[DR-035-explicit-metamodel]]", "[[DR-034-decisions-as-madr-records-in-the-wiki]]"]
 tags: [decision-record]

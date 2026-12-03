@@ -2,9 +2,9 @@
 id: DR-035
 type: decision-record
 title: "The metamodel is explicit, one page per construct in _system/metamodel/"
-status: draft
+status: accepted
 created: 2026-10-19
-updated: 2026-11-19
+updated: 2026-12-03
 sources: []
 related: ["[[DR-002-content-type-taxonomy]]", "[[DR-018-projections-from-typed-edges]]", "[[DR-031-product-export-via-allow-list-script]]", "[[DR-034-decisions-as-madr-records-in-the-wiki]]"]
 tags: [decision-record]

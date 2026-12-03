@@ -2,9 +2,9 @@
 id: DR-041
 type: decision-record
 title: "No operations log: commits, source records and resolutions carry the history"
-status: draft
+status: accepted
 created: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-03
 sources: []
 related: ["[[DR-006-provenance-records-location]]", "[[ISS-017-id-allocation-across-parallel-branches]]", "[[ACT-001-capture]]", "[[ACT-003-resolve]]"]
 tags: [decision-record]

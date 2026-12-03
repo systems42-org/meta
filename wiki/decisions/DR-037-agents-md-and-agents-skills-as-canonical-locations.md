@@ -2,9 +2,9 @@
 id: DR-037
 type: decision-record
 title: "The schema lives in AGENTS.md and skills in .agents/skills; Claude Code reaches both through an import and symlinks"
-status: draft
+status: accepted
 created: 2026-10-24
-updated: 2026-11-19
+updated: 2026-12-03
 sources: []
 related: ["[[QR-002-harness-independence]]", "[[ISS-007-pass-thresholds-for-model-and-harness-independence]]", "[[DR-031-product-export-via-allow-list-script]]", "[[DR-034-decisions-as-madr-records-in-the-wiki]]"]
 tags: [decision-record]
