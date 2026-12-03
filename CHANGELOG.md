@@ -249,6 +249,15 @@ Unreleased changes sit at the top until the next Starter Kit release.
   checks that `new` leaves the source's `wiki.yaml` alone.
 
 ### Added
+- The lint checks link targets
+  ([meta#154](https://github.com/systems42-org/meta/issues/154)). A relation's
+  `edges` are now a rule for every page: a link in a relation field must point
+  at a page of a type the edges allow, so a stakeholder in `goal:` is a
+  finding. The check reads link fields and the `from` and `to` of structured
+  lists, and it skips broken links. After a sync a project may see findings:
+  correct the link, or report a missing pairing to the method.
+  `metamodel-lint.py --no-targets` turns the check off for a project that
+  repairs its links in a second step.
 - Licences: code under MIT (`LICENSE-MIT`), the method and the wiki under
   CC BY-SA 4.0 (`LICENSE-CC-BY-SA-4.0`), with the split by folder in
   `LICENSE`. `new` gives a project `ABOUT-SYSTEMS42.md`, the method's
