@@ -15,7 +15,7 @@ interest: high
 provides: ["domain expertise", "review feedback on the specification"]
 receives: ["the specification, readable in the dashboard, in Obsidian or as the wiki itself"]
 nature: person
-context_role:
+context-role:
 ---
 
 # Subject Matter Experts

@@ -15,7 +15,7 @@ interest: high
 provides: ["raw source material — interviews, specs, tickets — into raw/"]
 receives: ["structured wiki pages (goals, stakeholders, context) for review/validation"]
 nature: person
-context_role:
+context-role:
 ---
 
 # Business Analysts

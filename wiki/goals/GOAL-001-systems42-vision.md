@@ -10,8 +10,7 @@ related: ["[[DT-001-living-spec]]", "[[CON-001-human-decides-agent-proposes]]", 
 tags: [goal]
 stereotype: vision
 beneficiary: ["[[STK-006-it-management]]", "[[STK-001-business-analysts]]", "[[STK-002-requirements-engineers]]", "[[STK-004-software-system-architects]]", "[[STK-011-power-users]]", "[[STK-010-people-new-to-code]]"]
-short_title: Systems42 Vision
-tile_claim: Where AI meets engineering discipline — spec-driven development on req42/arc42.
+short-title: Systems42 Vision
 ---
 
 # Systems42 Vision

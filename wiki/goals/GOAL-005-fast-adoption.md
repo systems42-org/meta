@@ -15,7 +15,7 @@ metric: Time from first contact to the first captured source
 baseline: "about 30 min"
 target: "≤ 5 min"
 horizon: "2027-03"
-short_title: Fast adoption
+short-title: Fast adoption
 ---
 
 # Fast adoption by new users
