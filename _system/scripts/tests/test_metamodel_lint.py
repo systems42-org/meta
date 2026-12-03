@@ -46,8 +46,8 @@ def test_broken_input_is_a_finding_not_a_crash():
     assert "section R3 is declared by both" in r.stdout, r.stdout
 
 
-def _lint_copy(setup) -> subprocess.CompletedProcess:
-    """Run the lint on a copy of the schema plus whatever `setup(root)` adds."""
+def _lint_copy(setup, *args: str) -> subprocess.CompletedProcess:
+    """Run the lint, with `args`, on a copy of the schema plus whatever `setup(root)` adds."""
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
         for rel in ("_system/metamodel", "_system/anchors", "_system/templates"):
@@ -59,12 +59,19 @@ def _lint_copy(setup) -> subprocess.CompletedProcess:
         (root / "custom" / "stereotypes").mkdir(parents=True)
         (root / "custom" / "templates" / "en").mkdir(parents=True)
         setup(root)
-        return subprocess.run([sys.executable, str(root / LINT)], capture_output=True, text=True, cwd=root)
+        return subprocess.run([sys.executable, str(root / LINT), *args], capture_output=True, text=True, cwd=root)
 
 
 def _fr(root: Path, name: str, extra: str) -> None:
     (root / "wiki" / "functional-requirements" / f"{name}.md").write_text(
         f"---\nid: {name[:6]}\ntype: functional-requirement\ntitle: x\n{extra}---\n", encoding="utf-8")
+
+
+def _page(root: Path, folder: str, name: str, type_name: str, extra: str = "") -> None:
+    """A page of the given type; `name` is `PREFIX-NNN-slug`."""
+    (root / folder).mkdir(parents=True, exist_ok=True)
+    (root / folder / f"{name}.md").write_text(
+        f"---\nid: {'-'.join(name.split('-')[:2])}\ntype: {type_name}\ntitle: x\n{extra}---\n", encoding="utf-8")
 
 
 def test_fr_pages_need_stereotype_level_and_filled_required_fields():
@@ -449,6 +456,139 @@ def test_code_in_a_template_is_no_placeholder():
     assert "nested placeholder" not in r.stdout, r.stdout
 
 
+_STORY = "stereotype: agile\nlevel: story\n"
+
+
+def test_a_link_points_at_a_type_its_relation_allows():
+    # meta#154: a relation's pairings are a rule for every page. `goal`
+    # connects a functional requirement to a goal, so a stakeholder is a finding.
+    def setup(root):
+        _page(root, "wiki/goals", "GOAL-001-x", "goal", "stereotype: vision\n")
+        _page(root, "wiki/stakeholders", "STK-001-x", "stakeholder")
+        _fr(root, "FR-001-goal-ok", _STORY + 'goal: ["[[GOAL-001-x]]", "[[wiki/goals/GOAL-001-x|the goal]]"]\n')
+        _fr(root, "FR-002-goal-wrong", _STORY + 'goal: ["[[GOAL-001-x]]", "[[STK-001-x]]"]\n')
+        _fr(root, "FR-003-path-and-label", _STORY + 'goal: ["[[wiki/stakeholders/STK-001-x|someone]]"]\n')
+    r = _lint_copy(setup)
+    assert "Traceback" not in r.stderr, r.stderr
+    out = r.stdout
+    assert ("wiki/functional-requirements/FR-002-goal-wrong.md: goal links STK-001-x (stakeholder); "
+            "relation goal allows goal") in out, out
+    assert "FR-003-path-and-label.md: goal links STK-001-x (stakeholder)" in out, out
+    assert "FR-001-goal-ok" not in out, out
+    assert "links GOAL-001-x" not in out, out
+
+
+def test_any_in_a_pairing_allows_every_type():
+    # `related` connects any type to any type, `sources` any type to a source,
+    # `ingested-pages` a source to any type.
+    def setup(root):
+        _page(root, "wiki/stakeholders", "STK-001-x", "stakeholder")
+        _page(root, "raw/sources", "SRC-001-x", "source", 'ingested-pages: ["[[STK-001-x]]"]\n')
+        _fr(root, "FR-001-ok", _STORY + 'sources: ["[[SRC-001-x]]"]\nrelated: ["[[STK-001-x]]", "[[SRC-001-x]]"]\n')
+        _fr(root, "FR-002-source-wrong", _STORY + 'sources: ["[[STK-001-x]]"]\n')
+    r = _lint_copy(setup)
+    assert "Traceback" not in r.stderr, r.stderr
+    out = r.stdout
+    assert "FR-002-source-wrong.md: sources links STK-001-x (stakeholder); relation sources allows source" in out, out
+    assert "FR-001-ok" not in out, out
+    assert "SRC-001-x.md" not in out, out
+
+
+def test_a_broken_link_and_a_plain_value_are_no_target_findings():
+    # A link to no page is Inspect's finding (broken links). `raised-by: agent`
+    # is no link at all.
+    def setup(root):
+        _page(root, "wiki/goals", "GOAL-001-x", "goal", "stereotype: vision\n")
+        _page(root, "wiki/issues", "ISS-001-x", "issue", 'raised-by: agent\nowner: "[[GOAL-001-x]]"\n')
+        _fr(root, "FR-001-broken-link", _STORY + 'goal: ["[[GOAL-999-gone]]"]\n')
+    r = _lint_copy(setup)
+    assert "Traceback" not in r.stderr, r.stderr
+    out = r.stdout
+    assert "ISS-001-x.md: owner links GOAL-001-x (goal); relation owner allows stakeholder" in out, out
+    assert "raised-by links" not in out, out
+    assert "FR-001-broken-link" not in out, out
+
+
+def test_a_structured_list_is_checked_at_from_and_to():
+    def setup(root):
+        _page(root, "wiki/goals", "GOAL-001-x", "goal", "stereotype: vision\n")
+        _page(root, "wiki/stakeholders", "STK-001-x", "stakeholder")
+        _page(root, "wiki/building-blocks", "BB-001-x", "building-block")
+        _page(root, "wiki/runtime-scenarios", "RS-001-steps", "runtime-scenario",
+              'steps:\n'
+              '  - {from: "[[STK-001-x]]", to: "[[BB-001-x]]", message: "[[GOAL-001-x]]"}\n'
+              '  - {from: "[[BB-001-x]]", to: "[[GOAL-001-x]]", message: answers}\n')
+        _page(root, "wiki/deployment-nodes", "DN-001-connects", "deployment-node",
+              'connects:\n  - {to: "[[BB-001-x]]", protocol: https}\n')
+    r = _lint_copy(setup)
+    assert "Traceback" not in r.stderr, r.stderr
+    out = r.stdout
+    assert ("RS-001-steps.md: steps links GOAL-001-x (goal); relation steps allows "
+            "building-block, external-interface, deployment-node, stakeholder") in out, out
+    # the stakeholder and the block are allowed, and a link in `message` is prose
+    assert out.count("RS-001-steps.md: steps links") == 1, out
+    assert ("DN-001-connects.md: connects links BB-001-x (building-block); relation connects allows "
+            "deployment-node, external-interface") in out, out
+
+
+def test_a_stereotypes_link_field_is_checked():
+    def setup(root):
+        _page(root, "wiki/goals", "GOAL-001-x", "goal", "stereotype: vision\n")
+        _page(root, "wiki/building-blocks", "BB-001-x", "building-block")
+        _fr(root, "FR-001-actor-wrong", 'stereotype: use-case\nlevel: sea\n'
+                                        'primary-actor: "[[GOAL-001-x]]"\nscope-building-block: "[[BB-001-x]]"\n')
+    r = _lint_copy(setup)
+    assert "Traceback" not in r.stderr, r.stderr
+    out = r.stdout
+    assert ("FR-001-actor-wrong.md: primary-actor links GOAL-001-x (goal); "
+            "relation primary-actor allows stakeholder") in out, out
+    assert "scope-building-block links" not in out, out
+
+
+def test_domain_term_links_stay_with_the_stricter_domain_term_check():
+    # One defect, one finding: the domain-term check already demands a sum
+    # type in `parent` and a structured domain term in `relationships`.
+    def setup(root):
+        _page(root, "wiki/stakeholders", "STK-001-x", "stakeholder")
+        _page(root, "wiki/domain-terms", "DT-001-x", "domain-term",
+              'stereotype: entity\nparent: ["[[STK-001-x]]"]\n'
+              'relationships: [{to: "[[STK-001-x]]", kind: association}]\n')
+    r = _lint_copy(setup)
+    assert "Traceback" not in r.stderr, r.stderr
+    out = r.stdout
+    assert "DT-001-x.md: parent must resolve to another domain term with stereotype sum-type" in out, out
+    assert "DT-001-x.md: relationship target must resolve to a structured domain term" in out, out
+    assert "DT-001-x.md: parent links" not in out, out
+    assert "DT-001-x.md: relationships links" not in out, out
+
+
+def test_a_relation_without_an_edge_from_the_type_is_one_finding():
+    # The metamodel finding says it once. The links on the pages do not repeat it.
+    def setup(root):
+        rel = root / "_system" / "metamodel" / "relations" / "relation.goal.md"
+        rel.write_text(rel.read_text(encoding="utf-8").replace(
+            "from: functional-requirement", "from: quality-requirement"), encoding="utf-8")
+        _page(root, "wiki/stakeholders", "STK-001-x", "stakeholder")
+        _fr(root, "FR-001-x", _STORY + 'goal: ["[[STK-001-x]]"]\n')
+    r = _lint_copy(setup)
+    assert "Traceback" not in r.stderr, r.stderr
+    out = r.stdout
+    assert "relation goal has no edge from functional-requirement" in out, out
+    assert "goal links" not in out, out
+
+
+def test_no_targets_skips_the_target_check():
+    # for a project that syncs first and repairs its links in a second step
+    def setup(root):
+        _page(root, "wiki/stakeholders", "STK-001-x", "stakeholder")
+        _fr(root, "FR-001-goal-wrong", _STORY + 'goal: ["[[STK-001-x]]"]\n')
+    assert "FR-001-goal-wrong.md: goal links STK-001-x" in _lint_copy(setup).stdout
+    r = _lint_copy(setup, "--no-targets")
+    assert "Traceback" not in r.stderr, r.stderr
+    assert "goal links" not in r.stdout, r.stdout
+    assert "metamodel-lint:" in r.stdout, r.stdout
+
+
 if __name__ == "__main__":
     test_metamodel_lint_passes()
     test_broken_input_is_a_finding_not_a_crash()
@@ -470,4 +610,12 @@ if __name__ == "__main__":
     test_two_pages_never_share_an_id()
     test_translations_map_language_codes_to_text()
     test_code_in_a_template_is_no_placeholder()
+    test_a_link_points_at_a_type_its_relation_allows()
+    test_any_in_a_pairing_allows_every_type()
+    test_a_broken_link_and_a_plain_value_are_no_target_findings()
+    test_a_structured_list_is_checked_at_from_and_to()
+    test_a_stereotypes_link_field_is_checked()
+    test_domain_term_links_stay_with_the_stricter_domain_term_check()
+    test_a_relation_without_an_edge_from_the_type_is_one_finding()
+    test_no_targets_skips_the_target_check()
     print("ALL PASSED")

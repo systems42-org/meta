@@ -35,14 +35,18 @@ raises when they drift, so this script diffs them:
   * diagram pages: the type's prefix or an old one, only declared fields,
     `diagram-type` and `syntax` from their lists, exactly one diagram block
     in the language `syntax` names, every `shows:` target an existing page;
+  * every link in a relation field, on every page: its target is a page of
+    a type the relation's edges allow for the type of the linking page
+    (meta#154); `--no-targets` skips this check;
   * no link to a metamodel file under its name from before DR-044, and no
     template variable left on a wiki page.
 
-Run from the repo root:  python3 _system/scripts/metamodel-lint.py
+Run from the repo root:  python3 _system/scripts/metamodel-lint.py [--no-targets]
 Exit status 1 on any finding. Requires PyYAML.
 """
 from __future__ import annotations
 
+import argparse
 import re
 import sys
 from datetime import datetime
@@ -419,6 +423,61 @@ def lint_unique_ids() -> None:
             seen[page_id] = path
 
 
+# Fields whose targets lint_domain_terms checks, and more strictly.
+_TARGETS_CHECKED_ELSEWHERE = {("domain-term", "parent"), ("domain-term", "relationships")}
+
+
+def linked_pages(value: object) -> list[str]:
+    """The pages a relation field links: every entry that is one wikilink,
+    and the `from` and `to` of every entry of a structured list."""
+    stems: list[str] = []
+    for entry in value if isinstance(value, list) else [value]:
+        for end in [entry.get("from"), entry.get("to")] if isinstance(entry, dict) else [entry]:
+            match = _LINK.fullmatch(str(end or "").strip())
+            if match:
+                stems.append(match[1].rsplit("/", 1)[-1])
+    return stems
+
+
+def lint_link_targets(types: dict, relations: dict, model: "mmodel.Metamodel", universal: list[dict]) -> None:
+    """A relation's edges are a rule for every page (meta#154): a link in a
+    relation field points at a page of a type the edges allow for the type of
+    the linking page. A link to no page is Inspect's finding (broken links),
+    and a value that is no wikilink (`raised-by: agent`) is none."""
+    paths = sorted((ROOT / "wiki").rglob("*.md")) if (ROOT / "wiki").is_dir() else []
+    paths += sorted((ROOT / "raw" / "sources").glob("*.md")) if (ROOT / "raw" / "sources").is_dir() else []
+    pages: dict[Path, dict] = {}
+    for path in paths:
+        # as in lint_unique_ids: a page this check cannot read is another check's concern
+        m = _FM.match(path.read_text(encoding="utf-8"))
+        try:
+            data = (yaml.safe_load(m.group(1)) or {}) if m else {}
+        except yaml.YAMLError:
+            data = {}
+        if isinstance(data, dict) and data.get("type"):
+            pages[path] = data
+    type_of = {path.stem: str(data["type"]) for path, data in pages.items()}
+    for path, data in pages.items():
+        tn = str(data["type"])
+        if tn not in types:
+            continue
+        fields = model.fields(tn, str(data.get("stereotype") or ""))
+        if types[tn].get("universal", True):
+            fields = fields + universal
+        for f in fields:
+            rel = relations.get(str(f.get("relation") or ""))
+            if not rel or (tn, f["name"]) in _TARGETS_CHECKED_ELSEWHERE:
+                continue
+            allowed = [str(e.get("to")) for e in rel.get("edges", []) if e.get("from") in (tn, "any")]
+            if not allowed or "any" in allowed:  # no edge from this type: the type check reports it
+                continue
+            for stem in linked_pages(data.get(f["name"])):
+                target = type_of.get(stem)
+                if target and target not in allowed:
+                    fail(f"{path.relative_to(ROOT)}: {f['name']} links {stem} ({target}); "
+                         f"relation {rel['name']} allows {', '.join(allowed)}")
+
+
 _OLD_LINK_SCOPE = ("wiki", "_system", ".agents", "docs", "custom")
 _CODE_SPAN = re.compile(r"(?<!`)(`+)(?!`).*?(?<!`)\1(?!`)")  # CommonMark: a run of n backticks closes with n
 
@@ -518,6 +577,10 @@ _CITATION = re.compile(r"(?<![A-Za-z])((?:DR|FR)-\d{3})\b")
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description="Lint _system/metamodel/ against the files that must agree with it.")
+    parser.add_argument("--no-targets", action="store_true",
+                        help="skip the check of link targets against the relations' edges")
+    args = parser.parse_args()
     meta = frontmatter(MM / "meta-metamodel.md")
     universal = [f["name"] for f in meta.get("universal-fields", [])]
     # An optional universal field may sit on any page but need not be in a template.
@@ -789,6 +852,9 @@ def main() -> int:
     lint_unique_ids()
     lint_translations()
     lint_old_names()
+    if not args.no_targets:
+        lint_link_targets(types, relations, model,
+                          [f for f in meta.get("universal-fields", []) if f.get("relation")])
 
     # --- functional-requirement instances -------------------------------
     fr_type = types.get("functional-requirement") or {}
