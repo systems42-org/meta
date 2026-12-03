@@ -8,7 +8,7 @@ updated: 2026-10-28
 sources: ["[[SRC-007-team-meeting-2026-10-12]]", "[[SRC-008-backlog-structuring-requirements]]", "[[SRC-012-functional-requirement-level-and-notation]]", "[[SRC-013-implement-loop-definition]]", "[[SRC-014-dashboard-building-block]]", "[[SRC-015-dashboard-scope-and-traceability-review]]"]
 related: ["[[STK-002-requirements-engineers]]", "[[STK-004-software-system-architects]]", "[[FR-007-record-the-level-1-building-block-view]]", "[[DT-006-building-block]]", "[[DT-010-scope-building-block]]", "[[CON-004-architecture-documented-with-arc42]]", "[[FR-029-implement-requirements]]"]
 tags: [functional-requirement]
-notation: agile
+stereotype: agile
 level: story
 parent: ["[[FR-003-configurable-requirements-hierarchy]]", "[[FR-006-architecture-documentation-arc42]]"]
 priority: Must

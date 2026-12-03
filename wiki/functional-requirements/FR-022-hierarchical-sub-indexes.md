@@ -8,7 +8,7 @@ updated: 2026-11-19
 sources: ["[[SRC-008-backlog-structuring-requirements]]"]
 related: ["[[DT-012-sub-index]]", "[[DT-007-building-block-level]]", "[[QR-003-sub-index-navigability]]", "[[DR-018-projections-from-typed-edges]]", "[[ISS-017-id-allocation-across-parallel-branches]]", "[[FR-003-configurable-requirements-hierarchy]]"]
 tags: [functional-requirement]
-notation: agile
+stereotype: agile
 level: feature
 parent: []
 priority: Should

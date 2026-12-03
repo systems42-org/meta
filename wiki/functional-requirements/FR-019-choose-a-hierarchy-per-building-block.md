@@ -8,7 +8,7 @@ updated: 2026-10-27
 sources: ["[[SRC-008-backlog-structuring-requirements]]", "[[SRC-009-additional-requirement-types]]", "[[SRC-012-functional-requirement-level-and-notation]]"]
 related: ["[[DT-011-backlog-axis]]", "[[DT-006-building-block]]", "[[FR-004-choose-the-hierarchy-vocabulary-per-project]]", "[[FR-022-hierarchical-sub-indexes]]", "[[FR-023-requirements-schemas]]", "[[DT-015-requirements-schema]]", "[[FR-027-specify-an-information-need-as-report-brief-and-metric-definitions]]"]
 tags: [functional-requirement]
-notation: agile
+stereotype: agile
 level: story
 parent: ["[[FR-003-configurable-requirements-hierarchy]]"]
 priority: Could

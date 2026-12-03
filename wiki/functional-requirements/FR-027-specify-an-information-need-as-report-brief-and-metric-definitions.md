@@ -8,7 +8,7 @@ updated: 2026-10-27
 sources: ["[[SRC-009-additional-requirement-types]]", "[[SRC-012-functional-requirement-level-and-notation]]"]
 related: ["[[DT-017-report-brief]]", "[[DT-019-metric-definition]]", "[[DT-013-requirement-notation]]", "[[FR-019-choose-a-hierarchy-per-building-block]]", "[[ISS-020-metric-definition-versus-glossary-term]]", "[[STK-001-business-analysts]]", "[[STK-002-requirements-engineers]]"]
 tags: [functional-requirement]
-notation: agile
+stereotype: agile
 level: story
 parent: ["[[FR-023-requirements-schemas]]"]
 priority: Could

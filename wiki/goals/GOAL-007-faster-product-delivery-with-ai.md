@@ -16,7 +16,6 @@ baseline: "0.9 days, median"
 target: "≤ 2 days, median"
 horizon: "2027-06"
 short_title: Faster delivery with AI
-tile_claim:
 ---
 
 # Faster product delivery with AI

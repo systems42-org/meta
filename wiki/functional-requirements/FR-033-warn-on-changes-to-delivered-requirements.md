@@ -8,7 +8,7 @@ updated: 2026-12-01
 sources: ["[[SRC-013-implement-loop-definition]]"]
 related: ["[[FR-029-implement-requirements]]", "[[FR-031-track-requirement-delivery]]", "[[DT-003-capture]]", "[[DT-020-resolve]]", "[[ACT-001-capture]]", "[[ACT-003-resolve]]", "[[CON-001-human-decides-agent-proposes]]"]
 tags: [functional-requirement]
-notation: agile
+stereotype: agile
 level: story
 parent: ["[[FR-029-implement-requirements]]"]
 priority: Should

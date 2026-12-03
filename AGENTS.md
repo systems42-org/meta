@@ -18,7 +18,7 @@ You own the `wiki/` layer entirely. The human owns `raw/`. You write; they curat
    never silently edit a source file.
 2. **`wiki/`** — the structured, interlinked requirements knowledge you generate
    and maintain. Every page is a typed content unit (see below).
-3. **schema** — this file + `_templates/` + `_system/anchors/` + **`_system/metamodel/`**
+3. **schema** — this file + `_system/templates/` + `_system/anchors/` + **`_system/metamodel/`**
    (the explicit metamodel: one page per type, relation, framework block and
    projection, with machine-readable frontmatter; `_system/scripts/metamodel-lint.py`
    checks templates and the dashboard catalog against it). Co-evolved with the
@@ -27,7 +27,8 @@ You own the `wiki/` layer entirely. The human owns `raw/`. You write; they curat
 ## Content types
 
 Each lives in its own `wiki/<folder>/`, one file per unit, frontmatter per the
-matching `_templates/` file. Never invent fields not in the template without a
+matching `_system/templates/<language>/` file, created with
+`_system/scripts/new-page.py` (never by hand). Never invent fields not in the template without a
 `CHANGELOG.md` entry, and a decision record if the field changes a type's meaning
 or a projection built on it (see *Decisions* below). The seventeen types:
 
@@ -39,7 +40,7 @@ or a projection built on it (see *Decisions* below). The seventeen types:
 | Context (scope) | `wiki/context/` | System boundary: context diagram (projected from edges, never stored), in/out-of-scope (explicit non-goals), user roles ([[STK-...]]), external interfaces. req42 section 03. |
 | External interface | `wiki/external-interfaces/` | Real external **systems** only, one neighbour per node: `partner` + a `flows:` list (data/direction/format/trigger). Human-actor channels live as `provides:`/`receives:` on the [[STK-...]] stakeholder, not as EIF. Referenced by the context node. |
 | Diagram | `wiki/diagrams/` | req42 section 05: one diagram in a text syntax (`syntax: plantuml \| mermaid`, `diagram-type:`), exactly one fenced block in the body, so agents can update it. `shows:` links the pages it shows, and whoever changes one of them updates the diagram in the same commit. Never draws what a projection already shows. Other pages embed no diagram block: they get their diagram through its `shows:`, and the dashboard draws it there. Activity models became diagrams and kept their `ACT` IDs. |
-| Functional requirement | `wiki/functional-requirements/` | req42 section 04; one type with `notation:` and notation-specific `level:`. Agile is the default; use cases are FRs in Cockburn notation. Hierarchy via `parent:` wikilinks (graph-capable); Agile features and stories may also refine a use case. The story map is a projection over Agile FRs. Directly implementable FRs may carry optional `delivery` and `delivery-checked` fields. |
+| Functional requirement | `wiki/functional-requirements/` | req42 section 04; one type with `stereotype:` and stereotype-specific `level:`. Agile is the default; use cases are FRs with the Cockburn stereotype `use-case`. Hierarchy via `parent:` wikilinks (graph-capable); Agile features and stories may also refine a use case. The story map is a projection over Agile FRs. Directly implementable FRs may carry optional `delivery` and `delivery-checked` fields. |
 | Quality requirement | `wiki/quality-requirements/` | One or more [[Q42]] dimensions (`dimensions:`) + a Q42 quality scenario (source/stimulus/environment/response/measure). |
 | Constraint | `wiki/constraints/` | Technical/organizational/legal limit on the solution space. |
 | Building block | `wiki/building-blocks/` | arc42 section 5 (A2): one page per block as a black box; levels via `parent:` (empty or [[CTX-...]] = level 1), `uses:` dependencies, `drivers:` (the requirements it answers), `decisions:`. The white box is projected from the children, never drawn. Every architecture page (BB, SOL, RS, DN, CC) carries `state: outdated \| current \| planned \| target` and `superseded-by:`, so current and target show in one diagram. |
@@ -174,7 +175,7 @@ commit message is the review trail. There is no operations log.
 | Resolving an Issue (`resolved`, `wontfix`) | Commit to `main`; PR only if it also promotes content to `accepted` or changes the schema |
 | Promoting a page to `accepted`, or demoting to `deprecated` | **PR** — only the human promotes; you never merge your own promotion |
 | Substantive edit to an `accepted` page | Set it back to `review` and commit to `main`, or open a PR |
-| `AGENTS.md`, `CLAUDE.md`, `.agents/skills/`, `_templates/`, `_system/` (workflows, anchors, scripts, apps) | **PR** |
+| `AGENTS.md`, `CLAUDE.md`, `.agents/skills/`, `_system/` (templates, metamodel, workflows, anchors, scripts, apps) | **PR** |
 | `raw/` | Outside this policy — human-owned |
 
 Review of `draft` content happens in the grilling passes and by status promotion,

@@ -10,7 +10,7 @@ related: ["[[DT-027-metamodel]]"]
 tags: [building-block]
 parent: "[[CTX-001-systems42-scope]]"
 drivers: ["[[FR-040-evolve-the-method]]", "[[QR-006-every-fact-in-one-place]]", "[[QR-007-understandable-for-maintainers]]", "[[QR-009-translatable]]"]
-decisions: ["[[DR-035-explicit-metamodel]]"]
+decisions: ["[[DR-035-explicit-metamodel]]", "[[DR-044-types-and-stereotypes-hold-the-rules-templates-hold-only-the-page]]"]
 uses: []
 location: _system/metamodel/, _templates/
 state: current

@@ -9,7 +9,7 @@ sources: ["[[SRC-010-clarify-loop-definition]]"]
 related: ["[[DT-020-resolve]]", "[[ACT-003-resolve]]", "[[FR-010-requirements-dashboard]]", "[[FR-017-define-consistency-rules-as-checkable-guardrails]]", "[[STK-002-requirements-engineers]]", "[[STK-001-business-analysts]]", "[[CON-001-human-decides-agent-proposes]]", "[[ISS-022-rename-the-clarify-loop-to-resolve]]"]
 tags: [functional-requirement]
 aliases: [FR-028-clarify-open-issues-with-the-ai, Clarify open Issues with the AI]
-notation: agile
+stereotype: agile
 level: feature
 parent: []
 priority: Should

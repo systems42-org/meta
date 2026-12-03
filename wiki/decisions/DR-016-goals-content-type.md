@@ -68,7 +68,7 @@ The vision and sub-goals from `raw/vision-draft.md` can now be carried into
 the wiki (a follow-up step, not part of this ADR). Updated: the `CLAUDE.md`
 type table plus the folder list, `_system/index.md` (a new **Goals** section
 between Glossary and Stakeholders, matching req42's ordering), a new template
-`_templates/goal.md`. **No migration** — there are no `GOAL-…` instances yet.
+`_system/templates/en/template.goal.md`. **No migration** — there are no `GOAL-…` instances yet.
 
 Deliberately **not** modelled: separate types for vision and sub-goal
 (a stereotype is used instead, matching [[DR-012-functional-requirement-stereotypes|DR-012]]); priority (MoSCoW fits

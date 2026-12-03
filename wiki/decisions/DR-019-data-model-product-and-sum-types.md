@@ -35,7 +35,7 @@ modelling handles asymmetrically:
   this awkwardly via inheritance or via a discriminator column with a forest of
   nullable fields — both of which lose intent.
 
-The current `_templates/data-model.md` is silent on this; it treats one file as
+The current `_system/templates/en/template.data-model.md` is silent on this; it treats one file as
 "an aggregate or entity cluster" with prose-style attribute and relationship lists.
 That granularity is too coarse for a graph projection (analogous to the
 context-diagram projection in [[DR-013-data-flows-as-edges-context-diagram-as-projection|DR-013]]) and offers no place for the sum-type
@@ -132,9 +132,9 @@ stereotype carries the intent that this is a *closed* set of variants (in
 contrast to OOP inheritance, which is typically *open*).
 
 ### Consequences
-- `_templates/data-model.md` gets a `stereotype:` field with the three enum
+- `_system/templates/en/template.data-model.md` gets a `stereotype:` field with the three enum
   values and a one-line hint pointing here.
-- `_templates/data-model.md` gets a `parent:` field (used by sum-type variants
+- `_system/templates/en/template.data-model.md` gets a `parent:` field (used by sum-type variants
   to point at their sum-type; empty for top-level entities).
 - The legacy "aggregate/entity cluster" wording in the template is updated to
   "one entity / value-object / sum-type per file".

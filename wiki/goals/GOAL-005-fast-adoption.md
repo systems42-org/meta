@@ -16,7 +16,6 @@ baseline: "about 30 min"
 target: "≤ 5 min"
 horizon: "2027-03"
 short_title: Fast adoption
-tile_claim:
 ---
 
 # Fast adoption by new users

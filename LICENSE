@@ -11,7 +11,7 @@ Code, under the MIT License (LICENSE-MIT):
 Everything else, under the Creative Commons Attribution-ShareAlike 4.0
 International License (LICENSE-CC-BY-SA-4.0,
 https://creativecommons.org/licenses/by-sa/4.0/). That covers the method
-(AGENTS.md, CLAUDE.md, _templates/, _system/ apart from the scripts, .agents/,
+(AGENTS.md, CLAUDE.md, _system/ apart from the scripts, .agents/,
 docs/, custom/), this repository's own wiki (wiki/, raw/) and the brand files
 (brand/). Systems42 builds on req42 and arc42, which are CC BY-SA 4.0 as well,
 and the ShareAlike clause applies to content derived from them.

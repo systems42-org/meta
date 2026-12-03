@@ -8,7 +8,7 @@ updated: 2026-11-22
 sources: ["[[SRC-037-recover-loop-definition]]"]
 related: ["[[DT-025-recover-loop]]", "[[DT-026-abstraction]]", "[[ACT-005-recover]]", "[[FR-029-implement-requirements]]", "[[CON-001-human-decides-agent-proposes]]", "[[STK-002-requirements-engineers]]", "[[STK-004-software-system-architects]]", "[[FR-038-answer-recovery-gaps-in-a-closing-round]]", "[[FR-036-recover-a-scope-into-a-recovery-report]]"]
 tags: [functional-requirement]
-notation: agile
+stereotype: agile
 level: feature
 parent: []
 building-blocks: []

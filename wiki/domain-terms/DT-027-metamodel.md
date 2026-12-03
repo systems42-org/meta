@@ -12,10 +12,6 @@ aliases: [metamodel]
 bounded-context: Systems42 method
 agreed: false
 stereotype:
-parent: []
-source-of-truth:
-attributes: []
-relationships: []
 ---
 
 # Metamodel

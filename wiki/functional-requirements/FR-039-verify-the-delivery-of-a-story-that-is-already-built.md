@@ -8,7 +8,7 @@ updated: 2026-12-01
 sources: ["[[SRC-039-verify-delivery-of-already-built-stories]]"]
 related: ["[[FR-029-implement-requirements]]", "[[FR-031-track-requirement-delivery]]", "[[FR-036-recover-a-scope-into-a-recovery-report]]", "[[DT-021-implement-loop]]", "[[DT-022-delivery-status]]", "[[ACT-004-implement]]", "[[ACT-005-recover]]", "[[ACT-001-capture]]", "[[CON-001-human-decides-agent-proposes]]", "[[STK-002-requirements-engineers]]"]
 tags: [functional-requirement]
-notation: agile
+stereotype: agile
 level: story
 parent: ["[[FR-029-implement-requirements]]"]
 building-blocks: []

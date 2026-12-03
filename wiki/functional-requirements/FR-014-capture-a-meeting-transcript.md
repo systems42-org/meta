@@ -8,7 +8,7 @@ updated: 2026-10-13
 sources: ["[[SRC-007-team-meeting-2026-10-12]]"]
 related: ["[[DT-003-capture]]", "[[ACT-001-capture]]", "[[STK-001-business-analysts]]", "[[FR-015-prepare-and-redact-a-meeting-source-before-it-enters-raw]]"]
 tags: [functional-requirement]
-notation: agile
+stereotype: agile
 level: story
 parent: ["[[FR-002-multi-format-source-capture]]"]
 priority: Should

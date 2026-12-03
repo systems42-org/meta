@@ -13,6 +13,43 @@ Unreleased changes sit at the top until the next Starter Kit release.
 ## [Unreleased]
 
 ### Changed
+- **Types and stereotypes, metamodel version 0.5** (DR-044,
+  [meta#77](https://github.com/systems42-org/meta/issues/77)). Every type
+  that has sub-kinds now has stereotypes in one form: a stereotype extends a
+  type and adds its own fields, rules, guidance and template. The FR
+  notations (agile, use case, EARS, prose) are the functional requirement's
+  stereotypes, so FR pages carry `stereotype:` instead of `notation:`; goal
+  (vision, objective) and domain term (entity, value-object, sum-type) have
+  stereotype pages too, and the deployment node's values stay a
+  classification. Breaking for projects and the dashboard:
+  - Metamodel files are named `<construct>.<name>.md` (`type.goal.md`,
+    `relation.parent.md`, `stereotype.goal.vision.md`), and
+    `_system/metamodel/notations/` is now `stereotypes/`.
+  - Templates move from `_templates/` to
+    `_system/templates/<language>/template.<type>[.<stereotype>].md`. They
+    hold only the page, with `{…}` placeholders and the variables `{{id}}`,
+    `{{title}}` and `{{date}}`; the explanations moved to the type and
+    stereotype pages. A template the project's language lacks comes from
+    `en`. Type pages lose `template:`; a field may name the
+    `stereotypes:` it applies to; types gain `default-stereotype` and
+    `stereotypes-open`.
+  - `_system/scripts/new-page.py` assembles every new page from the
+    templates; agents always use it.
+  - `default_notation` in `wiki.yaml` becomes `default_stereotypes:` per
+    type; the optional `language:` picks the template folder (default `en`).
+  - A project's own stereotypes live under `custom/stereotypes/` with
+    templates under `custom/templates/<language>/`. `migrate-stereotypes`
+    does not convert old project notations (no project had one); it stops
+    and names them.
+  - `metamodel-lint.py` checks the stereotypes and templates (DR-044 points
+    20 to 27), fields outside a page's stereotype on goal, domain-term and FR
+    pages, links to old metamodel names and template variables left on a
+    page.
+  - Run `new-project.sh migrate-stereotypes <project>` before the next sync;
+    sync refuses a project that still needs it. `delivery.py` compares a
+    delivered FR with its baseline as the migration would have rewritten it,
+    so the migration is no drift.
+  - Needs a dashboard release that supports 0.5.
 - This wiki uses dashboard 0.21.0. It supports metamodel versions 0.3 and
   0.4, which main declares since meta#133 and meta#146, shows the
   crosscutting concepts on block and node pages under "Concepts applied"

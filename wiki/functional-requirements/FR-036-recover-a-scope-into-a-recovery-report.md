@@ -8,7 +8,7 @@ updated: 2026-11-25
 sources: ["[[SRC-037-recover-loop-definition]]"]
 related: ["[[FR-035-recover-requirements-and-architecture-from-existing-code]]", "[[ACT-005-recover]]", "[[DT-026-abstraction]]", "[[STK-002-requirements-engineers]]", "[[STK-004-software-system-architects]]", "[[FR-038-answer-recovery-gaps-in-a-closing-round]]"]
 tags: [functional-requirement]
-notation: agile
+stereotype: agile
 level: story
 parent: ["[[FR-035-recover-requirements-and-architecture-from-existing-code]]"]
 building-blocks: []
