@@ -29,7 +29,8 @@ Unreleased changes sit at the top until the next Starter Kit release.
     `_system/templates/<language>/template.<type>[.<stereotype>].md`. They
     hold only the page, with `{…}` placeholders and the variables `{{id}}`,
     `{{title}}` and `{{date}}`; the explanations moved to the type and
-    stereotype pages. Type pages lose `template:`; a field may name the
+    stereotype pages. A template the project's language lacks comes from
+    `en`. Type pages lose `template:`; a field may name the
     `stereotypes:` it applies to; types gain `default-stereotype` and
     `stereotypes-open`.
   - `_system/scripts/new-page.py` assembles every new page from the
