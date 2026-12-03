@@ -24,7 +24,8 @@ raises when they drift, so this script diffs them:
     type, or one of its stereotypes, declares a field for it;
   * every `framework`: section types exist, every wiki folder sits in exactly
     one section; `links` and section `docs` hold https:// URLs;
-  * every `projection`: the types and fields it reads exist;
+  * every `projection`: the types and fields it reads exist, and `output`
+    names a shape, not a format;
   * no metamodel page carries a key from before metamodel 0.6 (meta#140), and
     no shipped metamodel page cites a bare `DR-NNN` or `FR-NNN`;
   * goal, domain-term and functional-requirement pages: a known stereotype,
@@ -511,6 +512,8 @@ REMOVED_KEYS: dict[str, dict[str, str]] = {
     "stereotype": {"implementable_levels": "is now implementable-levels",
                    "delivery_states": "is now delivery-states"},
 }
+# What a projection shows, independent of how a tool draws it (meta#97).
+SHAPES = ("list", "nested-list", "table", "matrix", "tree", "graph", "diagram")
 _CITATION = re.compile(r"(?<![A-Za-z])((?:DR|FR)-\d{3})\b")
 
 
@@ -759,6 +762,9 @@ def main() -> int:
     # --- projections -------------------------------------------------------
     for name, pr in projections.items():
         where = pr["_path"].relative_to(ROOT)
+        if pr.get("output") not in SHAPES:
+            fail(f"{where}: output {pr.get('output')} is no shape; name one of "
+                 f"{', '.join(SHAPES)} and leave the format to the tool (meta#97)")
         for rd in pr.get("reads", []):
             tn = rd.get("type")
             if tn not in types:
