@@ -95,17 +95,29 @@ def old_product_files(root: Path) -> list[Path]:
     """`_templates/`, the metamodel files under their old names, and the old
     notation folders' READMEs, which sync would otherwise leave behind."""
     out: list[Path] = []
-    for folder in (root / "_templates", root / "_system" / "metamodel" / "notations",
-                   root / "_system" / "notations"):
+    for folder in (root / "_templates", root / "_system" / "metamodel" / "notations"):
         out += sorted(p for p in folder.rglob("*") if p.is_file()) if folder.is_dir() else []
     mmdir = root / "_system" / "metamodel"
     for p in sorted(mmdir.rglob("*.md")) if mmdir.is_dir() else []:
         if p.stem in mm.OLD_NAMES:
             out.append(p)
-    readme = root / "custom" / "notations" / "README.md"
-    if readme.is_file():
-        out.append(readme)
+    for readme in (root / "custom" / "notations" / "README.md", root / "_system" / "notations" / "README.md"):
+        if readme.is_file():
+            out.append(readme)
     return sorted(set(out))
+
+
+def supporting_files(root: Path) -> list[Path]:
+    """Files beside a project's notations that are neither a notation nor the
+    README (a diagram a notation shows, say). They move to custom/stereotypes/
+    under the same relative path."""
+    out = []
+    notations = set(old_notation_files(root))
+    for folder in (root / "custom" / "notations", root / "_system" / "notations"):
+        for p in sorted(folder.rglob("*")) if folder.is_dir() else []:
+            if p.is_file() and p not in notations and p != folder / "README.md":
+                out.append(p)
+    return out
 
 
 def reasons(root: Path) -> list[str]:
@@ -232,6 +244,9 @@ def _inside(root: Path, path: Path) -> bool:
         rel = path.relative_to(root)
     except ValueError:
         return False
+    if any(part in ("..", ".") for part in rel.parts) or \
+            not path.resolve().is_relative_to(root.resolve()):
+        return False
     current = root
     for part in rel.parts:
         current = current / part
@@ -240,18 +255,34 @@ def _inside(root: Path, path: Path) -> bool:
     return True
 
 
-def _write(path: Path, text: str) -> None:
+def _write(path: Path, content: str | bytes) -> None:
     """Replace `path` in one step: an interrupted run leaves the old file or
-    the new one, never a part of either."""
+    the new one, never a part of either. The file keeps its permissions; a
+    new one gets the usual ones (umask)."""
     path.parent.mkdir(parents=True, exist_ok=True)
+    if path.exists():
+        mode = path.stat().st_mode & 0o7777
+    else:
+        umask = os.umask(0)
+        os.umask(umask)
+        mode = 0o666 & ~umask
+    data = content.encode("utf-8") if isinstance(content, str) else content
     fd, tmp = tempfile.mkstemp(dir=path.parent, prefix=f".{path.name}.", suffix=".tmp")
     try:
-        with os.fdopen(fd, "w", encoding="utf-8") as f:
-            f.write(text)
+        with os.fdopen(fd, "wb") as f:
+            f.write(data)
+        os.chmod(tmp, mode)
         os.replace(tmp, path)
     except BaseException:
         Path(tmp).unlink(missing_ok=True)
         raise
+
+
+def _rewrite_moved(text: str, moved: dict[str, str]) -> str:
+    """Paths to files that moved from a notation folder to custom/stereotypes/."""
+    for old, new in sorted(moved.items(), key=lambda kv: -len(kv[0])):
+        text = re.sub(rf"(?<![\w.-]){re.escape(old)}(?![\w-])", new, text)
+    return text
 
 
 def migrate(root: Path, model_root: Path, log=print) -> list[str]:
@@ -269,15 +300,32 @@ def migrate(root: Path, model_root: Path, log=print) -> list[str]:
     if not model.types:
         raise SystemExit(f"no metamodel 0.5 types in {model_root}")
     language = str(mm.Metamodel(root).config.get("language") or mm.DEFAULT_LANGUAGE)
+    if not re.fullmatch(r"[a-z]{2}(?:-[A-Z]{2})?", language):
+        raise SystemExit(f"language: {language} in _system/wiki.yaml is not a language code such as en or de")
 
     # Everything is worked out and checked before the first write, so a
     # refusal leaves the project as it was. A second run after an
     # interrupted one accepts files this migration already wrote.
-    writes: dict[Path, str] = {}
+    writes: dict[Path, str | bytes] = {}
     notations = old_notation_files(root)
     names: dict[str, Path] = {}
     clashes = []
     extra_names: dict[str, str] = {}
+    # Files beside the notations move along, so nothing that a notation or a
+    # page links is deleted without a copy.
+    supporting = supporting_files(root)
+    moved: dict[str, str] = {}
+    for p in supporting:
+        folder = root / "custom" / "notations" if p.is_relative_to(root / "custom" / "notations") \
+            else root / "_system" / "notations"
+        rel = p.relative_to(folder)
+        target = root / "custom" / "stereotypes" / rel
+        data = p.read_bytes()
+        if target.exists() and target.read_bytes() != data:
+            clashes.append(f"{rel} ({target.relative_to(root)} exists)")
+        writes[target] = data
+        moved[str(p.relative_to(root))] = str(target.relative_to(root))
+
     for p in notations:
         extra_names.setdefault(p.stem, f"stereotype.functional-requirement.{_notation_name(p)}")
     for p in notations:
@@ -287,20 +335,21 @@ def migrate(root: Path, model_root: Path, log=print) -> list[str]:
             continue
         names[name] = p
         _, page, template = split_notation(p, language)
-        page, template = mm.rewrite_old_names(page, extra_names), mm.rewrite_old_names(template, extra_names)
+        page = _rewrite_moved(mm.rewrite_old_names(page, extra_names), moved)
+        template = _rewrite_moved(mm.rewrite_old_names(template, extra_names), moved)
         dest = root / "custom" / "stereotypes" / f"stereotype.functional-requirement.{name}.md"
         tdest = root / "custom" / "templates" / language / f"template.functional-requirement.{name}.md"
         for target, text in ((dest, page), (tdest, template)):
-            if target.exists() and _read(target) != text:
+            if target.exists() and _read(target) != text or target in writes:
                 clashes.append(f"{name} ({target.relative_to(root)} exists)")
             writes[target] = text
     if clashes:
         raise SystemExit("these project notations exist twice (custom/notations/, _system/notations/, "
-                         "or already as a stereotype or template under custom/); keep one copy each, "
+                         "or already as a stereotype, template or file under custom/); keep one copy each, "
                          "commit, and run again:\n" + "\n".join(f"  - {c}" for c in sorted(set(clashes))))
 
     # Nothing may be lost that git could not bring back.
-    doomed = old_product_files(root) + notations
+    doomed = old_product_files(root) + notations + supporting
     at_risk = unsafe(root, doomed)
     if at_risk:
         raise SystemExit("these files would be deleted, but they are uncommitted, untracked or "
@@ -336,6 +385,7 @@ def migrate(root: Path, model_root: Path, log=print) -> list[str]:
                 new = migrate_page(old, model, extra_names)
             else:
                 new = mm.rewrite_old_names(old, extra_names)
+            new = _rewrite_moved(new, moved)
         except yaml.YAMLError as e:
             broken.append(f"{p.relative_to(root)}: {' '.join(str(e).split())}")
             continue
@@ -370,7 +420,9 @@ def migrate(root: Path, model_root: Path, log=print) -> list[str]:
                          + "\n".join(f"  {e}" for e in escaping))
 
     for target, text in writes.items():
-        if target.exists() and _read(target) == text:
+        same = target.exists() and (target.read_bytes() == text if isinstance(text, bytes)
+                                    else _read(target) == text)
+        if same:
             continue
         _write(target, text)
     notes: list[str] = []
@@ -381,7 +433,9 @@ def migrate(root: Path, model_root: Path, log=print) -> list[str]:
         notes.append(f"check {dest.relative_to(root)}: its 'Writing a page' section came from template comments")
     if wiki_yaml in writes:
         log("  updated _system/wiki.yaml: default_stereotypes, dashboard_version")
-    changed = len(writes) - 2 * len(names) - (wiki_yaml in writes)
+    changed = len(writes) - 2 * len(names) - len(supporting) - (wiki_yaml in writes)
+    if supporting:
+        log(f"  moved {len(supporting)} file(s) beside the notations to custom/stereotypes/")
     log(f"  rewrote {changed} file(s): notation: → stereotype:, empty keys outside type and stereotype, old metamodel links")
     if outside:
         notes.append("left alone, because they are symbolic links or lie outside the project; "

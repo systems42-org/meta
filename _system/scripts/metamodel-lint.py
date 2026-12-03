@@ -418,7 +418,7 @@ def lint_unique_ids() -> None:
 
 
 _OLD_LINK_SCOPE = ("wiki", "_system", ".agents", "docs", "custom")
-_CODE_SPAN = re.compile(r"`[^`\n]*`")
+_CODE_SPAN = re.compile(r"(?<!`)(`+)(?!`).*?(?<!`)\1(?!`)")  # CommonMark: a run of n backticks closes with n
 
 
 def strip_code(text: str) -> str:

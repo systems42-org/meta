@@ -559,6 +559,11 @@ printf -- '---\nid: FR-001\ntype: functional-requirement\ntitle: Ship\nstatus: d
 printf -- '---\nid: GOAL-001\ntype: goal\ntitle: Vision\nstatus: draft\nstereotype: vision\nparent: []\nbeneficiary: []\nmetric:\ntarget: "a filled key stays"\n---\n\n# Vision\n' \
   > "$OLDST/wiki/goals/GOAL-001-vision.md"
 sed -i.bak 's/^# default_stereotypes:.*$/default_notation: shall/' "$OLDST/_system/wiki.yaml" && rm -f "$OLDST/_system/wiki.yaml.bak"
+# a file beside a notation, linked from a page, and a document that shares the notation's name
+printf 'PNG' > "$OLDST/_system/notations/shall-flow.png"
+printf 'Flow: _system/notations/shall-flow.png; guide: [shall](docs/shall.md).\n' >> "$OLDST/wiki/functional-requirements/FR-001-ship.md"
+mkdir -p "$OLDST/docs" && printf '# Shall guide\n' > "$OLDST/docs/shall.md"
+chmod 640 "$OLDST/wiki/functional-requirements/FR-001-ship.md"
 commit_st "metamodel 0.4 layout"
 ! "$SCRIPT" sync "$OLDST" >"$TMP/oldst-sync.out" 2>&1 && grep -q 'migrate-stereotypes' "$TMP/oldst-sync.out"
 check $? "sync refuses a project from before metamodel 0.5 and names migrate-stereotypes"
@@ -605,6 +610,11 @@ grep -qF '[[stereotype.functional-requirement.use-case|use cases]]' "$fr" && gre
 check $? "links to old metamodel names are rewritten"
 grep -qF '[[stereotype.functional-requirement.shall]]' "$fr" && grep -qF 'custom/stereotypes/stereotype.functional-requirement.shall.md' "$fr"
 check $? "links to a project notation point to its custom stereotype"
+[ -f "$OLDST/custom/stereotypes/shall-flow.png" ] && grep -qF 'Flow: custom/stereotypes/shall-flow.png' "$fr" \
+  && grep -qF '[shall](docs/shall.md)' "$fr" && [ -f "$OLDST/docs/shall.md" ]
+check $? "a file beside a notation moves with it, and a document of the same name keeps its links"
+[ "$(python3 -c 'import os,stat,sys; print(oct(stat.S_IMODE(os.stat(sys.argv[1]).st_mode)))' "$fr")" = "0o640" ]
+check $? "a rewritten page keeps its permissions"
 grep -qF '[[type-goal]]' "$TMP/outside.md" && grep -q 'docs/linked.md' "$TMP/oldst-migrate.out"
 check $? "a symbolic link out of the project is not followed, and the migration names it"
 gtpl="$OLDST/custom/templates/en/template.functional-requirement.given.md"
