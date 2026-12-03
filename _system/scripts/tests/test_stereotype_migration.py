@@ -16,23 +16,16 @@ sys.path.insert(0, str(REPO / "_system" / "scripts"))
 import metamodel as mm  # noqa: E402
 import stereotype_migration as sm  # noqa: E402
 
-EXTRA = {"shall": "stereotype.functional-requirement.shall"}
-
-
-def test_a_project_notation_name_matches_only_as_a_bare_wikilink_or_in_its_folder():
-    new = "stereotype.functional-requirement.shall"
+def test_old_metamodel_names_are_rewritten_and_other_links_left_alone():
     cases = {
-        "[[shall]]": f"[[{new}]]",
-        "[[shall|shall form]]": f"[[{new}|shall form]]",
-        "custom/notations/shall.md": f"custom/stereotypes/{new}.md",
-        "_system/notations/shall.md": f"custom/stereotypes/{new}.md",
-        "[guide](docs/shall.md)": "[guide](docs/shall.md)",
-        "[[docs/shall]]": "[[docs/shall]]",
-        "see shall.md": "see shall.md",
         "[[type-goal]] and types/type-goal.md": "[[type.goal]] and types/type.goal.md",
+        "[[rel-goal|goal]]": "[[relation.goal|goal]]",
+        "notations/notation-agile.md": "stereotypes/stereotype.functional-requirement.agile.md",
+        "_templates/goal.md": "_system/templates/en/template.goal.md",
+        "[guide](docs/shall.md) and [[my-type-goal]]": "[guide](docs/shall.md) and [[my-type-goal]]",
     }
     for old, want in cases.items():
-        assert mm.rewrite_old_names(old, EXTRA) == want, (old, mm.rewrite_old_names(old, EXTRA))
+        assert mm.rewrite_old_names(old) == want, (old, mm.rewrite_old_names(old))
 
 
 def test_a_rewritten_file_keeps_its_permissions():
@@ -44,7 +37,7 @@ def test_a_rewritten_file_keeps_its_permissions():
         assert page.read_text(encoding="utf-8") == "new"
         assert stat.S_IMODE(page.stat().st_mode) == 0o640, oct(page.stat().st_mode)
         fresh = Path(tmp) / "sub" / "fresh.md"
-        sm._write(fresh, b"\x89PNG")
+        sm._write(fresh, "new page")
         umask = os.umask(0)
         os.umask(umask)
         assert stat.S_IMODE(fresh.stat().st_mode) == 0o666 & ~umask, oct(fresh.stat().st_mode)
@@ -62,7 +55,7 @@ def test_a_write_target_must_stay_inside_the_project():
 
 
 if __name__ == "__main__":
-    test_a_project_notation_name_matches_only_as_a_bare_wikilink_or_in_its_folder()
+    test_old_metamodel_names_are_rewritten_and_other_links_left_alone()
     test_a_rewritten_file_keeps_its_permissions()
     test_a_write_target_must_stay_inside_the_project()
     print("ALL PASSED")

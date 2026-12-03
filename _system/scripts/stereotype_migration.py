@@ -46,7 +46,7 @@ def _empty(value: object) -> bool:
     return value is None or (isinstance(value, (str, list, dict)) and not value)
 
 
-def migrate_page(text: str, model: mm.Metamodel, extra_names: dict[str, str] | None = None) -> str:
+def migrate_page(text: str, model: mm.Metamodel) -> str:
     """One wiki page: `notation:` becomes `stereotype:` on a functional
     requirement, empty keys that belong neither to the page's type nor to its
     stereotype go, and links to old metamodel names are rewritten."""
@@ -67,7 +67,7 @@ def migrate_page(text: str, model: mm.Metamodel, extra_names: dict[str, str] | N
                 kept.extend(lines)
             fm = "\n".join(kept)
         text = f"---\n{fm}\n---\n{body}"
-    return mm.rewrite_old_names(text, extra_names)
+    return mm.rewrite_old_names(text)
 
 
 # --- the project ---------------------------------------------------------------
@@ -85,9 +85,13 @@ def legacy_requirements(root: Path) -> list[Path]:
 
 
 def old_notation_files(root: Path) -> list[Path]:
+    """A project's own notations and any file beside them: everything in
+    custom/notations/ and _system/notations/ but the README. No project has
+    any, so the migration stops when it finds one (DR-044 point 30)."""
     out = []
     for folder in (root / "custom" / "notations", root / "_system" / "notations"):
-        out += [p for p in sorted(folder.glob("*.md")) if p.name != "README.md"] if folder.is_dir() else []
+        out += [p for p in sorted(folder.rglob("*"))
+                if (p.is_file() or p.is_symlink()) and p != folder / "README.md"] if folder.is_dir() else []
     return out
 
 
@@ -105,19 +109,6 @@ def old_product_files(root: Path) -> list[Path]:
         if readme.is_file():
             out.append(readme)
     return sorted(set(out))
-
-
-def supporting_files(root: Path) -> list[Path]:
-    """Files beside a project's notations that are neither a notation nor the
-    README (a diagram a notation shows, say). They move to custom/stereotypes/
-    under the same relative path."""
-    out = []
-    notations = set(old_notation_files(root))
-    for folder in (root / "custom" / "notations", root / "_system" / "notations"):
-        for p in sorted(folder.rglob("*")) if folder.is_dir() else []:
-            if p.is_file() and p not in notations and p != folder / "README.md":
-                out.append(p)
-    return out
 
 
 def reasons(root: Path) -> list[str]:
@@ -159,83 +150,6 @@ def unsafe(root: Path, paths: list[Path]) -> list[str]:
     return sorted({line[3:] for line in status.splitlines() if line[3:]})
 
 
-def split_notation(path: Path, language: str) -> tuple[str, str, str]:
-    """A notation file (definition and template in one) as (name, stereotype
-    page, template). Comments other than levels markers move to the page."""
-    text = path.read_text(encoding="utf-8")
-    fm, body = mm.split(text)
-    data = mm.load_yaml(text)
-    name = str(data.get("name") or path.stem)
-    fm = re.sub(r"^construct:\s*notation\s*$", "construct: stereotype", fm, flags=re.M)
-    # The old contract made the whole body the template: it starts at the
-    # title heading or at the first levels marker, whichever comes first.
-    # What stands before it (mostly comments) is explanation.
-    starts = [m.start() for m in (re.search(r"^# \{\{title\}\}", body, re.M),
-                                  mm.LEVEL_MARK.search(body)) if m]
-    cut = min(starts) if starts else len(body) - len(body.lstrip())
-    explanation, template = body[:cut], body[cut:]
-    guide: list[str] = []
-
-    def take(match: re.Match) -> str:
-        inner = match.group(1)
-        if re.match(r"\s*(levels:|super\s*$)", inner):
-            return match.group(0)
-        guide.append(" ".join(inner.split()))
-        return ""
-
-    explanation = re.sub(r"<!--(.*?)-->\n?", take, explanation, flags=re.S)
-    template = re.sub(r"[ \t]*<!--(.*?)-->[ \t]*\n?", take, template, flags=re.S)
-    template = template.replace("&lt;", "<").replace("&gt;", ">")
-    template = re.sub(r"<(?!!--)([^<>\n]+)>", r"{\1}", template)
-    template = re.sub(r"\n{3,}", "\n\n", template)
-    keys = [str(f["name"]) for f in data.get("fields") or [] if isinstance(f, dict) and f.get("name")]
-    head = ("---\n" + "".join(f"{k}:\n" for k in keys) + "---\n\n") if keys else ""
-    page = f"---\n{fm}\n---\n\n# Stereotype: {data.get('title') or name}\n"
-    if data.get("summary"):
-        page += f"\n{data['summary']}\n"
-    if guide:
-        page += "\n## Writing a page\n\n" + "\n\n".join(guide) + "\n"
-    if explanation.strip():
-        page += "\n" + explanation.strip() + "\n"
-    return name, page, head + template
-
-
-def project_names(root: Path) -> dict[str, str]:
-    """Old file names of a project's own notations and their new stereotype
-    names, for rewriting links, read from the notation files."""
-    return {p.stem: f"stereotype.functional-requirement.{_notation_name(p)}"
-            for p in old_notation_files(root)}
-
-
-def project_names_at(root: Path, commit: str) -> dict[str, str]:
-    """The same, from the notation files as they were at `commit`: after the
-    migration they are gone, and a notation's file name could differ from its
-    declared name."""
-    try:
-        listing = subprocess.run(["git", "-C", str(root), "ls-tree", "-r", "--name-only", commit, "--",
-                                  "custom/notations", "_system/notations"],
-                                 capture_output=True, text=True, check=True).stdout.split("\n")
-    except (OSError, subprocess.CalledProcessError):
-        return {}
-    out = {}
-    for rel in listing:
-        if not rel.endswith(".md") or rel.endswith("/README.md"):
-            continue
-        stem = Path(rel).stem
-        try:
-            text = subprocess.run(["git", "-C", str(root), "show", f"{commit}:{rel}"],
-                                  capture_output=True, text=True, check=True).stdout
-            name = str(mm.load_yaml(text).get("name") or stem)
-        except (OSError, subprocess.CalledProcessError, yaml.YAMLError):
-            name = stem
-        out[stem] = f"stereotype.functional-requirement.{name}"
-    return out
-
-
-def _notation_name(path: Path) -> str:
-    return str(mm.load_yaml(path.read_text(encoding="utf-8")).get("name") or path.stem)
-
-
 def _inside(root: Path, path: Path) -> bool:
     """`path` lies inside `root`, and neither it nor a folder between them is
     a symbolic link, so writing it cannot reach outside the project. `path`
@@ -255,7 +169,7 @@ def _inside(root: Path, path: Path) -> bool:
     return True
 
 
-def _write(path: Path, content: str | bytes) -> None:
+def _write(path: Path, content: str) -> None:
     """Replace `path` in one step: an interrupted run leaves the old file or
     the new one, never a part of either. The file keeps its permissions; a
     new one gets the usual ones (umask)."""
@@ -266,7 +180,7 @@ def _write(path: Path, content: str | bytes) -> None:
         umask = os.umask(0)
         os.umask(umask)
         mode = 0o666 & ~umask
-    data = content.encode("utf-8") if isinstance(content, str) else content
+    data = content.encode("utf-8")
     fd, tmp = tempfile.mkstemp(dir=path.parent, prefix=f".{path.name}.", suffix=".tmp")
     try:
         with os.fdopen(fd, "wb") as f:
@@ -276,13 +190,6 @@ def _write(path: Path, content: str | bytes) -> None:
     except BaseException:
         Path(tmp).unlink(missing_ok=True)
         raise
-
-
-def _rewrite_moved(text: str, moved: dict[str, str]) -> str:
-    """Paths to files that moved from a notation folder to custom/stereotypes/."""
-    for old, new in sorted(moved.items(), key=lambda kv: -len(kv[0])):
-        text = re.sub(rf"(?<![\w.-]){re.escape(old)}(?![\w-])", new, text)
-    return text
 
 
 def migrate(root: Path, model_root: Path, log=print) -> list[str]:
@@ -299,57 +206,21 @@ def migrate(root: Path, model_root: Path, log=print) -> list[str]:
     model = mm.Metamodel(model_root)
     if not model.types:
         raise SystemExit(f"no metamodel 0.5 types in {model_root}")
-    language = str(mm.Metamodel(root).config.get("language") or mm.DEFAULT_LANGUAGE)
-    if not re.fullmatch(r"[a-z]{2}(?:-[A-Z]{2})?", language):
-        raise SystemExit(f"language: {language} in _system/wiki.yaml is not a language code such as en or de")
+    notations = old_notation_files(root)
+    if notations:
+        raise SystemExit("this project has its own notations (or files beside them). The migration "
+                         "does not carry them over; no project had any when it was written. Create "
+                         "each as a stereotype page in custom/stereotypes/ and a template in "
+                         "custom/templates/<language>/ by hand (see custom/stereotypes/README.md), "
+                         "delete the old files, commit, and run again:\n"
+                         + "\n".join(f"  {p.relative_to(root)}" for p in notations))
 
     # Everything is worked out and checked before the first write, so a
-    # refusal leaves the project as it was. A second run after an
-    # interrupted one accepts files this migration already wrote.
-    writes: dict[Path, str | bytes] = {}
-    notations = old_notation_files(root)
-    names: dict[str, Path] = {}
-    clashes = []
-    extra_names: dict[str, str] = {}
-    # Files beside the notations move along, so nothing that a notation or a
-    # page links is deleted without a copy.
-    supporting = supporting_files(root)
-    moved: dict[str, str] = {}
-    for p in supporting:
-        folder = root / "custom" / "notations" if p.is_relative_to(root / "custom" / "notations") \
-            else root / "_system" / "notations"
-        rel = p.relative_to(folder)
-        target = root / "custom" / "stereotypes" / rel
-        data = p.read_bytes()
-        if target.exists() and target.read_bytes() != data:
-            clashes.append(f"{rel} ({target.relative_to(root)} exists)")
-        writes[target] = data
-        moved[str(p.relative_to(root))] = str(target.relative_to(root))
-
-    for p in notations:
-        extra_names.setdefault(p.stem, f"stereotype.functional-requirement.{_notation_name(p)}")
-    for p in notations:
-        name = _notation_name(p)
-        if name in names:
-            clashes.append(f"{name} ({p.relative_to(root)} and {names[name].relative_to(root)})")
-            continue
-        names[name] = p
-        _, page, template = split_notation(p, language)
-        page = _rewrite_moved(mm.rewrite_old_names(page, extra_names), moved)
-        template = _rewrite_moved(mm.rewrite_old_names(template, extra_names), moved)
-        dest = root / "custom" / "stereotypes" / f"stereotype.functional-requirement.{name}.md"
-        tdest = root / "custom" / "templates" / language / f"template.functional-requirement.{name}.md"
-        for target, text in ((dest, page), (tdest, template)):
-            if target.exists() and _read(target) != text or target in writes:
-                clashes.append(f"{name} ({target.relative_to(root)} exists)")
-            writes[target] = text
-    if clashes:
-        raise SystemExit("these project notations exist twice (custom/notations/, _system/notations/, "
-                         "or already as a stereotype, template or file under custom/); keep one copy each, "
-                         "commit, and run again:\n" + "\n".join(f"  - {c}" for c in sorted(set(clashes))))
+    # refusal leaves the project as it was.
+    writes: dict[Path, str] = {}
 
     # Nothing may be lost that git could not bring back.
-    doomed = old_product_files(root) + notations + supporting
+    doomed = old_product_files(root)
     at_risk = unsafe(root, doomed)
     if at_risk:
         raise SystemExit("these files would be deleted, but they are uncommitted, untracked or "
@@ -357,13 +228,9 @@ def migrate(root: Path, model_root: Path, log=print) -> list[str]:
                          + "\n".join(f"  {p}" for p in at_risk)
                          + "\nCommit them (or move them away) and run again.")
 
-    # The project's own stereotypes count for the pages that use them: those
-    # already under custom/stereotypes/ and those this run is about to write.
+    # The project's own stereotypes count for the pages that use them.
     model = mm.Metamodel(model_root)
     model.stereotypes.update(mm.Metamodel(root).stereotypes)
-    for name in names:
-        model.stereotypes.setdefault(("functional-requirement", name),
-                                     {"name": name, "extends": "functional-requirement", "_custom": True})
 
     texts = [p for p in sorted((root / "wiki").rglob("*.md"))] if (root / "wiki").is_dir() else []
     texts += sorted((root / "raw" / "sources").glob("*.md")) if (root / "raw" / "sources").is_dir() else []
@@ -382,10 +249,9 @@ def migrate(root: Path, model_root: Path, log=print) -> list[str]:
         old = p.read_text(encoding="utf-8")
         try:
             if p.is_relative_to(root / "wiki"):
-                new = migrate_page(old, model, extra_names)
+                new = migrate_page(old, model)
             else:
-                new = mm.rewrite_old_names(old, extra_names)
-            new = _rewrite_moved(new, moved)
+                new = mm.rewrite_old_names(old)
         except yaml.YAMLError as e:
             broken.append(f"{p.relative_to(root)}: {' '.join(str(e).split())}")
             continue
@@ -420,22 +286,11 @@ def migrate(root: Path, model_root: Path, log=print) -> list[str]:
                          + "\n".join(f"  {e}" for e in escaping))
 
     for target, text in writes.items():
-        same = target.exists() and (target.read_bytes() == text if isinstance(text, bytes)
-                                    else _read(target) == text)
-        if same:
-            continue
         _write(target, text)
     notes: list[str] = []
-    for name, p in names.items():
-        dest = root / "custom" / "stereotypes" / f"stereotype.functional-requirement.{name}.md"
-        tdest = root / "custom" / "templates" / language / f"template.functional-requirement.{name}.md"
-        log(f"  split {p.relative_to(root)} into {dest.relative_to(root)} and {tdest.relative_to(root)}")
-        notes.append(f"check {dest.relative_to(root)}: its 'Writing a page' section came from template comments")
     if wiki_yaml in writes:
         log("  updated _system/wiki.yaml: default_stereotypes, dashboard_version")
-    changed = len(writes) - 2 * len(names) - len(supporting) - (wiki_yaml in writes)
-    if supporting:
-        log(f"  moved {len(supporting)} file(s) beside the notations to custom/stereotypes/")
+    changed = len(writes) - (wiki_yaml in writes)
     log(f"  rewrote {changed} file(s): notation: → stereotype:, empty keys outside type and stereotype, old metamodel links")
     if outside:
         notes.append("left alone, because they are symbolic links or lie outside the project; "
@@ -452,5 +307,5 @@ def migrate(root: Path, model_root: Path, log=print) -> list[str]:
                     d.rmdir()
             if not any(folder.iterdir()):
                 folder.rmdir()
-    log(f"  deleted {len(doomed)} old file(s): _templates/, old metamodel names, notation files")
+    log(f"  deleted {len(doomed)} old file(s): _templates/, old metamodel names, notation READMEs")
     return notes

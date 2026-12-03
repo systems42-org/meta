@@ -36,8 +36,10 @@ Unreleased changes sit at the top until the next Starter Kit release.
     templates; agents always use it.
   - `default_notation` in `wiki.yaml` becomes `default_stereotypes:` per
     type; the optional `language:` picks the template folder (default `en`).
-  - A project's own notations become stereotypes under `custom/stereotypes/`
-    with templates under `custom/templates/<language>/`.
+  - A project's own stereotypes live under `custom/stereotypes/` with
+    templates under `custom/templates/<language>/`. `migrate-stereotypes`
+    does not convert old project notations (no project had one); it stops
+    and names them.
   - `metamodel-lint.py` checks the stereotypes and templates (DR-044 points
     20 to 27), fields outside a page's stereotype on goal, domain-term and FR
     pages, links to old metamodel names and template variables left on a

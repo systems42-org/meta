@@ -421,6 +421,10 @@ _OLD_LINK_SCOPE = ("wiki", "_system", ".agents", "docs", "custom")
 _CODE_SPAN = re.compile(r"(?<!`)(`+)(?!`).*?(?<!`)\1(?!`)")  # CommonMark: a run of n backticks closes with n
 
 
+# A code span may run over lines, but not over a blank line (a new paragraph).
+_CODE_SPAN_LINES = re.compile(r"(?<!`)(`+)(?!`)(?:(?!\n[ \t]*\n).)*?(?<!`)\1(?!`)", re.S)
+
+
 def strip_code(text: str) -> str:
     """`text` without fenced blocks and code spans, which hold literal text."""
     out, in_fence = [], False
@@ -429,8 +433,8 @@ def strip_code(text: str) -> str:
             in_fence = not in_fence
             continue
         if not in_fence:
-            out.append(_CODE_SPAN.sub("", line))
-    return "\n".join(out)
+            out.append(line)
+    return _CODE_SPAN_LINES.sub("", "\n".join(out))
 
 
 def lint_old_names() -> None:

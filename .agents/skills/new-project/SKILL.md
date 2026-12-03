@@ -77,8 +77,10 @@ If it is unclear, ask. Don't guess from the presence of a directory.
    with `notation:`, `_templates/`, project notations or `default_notation`.
    Run `_system/scripts/new-project.sh migrate-stereotypes <target-dir>`
    (after `migrate-requirements` where that is due). It stops without a
-   change if a file it would delete is uncommitted or ignored by git. Review
-   the split project stereotypes and the rewritten links, commit, then sync.
+   change if a file it would delete is uncommitted or ignored by git, or if
+   the project has its own notations (create those as stereotypes by hand,
+   see `custom/stereotypes/README.md`). Review the rewritten pages and links,
+   commit, then sync.
    A project that keeps its own rules in `AGENTS.md` (language rules, for
    example) moves them to `custom/conventions.md` first, since sync replaces
    `AGENTS.md`.

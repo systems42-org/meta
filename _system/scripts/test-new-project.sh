@@ -542,7 +542,7 @@ echo "== legacy project: notations and metamodel names before metamodel 0.5 (DR-
 OLDST="$TMP/oldst"
 "$SCRIPT" new "$OLDST" --name "Old Stereotypes" >/dev/null 2>&1 || { echo "new (oldst) failed"; exit 1; }
 commit_st() { git -C "$OLDST" add -A && git -C "$OLDST" -c user.name=test -c user.email=test@example.invalid commit -q -m "$1"; }
-# the layout of metamodel 0.4: _templates/, old metamodel names, notations, notation: on pages
+# the layout of metamodel 0.4: _templates/, old metamodel names, notation READMEs, notation: on pages
 rm -rf "$OLDST/custom/stereotypes" "$OLDST/custom/templates"
 mkdir -p "$OLDST/_templates" "$OLDST/_system/metamodel/notations" "$OLDST/custom/notations" "$OLDST/_system/notations"
 echo "old" > "$OLDST/_templates/goal.md"
@@ -550,86 +550,50 @@ echo "old" > "$OLDST/_system/metamodel/notations/notation-agile.md"
 echo "old" > "$OLDST/_system/metamodel/types/type-goal.md"
 echo "readme" > "$OLDST/custom/notations/README.md"
 echo "readme" > "$OLDST/_system/notations/README.md"
-printf -- '---\ntype: metamodel\nconstruct: notation\nname: shall\ntitle: Shall statements\nsummary: "One shall sentence per page."\nextends: functional-requirement\nlevels: [requirement]\nimplementable_levels: [requirement]\nfields:\n  - {name: verified-by, kind: scalar}\nanchors: []\n---\n\n<!-- Capture: one sentence with shall. -->\n\nSome method text.\n\n# {{title}}\n\n<!-- levels: requirement -->\n## Requirement\n\nThe <system> shall <response>. See [[type-goal]].\n' \
-  > "$OLDST/_system/notations/shall.md"
-printf -- '---\ntype: metamodel\nconstruct: notation\nname: given\ntitle: Given-when-then\nextends: functional-requirement\nlevels: [requirement]\nfields: []\nanchors: []\n---\n\n<!-- levels: requirement -->\n## Scenario\n\nGiven <context>, when <event>, then <outcome>.\n' \
-  > "$OLDST/custom/notations/given.md"
-printf -- '---\nid: FR-001\ntype: functional-requirement\ntitle: Ship\nstatus: draft\nnotation: shall\nlevel: requirement\nverified-by:\n---\n\n# Ship\n\nWritten as [[notation-use-case|use cases]] elsewhere; see [[type-goal]], [[shall]] and _system/notations/shall.md.\n' \
+printf -- '---\nid: FR-001\ntype: functional-requirement\ntitle: Ship\nstatus: draft\nnotation: ears\nlevel: requirement\n---\n\n# Ship\n\nWritten as [[notation-use-case|use cases]] elsewhere; see [[type-goal]] and [guide](docs/type-guide.md).\n' \
   > "$OLDST/wiki/functional-requirements/FR-001-ship.md"
+chmod 640 "$OLDST/wiki/functional-requirements/FR-001-ship.md"
 printf -- '---\nid: GOAL-001\ntype: goal\ntitle: Vision\nstatus: draft\nstereotype: vision\nparent: []\nbeneficiary: []\nmetric:\ntarget: "a filled key stays"\n---\n\n# Vision\n' \
   > "$OLDST/wiki/goals/GOAL-001-vision.md"
-sed -i.bak 's/^# default_stereotypes:.*$/default_notation: shall/' "$OLDST/_system/wiki.yaml" && rm -f "$OLDST/_system/wiki.yaml.bak"
-# a file beside a notation, linked from a page, and a document that shares the notation's name
-printf 'PNG' > "$OLDST/_system/notations/shall-flow.png"
-printf 'Flow: _system/notations/shall-flow.png; guide: [shall](docs/shall.md).\n' >> "$OLDST/wiki/functional-requirements/FR-001-ship.md"
-mkdir -p "$OLDST/docs" && printf '# Shall guide\n' > "$OLDST/docs/shall.md"
-chmod 640 "$OLDST/wiki/functional-requirements/FR-001-ship.md"
+sed -i.bak 's/^# default_stereotypes:.*$/default_notation: ears/' "$OLDST/_system/wiki.yaml" && rm -f "$OLDST/_system/wiki.yaml.bak"
 commit_st "metamodel 0.4 layout"
 ! "$SCRIPT" sync "$OLDST" >"$TMP/oldst-sync.out" 2>&1 && grep -q 'migrate-stereotypes' "$TMP/oldst-sync.out"
 check $? "sync refuses a project from before metamodel 0.5 and names migrate-stereotypes"
+# a project notation: no project has one, so it stops and changes nothing
+printf -- '---\ntype: metamodel\nconstruct: notation\nname: shall\n---\n\n# {{title}}\n' > "$OLDST/_system/notations/shall.md" && commit_st "own notation"
+! "$SCRIPT" migrate-stereotypes "$OLDST" >"$TMP/oldst-own.out" 2>&1 && grep -q '_system/notations/shall.md' "$TMP/oldst-own.out" \
+  && grep -q 'custom/stereotypes/README.md' "$TMP/oldst-own.out" \
+  && grep -q '^notation: ears$' "$OLDST/wiki/functional-requirements/FR-001-ship.md" && [ -f "$OLDST/_templates/goal.md" ]
+check $? "migrate-stereotypes stops at a project notation and changes nothing"
+git -C "$OLDST" rm -q _system/notations/shall.md && commit_st "own notation moved by hand"
 # a file the migration would delete has an uncommitted edit: it stops before any change
 echo "local edit" >> "$OLDST/_templates/goal.md"
 ! "$SCRIPT" migrate-stereotypes "$OLDST" >"$TMP/oldst-unsafe.out" 2>&1 && grep -q '_templates/goal.md' "$TMP/oldst-unsafe.out" \
-  && grep -q '^notation: shall$' "$OLDST/wiki/functional-requirements/FR-001-ship.md" && grep -q 'local edit' "$OLDST/_templates/goal.md"
+  && grep -q '^notation: ears$' "$OLDST/wiki/functional-requirements/FR-001-ship.md" && grep -q 'local edit' "$OLDST/_templates/goal.md"
 check $? "migrate-stereotypes stops before deleting an uncommitted file, and changes nothing"
 git -C "$OLDST" checkout -q -- _templates/goal.md
-# the same notation in both old folders: it cannot tell which to keep
-cp "$OLDST/_system/notations/shall.md" "$OLDST/custom/notations/shall.md" && commit_st "clash"
-! "$SCRIPT" migrate-stereotypes "$OLDST" >"$TMP/oldst-clash.out" 2>&1 && grep -q 'shall' "$TMP/oldst-clash.out" \
-  && [ -f "$OLDST/custom/notations/shall.md" ] && [ -f "$OLDST/_system/notations/shall.md" ]
-check $? "migrate-stereotypes refuses a notation in both folders and leaves both"
-git -C "$OLDST" rm -q custom/notations/shall.md && commit_st "clash resolved"
-# a destination template with uncommitted work: it stops before any change
-mkdir -p "$OLDST/custom/templates/en"
-echo "my own template" > "$OLDST/custom/templates/en/template.functional-requirement.shall.md"
-! "$SCRIPT" migrate-stereotypes "$OLDST" >"$TMP/oldst-tdest.out" 2>&1 && grep -q 'template.functional-requirement.shall.md exists' "$TMP/oldst-tdest.out" \
-  && grep -q 'my own template' "$OLDST/custom/templates/en/template.functional-requirement.shall.md" \
-  && [ ! -e "$OLDST/custom/stereotypes" ] && grep -q '^notation: shall$' "$OLDST/wiki/functional-requirements/FR-001-ship.md"
-check $? "migrate-stereotypes keeps an existing template and changes nothing"
-rm -rf "$OLDST/custom/templates"
 # a page whose frontmatter does not parse: it stops before the first write
 printf -- '---\nid: GOAL-009\ntitle: [unclosed\n---\n' > "$OLDST/wiki/goals/GOAL-009-broken.md" && commit_st "broken page"
 ! "$SCRIPT" migrate-stereotypes "$OLDST" >"$TMP/oldst-broken.out" 2>&1 && grep -q 'GOAL-009-broken.md' "$TMP/oldst-broken.out" \
-  && [ ! -e "$OLDST/custom/stereotypes" ] && [ -f "$OLDST/_system/notations/shall.md" ] \
-  && grep -q '^notation: shall$' "$OLDST/wiki/functional-requirements/FR-001-ship.md"
+  && grep -q '^notation: ears$' "$OLDST/wiki/functional-requirements/FR-001-ship.md" && [ -f "$OLDST/_templates/goal.md" ]
 check $? "migrate-stereotypes refuses a page with broken frontmatter and writes nothing"
 git -C "$OLDST" rm -q wiki/goals/GOAL-009-broken.md && commit_st "broken page fixed"
-# a destination folder that is a symbolic link out of the project: it stops before any write
-mkdir -p "$TMP/elsewhere" && ln -s "$TMP/elsewhere" "$OLDST/custom/templates"
-! "$SCRIPT" migrate-stereotypes "$OLDST" >"$TMP/oldst-link.out" 2>&1 && grep -q 'symbolic link' "$TMP/oldst-link.out" \
-  && [ -z "$(ls -A "$TMP/elsewhere")" ] && [ ! -e "$OLDST/custom/stereotypes" ] \
-  && grep -q '^notation: shall$' "$OLDST/wiki/functional-requirements/FR-001-ship.md"
-check $? "migrate-stereotypes refuses to write through a symbolic link and writes nothing"
-rm "$OLDST/custom/templates"
 # a document linked from outside the project is left alone
 printf 'See [[type-goal]].\n' > "$TMP/outside.md" && mkdir -p "$OLDST/docs" && ln -s "$TMP/outside.md" "$OLDST/docs/linked.md" && commit_st "linked doc"
 "$SCRIPT" migrate-stereotypes "$OLDST" >"$TMP/oldst-migrate.out" 2>&1; check $? "migrate-stereotypes succeeds"
 fr="$OLDST/wiki/functional-requirements/FR-001-ship.md"
-grep -q '^stereotype: shall$' "$fr" && ! grep -q '^notation:' "$fr"; check $? "notation: became stereotype:"
-grep -qF '[[stereotype.functional-requirement.use-case|use cases]]' "$fr" && grep -qF '[[type.goal]]' "$fr"
-check $? "links to old metamodel names are rewritten"
-grep -qF '[[stereotype.functional-requirement.shall]]' "$fr" && grep -qF 'custom/stereotypes/stereotype.functional-requirement.shall.md' "$fr"
-check $? "links to a project notation point to its custom stereotype"
-[ -f "$OLDST/custom/stereotypes/shall-flow.png" ] && grep -qF 'Flow: custom/stereotypes/shall-flow.png' "$fr" \
-  && grep -qF '[shall](docs/shall.md)' "$fr" && [ -f "$OLDST/docs/shall.md" ]
-check $? "a file beside a notation moves with it, and a document of the same name keeps its links"
+grep -q '^stereotype: ears$' "$fr" && ! grep -q '^notation:' "$fr"; check $? "notation: became stereotype:"
+grep -qF '[[stereotype.functional-requirement.use-case|use cases]]' "$fr" && grep -qF '[[type.goal]]' "$fr" \
+  && grep -qF '[guide](docs/type-guide.md)' "$fr"
+check $? "links to old metamodel names are rewritten, other links stay"
 [ "$(python3 -c 'import os,stat,sys; print(oct(stat.S_IMODE(os.stat(sys.argv[1]).st_mode)))' "$fr")" = "0o640" ]
 check $? "a rewritten page keeps its permissions"
 grep -qF '[[type-goal]]' "$TMP/outside.md" && grep -q 'docs/linked.md' "$TMP/oldst-migrate.out"
 check $? "a symbolic link out of the project is not followed, and the migration names it"
-gtpl="$OLDST/custom/templates/en/template.functional-requirement.given.md"
-grep -q '^<!-- levels: requirement -->$' "$gtpl" && grep -q 'Given {context}, when {event}, then {outcome}.' "$gtpl"
-check $? "a notation whose body starts with a levels marker keeps its body as the template"
 goal="$OLDST/wiki/goals/GOAL-001-vision.md"
 ! grep -q '^metric:' "$goal" && ! grep -q '^parent:' "$goal" && grep -q '^target: "a filled key stays"' "$goal"
 check $? "empty keys outside the vision go, a filled one stays for Inspect"
-page="$OLDST/custom/stereotypes/stereotype.functional-requirement.shall.md"
-tpl="$OLDST/custom/templates/en/template.functional-requirement.shall.md"
-grep -q '^construct: stereotype$' "$page" && grep -q 'one sentence with shall' "$page" && grep -q 'Some method text' "$page" \
-  && grep -q '^verified-by:$' "$tpl" && grep -q '{system} shall {response}' "$tpl" && ! grep -q 'Capture:' "$tpl" \
-  && grep -qF '[[type.goal]]' "$tpl"
-check $? "the project notation is split into a stereotype page and a template"
-grep -q '^default_stereotypes:' "$OLDST/_system/wiki.yaml" && grep -q '  functional-requirement: shall' "$OLDST/_system/wiki.yaml" \
+grep -q '^default_stereotypes:' "$OLDST/_system/wiki.yaml" && grep -q '  functional-requirement: ears' "$OLDST/_system/wiki.yaml" \
   && ! grep -q '^default_notation' "$OLDST/_system/wiki.yaml"
 check $? "default_notation became default_stereotypes"
 [ ! -e "$OLDST/_templates" ] && [ ! -e "$OLDST/_system/metamodel/notations" ] && [ ! -e "$OLDST/_system/metamodel/types/type-goal.md" ] \

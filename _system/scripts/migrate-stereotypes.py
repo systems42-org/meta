@@ -11,12 +11,14 @@ migrate-requirements where a project still has pages from before DR-038. It
   - removes empty keys that belong neither to a page's type nor to its
     stereotype, such as `metric:` on a vision;
   - replaces `default_notation` in wiki.yaml with `default_stereotypes:`;
-  - splits each project notation (custom/notations/ or _system/notations/)
-    into a stereotype page and a template;
   - rewrites links to metamodel files under their old names, and to
     `_templates/`;
-  - deletes `_templates/`, the old metamodel files and notation folders,
-    but first stops if git could not bring one of them back;
+  - deletes `_templates/`, the old metamodel files and notation READMEs,
+    but first stops if git could not bring one of them back.
+
+It stops before any change if the project has its own notations in
+custom/notations/ or _system/notations/: no project had one, so they are
+not carried over; create them as stereotypes by hand.
   - pins `dashboard_version` to the first release that reads the new layout.
 
 It commits nothing: review the changes with `git status` and `git diff`.

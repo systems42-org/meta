@@ -67,41 +67,18 @@ OLD_NAMES: dict[str, str] = {
 OLD_FOLDERS = {"notations": "stereotypes"}  # _system/metamodel/notations/ → stereotypes/
 
 
-def old_name_pattern(extra: dict[str, str] | None = None) -> re.Pattern:
+def old_name_pattern() -> re.Pattern:
     """Matches an old metamodel file name used as a link target or a path:
     `[[type-goal]]`, `[[rel-goal|goal]]`, `types/type-goal.md`, and the same
-    inside a URL. Group `dir` is an optional `notations/` before it.
-
-    `extra` holds a project's own notation names (`shall`). Such a name is
-    common enough to clash with other files, so it matches only as a bare
-    wikilink (`[[shall]]`) or in its old folder (`custom/notations/shall.md`,
-    `_system/notations/shall.md`), never as `docs/shall.md`."""
-    product = "|".join(re.escape(n) for n in sorted(OLD_NAMES, key=len, reverse=True))
-    end = r"(?=\.md\b|\]\]|\||#)"
-    alternatives = [rf"(?<![\w.-])(?P<dir>notations/)?(?P<stem>{product}){end}"]
-    project = sorted(set(extra or {}) - set(OLD_NAMES), key=len, reverse=True)
-    if project:
-        names = "|".join(re.escape(n) for n in project)
-        alternatives.append(rf"(?:(?<=\[\[)|(?<![\w.-])(?P<pdir>(?:_system/)?notations/))"
-                            rf"(?P<pstem>{names}){end}")
-    return re.compile("|".join(alternatives))
+    inside a URL. Group `dir` is an optional `notations/` before it."""
+    names = "|".join(re.escape(n) for n in sorted(OLD_NAMES, key=len, reverse=True))
+    return re.compile(rf"(?<![\w.-])(?P<dir>notations/)?(?P<stem>{names})(?=\.md\b|\]\]|\||#)")
 
 
-def rewrite_old_names(text: str, extra: dict[str, str] | None = None) -> str:
+def rewrite_old_names(text: str) -> str:
     """Rewrite links and paths that use an old metamodel file name, and
     `_templates/<type>.md` paths, to the DR-044 names."""
-    table = {**OLD_NAMES, **(extra or {})}
-
-    def repl(m: re.Match) -> str:
-        if m["stem"]:
-            return ("stereotypes/" if m["dir"] else "") + table[m["stem"]]
-        # A project notation under the older _system/notations/ moves to
-        # custom/stereotypes/, like one under custom/notations/.
-        folder = {"": "", "notations/": "stereotypes/",
-                  "_system/notations/": "custom/stereotypes/"}[m["pdir"] or ""]
-        return folder + table[m["pstem"]]
-
-    text = old_name_pattern(extra).sub(repl, text)
+    text = old_name_pattern().sub(lambda m: ("stereotypes/" if m["dir"] else "") + OLD_NAMES[m["stem"]], text)
     return re.sub(r"(?<![\w.-])_templates/([a-z0-9-]+)\.md\b",
                   lambda m: f"_system/templates/{DEFAULT_LANGUAGE}/template.{m[1]}.md", text)
 

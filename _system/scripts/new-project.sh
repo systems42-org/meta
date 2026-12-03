@@ -47,12 +47,12 @@
 #        into wiki/functional-requirements/ in use-case notation, IDs kept.
 #        Uncommitted, for review. `sync` refuses a project that still needs it.
 # `migrate-stereotypes` upgrades a project to types and stereotypes (DR-044,
-#        metamodel 0.5): `notation:` becomes `stereotype:`, project notations
-#        become stereotype pages and templates, `default_notation` becomes
+#        metamodel 0.5): `notation:` becomes `stereotype:`, `default_notation` becomes
 #        `default_stereotypes`, links to old metamodel names are rewritten,
 #        and `_templates/` and the old files go. It stops before deleting a
-#        file git could not bring back. Uncommitted, for review. `sync`
-#        refuses a project that still needs it.
+#        file git could not bring back, and at a project's own notations,
+#        which no project had. Uncommitted, for review. `sync` refuses a
+#        project that still needs it.
 #
 # Run it from the project you want to copy FROM: every Systems42 instance
 # carries this script, so a customised wiki can spawn another in its image.

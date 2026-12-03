@@ -179,9 +179,7 @@ def inspect_page(path: Path, dry_run: bool, root: Path) -> tuple[bool, str]:
     # A baseline from before migrate-stereotypes is compared as the migration
     # would have rewritten it: its own changes are no drift (DR-044 point 28).
     if re.search(r"^notation:", metadata_text(baseline_text), re.M):
-        model = metamodel.Metamodel(root)
-        baseline_text = stereotype_migration.migrate_page(
-            baseline_text, model, stereotype_migration.project_names_at(root, baseline))
+        baseline_text = stereotype_migration.migrate_page(baseline_text, metamodel.Metamodel(root))
     old = strip_delivery_lines(baseline_text).splitlines(keepends=True)
     current = strip_delivery_lines(text).splitlines(keepends=True)
     if old == current:

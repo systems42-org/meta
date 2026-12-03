@@ -423,7 +423,7 @@ def test_code_in_a_template_is_no_placeholder():
     def setup(root):
         t = root / "_system" / "templates" / "en" / "template.constraint.md"
         t.write_text(t.read_text(encoding="utf-8")
-                     + '\n```json\n{"a": {"b": 1}}\n```\n\nInline `{"x": {"y": 2}}` too, and ``{"z": {"w": `3`}}``.\n',
+                     + '\n```json\n{"a": {"b": 1}}\n```\n\nInline `{"x": {"y": 2}}` too, ``{"z": {"w": `3`}}``, and `{"a":\n{"b": 4}}` over two lines.\n',
                      encoding="utf-8")
     r = _lint_copy(setup)
     assert "nested placeholder" not in r.stdout, r.stdout
