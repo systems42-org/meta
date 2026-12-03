@@ -26,6 +26,13 @@ check() {  # check <condition-exit-code> <message>
 # Portable "directory holds nothing but .gitkeep".
 only_gitkeep() { [ -z "$(find "$1" -mindepth 1 ! -name .gitkeep -print -quit)" ]; }
 
+# The launcher comes from the dashboard release a project pins (meta#132):
+# serve a stand-in for the pinned release from files, so no test needs GitHub.
+PIN="$(sed -n 's/^dashboard_version:[[:space:]]*"\{0,1\}\([^"#[:space:]]*\).*/\1/p' "$SRC_ROOT/_system/wiki.yaml" | head -n 1)"
+mkdir -p "$TMP/launchers/v$PIN"
+printf '#!/usr/bin/env bash\n# launcher of dashboard %s\n' "$PIN" > "$TMP/launchers/v$PIN/dashboard.sh"
+export DASH_LAUNCHER_URL="file://$TMP/launchers/v%s/dashboard.sh"
+
 echo "== new"
 cp "$SRC_ROOT/_system/wiki.yaml" "$TMP/src-wiki.yaml"
 "$SCRIPT" new "$TARGET" --name "Foo Shop" --tagline "Buy foo, fast." >"$TMP/new.out" 2>&1 \
@@ -59,6 +66,9 @@ for s in "$SRC_ROOT"/.agents/skills/*/; do
   check $? ".claude/skills/$s is a link to .agents/skills/$s"
 done
 [ -x "$TARGET/dashboard.sh" ]; check $? "dashboard.sh stays executable"
+cmp -s "$TMP/launchers/v$PIN/dashboard.sh" "$TARGET/dashboard.sh"; check $? "new installs the launcher of the pinned dashboard release (meta#132)"
+cmp -s "$SRC_ROOT/Makefile" "$TARGET/Makefile" && cmp -s "$SRC_ROOT/.gitignore" "$TARGET/.gitignore"
+check $? "new starts the project's Makefile and .gitignore as copies"
 [ ! -e "$TARGET/meta.mk" ]; check $? "no meta.mk (project wikis get no new/sync/harvest targets)"
 make -C "$TARGET" help 2>/dev/null | grep -q "make clean" && ! make -C "$TARGET" help 2>/dev/null | grep -q "make sync"
 check $? "project 'make help' lists clean, not sync"
@@ -125,6 +135,9 @@ echo "project-specific edit" >> "$TARGET/AGENTS.md"
 echo "project-specific edit" >> "$TARGET/_system/writing-style.md"
 echo "project's own README" > "$TARGET/README.md"
 echo "project's own changelog" > "$TARGET/CHANGELOG.md"
+echo "own-target: ; @true" >> "$TARGET/Makefile"
+echo ".env" >> "$TARGET/.gitignore"
+echo "# edited by hand" >> "$TARGET/dashboard.sh"
 # a project from before DR-037: a real skill folder where a link now belongs
 rm "$TARGET/.claude/skills/capture" && mkdir -p "$TARGET/.claude/skills/capture" \
   && echo "old copy" > "$TARGET/.claude/skills/capture/SKILL.md"
@@ -152,6 +165,8 @@ mkdir -p "$TARGET/wiki/activity-models" && touch "$TARGET/wiki/activity-models/.
 ! "$SCRIPT" sync "$TARGET" >"$TMP/dirty-sync.out" 2>&1; check $? "sync refuses uncommitted changes to product files"
 grep -q 'CLAUDE.md' "$TMP/dirty-sync.out" && grep -q -- '--force' "$TMP/dirty-sync.out" && grep -q 'harvest' "$TMP/dirty-sync.out"
 check $? "the refusal names the dirty file, --force and harvest"
+grep -q '^  dashboard.sh$' "$TMP/dirty-sync.out" && ! grep -q '^  Makefile$' "$TMP/dirty-sync.out"
+check $? "an edited launcher blocks sync, an edited Makefile does not (meta#132)"
 grep -q 'project-specific edit' "$TARGET/CLAUDE.md"; check $? "the refused sync left the edit alone"
 git -C "$TARGET" add -A && git -C "$TARGET" -c user.name=test -c user.email=test@example.invalid \
   commit -q -m "project edits"
@@ -170,6 +185,10 @@ cmp -s "$TMP/wiki.yaml.before" "$TARGET/_system/wiki.yaml"; check $? "sync leave
 [ "$(cat "$TARGET/custom/conventions.md")" = "own rule" ]; check $? "sync keeps custom/conventions.md (meta#142)"
 [ "$(cat "$TARGET/README.md")" = "project's own README" ]; check $? "sync keeps the project's README (meta#141)"
 [ "$(cat "$TARGET/CHANGELOG.md")" = "project's own changelog" ]; check $? "sync keeps the project's CHANGELOG.md (meta#141)"
+grep -q '^own-target:' "$TARGET/Makefile" && grep -qx '.env' "$TARGET/.gitignore"
+check $? "sync keeps the project's Makefile and .gitignore (meta#132)"
+cmp -s "$TMP/launchers/v$PIN/dashboard.sh" "$TARGET/dashboard.sh" && [ -x "$TARGET/dashboard.sh" ]
+check $? "sync replaces dashboard.sh with the launcher of the pinned release (meta#132)"
 cmp -s "$TMP/log.md.before" "$TARGET/_system/log.md"; check $? "sync leaves an older project's log.md alone"
 grep -q 'Own line of the project.' "$TARGET/ABOUT-SYSTEMS42.md"; check $? "sync never overwrites ABOUT-SYSTEMS42.md"
 grep -q '^hidden: \[C6\]' "$TARGET/_system/dashboard.yaml"; check $? "sync leaves dashboard.yaml alone"
@@ -250,7 +269,7 @@ mkdir -p "$TARGET/docs/superpowers/plans" && echo "my version" > "$TARGET/docs/s
 rm -rf "$TARGET/docs/superpowers"
 # a file git ignores, in a mirrored folder: git status hides it and git could not
 # restore it, so sync must not delete it unasked (pattern in .git/info/exclude,
-# since .gitignore itself is a product file sync would overwrite)
+# so the project's .gitignore stays as committed)
 echo '*.local.md' >> "$TARGET/.git/info/exclude"
 echo "mine" > "$TARGET/_system/templates/en/notes.local.md"
 echo "mine" > "$TARGET/docs/notes.local.md"
@@ -270,6 +289,20 @@ mkdir -p "$TARGET/docs/superpowers" && echo "plan" > "$TARGET/docs/superpowers/p
 "$SCRIPT" sync "$TARGET" >"$TMP/sync-own.out" 2>&1; check $? "uncommitted files sync would keep do not block it"
 [ "$(cat "$TARGET/docs/project-notes.md")" = "notes" ] && [ "$(cat "$TARGET/docs/superpowers/private-plan.md")" = "plan" ]
 check $? "and sync keeps them"
+
+echo "== launcher without a reachable release (meta#132)"
+cp "$TARGET/dashboard.sh" "$TMP/launcher.before"
+git -C "$TARGET" rm -q Makefile && git -C "$TARGET" -c user.name=test -c user.email=test@example.invalid commit -q -m "no Makefile"
+DASH_LAUNCHER_URL="file://$TMP/nowhere/v%s/dashboard.sh" "$SCRIPT" sync "$TARGET" >"$TMP/sync-offline.out" 2>&1
+check $? "sync still runs when the launcher cannot be downloaded"
+cmp -s "$TMP/launcher.before" "$TARGET/dashboard.sh" && grep -q 'dashboard.sh unchanged' "$TMP/sync-offline.out"
+check $? "and keeps the project's launcher, saying so"
+cmp -s "$SRC_ROOT/Makefile" "$TARGET/Makefile"; check $? "sync adds a missing Makefile"
+git -C "$TARGET" add -A && git -C "$TARGET" -c user.name=test -c user.email=test@example.invalid commit -q -m "Makefile back"
+DASH_LAUNCHER_URL="file://$TMP/nowhere/v%s/dashboard.sh" "$SCRIPT" new "$TMP/offline-new" --name "Offline" --no-git >"$TMP/new-offline.out" 2>&1
+check $? "new still runs when the launcher cannot be downloaded"
+cmp -s "$SRC_ROOT/dashboard.sh" "$TMP/offline-new/dashboard.sh" && grep -q 'WARNING: could not download the launcher' "$TMP/new-offline.out"
+check $? "and copies this repository's launcher, with a warning"
 
 echo "== harvest"
 tmpl="$(ls "$TARGET/_system/templates/en"/*.md | head -1)"

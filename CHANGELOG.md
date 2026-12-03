@@ -38,6 +38,12 @@ Unreleased changes sit at the top until the next Starter Kit release.
     once. The lint checks both, and names every key from before 0.6.
   - `new-project.sh migrate-keys` migrates a project's pages and pins
     dashboard 0.23.0; sync refuses a project that still needs it.
+- `new` and `sync` take the launcher `dashboard.sh` from the dashboard
+  release the project pins, no longer from an outdated copy here. Without
+  network, `sync` keeps the project's launcher and `new` copies this one, with
+  a warning. `Makefile` and `.gitignore` belong to the project like
+  `README.md`: `new` writes them once, `sync` only adds a missing one
+  ([meta#132](https://github.com/systems42-org/meta/issues/132)).
 - **Types and stereotypes, metamodel version 0.5** (DR-044,
   [meta#77](https://github.com/systems42-org/meta/issues/77)). Every type
   that has sub-kinds now has stereotypes in one form: a stereotype extends a
