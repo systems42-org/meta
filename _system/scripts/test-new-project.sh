@@ -400,7 +400,8 @@ check $? "after migrate-requirements, sync still asks for migrate-stereotypes"
 "$SCRIPT" migrate-stereotypes "$OLDFR" >"$TMP/migrate-st-fr.out" 2>&1 \
   && grep -q '^stereotype: agile$' "$fr" && grep -q '^stereotype: use-case$' "$uc" && ! grep -q '^notation:' "$fr" "$uc"
 check $? "migrate-stereotypes renames notation: to stereotype:"
-"$SCRIPT" sync "$OLDFR" --force >/dev/null 2>&1; check $? "sync --force succeeds after the migrations"
+"$SCRIPT" migrate-keys "$OLDFR" >/dev/null 2>&1 && "$SCRIPT" sync "$OLDFR" --force >/dev/null 2>&1
+check $? "sync --force succeeds after the migrations"
 
 echo "== sync: a product folder held in a git submodule"
 SUBP="$TMP/subproj"
@@ -601,6 +602,18 @@ check $? "default_notation became default_stereotypes"
 check $? "the old files and folders are gone"
 [ -n "$(git -C "$OLDST" status --porcelain)" ]; check $? "the migration commits nothing"
 commit_st "migrated"
+# metamodel 0.6 (meta#140): page keys, and the dashboard that reads them
+printf 'short_title: The roof\ntile_claim: A claim\n' > "$TMP/keys.txt"
+sed -i.bak "/^stereotype: vision/r $TMP/keys.txt" "$goal" && rm -f "$goal.bak"
+commit_st "old page keys"
+! "$SCRIPT" sync "$OLDST" >"$TMP/oldst-sync-keys.out" 2>&1 && grep -q 'migrate-keys' "$TMP/oldst-sync-keys.out"
+check $? "after migrate-stereotypes, sync asks for migrate-keys"
+"$SCRIPT" migrate-keys "$OLDST" >"$TMP/migrate-keys.out" 2>&1 \
+  && grep -q '^short-title: The roof$' "$goal" && ! grep -q 'tile_claim' "$goal" \
+  && grep -q 'removed tile_claim: A claim' "$TMP/migrate-keys.out" \
+  && grep -q '^dashboard_version: "0.23.0"' "$OLDST/_system/wiki.yaml"
+check $? "migrate-keys renames short_title, removes tile_claim with a note, pins the dashboard"
+commit_st "keys migrated"
 "$SCRIPT" sync "$OLDST" >"$TMP/oldst-sync2.out" 2>&1; check $? "the migrated project syncs"
 python3 "$OLDST/_system/scripts/metamodel-lint.py" >"$TMP/oldst-lint.out" 2>&1
 grep -q '2 finding' "$TMP/oldst-lint.out" && grep -q 'GOAL-001-vision.md: field target is not declared by goal for stereotype vision' "$TMP/oldst-lint.out" \
