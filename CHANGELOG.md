@@ -49,6 +49,11 @@ Unreleased changes sit at the top until the next Starter Kit release.
     delivered FR with its baseline as the migration would have rewritten it,
     so the migration is no drift.
   - Needs a dashboard release that supports 0.5.
+- This wiki uses dashboard 0.21.0. It supports metamodel versions 0.3 and
+  0.4, which main declares since meta#133 and meta#146, shows the
+  crosscutting concepts on block and node pages under "Concepts applied"
+  (meta#106), and shows a page's `translations:` and finds the page by them
+  ([meta#143](https://github.com/systems42-org/meta/issues/143)).
 - A project keeps its own rules for agents in `custom/conventions.md`.
   `AGENTS.md` tells agents to read it, its rules add to `AGENTS.md` and win
   where they contradict it, and `sync` never touches it. Bootstrap writes a
