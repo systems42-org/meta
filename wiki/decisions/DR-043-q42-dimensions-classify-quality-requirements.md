@@ -2,9 +2,9 @@
 id: DR-043
 type: decision-record
 title: Q42 dimensions classify quality requirements, not the ISO 25010 attribute
-status: draft
+status: accepted
 created: 2026-12-02
-updated: 2026-12-02
+updated: 2026-12-03
 sources: []
 related: ["[[QR-001-model-independence]]", "[[QR-002-harness-independence]]", "[[QR-003-sub-index-navigability]]", "[[QR-005-the-brand-is-legible]]", "[[QR-006-every-fact-in-one-place]]", "[[QR-007-understandable-for-maintainers]]", "[[QR-008-safe-evolution-of-derived-projects]]", "[[QR-009-translatable]]", "[[QR-010-small-agent-context]]"]
 tags: [decision-record]

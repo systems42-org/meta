@@ -2,9 +2,9 @@
 id: DR-039
 type: decision-record
 title: Use one domain term type
-status: draft
+status: accepted
 created: 2026-11-17
-updated: 2026-11-19
+updated: 2026-12-03
 sources: []
 related: ["[[DR-027-data-model-projected-from-two-carriers]]"]
 tags: [decision-record]
