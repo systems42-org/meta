@@ -8,7 +8,7 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [DT-001](../wiki/domain-terms/DT-001-living-spec.md) — Living Spec: the spec as single source of truth that stays current as sources arrive; code sync optional. `agreed: false`.
 - [DT-002](../wiki/domain-terms/DT-002-starter-kit.md) — Starter Kit: the shipped open-source artifact (Karpathy wiki + dashboard) that packages the Systems42 method. `agreed: false`.
 - [DT-003](../wiki/domain-terms/DT-003-capture.md) — Capture: the loop in which humans supply raw input and the AI fills the spec. draft.
-- [DT-004](../wiki/domain-terms/DT-004-inspect.md) — Inspect: the loop in which the AI checks the spec against its guardrails and files findings as Issues. draft.
+- [DT-004](../wiki/domain-terms/DT-004-inspect.md) — Inspect: the loop in which the AI checks the spec against its rules and files findings as Issues. draft.
 - [DT-005](../wiki/domain-terms/DT-005-decision-record.md) — Decision record: a recorded decision of kind architecture, business or undefined. draft.
 - [DT-006](../wiki/domain-terms/DT-006-building-block.md) — Building block: arc42 static structural unit (section 5), refined level by level; block codes belong to the proposed numbering scheme and are currently unset on Dashboard. draft.
 - [DT-007](../wiki/domain-terms/DT-007-building-block-level.md) — Building-block level: arc42 tree depth; distinct from notation-defined requirement levels. draft.
@@ -65,8 +65,8 @@ every capture (`_system/workflows/capture.md`, step 7).
 ## Diagrams
 
 - [ACT-001](../wiki/diagrams/ACT-001-capture.md) — Capture raw input into the spec: PlantUML activity diagram, normalise → file & cross-link, or → questions/Issues. draft.
-- [ACT-002](../wiki/diagrams/ACT-002-inspect.md) — Inspect the spec against its guardrails: PlantUML activity diagram, check → findings become Issues → delivery drift. draft.
-- [ACT-003](../wiki/diagrams/ACT-003-resolve.md) — Resolve open Issues and update the spec: PlantUML activity diagram, dashboard → human picks and discusses an Issue → AI updates the spec. draft.
+- [ACT-002](../wiki/diagrams/ACT-002-inspect.md) — Inspect the spec against its rules: PlantUML activity diagram, check → findings become Issues → delivery drift. draft.
+- [ACT-003](../wiki/diagrams/ACT-003-resolve.md) — Resolve open Issues and update the spec: PlantUML activity diagram, dashboard → human picks and discusses an Issue → AI updates as decided; the Issue ends resolved, in-progress or wontfix. draft.
 - [ACT-004](../wiki/diagrams/ACT-004-implement.md) — Implement a functional requirement: PlantUML activity diagram, human selects → readiness and plan → approved build → evidence and PR. draft.
 - [ACT-005](../wiki/diagrams/ACT-005-recover.md) — Recover a specification from existing code: PlantUML activity diagram, human names scope → pinned revision → top-down → report and closing round → Capture. draft.
 
@@ -95,7 +95,7 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [FR-025](../wiki/functional-requirements/FR-025-write-requirements-as-ears-sentences.md) — Write requirements in EARS notation (story, Should; parent FR-023).
 - [FR-026](../wiki/functional-requirements/FR-026-write-requirements-in-prose-with-acceptance-criteria.md) — Write requirements in prose notation with acceptance criteria (story, Could; parent FR-023).
 - [FR-027](../wiki/functional-requirements/FR-027-specify-an-information-need-as-report-brief-and-metric-definitions.md) — Specify information needs in report-brief notation, with metric definitions (story, Could; parent FR-023).
-- [FR-028](../wiki/functional-requirements/FR-028-resolve-open-issues-with-the-ai.md) — Resolve open Issues with the AI (feature, Should).
+- [FR-028](../wiki/functional-requirements/FR-028-resolve-open-issues-with-the-ai.md) — Resolve an open Issue (feature, Should).
 - [FR-029](../wiki/functional-requirements/FR-029-implement-requirements.md) — Implement requirements (feature, Should; approved, traceable implementation loop).
 - [FR-030](../wiki/functional-requirements/FR-030-approve-and-build-a-requirement-slice.md) — Approve and build a requirement slice (story, Should; parent FR-029).
 - [FR-031](../wiki/functional-requirements/FR-031-track-requirement-delivery.md) — Track requirement delivery (story, Should; active Git baseline preserved through drift; use-case delivery checks refining stories; parent FR-029).
