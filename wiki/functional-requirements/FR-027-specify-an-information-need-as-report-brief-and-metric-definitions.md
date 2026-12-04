@@ -24,7 +24,7 @@ goal: ["[[GOAL-002-reliable-specifications-faster]]", "[[GOAL-007-faster-product
 > follows [[user-story-format]], [[INVEST]]
 
 As a [[STK-001-business-analysts|business analyst]] I want **to use the
-report-brief stereotype, so that reports, dashboards, exports and KPIs are captured as a
+report-brief stereotype and have reports, dashboards, exports and KPIs captured as a
 [[DT-017-report-brief|report brief]] plus one
 [[DT-019-metric-definition|metric definition]] per figure**, so that **every
 figure has one meaning, and an agent can write a correct query and test from it**.
@@ -57,11 +57,9 @@ figure has one meaning, and an agent can write a correct query and test from it*
 > - Delivery, scheduling, permissions and performance of reports are not part
 >   of the brief. They stay behavioural or quality requirements
 >   ([[SRC-009-additional-requirement-types|SRC-009]]), written in the
->   project's default requirement stereotype even when their parent uses the report-brief stereotype
->   (human, 2026-10-15; parent instead of building block since 2026-12-08).
+>   project's default requirement stereotype even when their parent uses the report-brief stereotype.
 > - The report-brief stereotype is typically chosen for the top requirement of one
->   area, e.g. "Reporting", and its children inherit it; this gives [[FR-019-inherit-the-stereotype-from-the-parent-requirement|FR-019]]
->   the structuring approach it was missing. Priority Could, like FR-019 (human,
->   2026-10-15).
-> - How a metric definition relates to a glossary term of the same name is open
+>   area, e.g. "Reporting", and its children inherit it
+>   ([[FR-019-inherit-the-stereotype-from-the-parent-requirement|FR-019]]).
+> - A metric definition is a domain term with the stereotype `metric`
 >   ([[ISS-020-metric-definition-versus-glossary-term|ISS-020]]).

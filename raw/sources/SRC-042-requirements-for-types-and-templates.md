@@ -49,3 +49,4 @@ Six requirements for the method's types and templates, inspired by [meta#77](htt
 7. A domain term "Metamodel" (DT-027) is created.
 8. Items 1, 2, 3 and 5 become QR-006 to QR-009, all Must. QR-009 is a stub, to be detailed from [meta#65](https://github.com/systems42-org/meta/issues/65); it asks that the method's text is easy to translate, not how files are copied.
 9. Three level-1 building blocks are created for the parts of the product the source names: BB-002 Metamodel, BB-003 Metamodel check, BB-004 Product export and sync.
+10. "Sync" is a solution term as well (human, 2026-12-04, rework [meta#158](https://github.com/systems42-org/meta/issues/158)). [[FR-042-carry-method-changes-into-derived-projects|FR-042]] says that a method change is carried into the project; the mechanism is named on BB-004.

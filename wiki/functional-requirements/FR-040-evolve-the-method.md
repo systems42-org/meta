@@ -26,7 +26,7 @@ As a [[STK-008-founders-and-maintainers|maintainer]] I want **to change the meth
 
 **PROBLEM / GOAL**
 
-Maintainers change the method's types, templates, frameworks, stereotypes and workflows (the [[DT-027-metamodel|metamodel]] and what surrounds it). Until now no requirement described this work. A change can leave contradictions behind, and it has to reach existing projects without destroying their work.
+Maintainers change the method's types, templates, frameworks, stereotypes and workflows (the [[DT-027-metamodel|metamodel]] and what surrounds it). A change can leave contradictions behind, and it has to reach existing projects without destroying their work.
 
 **Success metric(s).** Not yet defined.
 
@@ -38,6 +38,6 @@ Maintainers change the method's types, templates, frameworks, stereotypes and wo
 - **Children:** [[FR-041-check-the-metamodel-for-consistency|FR-041]], [[FR-042-carry-method-changes-into-derived-projects|FR-042]], [[FR-046-apply-project-specific-conventions|FR-046]], [[FR-047-offer-a-shared-skill-retrospective-in-meta|FR-047]], [[FR-049-keep-each-loop-s-procedure-in-one-skill|FR-049]].
 
 > [!note] Open points
-> - No goal is linked: a goal for the maintainers is missing, see
->   [[ISS-023-no-goal-for-maintainers-evolving-the-method|ISS-023]].
+> - No goal is linked. This epic is an enabler and needs no goal of its own
+>   ([[ISS-023-no-goal-for-maintainers-evolving-the-method|ISS-023]]).
 > - No success metric yet.

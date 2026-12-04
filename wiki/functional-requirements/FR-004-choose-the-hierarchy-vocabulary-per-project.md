@@ -46,12 +46,6 @@ one**.
   explicit stereotype; otherwise it uses its parent's stereotype or, without a
   parent, the project default ([[FR-023-requirements-schemas|FR-023]], [[FR-019-inherit-the-stereotype-from-the-parent-requirement|FR-019]]).
 
-> [!note] Open points
-> The former preset "Use Case → Activity → Subactivity" is not the use-case
-> stereotype. The use-case stereotype uses Cockburn levels `kite`, `sea`, and `fish`;
-> whether Activity Models remain stored or Activity Diagrams become projections
-> remains open on [[ISS-019-use-cases-folder-redundant|ISS-019]].
-
 ## Hierarchy
 
 - **Parent:** [[FR-003-configurable-requirements-hierarchy|FR-003]].
