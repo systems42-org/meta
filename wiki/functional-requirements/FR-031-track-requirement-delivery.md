@@ -4,7 +4,7 @@ type: functional-requirement
 title: Track requirement delivery
 status: draft
 created: 2026-10-27
-updated: 2026-11-25
+updated: 2026-12-04
 sources: ["[[SRC-013-implement-loop-definition]]", "[[SRC-039-verify-delivery-of-already-built-stories]]"]
 related: ["[[FR-029-implement-requirements]]", "[[DT-022-delivery-status]]", "[[DT-023-implementation-baseline]]", "[[DT-024-use-case-slice]]", "[[DR-038-functional-requirement-notations-and-levels]]", "[[STK-002-requirements-engineers]]", "[[FR-039-verify-the-delivery-of-a-story-that-is-already-built]]"]
 tags: [functional-requirement]
@@ -33,10 +33,10 @@ As a [[STK-002-requirements-engineers|requirements engineer]] I want **each dire
 - Given a delivery check finds drift, when the page becomes `outdated`, then the previous active baseline remains in effect until a human confirms a successful recheck and a new active-state commit is recorded.
 - Given a merge strategy may discard individual commit trailers, when the Implement PR is titled, then the PR title names the requirement so delivery remains traceable.
 - Given some but not all slices of a use-case requirement are implemented, when a run is checked, then its delivery is `partial` and the implemented slice is identified in commit trailers.
-- Given Agile features or stories refine a use case ([[DR-038-functional-requirement-notations-and-levels|DR-038]] amendment), when the use case is checked as `implemented`, then every refining story, including the stories of a refining feature, is `implemented` too; otherwise the use case is at most `partial`. The Implement run on the use case checks and records those stories as well (human, 2026-10-29).
-- Given a story that refines a use case becomes `outdated`, when the delivery check runs, then it also reports the use case for a human recheck and leaves the use case's delivery unchanged (human, 2026-10-29).
+- Given Agile features or stories refine a use case ([[DR-038-functional-requirement-notations-and-levels|DR-038]] amendment), when the use case is checked as `implemented`, then every refining story, including the stories of a refining feature, is `implemented` too; otherwise the use case is at most `partial`. The Implement run on the use case checks and records those stories as well.
+- Given a story that refines a use case becomes `outdated`, when the delivery check runs, then it also reports the use case for a human recheck and leaves the use case's delivery unchanged.
 - Given all acceptance criteria for a directly implementable story pass, when the implementation is checked, then its delivery is `implemented`; a story with incomplete criteria is not marked `partial`.
-- Given no criterion of a story fails but some are `not verified`, when the human explicitly accepts the story, then its delivery is `implemented` and the commit or PR names the criteria that were not verified (human, 2026-11-25).
+- Given no criterion of a story fails but some are `not verified`, when the human explicitly accepts the story, then its delivery is `implemented` and the commit or PR names the criteria that were not verified.
 - Given the implementing PR is reverted, when the revert is merged, then the delivery fields revert with it.
 - Given a requirement is deprecated while code remains, when the removal work has not completed, then the delivery remains `implemented` or `outdated`; it becomes `removed` only after the implementation is removed.
 - Given a feature or epic has children with delivery values, when its progress is displayed, then its delivery is derived from its children rather than stored as another direct status.
