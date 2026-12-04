@@ -6,7 +6,7 @@ status: draft
 created: 2026-10-06
 updated: 2026-12-02
 sources: ["[[raw/sources/SRC-005-capture-loop-definition]]", "[[SRC-013-implement-loop-definition]]"]
-related: ["[[DT-003-capture]]", "[[ACT-002-inspect]]", "[[DT-020-resolve]]", "[[ACT-003-resolve]]", "[[ISS-008-clarify-loop-is-referenced-but-undefined]]", "[[FR-029-implement-requirements]]", "[[FR-033-warn-on-changes-to-delivered-requirements]]", "[[ACT-005-recover]]", "[[FR-038-answer-recovery-gaps-in-a-closing-round]]"]
+related: ["[[DT-003-capture]]", "[[ACT-002-inspect]]", "[[DT-020-resolve]]", "[[ACT-003-resolve]]", "[[ISS-008-clarify-loop-is-referenced-but-undefined]]", "[[FR-029-implement-requirements]]", "[[FR-033-warn-on-changes-to-delivered-requirements]]", "[[ACT-005-recover]]", "[[FR-038-answer-recovery-gaps-in-a-closing-round]]", "[[FR-043-capture-a-source]]"]
 tags: [diagram]
 diagram-type: activity
 syntax: plantuml
