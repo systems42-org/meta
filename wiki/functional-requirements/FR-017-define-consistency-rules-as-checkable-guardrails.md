@@ -1,13 +1,14 @@
 ---
 id: FR-017
 type: functional-requirement
-title: Define consistency rules as checkable guardrails
+title: Define consistency rules
 status: draft
 created: 2026-10-13
-updated: 2026-12-01
+updated: 2026-12-04
 sources: ["[[SRC-007-team-meeting-2026-10-12]]", "[[SRC-042-requirements-for-types-and-templates]]"]
 related: ["[[DT-004-inspect]]", "[[ISS-009-inspect-vocabulary-collides-with-constraint-type]]", "[[STK-002-requirements-engineers]]", "[[FR-041-check-the-metamodel-for-consistency]]"]
 tags: [functional-requirement]
+aliases: [Define consistency rules as checkable guardrails]
 stereotype: agile
 level: story
 parent: ["[[FR-016-spec-inspection]]"]
@@ -18,7 +19,7 @@ order:
 goal: ["[[GOAL-002-reliable-specifications-faster]]"]
 ---
 
-# Define consistency rules as checkable guardrails
+# Define consistency rules
 
 ## Story
 
@@ -36,13 +37,9 @@ rules my project needs**.
   vision with a metric, when Inspect runs, then this becomes a finding naming
   the rule ([[SRC-042-requirements-for-types-and-templates|SRC-042]]).
 - Given I add a project-specific rule, then the next Inspect run applies it.
-- Given the existing prose Checks in `inspect.md`, then each is either expressed
-  as such a rule or explicitly kept as an LLM judgement check.
+- Given the checks that Inspect makes from prose instructions, then each is
+  either expressed as such a rule or explicitly kept as an LLM judgement check.
 
 ## Hierarchy
 
 - **Parent:** [[FR-016-spec-inspection|FR-016]].
-
-> [!note] Open points
-> - What to call these rules ("guardrail", "rule", "check") is open in
->   [[ISS-009-inspect-vocabulary-collides-with-constraint-type|ISS-009]].

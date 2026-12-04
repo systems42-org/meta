@@ -84,8 +84,8 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [FR-010](../wiki/functional-requirements/FR-010-requirements-dashboard.md) — Requirements dashboard (feature, Must; the product-level statement, driver of BB-001; the dashboard's own requirements are in systems42-dashboard).
 - [FR-014](../wiki/functional-requirements/FR-014-capture-a-meeting-transcript.md) — Capture a meeting transcript (story, Should; parent FR-002).
 - [FR-015](../wiki/functional-requirements/FR-015-prepare-and-redact-a-meeting-source-before-it-enters-raw.md) — Prepare and redact a meeting source before it enters raw (story, Won't; idea).
-- [FR-016](../wiki/functional-requirements/FR-016-spec-inspection.md) — Spec inspection (feature, Should).
-- [FR-017](../wiki/functional-requirements/FR-017-define-consistency-rules-as-checkable-guardrails.md) — Define consistency rules as checkable guardrails (story, Could; parent FR-016).
+- [FR-016](../wiki/functional-requirements/FR-016-spec-inspection.md) — Inspect the spec against its rules (feature, Should).
+- [FR-017](../wiki/functional-requirements/FR-017-define-consistency-rules-as-checkable-guardrails.md) — Define consistency rules (story, Could; parent FR-016).
 - [FR-018](../wiki/functional-requirements/FR-018-suggest-related-requirements.md) — Suggest related requirements (story, Could; parent FR-016).
 - [FR-019](../wiki/functional-requirements/FR-019-choose-a-hierarchy-per-building-block.md) — Choose a notation per Building Block; ask when multiple defaults conflict (story, Could; parent FR-003).
 - [FR-020](../wiki/functional-requirements/FR-020-block-scoped-requirement-ids.md) — Block-scoped requirement IDs, `FR-DASH-001` (feature, Should). deprecated 2026-12-02 (ISS-017).
