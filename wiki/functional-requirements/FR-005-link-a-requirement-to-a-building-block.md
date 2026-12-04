@@ -4,7 +4,7 @@ type: functional-requirement
 title: Link a requirement to a building block
 status: draft
 created: 2026-10-13
-updated: 2026-10-28
+updated: 2026-12-04
 sources: ["[[SRC-007-team-meeting-2026-10-12]]", "[[SRC-008-backlog-structuring-requirements]]", "[[SRC-012-functional-requirement-level-and-notation]]", "[[SRC-013-implement-loop-definition]]", "[[SRC-014-dashboard-building-block]]", "[[SRC-015-dashboard-scope-and-traceability-review]]"]
 related: ["[[STK-002-requirements-engineers]]", "[[STK-004-software-system-architects]]", "[[FR-007-record-the-level-1-building-block-view]]", "[[DT-006-building-block]]", "[[DT-010-scope-building-block]]", "[[CON-004-architecture-documented-with-arc42]]", "[[FR-029-implement-requirements]]"]
 tags: [functional-requirement]
@@ -45,7 +45,7 @@ requirement applies from the rationale a building block answers**.
   [[DT-010-scope-building-block|system under discussion]]: a building block
   at any level, or the context for a whole-system use case. These are alternative
   targets for one scope; further building blocks that take part in or realize
-  it are additional links (refined by the human during review, 2026-10-28).
+  it are additional links.
 - Given two sea-level use cases, one scoped to [[CTX-001-systems42-scope|Systems42]]
   and one to [[BB-001-dashboard|the Dashboard]], then both are valid: scope and
   [[DT-009-goal-level|goal level]] are independent. The Dashboard is a top-level
@@ -58,15 +58,8 @@ requirement applies from the rationale a building block answers**.
   features (the backlog is a graph, [[DR-012-functional-requirement-stereotypes|DR-012]]).
 
 > [!note] Open points
-> - The meeting listed this twice (hierarchy: "each level can be linked to
->   architecture building blocks"; architecture integration: "link architecture
->   elements to requirements"); merged here on the human's confirmation
->   (2026-10-13). Priority Must.
 > - A building block is a cross-reference, never a hierarchy of its own
 >   ([[SRC-008-backlog-structuring-requirements|SRC-008]]).
-> - Needs building blocks to exist first:
->   [[FR-007-record-the-level-1-building-block-view|FR-007]].
 > - `concerns` is assignment/structure; `drives` is traceability. Both may link
 >   the same requirement and block, but they make different statements
 >   ([[SRC-012-functional-requirement-level-and-notation|SRC-012]]).
-> - The Implement proposal identified this requirement for delivery backfill after the arc42 building-block implementation (PR #23), which is merged. The `concerns` assignment (`building-blocks:` on a requirement) now exists next to `drivers`, and [[BB-001-dashboard|BB-001]] uses both ([[DR-038-functional-requirement-notations-and-levels|DR-038]]). No delivery is recorded yet: that needs an Implement check of every acceptance criterion, including how the Dashboard lists the assignments.

@@ -4,7 +4,7 @@ type: diagram
 title: Resolve open Issues and update the spec
 status: draft
 created: 2026-10-16
-updated: 2026-12-02
+updated: 2026-12-04
 sources: ["[[SRC-010-clarify-loop-definition]]", "[[SRC-013-implement-loop-definition]]"]
 related: ["[[DT-020-resolve]]", "[[ACT-001-capture]]", "[[ACT-002-inspect]]", "[[FR-028-resolve-open-issues-with-the-ai]]", "[[ISS-008-clarify-loop-is-referenced-but-undefined]]", "[[ISS-009-inspect-vocabulary-collides-with-constraint-type]]", "[[FR-029-implement-requirements]]", "[[FR-033-warn-on-changes-to-delivered-requirements]]", "[[ISS-022-rename-the-clarify-loop-to-resolve]]"]
 tags: [diagram]
@@ -16,7 +16,7 @@ shows: ["[[DT-020-resolve]]", "[[ACT-002-inspect]]", "[[FR-028-resolve-open-issu
 
 # Resolve open Issues and update the spec
 
-**Trigger.** A human wants to improve the existing spec, by deciding open Issues or by providing new rules or guardrails.
+**Trigger.** A human wants to improve the existing spec, by deciding open Issues or by providing new rules.
 
 ```plantuml
 @startuml
@@ -27,25 +27,29 @@ start
 :Pick an Issue and discuss it with the AI;
 :Decide what to do with the Issue;
 |AI|
-if (Human's decision?) then (update the spec or the rules)
-  :Update the spec, or the rules and guardrails, as asked;
+if (Human's decision?) then (update, fully or in part)
+  :Update the pages or notes the Issue concerns, or the rules, as asked;
   note right
     Changed rules apply from the next Inspect on.
   end note
   if (A functional requirement with delivery implemented or partial changed?) then (yes)
     :Warn the human: its delivery becomes outdated and needs an implementation check;
   endif
-  :Mark the Issue resolved;
-elseif (Not act on it?) then (yes)
+  if (Issue fully settled?) then (yes)
+    :Mark the Issue resolved;
+  else (in part)
+    :Record what is settled and what is left, mark the Issue in-progress;
+  endif
+elseif (Will not be acted on, now or later?) then (yes)
   :Mark the Issue wontfix;
-else (nothing settled)
-  :Leave the Issue open and the spec unchanged;
+else (postponed or nothing settled)
+  :Leave the Issue's status and all other pages unchanged;
 endif
 stop
 @enduml
 ```
 
-**Outcome.** The discussed Issue is settled in the spec (or its rules). The Issue is `resolved`, or `wontfix` when the human decides not to act on it.
+**Outcome.** The pages or notes the Issue concerns, or the rules, are updated as the human decided. The Issue is `resolved`, `in-progress` when only a part of it is settled, or `wontfix` when the human decides that it will not be acted on, now or later. A postponed Issue keeps its status.
 
 **Related.** [[DT-020-resolve]]. Fed by [[ACT-001-capture]] (input that fits no chapter) and [[ACT-002-inspect]] (findings). Product behaviour: [[FR-028-resolve-open-issues-with-the-ai]]. Delivery warning: [[FR-033-warn-on-changes-to-delivered-requirements]].
 

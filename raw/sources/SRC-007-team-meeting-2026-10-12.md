@@ -16,3 +16,12 @@ ingested-pages: ["[[FR-003-configurable-requirements-hierarchy]]", "[[FR-004-cho
 # Team meeting decisions, 2026-10-12
 
 German minutes of the team meeting (Starke, Gerstbach, Hruschka) of 2026-10-12: requirements hierarchy, decision records, working process, and new requirements for dashboard, architecture, capture, consistency checks and semantic anchors.
+
+## Decisions while grilling
+
+Decisions of the human on 2026-12-04, in batch 6 of the rework of the functional requirements ([meta#158](https://github.com/systems42-org/meta/issues/158)).
+
+1. [[FR-009-decision-records|FR-009]] states the lasting capability. The one-time tasks of October 2026 (review of the former ADRs, hardening of the rule) leave its scope and criteria, and so do the dashboard's areas. The rule for what counts as a decision becomes a criterion, in the words of [[DR-034-decisions-as-madr-records-in-the-wiki|DR-034]].
+2. The dashboard shows more than the spec: also the architecture and the common notes and information. [[FR-010-requirements-dashboard|FR-010]] therefore says "the wiki" in its title and story.
+3. [[FR-006-architecture-documentation-arc42|FR-006]] states its problem without the state of October 2026, when the architecture side had no content types.
+4. [[FR-008-use-architecture-information-in-code-generation-and-planning|FR-008]] no longer names a future "planning" skill.

@@ -4,7 +4,7 @@ type: functional-requirement
 title: Choose a hierarchy per building block
 status: draft
 created: 2026-10-13
-updated: 2026-10-27
+updated: 2026-12-04
 sources: ["[[SRC-008-backlog-structuring-requirements]]", "[[SRC-009-additional-requirement-types]]", "[[SRC-012-functional-requirement-level-and-notation]]"]
 related: ["[[DT-011-backlog-axis]]", "[[DT-006-building-block]]", "[[FR-004-choose-the-hierarchy-vocabulary-per-project]]", "[[FR-022-hierarchical-sub-indexes]]", "[[FR-023-requirements-schemas]]", "[[DT-015-requirements-schema]]", "[[FR-027-specify-an-information-need-as-report-brief-and-metric-definitions]]"]
 tags: [functional-requirement]
@@ -37,5 +37,4 @@ As a [[STK-002-requirements-engineers|requirements engineer]] I want **to choose
 - **Parent:** [[FR-003-configurable-requirements-hierarchy|FR-003]].
 
 > [!note] Open points
-> - Origin: [[SRC-008-backlog-structuring-requirements|SRC-008]] ("different teams or contexts may want different structuring strategies"). The human's example (2026-10-13): "reporting" in a business application cannot be described well with user stories or use cases. Priority Could, for later.
-> - A mixed backlog complicates the story map and the sub-indexes. Reporting uses its chosen notation ([[FR-023-requirements-schemas|FR-023]], [[FR-027-specify-an-information-need-as-report-brief-and-metric-definitions|FR-027]]); if one FR concerns blocks with different defaults, Capture asks unless its notation is explicit ([[SRC-012-functional-requirement-level-and-notation|SRC-012]]).
+> - A mixed backlog complicates the story map and the sub-indexes.

@@ -4,7 +4,7 @@ type: functional-requirement
 title: Evolve the method
 status: draft
 created: 2026-12-01
-updated: 2026-12-02
+updated: 2026-12-04
 sources: ["[[SRC-042-requirements-for-types-and-templates]]"]
 related: ["[[ISS-023-no-goal-for-maintainers-evolving-the-method]]", "[[DT-027-metamodel]]", "[[STK-008-founders-and-maintainers]]", "[[QR-007-understandable-for-maintainers]]", "[[FR-041-check-the-metamodel-for-consistency]]", "[[FR-042-carry-method-changes-into-derived-projects]]"]
 tags: [functional-requirement]
@@ -27,7 +27,7 @@ As a [[STK-008-founders-and-maintainers|maintainer]] I want **to change the meth
 
 **PROBLEM / GOAL**
 
-Maintainers change the method's types, templates, frameworks, notations and workflows (the [[DT-027-metamodel|metamodel]] and what surrounds it). Until now no requirement described this work. A change can leave contradictions behind, and it has to reach existing projects without destroying their work.
+Maintainers change the method's types, templates, frameworks, notations and workflows (the [[DT-027-metamodel|metamodel]] and what surrounds it). A change can leave contradictions behind, and it has to reach existing projects without destroying their work.
 
 **Success metric(s).** Not yet defined.
 
@@ -39,6 +39,6 @@ Maintainers change the method's types, templates, frameworks, notations and work
 - **Children:** [[FR-041-check-the-metamodel-for-consistency|FR-041]], [[FR-042-carry-method-changes-into-derived-projects|FR-042]].
 
 > [!note] Open points
-> - No goal is linked: a goal for the maintainers is missing, see
->   [[ISS-023-no-goal-for-maintainers-evolving-the-method|ISS-023]].
+> - No goal is linked. This epic is an enabler and needs no goal of its own
+>   ([[ISS-023-no-goal-for-maintainers-evolving-the-method|ISS-023]]).
 > - No success metric yet.
