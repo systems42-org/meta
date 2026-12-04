@@ -30,6 +30,7 @@ ingested-pages:
   - "[[ACT-003-resolve]]"
   - "[[FR-005-link-a-requirement-to-a-building-block]]"
   - "[[FR-007-record-the-level-1-building-block-view]]"
+  - "[[FR-043-capture-a-source]]"
 ---
 
 # Implement — the fourth loop (v1)
