@@ -4,7 +4,7 @@ type: functional-requirement
 title: Recover requirements and architecture from existing code
 status: draft
 created: 2026-11-21
-updated: 2026-11-22
+updated: 2026-12-04
 sources: ["[[SRC-037-recover-loop-definition]]"]
 related: ["[[DT-025-recover-loop]]", "[[DT-026-abstraction]]", "[[ACT-005-recover]]", "[[FR-029-implement-requirements]]", "[[CON-001-human-decides-agent-proposes]]", "[[STK-002-requirements-engineers]]", "[[STK-004-software-system-architects]]", "[[FR-038-answer-recovery-gaps-in-a-closing-round]]", "[[FR-036-recover-a-scope-into-a-recovery-report]]"]
 tags: [functional-requirement]
@@ -53,5 +53,3 @@ Agreement alone is not a measure: a run the human only nods through may simply b
 
 > [!note] Open points
 > - The success metric has no baseline or target yet.
-> - Idea, not captured: Inspect could resolve requirement IDs cited in code on every run. It needs its own source: which repositories Inspect reads, and how often.
-> - The first trial ran by hand on systems42-dashboard `8b98d1a`; its findings are summarised in [[SRC-037-recover-loop-definition|SRC-037]]. A run with the finished skill on the same revision replaces the trial report.
