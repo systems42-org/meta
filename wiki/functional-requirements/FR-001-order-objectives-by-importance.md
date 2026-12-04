@@ -4,7 +4,7 @@ type: functional-requirement
 title: Order objectives by importance
 status: draft
 created: 2026-10-07
-updated: 2026-10-24
+updated: 2026-12-04
 sources: ["[[SRC-004-additional-requirements]]"]
 related: ["[[GOAL-007-faster-product-delivery-with-ai]]", "[[STK-002-requirements-engineers]]", "[[STK-006-it-management]]"]
 tags: [functional-requirement]
@@ -40,13 +40,3 @@ independent of its stable ID**.
 ## Hierarchy
 
 No parent yet — no epic/feature for goal management exists in the backlog.
-
-> [!note] Open points
-> - Raised while capturing [[SRC-004-additional-requirements|SRC-004]]: the human
->   wanted [[GOAL-007-faster-product-delivery-with-ai|GOAL-007]] as "goal no. 1"
->   without renumbering IDs (2026-10-07). Requirement on Systems42 itself — this
->   vault builds Systems42.
-> - Implementing it adds a field to the goal template → a `CHANGELOG.md` entry;
->   a decision record only if it changes the goal type's meaning or a projection
->   (the **Decisions** convention in `AGENTS.md`).
-> - `priority: Should` confirmed by the human (2026-10-07).

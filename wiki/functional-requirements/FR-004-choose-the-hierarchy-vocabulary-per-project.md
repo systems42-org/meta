@@ -4,7 +4,7 @@ type: functional-requirement
 title: Choose the hierarchy vocabulary per project
 status: draft
 created: 2026-10-13
-updated: 2026-10-27
+updated: 2026-12-04
 sources: ["[[SRC-007-team-meeting-2026-10-12]]", "[[SRC-008-backlog-structuring-requirements]]", "[[SRC-009-additional-requirement-types]]", "[[SRC-012-functional-requirement-level-and-notation]]"]
 related: ["[[DR-012-functional-requirement-stereotypes]]", "[[STK-002-requirements-engineers]]", "[[STK-003-product-owners]]", "[[DT-011-backlog-axis]]", "[[DT-009-goal-level]]", "[[ISS-019-use-cases-folder-redundant]]", "[[FR-023-requirements-schemas]]", "[[DT-015-requirements-schema]]", "[[DT-013-requirement-notation]]"]
 tags: [functional-requirement]
@@ -46,12 +46,6 @@ one**.
   notation while capturing one requirement, then that requirement uses the
   explicit notation; otherwise it uses the applicable Building Block notation
   or project default, in that order ([[FR-023-requirements-schemas|FR-023]]).
-
-> [!note] Open points
-> The former preset "Use Case → Activity → Subactivity" is not the use-case
-> notation. Use-case notation uses Cockburn levels `kite`, `sea`, and `fish`;
-> whether Activity Models remain stored or Activity Diagrams become projections
-> remains open on [[ISS-019-use-cases-folder-redundant|ISS-019]].
 
 ## Hierarchy
 

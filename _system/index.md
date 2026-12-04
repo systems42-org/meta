@@ -74,14 +74,14 @@ every capture (`_system/workflows/capture.md`, step 7).
 
 - [FR-001](../wiki/functional-requirements/FR-001-order-objectives-by-importance.md) — Order objectives by importance (story, Should).
 - [FR-002](../wiki/functional-requirements/FR-002-multi-format-source-capture.md) — Capture a source in the format it arrives in (feature, Must; text Must, graphics/slides Should, audio Could; parent FR-043).
-- [FR-003](../wiki/functional-requirements/FR-003-configurable-requirements-hierarchy.md) — Configurable hierarchy (feature, Must; notation supplies levels; parent graph may skip levels; DR-038 records the selected model).
+- [FR-003](../wiki/functional-requirements/FR-003-configurable-requirements-hierarchy.md) — Structure requirements as a hierarchy in the team's vocabulary (feature, Must; notation supplies levels; parent graph may skip levels; DR-038 records the selected model).
 - [FR-004](../wiki/functional-requirements/FR-004-choose-the-hierarchy-vocabulary-per-project.md) — Choose project notation (story, Must; default Agile, explicit per-FR override allowed; parent FR-003).
 - [FR-005](../wiki/functional-requirements/FR-005-link-a-requirement-to-a-building-block.md) — Link requirements and Building Blocks through distinct `concerns` and `drives` relations (story, Must; parents FR-003 and FR-006; no delivery recorded yet).
-- [FR-006](../wiki/functional-requirements/FR-006-architecture-documentation-arc42.md) — Architecture documentation (arc42): content types and schema (feature, Must).
+- [FR-006](../wiki/functional-requirements/FR-006-architecture-documentation-arc42.md) — Document the architecture with arc42: content types and schema (feature, Must).
 - [FR-007](../wiki/functional-requirements/FR-007-record-the-level-1-building-block-view.md) — Record the level-1 building block view (story, Must, implemented; parent FR-006).
 - [FR-008](../wiki/functional-requirements/FR-008-use-architecture-information-in-code-generation-and-planning.md) — Use architecture information in code generation and planning (story, Could; parent FR-006).
-- [FR-009](../wiki/functional-requirements/FR-009-decision-records.md) — Decision records: one type, kind architecture/business/undefined, in Commons; hardens the ADR rule (feature, Should; **built** 2026-10-17, DR-034).
-- [FR-010](../wiki/functional-requirements/FR-010-requirements-dashboard.md) — Requirements dashboard (feature, Must; the product-level statement, driver of BB-001; the dashboard's own requirements are in systems42-dashboard).
+- [FR-009](../wiki/functional-requirements/FR-009-decision-records.md) — Record decisions in one place: one type, kind architecture/business/undefined, with a rule for what counts as a decision (feature, Should; **built** 2026-10-17, DR-034).
+- [FR-010](../wiki/functional-requirements/FR-010-requirements-dashboard.md) — Browse the wiki in a dashboard (feature, Must; the product-level statement, driver of BB-001; the dashboard's own requirements are in systems42-dashboard).
 - [FR-014](../wiki/functional-requirements/FR-014-capture-a-meeting-transcript.md) — Capture a meeting transcript (story, Should; parent FR-043).
 - [FR-016](../wiki/functional-requirements/FR-016-spec-inspection.md) — Inspect the spec against its rules (feature, Should).
 - [FR-017](../wiki/functional-requirements/FR-017-define-consistency-rules-as-checkable-guardrails.md) — Define consistency rules (story, Could; parent FR-016).
@@ -107,7 +107,7 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [FR-039](../wiki/functional-requirements/FR-039-verify-the-delivery-of-a-story-that-is-already-built.md) — Verify the delivery of a story that is already built (story, Should; verify run: human selects, criteria checked, human confirms, commit to `main`; parent FR-029).
 - [FR-040](../wiki/functional-requirements/FR-040-evolve-the-method.md) — Evolve the method (epic, Must, enabler; maintainers change the method and deliver it to derived projects).
 - [FR-041](../wiki/functional-requirements/FR-041-check-the-metamodel-for-consistency.md) — Check the metamodel for consistency (story, Must; parent FR-040).
-- [FR-042](../wiki/functional-requirements/FR-042-carry-method-changes-into-derived-projects.md) — Carry method changes into derived projects (story, Must; sync keeps or reports project changes; parent FR-040).
+- [FR-042](../wiki/functional-requirements/FR-042-carry-method-changes-into-derived-projects.md) — Carry method changes into derived projects (story, Must; project changes are kept or reported; parent FR-040).
 - [FR-043](../wiki/functional-requirements/FR-043-capture-a-source.md) — Capture a source (feature, Must; the Capture loop: a source is filed into the spec and cross-linked, the rest becomes questions or Issues).
 
 ## Quality requirements

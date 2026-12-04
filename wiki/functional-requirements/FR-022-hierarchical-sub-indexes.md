@@ -4,7 +4,7 @@ type: functional-requirement
 title: Hierarchical sub-indexes
 status: draft
 created: 2026-10-13
-updated: 2026-11-19
+updated: 2026-12-04
 sources: ["[[SRC-008-backlog-structuring-requirements]]"]
 related: ["[[DT-012-sub-index]]", "[[DT-007-building-block-level]]", "[[QR-003-sub-index-navigability]]", "[[DR-018-projections-from-typed-edges]]", "[[ISS-017-id-allocation-across-parallel-branches]]", "[[FR-003-configurable-requirements-hierarchy]]"]
 tags: [functional-requirement]
@@ -28,7 +28,7 @@ As a [[STK-002-requirements-engineers|requirements engineer]] — and as the LLM
 
 A single global index across all issues, building blocks and pages is expected to become too large and unwieldy. The source's examples: one index for functional requirements overall, one for Dashboard-specific requirements, one for the tiles within the Dashboard.
 
-**Behaviour (human-confirmed 2026-10-13).**
+**Behaviour.**
 - A **root index** lists the project-wide types (goals, stakeholders, glossary, …) and links down into the tree.
 - One [[DT-012-sub-index|sub-index]] per [[DT-006-building-block|building block]], nested like the [[DT-007-building-block-level|building-block levels]], listing the FRs and use cases scoped to it.
 - **Issues** stay in the root index (project-wide `ISS-NNN`); each sub-index additionally lists, generated, the open issues that link to its requirements.

@@ -4,7 +4,7 @@ type: functional-requirement
 title: Write requirements as EARS sentences
 status: draft
 created: 2026-10-15
-updated: 2026-10-27
+updated: 2026-12-04
 sources: ["[[SRC-009-additional-requirement-types]]", "[[SRC-012-functional-requirement-level-and-notation]]"]
 related: ["[[DT-016-ears-requirement]]", "[[DT-013-requirement-notation]]", "[[FR-026-write-requirements-in-prose-with-acceptance-criteria]]", "[[ISS-003-standard-definition-for-review-ready-spec]]", "[[STK-002-requirements-engineers]]"]
 tags: [functional-requirement]
@@ -25,7 +25,7 @@ goal: ["[[GOAL-002-reliable-specifications-faster]]", "[[GOAL-007-faster-product
 > follows [[user-story-format]], [[INVEST]]
 
 As a [[STK-002-requirements-engineers|requirements engineer]] I want **to choose
-the EARS notation, so that captured requirements are written as single
+the EARS notation and have captured requirements written as single
 [[DT-016-ears-requirement|EARS]] sentences**, so that **trigger, state and
 response of each rule are explicit and testable, without the noise of
 "As a … I want …"**.
@@ -46,5 +46,3 @@ response of each rule are explicit and testable, without the noise of
 > [!note] Open points
 > - EARS is lightweight and widely used, and the source says it fits ISO/IEC/IEEE
 >   29148 ([[SRC-009-additional-requirement-types|SRC-009]]).
-> - Priority Should. Hierarchy Feature → Requirement by default (human,
->   2026-10-15).

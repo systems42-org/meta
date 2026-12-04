@@ -4,7 +4,7 @@ type: functional-requirement
 title: Use architecture information in code generation and planning
 status: draft
 created: 2026-10-13
-updated: 2026-10-13
+updated: 2026-12-04
 sources: ["[[SRC-007-team-meeting-2026-10-12]]"]
 related: ["[[STK-005-development-teams]]", "[[STK-004-software-system-architects]]", "[[GOAL-004-spec-and-code-in-sync]]"]
 tags: [functional-requirement]
@@ -34,12 +34,9 @@ architecture documentation does not go stale**.
   requirement linked to a building block, then the code is placed in and named
   after that building block.
 - Given a planned change that adds or splits a building block, when it is
-  planned with the AI (a future "planning" skill), then the building block view
-  is updated as part of the plan.
+  planned with the AI, then the building block view is updated as part of the
+  plan.
 
 ## Hierarchy
 
 - **Parent:** [[FR-006-architecture-documentation-arc42|FR-006]].
-
-> [!note] Open points
-> - "Planning" skill named by the human (2026-10-13); it does not exist yet.

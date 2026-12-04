@@ -4,7 +4,7 @@ type: functional-requirement
 title: Specify an information need as report brief and metric definitions
 status: draft
 created: 2026-10-15
-updated: 2026-10-27
+updated: 2026-12-04
 sources: ["[[SRC-009-additional-requirement-types]]", "[[SRC-012-functional-requirement-level-and-notation]]"]
 related: ["[[DT-017-report-brief]]", "[[DT-019-metric-definition]]", "[[DT-013-requirement-notation]]", "[[FR-019-choose-a-hierarchy-per-building-block]]", "[[ISS-020-metric-definition-versus-glossary-term]]", "[[STK-001-business-analysts]]", "[[STK-002-requirements-engineers]]"]
 tags: [functional-requirement]
@@ -25,7 +25,7 @@ goal: ["[[GOAL-002-reliable-specifications-faster]]", "[[GOAL-007-faster-product
 > follows [[user-story-format]], [[INVEST]]
 
 As a [[STK-001-business-analysts|business analyst]] I want **to use the
-report-brief notation, so that reports, dashboards, exports and KPIs are captured as a
+report-brief notation and have reports, dashboards, exports and KPIs captured as a
 [[DT-017-report-brief|report brief]] plus one
 [[DT-019-metric-definition|metric definition]] per figure**, so that **every
 figure has one meaning, and an agent can write a correct query and test from it**.
@@ -58,11 +58,8 @@ figure has one meaning, and an agent can write a correct query and test from it*
 > - Delivery, scheduling, permissions and performance of reports are not part
 >   of the brief. They stay behavioural or quality requirements
 >   ([[SRC-009-additional-requirement-types|SRC-009]]), written in the
->   project's default notation even when the building block uses the report-brief notation
->   (human, 2026-10-15).
+>   project's default notation even when the building block uses the report-brief notation.
 > - The report-brief notation is typically chosen for one building block, e.g.
->   "Reporting"; this gives [[FR-019-choose-a-hierarchy-per-building-block|FR-019]]
->   the structuring approach it was missing. Priority Could, like FR-019 (human,
->   2026-10-15).
-> - How a metric definition relates to a glossary term of the same name is open
+>   "Reporting" ([[FR-019-choose-a-hierarchy-per-building-block|FR-019]]).
+> - A metric definition is a domain term with the stereotype `metric`
 >   ([[ISS-020-metric-definition-versus-glossary-term|ISS-020]]).
