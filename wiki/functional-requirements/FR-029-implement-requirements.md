@@ -25,20 +25,17 @@ As a [[STK-002-requirements-engineers|requirements engineer]] I want **an AI age
 
 **PROBLEM / GOAL**
 
-[[DT-003-capture|Capture]], [[DT-004-inspect|Inspect]] and [[DT-020-resolve|Resolve]] maintain the specification, but they do not turn a requirement into a deliverable. Existing implementation notes and tags, such as the marker on the former FR-011 (now [systems42-dashboard FR-046](https://github.com/systems42-org/systems42-dashboard/blob/main/wiki/functional-requirements/FR-046-shared-session-in-a-workshop.md)), do not reliably show which version was checked or what evidence supports the claim.
+[[DT-003-capture|Capture]], [[DT-004-inspect|Inspect]] and [[DT-020-resolve|Resolve]] maintain the specification, but they do not turn a requirement into a deliverable. Notes and tags on a requirement do not reliably show which version was checked or what evidence supports the claim.
 
 **Success metric(s).** Share of Implement PRs that contain an approved plan and criterion-by-criterion results with evidence; target 100% (the proposal requires this for every Implement PR). Baseline is not yet measured.
 
-**Scope.** in: human-selected, directly implementable functional requirements and use-case slices; readiness, approved plan, branch implementation, criterion-level evidence, delivery status, Git-based drift detection, warnings from Capture and Resolve, and dashboard visibility. · out: non-Git operation, per-criterion snapshots or fingerprints, change records in the vault, automatic tests on every merge, independent verification, and GitHub Actions automation.
+**Scope.** in: human-selected, directly implementable functional requirements and use-case slices; readiness, approved plan, branch implementation, criterion-level evidence, delivery status, Git-based drift detection, warnings from Capture and Resolve, and dashboard visibility ([systems42-dashboard FR-048](https://github.com/systems42-org/systems42-dashboard/blob/main/wiki/functional-requirements/FR-048-show-the-delivery-status-of-a-requirement.md)). · out: non-Git operation, per-criterion snapshots or fingerprints, change records in the vault, automatic tests on every merge, independent verification, and GitHub Actions automation.
 
 ## Hierarchy
 
 - **Parent:** none.
-- **Children:** [[FR-030-approve-and-build-a-requirement-slice|FR-030]], [[FR-031-track-requirement-delivery|FR-031]], [[FR-032-detect-requirement-drift|FR-032]], [[FR-033-warn-on-changes-to-delivered-requirements|FR-033]], [[FR-039-verify-the-delivery-of-a-story-that-is-already-built|FR-039]], FR-034 (moved to systems42-dashboard as [FR-048](https://github.com/systems42-org/systems42-dashboard/blob/main/wiki/functional-requirements/FR-048-show-the-delivery-status-of-a-requirement.md)).
+- **Children:** [[FR-030-approve-and-build-a-requirement-slice|FR-030]], [[FR-031-track-requirement-delivery|FR-031]], [[FR-032-detect-requirement-drift|FR-032]], [[FR-033-warn-on-changes-to-delivered-requirements|FR-033]], [[FR-039-verify-the-delivery-of-a-story-that-is-already-built|FR-039]].
 
 > [!note] Open points
 > - The success measure's baseline has not yet been measured.
-> - Delivery has been backfilled for [[FR-007-record-the-level-1-building-block-view|FR-007]]. [[FR-005-link-a-requirement-to-a-building-block|FR-005]] has no delivery record yet: its `concerns` relation now exists next to `drivers`, but its acceptance criteria have not been checked through Implement. The former FR-011 carried a delivery record too; it is retired here, and its successor lives in systems42-dashboard. PR #23, which delivered the arc42 building blocks, is already merged.
-> - The requirement fields belong on directly implementable FR units, including those with the use-case stereotype; the FR type is the unified one of [[DR-038-functional-requirement-notations-and-levels]].
-> - Branch protection is not configured on `main`; the human requested no follow-up action (2026-10-27). Human review and merge remain part of the Implement workflow.
 > - Revisit the full design when a real Implement run needs acceptance-criterion-level tracking beyond the page-level status.
