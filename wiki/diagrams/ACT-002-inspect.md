@@ -1,19 +1,20 @@
 ---
 id: ACT-002
 type: diagram
-title: Inspect the spec against its guardrails
+title: Inspect the spec against its rules
 status: draft
 created: 2026-10-06
-updated: 2026-12-02
+updated: 2026-12-04
 sources: ["[[raw/sources/SRC-006-inspect-loop-definition]]", "[[SRC-013-implement-loop-definition]]"]
-related: ["[[DT-004-inspect]]", "[[ACT-001-capture]]", "[[ISS-009-inspect-vocabulary-collides-with-constraint-type]]", "[[DT-020-resolve]]", "[[ACT-003-resolve]]", "[[ISS-008-clarify-loop-is-referenced-but-undefined]]", "[[FR-029-implement-requirements]]", "[[FR-032-detect-requirement-drift]]", "[[ACT-005-recover]]"]
+related: ["[[DT-004-inspect]]", "[[ACT-001-capture]]", "[[ISS-009-inspect-vocabulary-collides-with-constraint-type]]", "[[DT-020-resolve]]", "[[ACT-003-resolve]]", "[[ISS-008-clarify-loop-is-referenced-but-undefined]]", "[[FR-029-implement-requirements]]", "[[FR-032-detect-requirement-drift]]", "[[ACT-005-recover]]", "[[FR-016-spec-inspection]]"]
 tags: [diagram]
+aliases: [Inspect the spec against its guardrails]
 diagram-type: activity
 syntax: plantuml
 shows: ["[[DT-004-inspect]]", "[[ACT-001-capture]]", "[[ACT-003-resolve]]", "[[FR-032-detect-requirement-drift]]"]
 ---
 
-# Inspect the spec against its guardrails
+# Inspect the spec against its rules
 
 **Trigger.** A [[ACT-001-capture|Capture]] has just finished, a fixed interval has elapsed, or a human asks for an inspection.
 
@@ -21,7 +22,7 @@ shows: ["[[DT-004-inspect]]", "[[ACT-001-capture]]", "[[ACT-003-resolve]]", "[[F
 @startuml
 |AI|
 start
-:Check the spec content against the rules and guardrails;
+:Check the spec content against the rules;
 if (Any finding?) then (yes)
   if (Duplicates an open Issue?) then (yes)
     :Extend that Issue;
