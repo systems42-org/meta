@@ -4,13 +4,14 @@ type: domain-term
 title: Living Spec
 status: draft
 created: 2026-10-06
-updated: 2026-10-07
+updated: 2026-12-05
 sources:
 - '[[SRC-002-visions-and-goals]]'
 related:
 - '[[GOAL-001-systems42-vision]]'
 - '[[GOAL-003-current-spec-at-near-zero-maintenance]]'
 - '[[GOAL-004-spec-and-code-in-sync]]'
+- '[[DT-029-specification-wiki]]'
 tags:
 - domain-term
 aliases:
@@ -25,7 +26,7 @@ stereotype: null
 # Living Spec
 
 **Definition.** A specification that is the single source of truth for a
-product's requirements knowledge and stays current and consistent as new
+product's specification knowledge and stays current and consistent as new
 sources arrive, instead of freezing at a point in time. When implementation
 runs in tandem, a living spec is additionally kept in sync with the code — but
 code sync is an optional extension, not part of the core meaning.
@@ -37,8 +38,7 @@ staying current without code ([[GOAL-003-current-spec-at-near-zero-maintenance|G
 and spec–code sync ([[GOAL-004-spec-and-code-in-sync|GOAL-004]]).
 
 **Distinguish from.** A conventional requirements document (frozen at a point in
-time, goes stale as the product evolves). The wiki itself (`wiki/`) is this
-system's own implementation of a living spec, per the Karpathy LLM-wiki pattern.
+time, goes stale as the product evolves). The [[DT-029-specification-wiki|specification wiki]] (`wiki/` + `raw/` + schema layer) is this system's own implementation of a living spec, per the Karpathy LLM-wiki pattern.
 
 > [!note] Notes
 > Definition broadened on 2026-10-07 (human decision): previously "kept
