@@ -140,7 +140,7 @@ English). The method lives here in meta and reaches atrium by `sync`.
   the `drivers` relation; names the options weighed (typed field vs `related:`;
   page per block vs page per white box; all sections vs incremental).
 - `CLAUDE.md` type table (15 types), `CHANGELOG.md`, `_system/index.md`, log entry.
-- Workflows/skills: `capture.md` and the `requirements-wiki` skill mention the
+- Workflows/skills: `capture.md` and the `operate` skill mention the
   new type and that `drivers:` is filled when the source names a reason.
 - Tests: metamodel lint; dashboard tests for the A2 route, white-box projection
   (pure function), addressed-by panel, empty vault renders.

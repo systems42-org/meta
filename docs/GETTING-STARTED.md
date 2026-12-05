@@ -133,7 +133,7 @@ Ask for what you need, e.g.:
 ├── docs/               ← this guide and other human documentation
 ├── .agents/skills/     ← the AI skills, numbered in workflow order: 1-new-project,
 │                         2-capture, 3-inspect, 4-resolve, 5-implement, 6-recover,
-│                         7-requirements-wiki (hidden in Obsidian)
+│                         7-operate (hidden in Obsidian)
 ├── .claude/skills/     ← links to the same skills, for Claude Code
 ├── AGENTS.md           ← the AI's schema/rules (read first if curious)
 ├── CLAUDE.md           ← one line: imports AGENTS.md for Claude Code

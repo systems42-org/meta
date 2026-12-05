@@ -106,7 +106,7 @@
 
 ### Task 6: Records, docs, first content check
 
-**Files:** `wiki/decisions/DR-009-arc42-building-blocks-and-drivers.md` (atrium's next DR number; English, method decision), `CLAUDE.md` (type table: 15 types, BB row), `CHANGELOG.md`, `_system/workflows/capture.md`, `.claude/skills/requirements-wiki/SKILL.md`, `_system/apps/dashboard/help.md`, `_system/index.md`, `_system/log.md`
+**Files:** `wiki/decisions/DR-009-arc42-building-blocks-and-drivers.md` (atrium's next DR number; English, method decision), `CLAUDE.md` (type table: 15 types, BB row), `CHANGELOG.md`, `_system/workflows/capture.md`, `.claude/skills/operate/SKILL.md`, `_system/apps/dashboard/help.md`, `_system/index.md`, `_system/log.md`
 
 - [ ] **Step 1:** Write DR-009 (options: typed field vs `related:`; page per block vs per white box; all sections vs incremental; outcome per spec) and the doc changes (capture: fill `drivers:` when a source names a reason; BB naming German title per atrium rules).
 - [ ] **Step 2:** Lint OK, full suite passes, `/metamodel` renders with A2 frame (Flask test client).
