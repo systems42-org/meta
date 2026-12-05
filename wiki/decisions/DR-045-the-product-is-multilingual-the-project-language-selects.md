@@ -47,7 +47,7 @@ Chosen option: **D**, because it keeps the German the DACH audience needs and le
 
 ### Consequences
 
-- Good: an English project reads no German. Once the dashboard picks labels by `language:` ([systems42-dashboard#273](https://github.com/systems42-org/systems42-dashboard/issues/273)), it also shows none, and a German project sees German labels; until then the dashboard shows the German ones in every project. German templates come once `_system/templates/de/` ships; until then a German project starts from the English templates and writes in German.
+- Good: an English project reads no German. Once the dashboard picks labels by `language:` ([systems42-dashboard#273](https://github.com/systems42-org/systems42-dashboard/issues/273)), it shows no German metamodel labels either, and a German project sees German ones; until then the dashboard shows the German ones in every project. A page's own `translations:` stay visible: they are the project's content, such as the German titles isaqb-atrium keeps for its domain terms. German templates come once `_system/templates/de/` ships; until then a German project starts from the English templates and writes in German.
 - Good: a new language is a translated copy of `_system/templates/en/` plus a `translations:` entry per type and section.
 - Good: one fewer copy to keep in step with req42; the anchor and the upstream text cannot drift apart from a third version.
 - Bad: inline `translations:` grow every metamodel page by one entry per language, against [[QR-010-small-agent-context|QR-010]]. Acceptable for a few short labels; with many languages, a catalog per language (`_system/i18n/<lang>.yaml`) would replace them.
