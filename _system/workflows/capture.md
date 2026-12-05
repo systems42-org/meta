@@ -16,15 +16,15 @@ Steps 7–9 are the bookkeeping that keeps the wiki navigable.
 
 ## Before you capture — mandatory: grill first
 
-Every capture is **gated by a grilling pass.** Before writing any page from a new
-source, activate the **grill-requirements** skill (load and follow
-`.agents/skills/grill-requirements/SKILL.md`) and stress-test the material against
+Every capture is **gated by an inspect pass.** Before writing any page from a new
+source, activate the **inspect** skill (load and follow
+`.agents/skills/inspect/SKILL.md`) and stress-test the material against
 the existing wiki — sharpen the ubiquitous language, expose contradictions and
 gaps, and let decisions crystallise. Only once the grilling has settled the shared
 understanding do you proceed to the steps below. Do not skip this gate, even for
 sources that look obvious.
 
-**Two passes, and they are not the same one.** `grill-requirements` (this gate)
+**Two passes, and they are not the same one.** `inspect` (this gate)
 stress-tests the *material* against the wiki before you write anything. The
 **closing round** (step 6) asks the *human* the questions that survive the
 writing. The first gates starting a capture; the second gates filing an Issue.

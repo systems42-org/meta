@@ -40,7 +40,7 @@ source, in the order given, with one commit each.
 
 ## 3. The two gates (non-negotiable)
 
-- **Before writing any page:** activate the `grill-requirements` skill and
+- **Before writing any page:** activate the `inspect` skill and
   stress-test the source against the wiki. No page is written before this pass.
 - **Before filing any Issue:** put the open questions to the human in a closing
   round (`capture.md` step 6: numbered, each with your recommended answer). Only
@@ -68,7 +68,7 @@ Issues were needed.
 
 ## Red flags
 
-- You wrote a wiki page and have not run `grill-requirements` → stop, run it.
+- You wrote a wiki page and have not run `inspect` → stop, run it.
 - Only `SRC-NNN` was created → you under-extracted (see the workflow's quality bar).
 - An `ISS-NNN` exists for a question the human was never asked → convert it to a
   question first.

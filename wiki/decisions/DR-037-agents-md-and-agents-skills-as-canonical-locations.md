@@ -27,7 +27,7 @@ superseded-by: []
 ## Context and Problem Statement
 
 The repository had grown two skill folders with two origins. `.claude/skills/`
-held the skills written for this wiki (`capture`, `grill-requirements`,
+held the skills written for this wiki (`capture`, `inspect` (then named `grill-requirements`),
 `new-project`, `requirements-wiki`); `.agents/skills/` held the grilling skills
 vendored from mattpocock/skills (`grilling`, `grill-me`, `grill-with-docs`),
 with Codex metadata in `agents/openai.yaml`. Each harness reads only some of
@@ -95,14 +95,14 @@ Concretely:
 - Every skill lives in `.agents/skills/<name>/`. `.claude/skills/<name>` is a
   relative symlink `../../.agents/skills/<name>`. A new skill gets both.
 - The catalogue holds only Systems42's own skills: `capture`,
-  `grill-requirements`, `new-project`, `requirements-wiki`. The three vendored
+  `inspect` (renamed from `grill-requirements`), `new-project`, `requirements-wiki`. The three vendored
   skills are removed. `grilling` was never once invoked in this repository's
   Claude Code sessions, and every capture closed its round in plain chat; its
   round format (numbered questions, each with a recommended answer, dependent
   questions held for the next round) is now written into `capture.md` step 6 in
   our own words. `grill-me` only started `grilling`. `grill-with-docs` called a
-  `domain-modeling` skill that was never vendored, and `grill-requirements`
-  replaces it. Anyone who wants the originals installs them in their personal
+  `domain-modeling` skill that was never vendored, and `inspect` (originally
+  `grill-requirements`) replaces it. Anyone who wants the originals installs them in their personal
   skills folder; nothing in Systems42 depends on them.
 - Skill and workflow wording names no Claude Code tool ("call the Skill tool");
   `$ARGUMENTS` is named as Claude Code's form of the user's argument.

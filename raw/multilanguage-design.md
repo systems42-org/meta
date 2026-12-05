@@ -53,7 +53,7 @@ translations. Long term the product should support several languages.
 2. **All language instructions defer to that setting.** The *Language*
    convention in `AGENTS.md`, `_system/workflows/capture.md`,
    `_system/workflows/bootstrap.md` (which no longer edits `AGENTS.md`), and the
-   skills that restate the rule (`grill-requirements`, `requirements-wiki`) say
+   skills that restate the rule (`inspect`, `requirements-wiki`) say
    "captured in the project language (`wiki.yaml` → `language`)" instead of "in
    English". One constant sentence each.
 

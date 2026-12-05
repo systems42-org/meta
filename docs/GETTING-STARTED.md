@@ -131,8 +131,8 @@ Ask for what you need, e.g.:
 │   ├── dashboard.yaml  ← dashboard settings (hide list)
 │   └── scripts/        ← new-project.sh (spawn / refresh another wiki) and friends
 ├── docs/               ← this guide and other human documentation
-├── .agents/skills/     ← the AI skills: capture, grill-requirements, requirements-wiki,
-│                         new-project (hidden in Obsidian)
+├── .agents/skills/     ← the AI skills: capture, inspect, requirements-wiki,
+│                         new-project, implement, recover (hidden in Obsidian)
 ├── .claude/skills/     ← links to the same skills, for Claude Code
 ├── AGENTS.md           ← the AI's schema/rules (read first if curious)
 ├── CLAUDE.md           ← one line: imports AGENTS.md for Claude Code

@@ -55,7 +55,7 @@ that only imports it (`@AGENTS.md`), and `_system/`.
 ## Operations (full steps in `_system/workflows/`)
 
 - **Capture** (formerly ingest) — source → typed pages. **Mandatory first:** activate the
-  `grill-requirements` skill and stress-test the source before writing anything —
+  `inspect` skill and stress-test the source before writing anything —
   capture is gated on this pass (see `_system/workflows/capture.md`). Then record
   provenance (`SRC-NNN` + sha256), read, discuss takeaways, extend-don't-duplicate,
   write pages, flag issues, update index, commit. Expect 8–15 pages touched.

@@ -36,8 +36,8 @@ for p in AGENTS.md CLAUDE.md README.md CHANGELOG.md Makefile dashboard.sh .gitig
          _templates/goal.md _system/anchors/req42.md _system/workflows/bootstrap.md \
          _system/workflows/capture.md \
          _system/scripts/new-project.sh .agents/skills/capture/SKILL.md \
-         .agents/skills/grill-requirements/SKILL.md .agents/skills/new-project/SKILL.md \
-         .claude/skills/capture/SKILL.md .claude/skills/grill-requirements/SKILL.md docs/GETTING-STARTED.md docs/req42/README.md \
+         .agents/skills/inspect/SKILL.md .agents/skills/new-project/SKILL.md \
+         .claude/skills/capture/SKILL.md .claude/skills/inspect/SKILL.md docs/GETTING-STARTED.md docs/req42/README.md \
          .obsidian/app.json; do
   [ -e "$TARGET/$p" ]; check $? "ships $p"
 done

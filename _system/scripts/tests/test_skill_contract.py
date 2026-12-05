@@ -33,10 +33,10 @@ CLAUDE_LINKS = REPO / ".claude" / "skills"
 DOCS = (sorted((REPO / "_system" / "workflows").glob("*.md")) + [REPO / "AGENTS.md"]
         + sorted(SKILLS.glob("*/SKILL.md")))
 
-# "the **capture** skill", "activate the `grill-requirements` skill" — a name
+# "the **capture** skill", "activate the `inspect` skill" — a name
 # in bold or backticks, immediately followed by the word "skill".
 _REFERENCE_RE = re.compile(r"(?:\*\*|`)([a-z][a-z0-9-]*)(?:\*\*|`)\s+skill\b")
-# a literal path to a skill file, e.g. `.claude/skills/grill-requirements/SKILL.md`
+# a literal path to a skill file, e.g. `.claude/skills/inspect/SKILL.md`
 _PATH_RE = re.compile(r"`((?:\.claude|\.agents)/skills/[A-Za-z0-9._/-]*SKILL\.md)`")
 _NAME_RE = re.compile(r"^name:\s*(\S+)\s*$", re.MULTILINE)
 _DESCRIPTION_RE = re.compile(r"^description:\s*\S", re.MULTILINE)
@@ -88,8 +88,8 @@ def test_the_docs_reference_at_least_the_capture_gate():
     referenced = set()
     for doc in _docs():
         referenced |= set(_REFERENCE_RE.findall(doc.read_text(encoding="utf-8")))
-    assert "grill-requirements" in referenced, \
-        f"no doc names the 'grill-requirements' skill any more — did the wording change? {sorted(referenced)}"
+    assert "inspect" in referenced, \
+        f"no doc names the 'inspect' skill any more — did the wording change? {sorted(referenced)}"
 
 
 def test_every_skill_path_the_docs_quote_exists():

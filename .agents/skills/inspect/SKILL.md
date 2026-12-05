@@ -1,11 +1,11 @@
 ---
-name: grill-requirements
+name: inspect
 description: >
-  A grilling session that stress-tests a requirements plan, draft, or idea against
-  the existing requirements wiki — sharpening the ubiquitous language, exposing
+  A grilling session that stress-tests a specification plan, draft, or idea against
+  the existing specification wiki — sharpening the ubiquitous language, exposing
   contradictions and gaps, and updating wiki pages, Issues, and decision records inline as
   decisions crystallise. The agent MUST invoke this skill on its own before writing any
-  wiki page from a new or changed source — every capture is grill-gated (AGENTS.md,
+  wiki page from a new or changed source — every capture is inspect-gated (AGENTS.md,
   `_system/workflows/capture.md`) — and SHOULD invoke it whenever requirements are being
   captured, refined, or pressure-tested. Also use when the user asks to pressure-test
   thinking ("grill me on this feature", "stress-test these requirements", "challenge my

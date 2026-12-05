@@ -85,8 +85,8 @@ never block or silently rewrite. The human decides.
   converse and ask clarifying questions in **any language** the human prefers,
   but all captured requirement content stays EN. `_system/` machinery and
   `_system/anchors/` (method, not domain) are English too.
-- **Grill before capture** (formerly "ingest"): Every capture is gated by a grilling pass. Before writing
-  any page from a new source you **must** activate the `grill-requirements` skill
+- **Inspect before capture** (formerly "grill before capture"): Every capture is gated by an inspect pass. Before writing
+  any page from a new source you **must** activate the `inspect` skill
   to stress-test the material first. A second, different pass closes the capture:
   a **closing round** of numbered questions to the **human**, each with your
   recommended answer, so the questions the writing threw up are answered before

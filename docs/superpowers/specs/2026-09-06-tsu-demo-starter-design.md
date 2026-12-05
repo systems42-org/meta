@@ -92,7 +92,7 @@ Copy tiers from the source vault. Every file lands in the same relative path.
 - `_system/workflows/ingest.md` — the CON-005 language clause
 - `_system/workflows/audit.md` — the German "Kontext-Kanten & Projektion" section
 - `_templates/goal.md` — the only template with German prose
-- `.claude/skills/grill-requirements/SKILL.md` — its language clause
+- `.claude/skills/inspect/SKILL.md` — its language clause
 - `CLAUDE.md` — the two German passages
 - ADRs 0006, 0007, 0013, 0014, 0016, 0018, 0022, 0023, 0024 — fully German
 - ADRs 0010, 0015, 0017, 0019, 0020, 0021 — English prose, Kinderschwimmliga examples

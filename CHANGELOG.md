@@ -558,7 +558,7 @@ Unreleased changes sit at the top until the next Starter Kit release.
   `grill-with-docs`. `grilling` sat where Claude Code never looked, so every
   capture closed in plain chat anyway; its round format now lives in
   `capture.md`. `grill-with-docs` called a `domain-modeling` skill that was
-  never vendored, and `grill-requirements` replaces it. Anyone who wants them
+  never vendored, and `inspect` (originally `grill-requirements`) replaces it. Anyone who wants them
   can install them in their personal skills folder. (DR-037)
 - `_system/adr/` and its Nygard template: the records moved to
   `wiki/decisions/` with their numbers (ADR-NNNN → DR-NNN, `aliases:

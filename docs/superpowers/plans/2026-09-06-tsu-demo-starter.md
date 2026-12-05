@@ -960,7 +960,7 @@ git commit -m "i18n(dashboard): translate the templates to English"
 ### Task 8: Translate the schema prose and rewrite CON-005
 
 **Files:**
-- Modify: `$DST/CLAUDE.md`, `$DST/_templates/goal.md`, `$DST/_templates/source.md`, `$DST/_system/workflows/ingest.md`, `$DST/_system/workflows/audit.md`, `$DST/_system/anchors/req42.md`, `$DST/.claude/skills/grill-requirements/SKILL.md`
+- Modify: `$DST/CLAUDE.md`, `$DST/_templates/goal.md`, `$DST/_templates/source.md`, `$DST/_system/workflows/ingest.md`, `$DST/_system/workflows/audit.md`, `$DST/_system/anchors/req42.md`, `$DST/.claude/skills/inspect/SKILL.md`
 - Rename + rewrite: `$DST/_system/adr/0005-fachsprache-deutsch.md` → `0005-ubiquitous-language-english.md`
 
 **Interfaces:**
@@ -999,7 +999,7 @@ Remove the reference to `[[GOAL-001-aquarius]]` — replace with "omit it for a 
 - `_system/workflows/ingest.md` — the `**Language:**` clause under the grill gate: state English, cite CON-005's new filename.
 - `_system/workflows/audit.md` — the German `Kontext-Kanten & Projektion` check. English title: `Context edges & projection`. Preserve the substance: the edges (`EIF.flows`, `STK.provides`/`receives`) are the single source of truth (DR-013); check that every flow names an existing partner/role, that flows are mutually consistent, and that `build_context_diagram()` renders valid mermaid; there is no drift by construction, so this is a consistency check, not a redraw loop. Drop the `(vgl. ISS-011)` cross-reference — that issue does not exist here.
 - `_system/anchors/req42.md` — its single German line.
-- `.claude/skills/grill-requirements/SKILL.md` — the `**Language (CON-005):**` paragraph.
+- `.claude/skills/inspect/SKILL.md` — the `**Language (CON-005):**` paragraph.
 
 - [ ] **Step 5: Verify**
 
