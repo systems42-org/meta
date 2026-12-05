@@ -432,7 +432,10 @@ def test_translations_map_language_codes_to_text():
                  "DT-002-list": "translations: [Schulungsanbieter]\n",
                  "DT-003-code": "translations: {german: Schulungsanbieter}\n",
                  "DT-004-empty": "translations: {de: ''}\n",
-                 "DT-005-none": "translations: {}\n"}
+                 "DT-005-none": "translations: {}\n",
+                 "DT-006-made-up": "translations: {zz: Schulungsanbieter}\n",
+                 "DT-007-norwegian": "translations: {no: Kursleverandør, nb: Kursleverandør}\n",
+                 "DT-008-quoted": "translations: {'no': Kursleverandør}\n"}
         for i, (stem, extra) in enumerate(cases.items(), 1):
             (dt / f"{stem}.md").write_text(head.format(id=f"DT-00{i}", extra=extra), encoding="utf-8")
         _fr(root, "FR-001-ok", "stereotype: agile\nlevel: story\ntranslations: {de: Kasse}\n")
@@ -442,8 +445,25 @@ def test_translations_map_language_codes_to_text():
     assert "DT-002-list.md: translations must map language codes to text" in out, out
     assert "DT-003-code.md: translations key german is not a two-letter language code" in out, out
     assert "DT-004-empty.md: translations.de must be non-empty text" in out, out
-    for ok in ("DT-001-ok", "DT-005-none", "FR-001-ok"):
+    assert "DT-006-made-up.md: translations key zz is not a two-letter language code" in out, out
+    assert "DT-007-norwegian.md: translations key is false: quote Norwegian as 'no'" in out, out
+    for ok in ("DT-001-ok", "DT-005-none", "DT-008-quoted", "FR-001-ok"):
         assert ok not in out, out
+
+
+def test_wiki_yaml_names_the_project_language():
+    """meta#65: the project language is set, as an ISO 639-1 code."""
+    for line, finding in (("", "_system/wiki.yaml: names no project language"),
+                          ("language: zz\n", "_system/wiki.yaml: language zz is not a two-letter language code"),
+                          ("language: no\n", "_system/wiki.yaml: language is false: quote Norwegian as 'no'"),
+                          ("language: de\n", None), ("language: 'no'\n", None)):
+        r = _lint_copy(lambda root: (root / "_system" / "wiki.yaml").write_text(
+            f'system_name: "x"\n{line}', encoding="utf-8"))
+        assert "Traceback" not in r.stderr, r.stderr
+        if finding:
+            assert finding in r.stdout, (line, r.stdout)
+        else:
+            assert "wiki.yaml" not in r.stdout, (line, r.stdout)
 
 
 def test_code_in_a_template_is_no_placeholder():
@@ -609,6 +629,7 @@ if __name__ == "__main__":
     test_quality_requirements_name_q42_dimensions()
     test_two_pages_never_share_an_id()
     test_translations_map_language_codes_to_text()
+    test_wiki_yaml_names_the_project_language()
     test_code_in_a_template_is_no_placeholder()
     test_a_link_points_at_a_type_its_relation_allows()
     test_any_in_a_pairing_allows_every_type()

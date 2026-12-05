@@ -13,6 +13,20 @@ Unreleased changes sit at the top until the next Starter Kit release.
 ## [Unreleased]
 
 ### Changed
+- **The project language is a setting** (DR-045,
+  [meta#65](https://github.com/systems42-org/meta/issues/65)).
+  `language:` in `_system/wiki.yaml` names it as an ISO 639-1 code; pages are
+  captured in it, from `_system/templates/<language>/`. `new` writes it
+  (`--language`, `make new … LANGUAGE=de`; default `en`). **Breaking for
+  existing projects:** `sync` stops until `wiki.yaml` has `language:`. Take
+  it from the project's language Constraint, and move a language rule kept
+  in `AGENTS.md` to `custom/conventions.md`. `AGENTS.md`, the capture and
+  bootstrap workflows and the skills now say "the project language" instead
+  of "English"; bootstrap sets the setting instead of writing a convention.
+- The metamodel check rejects a missing or unknown project language and any
+  `translations:` key that is not an ISO 639-1 code (`zz` failed to fail).
+  An unquoted `no` (Norwegian), which YAML reads as false, gets a hint to
+  quote it.
 - A projection's `output` names the shape of what it shows (`list`,
   `nested-list`, `table`, `matrix`, `tree`, `graph`, `diagram`), never a
   format: `mermaid` becomes `diagram` or `tree`, `tree + diagram` becomes
@@ -313,6 +327,10 @@ Unreleased changes sit at the top until the next Starter Kit release.
   badge and filter belong to systems42-dashboard (its FR-048).
 
 ### Removed
+- `docs/req42/` (the req42 reading copy and the German req42 framework
+  text). Agents read the `req42` anchor; the full text is upstream,
+  <https://github.com/Hruschka/req42-framework>. Existing projects keep their
+  copy as a file of their own; delete it if nobody reads it.
 - The dashboard's requirements left this wiki; they live in
   [systems42-dashboard](https://github.com/systems42-org/systems42-dashboard)
   (meta issue #49). Retired IDs, never reused: FR-011, FR-012, FR-013, FR-034,

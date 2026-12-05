@@ -44,7 +44,7 @@ for p in AGENTS.md CLAUDE.md README.md CHANGELOG.md Makefile dashboard.sh .gitig
          _system/workflows/capture.md \
          _system/scripts/new-project.sh .agents/skills/capture/SKILL.md \
          .agents/skills/grill-requirements/SKILL.md .agents/skills/new-project/SKILL.md \
-         .claude/skills/capture/SKILL.md .claude/skills/grill-requirements/SKILL.md docs/GETTING-STARTED.md docs/req42/README.md \
+         .claude/skills/capture/SKILL.md .claude/skills/grill-requirements/SKILL.md docs/GETTING-STARTED.md docs/patterns/README.md \
          .obsidian/app.json; do
   [ -e "$TARGET/$p" ]; check $? "ships $p"
 done
@@ -110,6 +110,12 @@ check $? "index carries no page links from the source project"
 grep -q '^system_name: "Foo Shop"' "$TARGET/_system/wiki.yaml"; check $? "wiki.yaml names the new system"
 grep -q '^tagline: "Buy foo, fast."' "$TARGET/_system/wiki.yaml"; check $? "wiki.yaml carries the tagline"
 ! grep -q 'Systems42' "$TARGET/_system/wiki.yaml"; check $? "wiki.yaml no longer says Systems42"
+grep -q '^language: en ' "$TARGET/_system/wiki.yaml"; check $? "wiki.yaml names the project language, en by default (meta#65)"
+"$SCRIPT" new "$TMP/de-shop" --name "De Shop" --language de --no-git >/dev/null 2>&1 \
+  && grep -q '^language: de ' "$TMP/de-shop/_system/wiki.yaml"
+check $? "new --language de writes language: de"
+! "$SCRIPT" new "$TMP/bad-lang" --name "Bad" --language german --no-git >/dev/null 2>&1 && [ ! -e "$TMP/bad-lang" ]
+check $? "new refuses a language that is not a two-letter code, before creating anything"
 [ -f "$TARGET/_system/dashboard.yaml" ]; check $? "dashboard.yaml created on new"
 grep -q '^hidden: \[\]' "$TARGET/_system/dashboard.yaml"; check $? "dashboard.yaml starts with nothing hidden"
 for h in "Domain terms" Goals Stakeholders Context "External interfaces" Diagrams \
@@ -240,10 +246,10 @@ rm "$TARGET/_system/templates/en/local-only.md"
 # only the edited path itself shows in `git status`.
 commit_t() { git -C "$TARGET" add -A && git -C "$TARGET" -c user.name=test -c user.email=test@example.invalid commit -q -m "$1"; }
 # a file where the source has a folder: rsync replaces the file by the folder
-rm -rf "$TARGET/docs/req42" && echo "mine" > "$TARGET/docs/req42" && commit_t "req42 as a file"
-echo "edited" >> "$TARGET/docs/req42"
+rm -rf "$TARGET/docs/patterns" && echo "mine" > "$TARGET/docs/patterns" && commit_t "patterns as a file"
+echo "edited" >> "$TARGET/docs/patterns"
 ! "$SCRIPT" sync "$TARGET" >"$TMP/sync-type1.out" 2>&1; check $? "sync refuses to replace an edited file by a folder"
-grep -q '^  docs/req42$' "$TMP/sync-type1.out" && grep -q 'edited' "$TARGET/docs/req42"
+grep -q '^  docs/patterns$' "$TMP/sync-type1.out" && grep -q 'edited' "$TARGET/docs/patterns"
 check $? "the refusal names that file, which stays in place"
 git -C "$TARGET" reset -q --hard HEAD~1
 # a folder where the source has a file (merge folder, so no deletion pass covers it)
@@ -440,38 +446,38 @@ echo "== sync: a product folder held in a git submodule"
 SUBP="$TMP/subproj"
 "$SCRIPT" new "$SUBP" --name "Sub" >/dev/null 2>&1 || { echo "new (subproj) failed"; exit 1; }
 gitq() { git -c user.name=test -c user.email=test@example.invalid -c protocol.file.allow=always "$@"; }
-mkdir -p "$TMP/req42-repo" && cp -R "$SRC_ROOT/docs/req42/." "$TMP/req42-repo/"
-git -C "$TMP/req42-repo" init -q && gitq -C "$TMP/req42-repo" add -A && gitq -C "$TMP/req42-repo" commit -q -m init
-git -C "$SUBP" rm -rq docs/req42 && gitq -C "$SUBP" submodule add -q "$TMP/req42-repo" docs/req42 \
-  && gitq -C "$SUBP" commit -q -m "req42 as a submodule"
+mkdir -p "$TMP/patterns-repo" && cp -R "$SRC_ROOT/docs/patterns/." "$TMP/patterns-repo/"
+git -C "$TMP/patterns-repo" init -q && gitq -C "$TMP/patterns-repo" add -A && gitq -C "$TMP/patterns-repo" commit -q -m init
+git -C "$SUBP" rm -rq docs/patterns && gitq -C "$SUBP" submodule add -q "$TMP/patterns-repo" docs/patterns \
+  && gitq -C "$SUBP" commit -q -m "patterns as a submodule"
 "$SCRIPT" sync "$SUBP" >"$TMP/sub-clean.out" 2>&1; check $? "sync runs over a clean submodule"
 ! grep -q 'fatal:' "$TMP/sub-clean.out"; check $? "and no git check fails on its paths"
-# git reports a dirty submodule as one path (docs/req42), not as the edited file
-echo "edited" >> "$SUBP/docs/req42/README.md"
+# git reports a dirty submodule as one path (docs/patterns), not as the edited file
+echo "edited" >> "$SUBP/docs/patterns/README.md"
 ! "$SCRIPT" sync "$SUBP" >"$TMP/sub-dirty.out" 2>&1; check $? "sync refuses to overwrite an edit inside a submodule"
-grep -q '^  docs/req42/README.md$' "$TMP/sub-dirty.out" && tail -1 "$SUBP/docs/req42/README.md" | grep -q edited
+grep -q '^  docs/patterns/README.md$' "$TMP/sub-dirty.out" && tail -1 "$SUBP/docs/patterns/README.md" | grep -q edited
 check $? "the refusal names the edited file, which stays as it was"
-git -C "$SUBP/docs/req42" checkout -q -- README.md
+git -C "$SUBP/docs/patterns" checkout -q -- README.md
 # git settings that hide a submodule's edits from `git status` must not
 # hide them from sync: an edited file and an untracked one, under each setting
-echo "edited" >> "$SUBP/docs/req42/README.md"
-for setting in "submodule.docs/req42.ignore=dirty" "submodule.docs/req42.ignore=untracked" \
-               "submodule.docs/req42.ignore=all" "diff.ignoreSubmodules=all"; do
+echo "edited" >> "$SUBP/docs/patterns/README.md"
+for setting in "submodule.docs/patterns.ignore=dirty" "submodule.docs/patterns.ignore=untracked" \
+               "submodule.docs/patterns.ignore=all" "diff.ignoreSubmodules=all"; do
   git -C "$SUBP" config "${setting%%=*}" "${setting#*=}"
-  ! "$SCRIPT" sync "$SUBP" >"$TMP/sub-hidden.out" 2>&1 && grep -q '^  docs/req42/README.md$' "$TMP/sub-hidden.out" \
-    && tail -1 "$SUBP/docs/req42/README.md" | grep -q edited
+  ! "$SCRIPT" sync "$SUBP" >"$TMP/sub-hidden.out" 2>&1 && grep -q '^  docs/patterns/README.md$' "$TMP/sub-hidden.out" \
+    && tail -1 "$SUBP/docs/patterns/README.md" | grep -q edited
   check $? "with $setting, sync still refuses to overwrite the edit"
   git -C "$SUBP" config --unset "${setting%%=*}"
 done
-git -C "$SUBP/docs/req42" checkout -q -- README.md
+git -C "$SUBP/docs/patterns" checkout -q -- README.md
 # a file the submodule's own repository ignores: only that repository can say so
-sm_file="$(cd "$SUBP/docs/req42" && ls | grep -v '^README.md$' | head -1)"
-gitq -C "$SUBP/docs/req42" rm -q --cached -- "$sm_file" && gitq -C "$SUBP/docs/req42" commit -q -m untrack \
+sm_file="$(cd "$SUBP/docs/patterns" && ls | grep -v '^README.md$' | head -1)"
+gitq -C "$SUBP/docs/patterns" rm -q --cached -- "$sm_file" && gitq -C "$SUBP/docs/patterns" commit -q -m untrack \
   && gitq -C "$SUBP" commit -q -am "submodule moved"
-printf '%s\n' "$sm_file" >> "$(git -C "$SUBP/docs/req42" rev-parse --absolute-git-dir)/info/exclude"
-echo "mine" >> "$SUBP/docs/req42/$sm_file"
+printf '%s\n' "$sm_file" >> "$(git -C "$SUBP/docs/patterns" rev-parse --absolute-git-dir)/info/exclude"
+echo "mine" >> "$SUBP/docs/patterns/$sm_file"
 ! "$SCRIPT" sync "$SUBP" >"$TMP/sub-ignored.out" 2>&1; check $? "sync refuses to overwrite a file the submodule ignores"
-grep -q "^  docs/req42/$sm_file\$" "$TMP/sub-ignored.out"; check $? "the refusal names it"
+grep -q "^  docs/patterns/$sm_file\$" "$TMP/sub-ignored.out"; check $? "the refusal names it"
 # when a safety check cannot be completed, sync stops instead of guessing
 mkdir -p "$TMP/badgit" && cat > "$TMP/badgit/git" <<EOF
 #!/bin/sh
@@ -480,7 +486,7 @@ exec "$(command -v git)" "\$@"
 EOF
 chmod +x "$TMP/badgit/git"
 ! PATH="$TMP/badgit:$PATH" "$SCRIPT" sync "$SUBP" >"$TMP/sub-fail.out" 2>&1; check $? "sync stops when the git-ignore check fails"
-grep -q 'could not check' "$TMP/sub-fail.out" && grep -q 'mine' "$SUBP/docs/req42/$sm_file"
+grep -q 'could not check' "$TMP/sub-fail.out" && grep -q 'mine' "$SUBP/docs/patterns/$sm_file"
 check $? "it says so and changes nothing"
 
 echo "== harvest: --out into a missing directory"
@@ -652,6 +658,14 @@ python3 "$OLDST/_system/scripts/metamodel-lint.py" >"$TMP/oldst-lint.out" 2>&1
 grep -q '2 finding' "$TMP/oldst-lint.out" && grep -q 'GOAL-001-vision.md: field target is not declared by goal for stereotype vision' "$TMP/oldst-lint.out" \
   && grep -q 'docs/linked.md: links type-goal' "$TMP/oldst-lint.out"
 check $? "its metamodel lint reports only what the migration left for review: the filled key and the linked document"
+
+echo "== sync stops when wiki.yaml names no language (meta#65)"
+"$SCRIPT" new "$TMP/nolang" --name "No Lang" --no-git >/dev/null 2>&1
+sed -i.bak '/^language:/d' "$TMP/nolang/_system/wiki.yaml" && rm -f "$TMP/nolang/_system/wiki.yaml.bak"
+echo "edited" >> "$TMP/nolang/_system/workflows/capture.md"
+! "$SCRIPT" sync "$TMP/nolang" >"$TMP/nolang.out" 2>&1 && grep -q 'names no project language' "$TMP/nolang.out" \
+  && grep -q 'custom/conventions.md' "$TMP/nolang.out" && tail -1 "$TMP/nolang/_system/workflows/capture.md" | grep -q edited
+check $? "sync stops, names the setting and custom/conventions.md, and changes nothing"
 
 echo "== sync refuses a non-project directory"
 mkdir -p "$TMP/not-a-project"

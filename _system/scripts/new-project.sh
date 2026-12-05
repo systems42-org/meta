@@ -4,7 +4,7 @@
 # method files of an existing one — without ever copying project content
 # (DR-031, resolving ISS-006).
 #
-#   _system/scripts/new-project.sh new     <target-dir> --name "<System>" [--tagline "<one line>"] [--no-git]
+#   _system/scripts/new-project.sh new     <target-dir> --name "<System>" [--tagline "<one line>"] [--language <code>] [--no-git]
 #   _system/scripts/new-project.sh sync    <target-dir> [--force]
 #   _system/scripts/new-project.sh harvest <target-dir> [--out <patch-file>]
 #   _system/scripts/new-project.sh migrate-decisions <target-dir>
@@ -19,10 +19,14 @@
 #        project's own README.md (a copy of this one), CHANGELOG.md (empty),
 #        Makefile and .gitignore, installs the launcher dashboard.sh of the
 #        dashboard release it pins, and makes an initial git commit.
+#        `--language` sets the project language in wiki.yaml (ISO 639-1,
+#        default en): pages are captured in it (meta#65).
 # `sync` re-copies the product paths into an existing project so that method
 #        fixes made here flow forward. It never touches wiki/, raw/, wiki.yaml,
 #        index.md, README.md, CHANGELOG.md, Makefile, .gitignore, nor an older project's log.md (decision records are wiki content, so they never
 #        travel either way), and keeps skills and docs the project added.
+#        It stops when wiki.yaml names no `language:`, so a project whose
+#        language is recorded only in a file sync replaces sets it first.
 #        It replaces dashboard.sh with the launcher of the dashboard release
 #        the project pins (meta#132).
 #        A project's own stereotypes stay in custom/stereotypes/ and
@@ -156,6 +160,10 @@ pinned_version() {  # pinned_version <wiki.yaml>
   sed -n 's/^dashboard_version:[[:space:]]*"\{0,1\}\([^"#[:space:]]*\).*/\1/p' "$1" | head -n 1
 }
 
+project_language() {  # project_language <wiki.yaml>
+  sed -n 's/^language:[[:space:]]*"\{0,1\}\([^"#[:space:]]*\).*/\1/p' "$1" | head -n 1
+}
+
 ensure_starter_files() {  # ensure_starter_files <target>: add a missing Makefile or .gitignore
   local p
   for p in "${PROJECT_STARTER_FILES[@]}"; do
@@ -236,7 +244,7 @@ entry_changes() {  # entry_changes <src> <target> <rel>
 
 # The paths on stdin that are one of the <dirty> paths or lie below one.
 # git reports a submodule with uncommitted changes as a single path
-# (`docs/req42`), not as the files inside it.
+# (`docs/patterns`), not as the files inside it.
 under_dirty() {  # under_dirty <dirty paths, one per line>  < paths
   DIRTY="$1" awk '
     BEGIN { n = split(ENVIRON["DIRTY"], D, "\n"); for (i = 1; i <= n; i++) if (D[i] != "") dirty[D[i]] = 1 }
@@ -363,8 +371,8 @@ EOF
   } > "$target/_system/index.md"
 }
 
-write_wiki_yaml() {  # write_wiki_yaml <target> <name> <tagline>
-  local target="$1" name="$2" tagline="$3" version
+write_wiki_yaml() {  # write_wiki_yaml <target> <name> <tagline> <language>
+  local target="$1" name="$2" tagline="$3" language="$4" version
   # The new project runs the dashboard release this repository runs.
   version="$(pinned_version "$SRC_ROOT/_system/wiki.yaml")"
   cat > "$target/_system/wiki.yaml" <<EOF
@@ -376,7 +384,7 @@ tagline: "$tagline"  # one line, shown under the name in the dashboard hero
 # about: docs/<folder>/README.md  # optional: a page under docs/ shown at /about (hero mark + link)
 # about_label: ""                  # optional: link text and page title; empty → "About <system_name>"
 # default_stereotypes: {functional-requirement: agile}  # optional: the stereotype new pages get, per type (FR-004)
-# language: en                     # optional: the language of the templates in _system/templates/; empty → en
+language: $language  # the project language (ISO 639-1): pages are captured in it; templates come from _system/templates/<language>/, else en
 # brand: brand/                    # optional: a folder with this wiki's marks, favicon and intro; empty → systems42
 dashboard_version: "$version"  # the dashboard release this wiki runs; \`./dashboard.sh update\` names the newest
 EOF
@@ -408,11 +416,12 @@ EOF
 }
 
 cmd_new() {
-  local target="" name="" tagline="" do_git=1
+  local target="" name="" tagline="" language="en" do_git=1
   while [ $# -gt 0 ]; do
     case "$1" in
       --name)    name="${2:-}"; shift 2 ;;
       --tagline) tagline="${2:-}"; shift 2 ;;
+      --language) language="${2:-}"; shift 2 ;;
       --no-git)  do_git=0; shift ;;
       -h|--help) usage ;;
       -*)        die "unknown option: $1" ;;
@@ -421,6 +430,7 @@ cmd_new() {
   done
   [ -n "$target" ] || die "new: missing <target-dir>"
   [ -n "$name" ]   || die "new: --name is required (the system whose requirements the new wiki holds)"
+  [[ "$language" =~ ^[a-z]{2}$ ]] || die "new: --language takes a two-letter language code (ISO 639-1), e.g. en or de"
   if [ -e "$target" ] && [ -n "$(ls -A "$target" 2>/dev/null)" ]; then
     die "new: $target exists and is not empty — use 'sync' to refresh an existing project"
   fi
@@ -444,7 +454,7 @@ cmd_new() {
   fi
   rsync -a "$SRC_ROOT/README.md" "$target/README.md"
   write_changelog "$target" "$name" "$ref"
-  write_wiki_yaml "$target" "$name" "$tagline"
+  write_wiki_yaml "$target" "$name" "$tagline" "$language"
   write_dashboard_yaml "$target"
   write_index "$target"
   ensure_about "$target"
@@ -506,6 +516,14 @@ cmd_sync() {  # sync <target-dir> [--force]
   [ -f "$target/_system/wiki.yaml" ] || die "sync: $target is not a Systems42 project (no _system/wiki.yaml)"
   target="$(cd "$target" && pwd)"
   [ "$target" != "$SRC_ROOT" ] || die "sync: target is this project"
+  if [ -z "$(project_language "$target/_system/wiki.yaml")" ]; then
+    die "sync: $target/_system/wiki.yaml names no project language (meta#65). Add the language the
+wiki's pages are written in, as a two-letter code (ISO 639-1), e.g.
+  language: en
+If the project records a language elsewhere (a Constraint, custom/conventions.md, or a Language
+rule in AGENTS.md, which sync replaces), use that one, and move a rule from AGENTS.md to
+custom/conventions.md. Then commit and sync again."
+  fi
   if [ -d "$target/_system/adr" ]; then
     die "sync: $target still keeps decisions in _system/adr/, which the synced dashboard no longer reads.
 Migrate them first:  $0 migrate-decisions \"$target\"   (then review, commit, and sync again)"

@@ -31,7 +31,8 @@ raises when they drift, so this script diffs them:
   * goal, domain-term and functional-requirement pages: a known stereotype,
     only the fields of their type and stereotype; FR pages one of the
     stereotype's levels and their required fields;
-  * `translations` on any page: two-letter language codes, non-empty text;
+  * `translations` on any page: ISO 639-1 language codes, non-empty text;
+  * wiki.yaml names the project language as an ISO 639-1 code;
   * diagram pages: the type's prefix or an old one, only declared fields,
     `diagram-type` and `syntax` from their lists, exactly one diagram block
     in the language `syntax` names, every `shows:` target an existing page;
@@ -371,9 +372,6 @@ def lint_quality_requirements(spec: dict) -> None:
                 fail(f"{where}: dimension {d} is not one of {', '.join(allowed)}")
 
 
-_LANGUAGE_CODE = re.compile(r"^[a-z]{2}$")
-
-
 def lint_translations() -> None:
     """`translations` maps ISO 639-1 codes to the page's title in that
     language (meta#143). Any page may carry it."""
@@ -393,8 +391,9 @@ def lint_translations() -> None:
             fail(f"{where}: translations must map language codes to text, e.g. {{de: Schulungsanbieter}}")
             continue
         for code, text in value.items():
-            if not isinstance(code, str) or not _LANGUAGE_CODE.match(code):
-                fail(f"{where}: translations key {code} is not a two-letter language code (ISO 639-1)")
+            problem = mmodel.language_code_problem(code)
+            if problem:
+                fail(f"{where}: translations key {problem}")
             elif not isinstance(text, str) or not text.strip():
                 fail(f"{where}: translations.{code} must be non-empty text")
 
@@ -759,6 +758,14 @@ def main() -> int:
                     fail(f"{where}: template custom/templates/{lang}/template.{extends}.{name}.md missing")
 
     cfg = model.config
+    if not (ROOT / "_system" / "wiki.yaml").is_file():
+        pass  # no project here, only the schema (as in the lint's own tests)
+    elif "language" not in cfg:
+        fail("_system/wiki.yaml: names no project language; add language: <code> (ISO 639-1), e.g. language: en")
+    else:
+        problem = mmodel.language_code_problem(cfg["language"])
+        if problem:
+            fail(f"_system/wiki.yaml: language {problem}")
     if "default_notation" in cfg:
         fail("_system/wiki.yaml: default_notation is replaced by default_stereotypes (DR-044); "
              "run new-project.sh migrate-stereotypes")

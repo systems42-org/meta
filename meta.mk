@@ -22,9 +22,9 @@ help::
 
 # TARGET is a directory, NAME the system whose requirements the new wiki holds.
 new:
-	@test -n "$(TARGET)" || { echo "usage: make new TARGET=<dir> NAME=\"<System>\" [TAGLINE=\"<line>\"]"; exit 2; }
-	@test -n "$(NAME)"   || { echo "usage: make new TARGET=<dir> NAME=\"<System>\" [TAGLINE=\"<line>\"]"; exit 2; }
-	./_system/scripts/new-project.sh new "$(TARGET)" --name "$(NAME)" --tagline "$(TAGLINE)"
+	@test -n "$(TARGET)" || { echo "usage: make new TARGET=<dir> NAME=\"<System>\" [TAGLINE=\"<line>\"] [LANGUAGE=<code>]"; exit 2; }
+	@test -n "$(NAME)"   || { echo "usage: make new TARGET=<dir> NAME=\"<System>\" [TAGLINE=\"<line>\"] [LANGUAGE=<code>]"; exit 2; }
+	./_system/scripts/new-project.sh new "$(TARGET)" --name "$(NAME)" --tagline "$(TAGLINE)" --language "$(or $(LANGUAGE),en)"
 
 sync:
 	@test -n "$(TARGET)" || { echo "usage: make sync TARGET=<dir> [FORCE=1]"; exit 2; }

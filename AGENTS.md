@@ -58,8 +58,8 @@ or a projection built on it (see *Decisions* below). The seventeen types:
 ([[SMART]], [[PAM]]), the [[user-story-format]], story quality ([[INVEST]]),
 prioritization ([[MoSCoW]]), decision records ([[MADR]]). They are method, not domain knowledge: authored,
 stable, never captured. The umbrella anchor is **[[req42]]** — the requirements
-framework whose sections the content types above implement (fuller reference
-in `docs/req42/`); the other anchors are standards applied within its
+framework whose sections the content types above implement (full text
+upstream, linked from its framework page in `_system/metamodel/frameworks/`); the other anchors are standards applied within its
 sections. req42's chapters are called **req42 sections**, never "building blocks" —
 that term is reserved for arc42. Cite them by alias from templates and instances rather than
 restating their definitions. When you apply a standard, you may note it inline
@@ -77,15 +77,17 @@ never block or silently rewrite. The human decides.
   overwrites. They add to this file. Where one contradicts this file, it
   wins, and it names the decision record or constraint behind it.
 - **Writing style**: Follow `_system/writing-style.md` for new and changed text.
-- **Language**: The ubiquitous language of this wiki is **English**
-  — a per-project choice, recorded as a Constraint. A project that works in
-  another language says so in `custom/conventions.md`. Every requirement page —
-  domain terms, goals, stakeholders, diagrams, use cases, stories,
+- **Language**: The ubiquitous language of this wiki is the **project
+  language**, `language:` in `_system/wiki.yaml` (a two-letter ISO 639-1
+  code), a per-project choice recorded as a Constraint. Every requirement
+  page — domain terms, goals, stakeholders, diagrams, use cases, stories,
   features, quality requirements, constraints, decision records, issues — is
-  written in English. You may
-  converse and ask clarifying questions in **any language** the human prefers,
-  but all captured requirement content stays EN. `_system/` machinery and
-  `_system/anchors/` (method, not domain) are English too.
+  written in it, starting from the templates in
+  `_system/templates/<language>/` (the English one where that language has
+  none). If `language:` is missing, ask the human; never assume English. You
+  may converse and ask clarifying questions in **any language** the human
+  prefers. `_system/` machinery and `_system/anchors/` (method, not domain)
+  stay English.
 - **Grill before capture** (formerly "ingest"): Every capture is gated by a grilling pass. Before writing
   any page from a new source you **must** activate the `grill-requirements` skill
   to stress-test the material first. A second, different pass closes the capture:
