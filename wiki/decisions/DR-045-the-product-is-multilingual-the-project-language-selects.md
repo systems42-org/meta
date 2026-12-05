@@ -2,7 +2,7 @@
 id: DR-045
 type: decision-record
 title: The product is multilingual; the project language selects
-status: review
+status: accepted
 created: 2026-12-05
 updated: 2026-12-05
 sources: []
