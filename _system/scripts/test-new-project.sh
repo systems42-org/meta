@@ -35,8 +35,8 @@ cp "$SRC_ROOT/_system/wiki.yaml" "$TMP/src-wiki.yaml"
 for p in AGENTS.md CLAUDE.md README.md CHANGELOG.md Makefile dashboard.sh .gitignore _system/README.md _system/writing-style.md \
          _templates/goal.md _system/anchors/req42.md _system/workflows/bootstrap.md \
          _system/workflows/capture.md \
-         _system/scripts/new-project.sh .agents/skills/capture/SKILL.md \
-         .agents/skills/inspect/SKILL.md .agents/skills/new-project/SKILL.md \
+         _system/scripts/new-project.sh .agents/skills/2-capture/SKILL.md \
+         .agents/skills/3-inspect/SKILL.md .agents/skills/1-new-project/SKILL.md \
          .claude/skills/capture/SKILL.md .claude/skills/inspect/SKILL.md docs/GETTING-STARTED.md docs/req42/README.md \
          .obsidian/app.json; do
   [ -e "$TARGET/$p" ]; check $? "ships $p"
@@ -335,7 +335,7 @@ printf -- '---\nid: DR-002\ntitle: "Risk registers as a content type"\n---\n' > 
 echo "identity: changed" >> "$TARGET/_system/wiki.yaml"
 echo "content" > "$TARGET/wiki/goals/GOAL-002-bar.md"
 # skills (DR-037): an edit to a shipped skill, and a new skill with its Claude link
-echo "# harvested skill tweak" >> "$TARGET/.agents/skills/capture/SKILL.md"
+echo "# harvested skill tweak" >> "$TARGET/.agents/skills/2-capture/SKILL.md"
 mkdir -p "$TARGET/.agents/skills/new-skill"
 printf -- '---\nname: new-skill\ndescription: A skill the project wrote.\n---\n' > "$TARGET/.agents/skills/new-skill/SKILL.md"
 ln -s ../../.agents/skills/new-skill "$TARGET/.claude/skills/new-skill"
@@ -352,7 +352,7 @@ grep -q '^--- /dev/null' "$TMP/h.patch"; check $? "added files use /dev/null so 
 ! grep -q '^+++ b/README.md\|^+++ b/CHANGELOG.md' "$TMP/h.patch"; check $? "patch leaves the project's README and changelog out (meta#141)"
 ! grep -q '1970-01-01' "$TMP/h.patch"; check $? "no epoch timestamps left in the patch"
 [ "$(grep -c '^+# harvested skill tweak' "$TMP/h.patch")" -eq 1 ]; check $? "a skill edit appears once in the patch"
-grep -q '^+++ b/.agents/skills/capture/SKILL.md' "$TMP/h.patch"; check $? "the skill edit comes through its canonical .agents path"
+grep -q '^+++ b/.agents/skills/2-capture/SKILL.md' "$TMP/h.patch"; check $? "the skill edit comes through its canonical .agents path"
 ! grep -q '\.claude/skills/capture' "$TMP/h.patch"; check $? "nothing comes through the skill's .claude link"
 grep -q '^+++ b/.agents/skills/new-skill/SKILL.md' "$TMP/h.patch"; check $? "patch adds a new skill under .agents"
 grep -A1 '^diff --git .*/\.claude/skills/new-skill$' "$TMP/h.patch" | grep -q '^new file mode 120000'
@@ -365,7 +365,7 @@ rsync -a --exclude .git --exclude .venv --exclude __pycache__ "$SRC_ROOT/" "$APP
 (cd "$APPLIED" && git apply "$TMP/h.patch"); check $? "patch applies to a copy of this repository"
 [ -L "$APPLIED/.claude/skills/new-skill" ] && [ -f "$APPLIED/.claude/skills/new-skill/SKILL.md" ]
 check $? "applied, .claude/skills/new-skill is a link that reaches the new skill"
-grep -q '^# harvested skill tweak' "$APPLIED/.agents/skills/capture/SKILL.md" && [ -L "$APPLIED/.claude/skills/capture" ]
+grep -q '^# harvested skill tweak' "$APPLIED/.agents/skills/2-capture/SKILL.md" && [ -L "$APPLIED/.claude/skills/capture" ]
 check $? "applied, the skill edit lands in .agents and the .claude link stays a link"
 grep -q 'wiki/risk-registers/' "$TMP/harvest.out"; check $? "reports the project's new wiki folder"
 grep -q 'DR-002-risk-registers — Risk registers as a content type' "$TMP/harvest.out"; check $? "lists the project's decision records with their titles"

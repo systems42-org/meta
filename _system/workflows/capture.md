@@ -18,7 +18,7 @@ Steps 7–9 are the bookkeeping that keeps the wiki navigable.
 
 Every capture is **gated by an inspect pass.** Before writing any page from a new
 source, activate the **inspect** skill (load and follow
-`.agents/skills/inspect/SKILL.md`) and stress-test the material against
+`.agents/skills/3-inspect/SKILL.md`) and stress-test the material against
 the existing wiki — sharpen the ubiquitous language, expose contradictions and
 gaps, and let decisions crystallise. Only once the grilling has settled the shared
 understanding do you proceed to the steps below. Do not skip this gate, even for

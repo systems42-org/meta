@@ -42,19 +42,28 @@ _NAME_RE = re.compile(r"^name:\s*(\S+)\s*$", re.MULTILINE)
 _DESCRIPTION_RE = re.compile(r"^description:\s*\S", re.MULTILINE)
 # the Agent Skills name rule OpenCode enforces: lowercase, single hyphens
 _VALID_NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
+# directories may carry an optional numeric prefix for ordering (e.g. "2-capture")
+_ORDER_PREFIX_RE = re.compile(r"^\d+-")
 
 
 def _skills() -> list:
     return sorted(SKILLS.glob("*/SKILL.md"))
 
 
+def _skill_name(dirname: str) -> str:
+    """Strip the optional numeric ordering prefix from a skill directory name."""
+    return _ORDER_PREFIX_RE.sub("", dirname)
+
+
 def _installed() -> dict:
-    """Every skill in `.agents/skills/`, by the `name:` in its frontmatter and
-    by its directory name — the test below keeps the two equal, and a doc may
-    reasonably cite either."""
+    """Every skill in `.agents/skills/`, by the `name:` in its frontmatter,
+    its directory name, and the clean name (prefix stripped) — a doc may
+    reasonably cite any of the three."""
     found = {}
     for skill in _skills():
-        found[skill.parent.name] = skill
+        dirname = skill.parent.name
+        found[dirname] = skill
+        found[_skill_name(dirname)] = skill
         m = _NAME_RE.search(skill.read_text(encoding="utf-8"))
         if m:
             found[m.group(1)] = skill
@@ -106,8 +115,10 @@ def test_every_skill_path_the_docs_quote_exists():
 def test_every_installed_skill_declares_a_valid_name_and_a_description():
     """Frontmatter `name:` is how a skill is addressed; one without it cannot be
     activated by the workflows no matter where it sits. OpenCode also refuses a
-    name that breaks the Agent Skills rule or differs from its directory, and
-    drops a skill without a description."""
+    name that breaks the Agent Skills rule, and drops a skill without a
+    description. The directory may carry a numeric prefix for ordering
+    (e.g. ``2-capture``); ``name:`` must match the directory with the prefix
+    stripped."""
     for skill in _skills():
         rel = skill.relative_to(REPO)
         text = skill.read_text(encoding="utf-8")
@@ -115,8 +126,9 @@ def test_every_installed_skill_declares_a_valid_name_and_a_description():
         assert m, f"{rel} has no `name:` in its frontmatter"
         name = m.group(1)
         assert _VALID_NAME_RE.match(name), f"{rel}: name {name!r} is not lowercase-hyphenated"
-        assert name == skill.parent.name, \
-            f"{rel}: name {name!r} differs from its directory {skill.parent.name!r}"
+        clean_dir = _skill_name(skill.parent.name)
+        assert name == clean_dir, \
+            f"{rel}: name {name!r} differs from its directory {skill.parent.name!r} (clean: {clean_dir!r})"
         assert _DESCRIPTION_RE.search(text), f"{rel} has no `description:`"
 
 
@@ -125,12 +137,13 @@ def test_claude_code_reaches_every_skill_through_a_link():
     symlink into `.agents/skills/`, never a second copy that can drift."""
     missing, wrong = [], []
     for skill in _skills():
-        name = skill.parent.name
-        link = CLAUDE_LINKS / name
+        dirname = skill.parent.name
+        clean = _skill_name(dirname)
+        link = CLAUDE_LINKS / clean
         if not link.is_symlink():
-            missing.append(name)
-        elif os.readlink(link) != f"../../.agents/skills/{name}" or not (link / "SKILL.md").is_file():
-            wrong.append(f"{name} -> {os.readlink(link)}")
+            missing.append(clean)
+        elif os.readlink(link) != f"../../.agents/skills/{dirname}" or not (link / "SKILL.md").is_file():
+            wrong.append(f"{clean} -> {os.readlink(link)}")
     assert not missing, f"no .claude/skills link for: {missing}"
     assert not wrong, f".claude/skills links that do not resolve to .agents/skills: {wrong}"
 
