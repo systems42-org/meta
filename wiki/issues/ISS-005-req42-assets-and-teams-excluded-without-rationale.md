@@ -30,20 +30,20 @@ that Assets and Teams should be excluded (2026-10-07) and deferred the decision.
 - `_system/anchors/req42.md` mapping table: "09 Assets | *out of scope* — project
   resourcing", "10 Teams | *out of scope* — org/team setup"; prose: "project-management
   concerns we deliberately don't capture".
-- `docs/req42/README.md`: "does **not** model the project-management blocks
+- the former `docs/req42/README.md` (removed with [meta#65](https://github.com/systems42-org/meta/issues/65)): "does **not** model the project-management blocks
   (09 Assets, 10 Teams, 11 Roadmaps)".
 - Introduced with the initial commit; [[DR-007-req42-as-umbrella-anchor|DR-007]] (req42 as umbrella anchor) maps the
   blocks but gives no rationale for the cut — contrary to [[DR-001-record-architecture-decisions|DR-001]] (structural
   decisions are ADRs).
 - req42 itself calls Assets "a substantial constraint" on the Product Owner's work
-  (`docs/req42/req42-framework-DE.md`).
+  (<https://github.com/Hruschka/req42-framework>).
 
 **Options.**
 1. New content type(s) for Assets and/or Teams — full req42 coverage; schema cost (template, folder, dashboard).
 2. Fold Assets into Constraints (`category: organizational|economic`) and Teams into Stakeholders — no new type; may blur meanings.
 3. Keep them out of scope, but record the rationale in a decision record — status quo, made explicit.
 
-Whichever is chosen needs a decision record and an update of the req42 anchor and `docs/req42/`.
+Whichever is chosen needs a decision record and an update of the req42 anchor.
 Related: the meaning of "asset" itself — [[ISS-004-term-asset-is-ambiguous|ISS-004]].
 
 **Resolution.**

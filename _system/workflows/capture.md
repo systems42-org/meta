@@ -29,9 +29,9 @@ stress-tests the *material* against the wiki before you write anything. The
 **closing round** (step 6) asks the *human* the questions that survive the
 writing. The first gates starting a capture; the second gates filing an Issue.
 
-**Language:** The ubiquitous language is English (see the **Language**
-convention in `AGENTS.md`). You may grill and ask in any
-language, but every page you write below is captured **in English.**
+**Language:** You may grill and ask in any language, but every page you
+write below is captured **in the project language**, `language:` in
+`_system/wiki.yaml` (see the **Language** convention in `AGENTS.md`).
 
 When a content type or stereotype becomes relevant, read its type page in
 `_system/metamodel/types/` and its stereotype page in

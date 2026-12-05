@@ -31,17 +31,19 @@ If it is unclear, ask. Don't guess from the presence of a directory.
 
 ## `new` — create a fresh project
 
-1. **Collect three things**, asking only for what the user has not said:
+1. **Collect four things**, asking only for what the user has not said:
    - **System name** — the system whose requirements the new wiki will hold
      (not the client, not the team). Goes into `_system/wiki.yaml`.
    - **Tagline** — optional, one line under the name on the dashboard. Empty
      is fine; bootstrap can fill it later.
+   - **Language** — the project language pages are captured in, as a
+     two-letter code (ISO 639-1). Default `en`; bootstrap confirms it.
    - **Target directory** — must not exist or must be empty. If the user has no
      preference, propose a sibling of this repository named after the system in
      kebab-case, e.g. `../foo-shop`, and confirm before creating anything.
 2. **Run the script** from this repository's root:
    ```
-   _system/scripts/new-project.sh new <target-dir> --name "<System>" [--tagline "<line>"]
+   _system/scripts/new-project.sh new <target-dir> --name "<System>" [--tagline "<line>"] [--language <code>]
    ```
    It makes an initial git commit in the target. Pass `--no-git` only if the
    user says the target will live inside another repository.
@@ -83,7 +85,9 @@ If it is unclear, ask. Don't guess from the presence of a directory.
    commit, then sync.
    A project that keeps its own rules in `AGENTS.md` (language rules, for
    example) moves them to `custom/conventions.md` first, since sync replaces
-   `AGENTS.md`.
+   `AGENTS.md`. Sync also stops until `_system/wiki.yaml` names the project
+   language (`language: <code>`); take it from the project's language
+   Constraint or rule, and ask the user if there is none.
    If a write fails, correct the reported problem and rerun the same command.
    It resumes the saved plan and checks for intervening edits before applying
    each remaining change.
