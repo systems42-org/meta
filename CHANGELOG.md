@@ -330,7 +330,7 @@ Unreleased changes sit at the top until the next Starter Kit release.
 - `docs/req42/` (the req42 reading copy and the German req42 framework
   text). Agents read the `req42` anchor; the full text is upstream,
   <https://github.com/Hruschka/req42-framework>. Existing projects keep their
-  copy as a file of their own; delete it if nobody reads it.
+  copy as a file of their own; `sync` names it, delete it if nobody reads it.
 - The dashboard's requirements left this wiki; they live in
   [systems42-dashboard](https://github.com/systems42-org/systems42-dashboard)
   (meta issue #49). Retired IDs, never reused: FR-011, FR-012, FR-013, FR-034,

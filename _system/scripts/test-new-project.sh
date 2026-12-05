@@ -667,6 +667,15 @@ echo "edited" >> "$TMP/nolang/_system/workflows/capture.md"
   && grep -q 'custom/conventions.md' "$TMP/nolang.out" && tail -1 "$TMP/nolang/_system/workflows/capture.md" | grep -q edited
 check $? "sync stops, names the setting and custom/conventions.md, and changes nothing"
 
+echo "== sync names a docs/req42/ the product no longer ships (meta#65)"
+mkdir -p "$TMP/nolang/docs/req42" && echo "old copy" > "$TMP/nolang/docs/req42/README.md"
+echo "language: en" >> "$TMP/nolang/_system/wiki.yaml"
+# --force: the project has no git, so sync would refuse to overwrite anything
+"$SCRIPT" sync "$TMP/nolang" --force >"$TMP/req42-note.out" 2>&1 && grep -q 'docs/req42/ is no longer shipped' "$TMP/req42-note.out" \
+  && grep -q 'rm -r docs/req42' "$TMP/req42-note.out" && grep -q 'old copy' "$TMP/nolang/docs/req42/README.md"
+check $? "sync names the leftover docs/req42/ and keeps it"
+! grep -q 'docs/req42' "$TMP/sync.out" 2>/dev/null; check $? "a project without docs/req42/ gets no such note"
+
 echo "== sync refuses a non-project directory"
 mkdir -p "$TMP/not-a-project"
 ! "$SCRIPT" sync "$TMP/not-a-project" >/dev/null 2>&1; check $? "refuses a directory without _system/wiki.yaml"

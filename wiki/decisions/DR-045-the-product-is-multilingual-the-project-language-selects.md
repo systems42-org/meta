@@ -51,7 +51,7 @@ Chosen option: **D**, because it keeps the German the DACH audience needs and le
 - Good: a new language is a translated copy of `_system/templates/en/` plus a `translations:` entry per type and section.
 - Good: one fewer copy to keep in step with req42; the anchor and the upstream text cannot drift apart from a third version.
 - Bad: inline `translations:` grow every metamodel page by one entry per language, against [[QR-010-small-agent-context|QR-010]]. Acceptable for a few short labels; with many languages, a catalog per language (`_system/i18n/<lang>.yaml`) would replace them.
-- Bad: projects created before this change must add `language:` before their next sync. Their copy of `docs/req42/` stays as a file of their own, since sync never deletes in `docs/`.
+- Bad: projects created before this change must add `language:` before their next sync. Their copy of `docs/req42/` stays as a file of their own, since sync never deletes in `docs/`; sync names it so they can delete it.
 - Neutral: the dashboard must read `language:` to choose the labels it shows, a change in its own repository.
 
 ### Confirmation

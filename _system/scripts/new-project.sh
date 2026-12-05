@@ -627,6 +627,12 @@ or run again with --force to overwrite them."
   else
     echo "  dashboard.sh unchanged: no launcher for dashboard_version \"${version:-}\" could be downloaded" >&2
   fi
+  # sync never deletes under docs/, so a copy the product no longer ships
+  # stays; name it, so a project that wants no German knows (meta#65).
+  if [ -e "$target/docs/req42" ]; then
+    echo "  docs/req42/ is no longer shipped (meta#65): the req42 anchor links the upstream text."
+    echo "    Delete it if nobody reads it:  git -C \"$target\" rm -r docs/req42"
+  fi
   echo
   echo "Done. Review with: git -C \"$target\" status"
 }
