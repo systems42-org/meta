@@ -31,6 +31,14 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [DT-026](../wiki/domain-terms/DT-026-abstraction.md) — Abstraction: a capability, boundary, building block or quality the code implements but never names; the opposite of duplicating code. draft.
 - [DT-027](../wiki/domain-terms/DT-027-metamodel.md) — Metamodel: the method's types, relations, frameworks and notations, one page each, with the page templates. `agreed: false`.
 - [DT-028](../wiki/domain-terms/DT-028-rule.md) — Rule: a check Inspect runs against the spec, declared in the metamodel; not a constraint. `agreed: false`.
+- [DT-029](../wiki/domain-terms/DT-029-specification-wiki.md) — Specification wiki: the three-layer repository structure (raw + wiki + schema) that implements a living spec. draft.
+- [DT-030](../wiki/domain-terms/DT-030-source-layer.md) — Source layer: the human-owned, immutable layer (`raw/`) holding original source material. draft.
+- [DT-031](../wiki/domain-terms/DT-031-anchor.md) — Anchor: a reusable methodological standard (SMART, PAM, INVEST, MoSCoW, MADR, req42) in `_system/anchors/`. draft.
+- [DT-032](../wiki/domain-terms/DT-032-workflow.md) — Workflow: a step-by-step agent procedure in `_system/workflows/` (capture, inspect, resolve, etc.). draft.
+- [DT-033](../wiki/domain-terms/DT-033-skill.md) — Skill: a packaged agent capability in `.agents/skills/`; harness-agnostic entry point for a workflow. draft.
+- [DT-034](../wiki/domain-terms/DT-034-projection.md) — Projection: a derived view computed from typed wiki pages, not stored (story map, context diagram, etc.). draft.
+- [DT-035](../wiki/domain-terms/DT-035-page-template.md) — Page template: a file in `_templates/` defining the YAML frontmatter and body structure for a content type. draft.
+- [DT-036](../wiki/domain-terms/DT-036-project-convention.md) — Project convention: a project-specific override in `custom/` that takes precedence over AGENTS.md. draft.
 
 ## Goals
 
@@ -226,3 +234,4 @@ Former ADRs keep their number (ADR-NNNN → DR-NNN, see DR-034); gaps are record
 - [SRC-040](../raw/sources/SRC-040-systems42-logo.md) — The systems42 logo, its files and rules. Origin: `raw/ingested/systems42-logo/`.
 - [SRC-041](../raw/sources/SRC-041-systems42-site-product-users.md) — systems42.org PRODUCT.md, section "Users". Origin: `raw/ingested/systems42-site-product-users.md`.
 - [SRC-042](../raw/sources/SRC-042-requirements-for-types-and-templates.md) — Requirements for the method's types and templates (inspired by meta#77). Origin: `raw/ingested/issue-77-types-and-templates.md`.
+- [SRC-043](../raw/sources/SRC-043-meta-directory-definitions.md) — Meta directory definitions (reworked): stakeholder-annotated directory structure with structural feedback. Origin: `raw/ingested/meta-directories-reworked.md`.
