@@ -64,10 +64,10 @@ that only imports it (`@AGENTS.md`), and `_system/`.
   Auto-fix only mechanical issues; queue judgment calls as Issues.
 - **Resolve** (formerly clarify) — decide an open Issue with the human; warn before changing a
   requirement with an active delivery record and inspect for drift afterwards.
-- **Implement** — use `.agents/skills/implement/SKILL.md` and
+- **Implement** — use `.agents/skills/5-implement/SKILL.md` and
   `_system/workflows/implement.md` for the approved-plan, evidence-based delivery
   loop and human-reviewed PR.
-- **Recover** (alias archeology) — use `.agents/skills/recover/SKILL.md` and
+- **Recover** (alias archeology) — use `.agents/skills/6-recover/SKILL.md` and
   `_system/workflows/recover.md` to recover abstractions of existing code,
   top-down to a limited depth, into a report for Capture. Writes no pages.
 - **Report** — derive a view (open issues, coverage, stakeholder matrix, quality
