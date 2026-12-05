@@ -133,7 +133,7 @@ Unreleased changes sit at the top until the next Starter Kit release.
   `resolve.md` for one release, so links in a project keep working until the
   project renames them. It is removed in the release after that. `capture.md`,
   `inspect.md`, `implement.md`, `_system/README.md` and the
-  `requirements-wiki` skill use the new name. (ISS-022, meta#75)
+  `operate` skill (then named `requirements-wiki`) use the new name. (ISS-022, meta#75)
 - A project's own requirement notations move from `_system/notations/` to
   `custom/notations/`, so that what a project customizes sits outside the
   product files in `_system/`. `make sync` moves an existing project's
@@ -351,7 +351,7 @@ Unreleased changes sit at the top until the next Starter Kit release.
   edition of req42 renamed it from "Product Backlog"; "backlog" is reserved for
   a ranked projection over the hierarchy, never stored). Touches `CLAUDE.md`,
   the FR template (`release:` default `unscheduled`), anchors, workflows, the
-  `requirements-wiki` skill, docs and the dashboard: nav label "Functional
+  `operate` skill (then `requirements-wiki`), docs and the dashboard: nav label "Functional
   Reqs", route `/req42/functional-requirements` with a 301 from `/req42/backlog`,
   page and breadcrumb titles, Python and CSS identifiers, tests. Stale type
   lists in `capture.md` and the skill (user story / feature as separate types)

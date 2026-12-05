@@ -73,7 +73,7 @@ Copy tiers from the source vault. Every file lands in the same relative path.
 - `_templates/` — 12 of 13 files (all but `goal.md`, see Tier 2)
 - `_system/workflows/relations.md`, `_system/workflows/report.md`
 - `_system/scripts/concept-cluster-audit.py`
-- `.claude/skills/requirements-wiki/SKILL.md`
+- `.claude/skills/operate/SKILL.md`
 - `.obsidian/` — app.json, appearance.json, core-plugins.json, community-plugins.json,
   graph.json, themes, the terminal plugin. **Not** `workspace.json` / `workspaces.json`
   (machine-specific pane layout).
