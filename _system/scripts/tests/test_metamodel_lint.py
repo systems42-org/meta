@@ -451,6 +451,21 @@ def test_translations_map_language_codes_to_text():
         assert ok not in out, out
 
 
+def test_metamodel_translations_are_checked_too():
+    """meta#65: a type page's and a framework section's translations keys are ISO 639-1 codes."""
+    def setup(root):
+        t = root / "_system" / "metamodel" / "types" / "type.goal.md"
+        t.write_text(t.read_text(encoding="utf-8").replace("translations: {de: Ziel}", "translations: {zz: Ziel}"),
+                     encoding="utf-8")
+        f = root / "_system" / "metamodel" / "frameworks" / "framework.req42.md"
+        f.write_text(f.read_text(encoding="utf-8").replace('translations: {de: "Visionen und Ziele"}',
+                                                          'translations: {no: "Visjoner og mål"}'), encoding="utf-8")
+    r = _lint_copy(setup)
+    assert "Traceback" not in r.stderr, r.stderr
+    assert "type.goal.md: translations key zz is not a two-letter language code" in r.stdout, r.stdout
+    assert "framework.req42.md section R1: translations key is false" in r.stdout, r.stdout
+
+
 def test_wiki_yaml_names_the_project_language():
     """meta#65: the project language is set, as an ISO 639-1 code."""
     for line, finding in (("", "_system/wiki.yaml: names no project language"),
@@ -630,6 +645,7 @@ if __name__ == "__main__":
     test_two_pages_never_share_an_id()
     test_translations_map_language_codes_to_text()
     test_wiki_yaml_names_the_project_language()
+    test_metamodel_translations_are_checked_too()
     test_code_in_a_template_is_no_placeholder()
     test_a_link_points_at_a_type_its_relation_allows()
     test_any_in_a_pairing_allows_every_type()

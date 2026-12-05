@@ -160,8 +160,40 @@ pinned_version() {  # pinned_version <wiki.yaml>
   sed -n 's/^dashboard_version:[[:space:]]*"\{0,1\}\([^"#[:space:]]*\).*/\1/p' "$1" | head -n 1
 }
 
-project_language() {  # project_language <wiki.yaml>
-  sed -n 's/^language:[[:space:]]*"\{0,1\}\([^"#[:space:]]*\).*/\1/p' "$1" | head -n 1
+language_problem() {  # language_problem <code> | language_problem --file <wiki.yaml>
+  # Prints why the code (or wiki.yaml's language:) is no ISO 639-1 code; empty if it is one.
+  # The same check as metamodel-lint.py; without PyYAML it reads the language: line itself.
+  python3 - "$HERE" "$@" <<'PY'
+import sys
+sys.path.insert(0, sys.argv[1])
+import metamodel
+if sys.argv[2] == "--file":
+    text = open(sys.argv[3], encoding="utf-8").read()
+    try:
+        import yaml
+    except ImportError:  # sync runs without PyYAML: read the one top-level line
+        import re
+        m = re.search(r"^language:[ \t]*(.*?)[ \t]*(?:#.*)?$", text, re.M)
+        raw = m[1] if m else ""
+        value = raw[1:-1] if raw[:1] in "'\"" and raw[-1:] == raw[:1] and len(raw) > 1 else raw
+        unquoted = value == raw
+        data = {"language": None if unquoted and value in ("", "null", "~") else
+                False if unquoted and value in ("no", "No", "NO", "false", "False", "off", "n") else value}
+    else:
+        try:
+            data = yaml.safe_load(text) or {}
+        except yaml.YAMLError as e:
+            sys.exit(f"wiki.yaml does not parse: {e}")
+    if not isinstance(data, dict) or data.get("language") is None:
+        print("names no project language")
+        sys.exit()
+    code = data["language"]
+else:
+    code = sys.argv[2]
+problem = metamodel.language_code_problem(code)
+if problem:
+    print(f"language {problem}")
+PY
 }
 
 ensure_starter_files() {  # ensure_starter_files <target>: add a missing Makefile or .gitignore
@@ -384,7 +416,7 @@ tagline: "$tagline"  # one line, shown under the name in the dashboard hero
 # about: docs/<folder>/README.md  # optional: a page under docs/ shown at /about (hero mark + link)
 # about_label: ""                  # optional: link text and page title; empty → "About <system_name>"
 # default_stereotypes: {functional-requirement: agile}  # optional: the stereotype new pages get, per type (FR-004)
-language: $language  # the project language (ISO 639-1): pages are captured in it; templates come from _system/templates/<language>/, else en
+language: "$language"  # the project language (ISO 639-1): pages are captured in it; templates come from _system/templates/<language>/, else en
 # brand: brand/                    # optional: a folder with this wiki's marks, favicon and intro; empty → systems42
 dashboard_version: "$version"  # the dashboard release this wiki runs; \`./dashboard.sh update\` names the newest
 EOF
@@ -430,7 +462,9 @@ cmd_new() {
   done
   [ -n "$target" ] || die "new: missing <target-dir>"
   [ -n "$name" ]   || die "new: --name is required (the system whose requirements the new wiki holds)"
-  [[ "$language" =~ ^[a-z]{2}$ ]] || die "new: --language takes a two-letter language code (ISO 639-1), e.g. en or de"
+  local problem
+  problem="$(language_problem "$language")" || die "new: could not check --language"
+  [ -z "$problem" ] || die "new: --language: $problem; use a two-letter ISO 639-1 code, e.g. en or de"
   if [ -e "$target" ] && [ -n "$(ls -A "$target" 2>/dev/null)" ]; then
     die "new: $target exists and is not empty — use 'sync' to refresh an existing project"
   fi
@@ -516,8 +550,10 @@ cmd_sync() {  # sync <target-dir> [--force]
   [ -f "$target/_system/wiki.yaml" ] || die "sync: $target is not a Systems42 project (no _system/wiki.yaml)"
   target="$(cd "$target" && pwd)"
   [ "$target" != "$SRC_ROOT" ] || die "sync: target is this project"
-  if [ -z "$(project_language "$target/_system/wiki.yaml")" ]; then
-    die "sync: $target/_system/wiki.yaml names no project language (meta#65). Add the language the
+  local problem
+  problem="$(language_problem --file "$target/_system/wiki.yaml")" || die "sync: could not check the project language in $target/_system/wiki.yaml"
+  if [ -n "$problem" ]; then
+    die "sync: $target/_system/wiki.yaml $problem (meta#65). Set the language the
 wiki's pages are written in, as a two-letter code (ISO 639-1), e.g.
   language: en
 If the project records a language elsewhere (a Constraint, custom/conventions.md, or a Language
@@ -631,7 +667,7 @@ or run again with --force to overwrite them."
   # stays; name it, so a project that wants no German knows (meta#65).
   if [ -e "$target/docs/req42" ]; then
     echo "  docs/req42/ is no longer shipped (meta#65): the req42 anchor links the upstream text."
-    echo "    Delete it if nobody reads it:  git -C \"$target\" rm -r docs/req42"
+    echo "    Delete it if nobody reads it (git rm -r docs/req42, or rm -r outside git)."
   fi
   echo
   echo "Done. Review with: git -C \"$target\" status"
@@ -713,6 +749,9 @@ cmd_harvest() {  # harvest <target-dir> [--out <patch-file>]
       mkdir -p "$work/$side/$p"
       rsync -a "${RSYNC_EXCLUDES[@]}" "$src/$p/" "$work/$side/$p/"
     done
+    # retired (meta#65): a project synced before keeps its copy; harvesting
+    # it must not bring the copy back here
+    rm -rf "$work/$side/docs/req42"
   done
   # Diff into the scratch dir first: `git diff` exits 1 for "there are
   # differences", which a failed redirect into an unwritable $out would also

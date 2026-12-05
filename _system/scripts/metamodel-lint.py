@@ -372,10 +372,28 @@ def lint_quality_requirements(spec: dict) -> None:
                 fail(f"{where}: dimension {d} is not one of {', '.join(allowed)}")
 
 
+def check_translations(where, value) -> None:
+    """One `translations:` map: ISO 639-1 codes to non-empty text."""
+    if value is None:
+        return
+    if not isinstance(value, dict):
+        fail(f"{where}: translations must map language codes to text, e.g. {{de: Schulungsanbieter}}")
+        return
+    for code, text in value.items():
+        problem = mmodel.language_code_problem(code)
+        if problem:
+            fail(f"{where}: translations key {problem}")
+        elif not isinstance(text, str) or not text.strip():
+            fail(f"{where}: translations.{code} must be non-empty text")
+
+
 def lint_translations() -> None:
     """`translations` maps ISO 639-1 codes to the page's title in that
-    language (meta#143). Any page may carry it."""
-    paths = sorted((ROOT / "wiki").rglob("*.md")) if (ROOT / "wiki").is_dir() else []
+    language (meta#143). Any page may carry it, metamodel pages and framework
+    sections included (meta#65)."""
+    paths = []
+    for folder in (ROOT / "wiki", ROOT / "_system" / "metamodel", ROOT / "custom" / "stereotypes"):
+        paths += sorted(folder.rglob("*.md")) if folder.is_dir() else []
     paths += sorted((ROOT / "raw" / "sources").glob("*.md")) if (ROOT / "raw" / "sources").is_dir() else []
     for path in paths:
         m = _FM.match(path.read_text(encoding="utf-8"))
@@ -383,19 +401,14 @@ def lint_translations() -> None:
             data = (yaml.safe_load(m.group(1)) or {}) if m else {}
         except yaml.YAMLError:
             data = {}
-        if not isinstance(data, dict) or data.get("translations") is None:
+        if not isinstance(data, dict):
             continue
         where = path.relative_to(ROOT)
-        value = data["translations"]
-        if not isinstance(value, dict):
-            fail(f"{where}: translations must map language codes to text, e.g. {{de: Schulungsanbieter}}")
-            continue
-        for code, text in value.items():
-            problem = mmodel.language_code_problem(code)
-            if problem:
-                fail(f"{where}: translations key {problem}")
-            elif not isinstance(text, str) or not text.strip():
-                fail(f"{where}: translations.{code} must be non-empty text")
+        check_translations(where, data.get("translations"))
+        sections = data.get("sections") if data.get("construct") == "framework" else None
+        for section in sections if isinstance(sections, list) else []:
+            if isinstance(section, dict):
+                check_translations(f"{where} section {section.get('id')}", section.get("translations"))
 
 
 def lint_unique_ids() -> None:

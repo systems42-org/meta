@@ -110,12 +110,17 @@ check $? "index carries no page links from the source project"
 grep -q '^system_name: "Foo Shop"' "$TARGET/_system/wiki.yaml"; check $? "wiki.yaml names the new system"
 grep -q '^tagline: "Buy foo, fast."' "$TARGET/_system/wiki.yaml"; check $? "wiki.yaml carries the tagline"
 ! grep -q 'Systems42' "$TARGET/_system/wiki.yaml"; check $? "wiki.yaml no longer says Systems42"
-grep -q '^language: en ' "$TARGET/_system/wiki.yaml"; check $? "wiki.yaml names the project language, en by default (meta#65)"
+grep -q '^language: "en" ' "$TARGET/_system/wiki.yaml"; check $? "wiki.yaml names the project language, en by default (meta#65)"
 "$SCRIPT" new "$TMP/de-shop" --name "De Shop" --language de --no-git >/dev/null 2>&1 \
-  && grep -q '^language: de ' "$TMP/de-shop/_system/wiki.yaml"
+  && grep -q '^language: "de" ' "$TMP/de-shop/_system/wiki.yaml"
 check $? "new --language de writes language: de"
-! "$SCRIPT" new "$TMP/bad-lang" --name "Bad" --language german --no-git >/dev/null 2>&1 && [ ! -e "$TMP/bad-lang" ]
-check $? "new refuses a language that is not a two-letter code, before creating anything"
+"$SCRIPT" new "$TMP/no-shop" --name "No Shop" --language no --no-git >/dev/null 2>&1 \
+  && python3 "$TMP/no-shop/_system/scripts/metamodel-lint.py" >"$TMP/no-lint.out" 2>&1 && ! grep -q 'wiki.yaml' "$TMP/no-lint.out"
+check $? "new --language no writes Norwegian as a string the lint accepts"
+for bad in german zz; do
+  ! "$SCRIPT" new "$TMP/bad-lang" --name "Bad" --language "$bad" --no-git >/dev/null 2>&1 && [ ! -e "$TMP/bad-lang" ]
+  check $? "new refuses --language $bad, which is no ISO 639-1 code, before creating anything"
+done
 [ -f "$TARGET/_system/dashboard.yaml" ]; check $? "dashboard.yaml created on new"
 grep -q '^hidden: \[\]' "$TARGET/_system/dashboard.yaml"; check $? "dashboard.yaml starts with nothing hidden"
 for h in "Domain terms" Goals Stakeholders Context "External interfaces" Diagrams \
@@ -666,14 +671,26 @@ echo "edited" >> "$TMP/nolang/_system/workflows/capture.md"
 ! "$SCRIPT" sync "$TMP/nolang" >"$TMP/nolang.out" 2>&1 && grep -q 'names no project language' "$TMP/nolang.out" \
   && grep -q 'custom/conventions.md' "$TMP/nolang.out" && tail -1 "$TMP/nolang/_system/workflows/capture.md" | grep -q edited
 check $? "sync stops, names the setting and custom/conventions.md, and changes nothing"
+for value in "language: null" "language: zz" "language:"; do
+  echo "$value" >> "$TMP/nolang/_system/wiki.yaml"
+  ! "$SCRIPT" sync "$TMP/nolang" >"$TMP/nolang.out" 2>&1 && grep -q 'Set the language' "$TMP/nolang.out" \
+    && tail -1 "$TMP/nolang/_system/workflows/capture.md" | grep -q edited
+  check $? "sync stops at '$value' and changes nothing"
+  sed -i.bak '/^language:/d' "$TMP/nolang/_system/wiki.yaml" && rm -f "$TMP/nolang/_system/wiki.yaml.bak"
+done
 
 echo "== sync names a docs/req42/ the product no longer ships (meta#65)"
 mkdir -p "$TMP/nolang/docs/req42" && echo "old copy" > "$TMP/nolang/docs/req42/README.md"
 echo "language: en" >> "$TMP/nolang/_system/wiki.yaml"
+cp "$SRC_ROOT/_system/workflows/capture.md" "$TMP/nolang/_system/workflows/capture.md"
 # --force: the project has no git, so sync would refuse to overwrite anything
 "$SCRIPT" sync "$TMP/nolang" --force >"$TMP/req42-note.out" 2>&1 && grep -q 'docs/req42/ is no longer shipped' "$TMP/req42-note.out" \
   && grep -q 'rm -r docs/req42' "$TMP/req42-note.out" && grep -q 'old copy' "$TMP/nolang/docs/req42/README.md"
 check $? "sync names the leftover docs/req42/ and keeps it"
+# the project was just synced, so its only difference from the product is the leftover copy
+"$SCRIPT" harvest "$TMP/nolang" --out "$TMP/req42-harvest.patch" >"$TMP/req42-harvest.out" 2>&1 \
+  && grep -q 'No differences on the product paths' "$TMP/req42-harvest.out" && [ ! -e "$TMP/req42-harvest.patch" ]
+check $? "harvest does not bring a leftover docs/req42/ back"
 ! grep -q 'docs/req42' "$TMP/sync.out" 2>/dev/null; check $? "a project without docs/req42/ gets no such note"
 
 echo "== sync refuses a non-project directory"
