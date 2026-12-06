@@ -113,6 +113,7 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [FR-045](../wiki/functional-requirements/FR-045-requirements-documentation-req42.md) — Requirements documentation (req42) in the same specification as architecture (feature).
 - [FR-046](../wiki/functional-requirements/FR-046-apply-project-specific-conventions.md) — Apply project-specific conventions (story, Should; parent FR-040).
 - [FR-047](../wiki/functional-requirements/FR-047-offer-a-shared-skill-retrospective-in-meta.md) — Offer a shared skill retrospective in Meta (story, Should; parent FR-040).
+- [FR-048](../wiki/functional-requirements/FR-048-record-roadmap-entries.md) — Record roadmap entries in R5 (Roadmap) (story, Must; parent FR-045).
 
 ## Quality requirements
 
@@ -187,6 +188,7 @@ Former ADRs keep their number (ADR-NNNN → DR-NNN, see DR-034); gaps are record
 - [DR-043](../wiki/decisions/DR-043-q42-dimensions-classify-quality-requirements.md) — Q42 dimensions, one or more, classify quality requirements instead of the ISO 25010 attribute (meta#35). accepted.
 - [DR-044](../wiki/decisions/DR-044-types-and-stereotypes-hold-the-rules-templates-hold-only-the-page.md) — Types and stereotypes hold the rules, templates hold only the page: notations become FR stereotypes, a stereotype extends one type with its own fields and template (`<!-- super -->`), files are named `<construct>.<name>.md`. Amends DR-035, DR-038. Accepted.
 - [DR-045](../wiki/decisions/DR-045-the-product-is-multilingual-the-project-language-selects.md) — The product is multilingual; `language:` in `wiki.yaml` selects the project language, templates and labels; the product ships no req42 reading copy. Amends DR-007, DR-011. accepted.
+- [DR-046](../wiki/decisions/DR-046-roadmap-owns-release-assignments.md) — Roadmap owns release assignments for the story map. Amends DR-018. Draft.
 
 ## Issues
 
@@ -234,3 +236,4 @@ Former ADRs keep their number (ADR-NNNN → DR-NNN, see DR-034); gaps are record
 - [SRC-044](../raw/sources/SRC-044-resources-teams-in-systems42.md) — Resources & Teams in Systems42. Origin: `raw/ingested/resources-and-teams.md`.
 - [SRC-045](../raw/sources/SRC-045-requirements-documentation-req42.md) — Requirements documentation (req42). Origin: `raw/ingested/req42-requirements-documentation.md`.
 - [SRC-046](../raw/sources/SRC-046-project-conventions-and-meta-retrospectives.md) — Project conventions and Meta retrospectives. Origin: `raw/ingested/meta-skill-retrospectives.md`.
+- [SRC-047](../raw/sources/SRC-047-record-roadmap-entries.md) — Record roadmap entries. Origin: `raw/ingested/record-roadmap-entries.md`.
