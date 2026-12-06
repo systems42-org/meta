@@ -17,8 +17,8 @@ release: unscheduled
 lane: platform
 order:
 goal: []
-delivery:
-delivery-checked:
+delivery: implemented
+delivery-checked: 2026-12-06T17:59:11+01:00
 ---
 
 # Apply project-specific conventions
