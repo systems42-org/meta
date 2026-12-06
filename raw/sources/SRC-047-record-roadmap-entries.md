@@ -24,6 +24,9 @@ Approved source for planning deliverables and their timing, responsibility, and 
 3. What rule applies to release entries? → Mark releases explicitly. A story belongs to at most one release. Metamodel lint reports duplicate assignments. Drop the additional scenario for references from other roadmap entries.
 4. Which projections consume roadmap release assignments? → Story map and backlog ranking. Meta checks their declarations and the dashboard verifies the rendered grouping.
 5. How are mixed delivery precisions ordered? → Use the period start for sorting, preserve the displayed precision, and put entries with open timing last.
+6. What scope can a release assign? → A whole functional requirement or a named use-case slice, such as its main flow or an extension. Distinct slices can go into different releases. Assigning the same scope twice, including a whole use case and one of its slices in different releases, is a conflict. This refines the earlier story-only wording in answer 3.
+7. Can a release assign pieces of a user story? → Assign user stories only as whole requirements. For a Sea- or Fish-level use case, allow a whole use case or one main flow or directly listed extension per assignment. Separate slice assignments may share a release. Report missing slices in metamodel lint and label slices in each release of a split use case in the dashboard. Stop migration before writing when a named legacy release targets an unsupported requirement.
+8. Are release assignments limited to built-in stories and use cases? → No. A whole FR is eligible at any directly implementable level declared by its stereotype, including custom ones. A part can be assigned if its stereotype supports implementation in slices and that part can be identified. Use Cases are an example of slice support. This clarifies the scope of answer 7.
 
 ## Decisions while grilling
 
