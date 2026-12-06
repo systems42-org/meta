@@ -194,7 +194,7 @@ Former ADRs keep their number (ADR-NNNN → DR-NNN, see DR-034); gaps are record
 - [DR-043](../wiki/decisions/DR-043-q42-dimensions-classify-quality-requirements.md) — Q42 dimensions, one or more, classify quality requirements instead of the ISO 25010 attribute (meta#35). accepted.
 - [DR-044](../wiki/decisions/DR-044-types-and-stereotypes-hold-the-rules-templates-hold-only-the-page.md) — Types and stereotypes hold the rules, templates hold only the page: notations become FR stereotypes, a stereotype extends one type with its own fields and template (`<!-- super -->`), files are named `<construct>.<name>.md`. Amends DR-035, DR-038. Accepted.
 - [DR-045](../wiki/decisions/DR-045-the-product-is-multilingual-the-project-language-selects.md) — The product is multilingual; `language:` in `wiki.yaml` selects the project language, templates and labels; the product ships no req42 reading copy. Amends DR-007, DR-011. accepted.
-- [DR-046](../wiki/decisions/DR-046-roadmap-owns-release-assignments.md) — Roadmap owns release assignments for the story map. Amends DR-018. Draft.
+- [DR-046](../wiki/decisions/DR-046-roadmap-owns-release-assignments.md) — Roadmap owns release assignments for the story map. Amends DR-018. accepted.
 
 ## Issues
 
