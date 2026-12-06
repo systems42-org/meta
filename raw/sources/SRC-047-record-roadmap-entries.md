@@ -20,6 +20,10 @@ Approved source for planning deliverables and their timing, responsibility, and 
 ## Closing round
 
 1. Is R5 (Roadmap) a Must or a Should? → Must.
+2. How is the legacy release field retired? → Match release keys exactly and remove the old field after successful migration. Stop with a list of the affected pages for ambiguous matches and named releases on epics or features.
+3. What rule applies to release entries? → Mark releases explicitly. A story belongs to at most one release. Metamodel lint reports duplicate assignments. Drop the additional scenario for references from other roadmap entries.
+4. Which projections consume roadmap release assignments? → Story map and backlog ranking. Meta checks their declarations and the dashboard verifies the rendered grouping.
+5. How are mixed delivery precisions ordered? → Use the period start for sorting, preserve the displayed precision, and put entries with open timing last.
 
 ## Decisions while grilling
 
@@ -27,4 +31,4 @@ Approved source for planning deliverables and their timing, responsibility, and 
 - Migrate named legacy `release` values once. Link the stories to matching release entries and create draft entries for missing releases, with unknown dates and responsibility left open. Empty values, `backlog`, and `unscheduled` stay unplanned.
 - Preserve the precision of planned delivery timing as day, month, quarter, or year. Leave the date open if it is unknown.
 - A roadmap entry may name one responsible person or team. Link the existing stakeholder or team resource when there is a page, or name the person or team in prose. Record resource dependencies separately through `uses`.
-- Each story may belong to at most one planned release. Systems42 reports duplicate assignments. Other roadmap entries may refer to the same story.
+- Each story may belong to at most one planned release. Systems42 reports duplicate assignments.

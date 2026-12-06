@@ -30,14 +30,15 @@ As a [[STK-003-product-owners|product owner]], I want **to record planned delive
 **Acceptance criteria.** > follows [[acceptance-criteria]]
 
 - Given a planned deliverable, when Capture records it in R5 (Roadmap), then its entry describes what will be delivered and links either to functional requirements or to architecture building blocks.
-- Given delivery plans for an exact day, a month, a quarter, or a year, when Capture records them, then each entry preserves its stated precision for chronological ordering. An entry can leave its delivery timing open.
+- Given entries with delivery timing at day, month, quarter, or year precision, when the roadmap is ordered chronologically, then each entry keeps its stated precision and sorts by the start of its period. Entries with open timing come last.
 - Given a named person or team responsible for a deliverable, when Capture records the entry, then it links to the existing stakeholder or team resource page if available and otherwise names the person or team in prose. An entry can also leave responsibility open.
 - Given an entry that draws on project resources, when Capture records it, then `uses` links the relevant resources from R4 (Resources & Teams), independently of who is responsible for delivery.
-- Given a story assigned to a release entry, when a reader views the [[projection.story-map|story map]], then the story appears under that release using the roadmap assignment. If two release entries assign the same story, Systems42 reports the conflict. Other roadmap entries may also refer to the story.
-- Given a project with legacy story `release` values, when it adopts roadmap-based assignments, then a one-time migration links the stories to the matching release entries. It creates draft entries for missing named releases and leaves unknown delivery dates and responsibility open. Stories marked `backlog`, `unscheduled`, or with an empty value remain unplanned.
+- Given a roadmap entry explicitly marked as a release, when it links a story, then that link assigns the story to the release. A story may belong to at most one release. Metamodel lint reports the story and both release entries if it finds a duplicate assignment.
+- Given a valid roadmap release assignment, when the project defines release grouping for the [[projection.story-map|story map]] and [[projection.backlog-ranking|backlog ranking]], then both Meta projection declarations use the roadmap assignment. The dashboard verifies where the story appears in its rendered view.
+- Given a project with legacy `release` values, when it adopts roadmap-based assignments, then a one-time migration matches each named story release exactly to a roadmap release key. It creates draft entries for missing named releases and leaves unknown delivery dates and responsibility open. Empty values, `backlog`, and `unscheduled` remain unplanned. The migration stops before making changes and lists the affected pages if a match is ambiguous or an epic or feature names a release. After a successful migration, it removes the legacy field. A story without a roadmap release assignment is unplanned.
 
 ## Hierarchy
 
 - **Parent:** [[FR-045-requirements-documentation-req42|Requirements documentation (req42)]].
 
-The resource links depend on [[FR-044-record-project-resources-and-teams|R4 (Resources & Teams)]]. [[DR-046-roadmap-owns-release-assignments|The release-assignment decision]] explains the source of the story map. The [[SRC-047-record-roadmap-entries#Closing round|closing round]] records priority.
+The resource links depend on [[FR-044-record-project-resources-and-teams|R4 (Resources & Teams)]]. [[DR-046-roadmap-owns-release-assignments|The release-assignment decision]] explains the source of the story map and ranked backlog. The [[SRC-047-record-roadmap-entries#Closing round|closing round]] records priority and the review refinements.
