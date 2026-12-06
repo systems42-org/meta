@@ -109,6 +109,7 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [FR-040](../wiki/functional-requirements/FR-040-evolve-the-method.md) — Evolve the method (epic, Must, enabler; maintainers change the method and deliver it to derived projects).
 - [FR-041](../wiki/functional-requirements/FR-041-check-the-metamodel-for-consistency.md) — Check the metamodel for consistency (story, Must; parent FR-040).
 - [FR-042](../wiki/functional-requirements/FR-042-carry-method-changes-into-derived-projects.md) — Carry method changes into derived projects (story, Must; sync keeps or reports project changes; parent FR-040).
+- [FR-044](../wiki/functional-requirements/FR-044-record-project-resources-and-teams.md) — Record project resources and teams in R4 (Resources & Teams) (story, Must).
 
 ## Quality requirements
 
@@ -227,3 +228,4 @@ Former ADRs keep their number (ADR-NNNN → DR-NNN, see DR-034); gaps are record
 - [SRC-040](../raw/sources/SRC-040-systems42-logo.md) — The systems42 logo, its files and rules. Origin: `raw/ingested/systems42-logo/`.
 - [SRC-041](../raw/sources/SRC-041-systems42-site-product-users.md) — systems42.org PRODUCT.md, section "Users". Origin: `raw/ingested/systems42-site-product-users.md`.
 - [SRC-042](../raw/sources/SRC-042-requirements-for-types-and-templates.md) — Requirements for the method's types and templates (inspired by meta#77). Origin: `raw/ingested/issue-77-types-and-templates.md`.
+- [SRC-044](../raw/sources/SRC-044-resources-teams-in-systems42.md) — Resources & Teams in Systems42. Origin: `raw/ingested/resources-and-teams.md`.
