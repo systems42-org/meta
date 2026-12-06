@@ -111,6 +111,8 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [FR-042](../wiki/functional-requirements/FR-042-carry-method-changes-into-derived-projects.md) — Carry method changes into derived projects (story, Must; sync keeps or reports project changes; parent FR-040).
 - [FR-044](../wiki/functional-requirements/FR-044-record-project-resources-and-teams.md) — Record project resources and teams in R4 (Resources & Teams) (story, Must; parent FR-045).
 - [FR-045](../wiki/functional-requirements/FR-045-requirements-documentation-req42.md) — Requirements documentation (req42) in the same specification as architecture (feature).
+- [FR-046](../wiki/functional-requirements/FR-046-apply-project-specific-conventions.md) — Apply project-specific conventions (story, Should; parent FR-040).
+- [FR-047](../wiki/functional-requirements/FR-047-offer-a-shared-skill-retrospective-in-meta.md) — Offer a shared skill retrospective in Meta (story, Should; parent FR-040).
 
 ## Quality requirements
 
@@ -231,3 +233,4 @@ Former ADRs keep their number (ADR-NNNN → DR-NNN, see DR-034); gaps are record
 - [SRC-042](../raw/sources/SRC-042-requirements-for-types-and-templates.md) — Requirements for the method's types and templates (inspired by meta#77). Origin: `raw/ingested/issue-77-types-and-templates.md`.
 - [SRC-044](../raw/sources/SRC-044-resources-teams-in-systems42.md) — Resources & Teams in Systems42. Origin: `raw/ingested/resources-and-teams.md`.
 - [SRC-045](../raw/sources/SRC-045-requirements-documentation-req42.md) — Requirements documentation (req42). Origin: `raw/ingested/req42-requirements-documentation.md`.
+- [SRC-046](../raw/sources/SRC-046-project-conventions-and-meta-retrospectives.md) — Project conventions and Meta retrospectives. Origin: `raw/ingested/meta-skill-retrospectives.md`.

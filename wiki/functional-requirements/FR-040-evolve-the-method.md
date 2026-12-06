@@ -4,7 +4,7 @@ type: functional-requirement
 title: Evolve the method
 status: draft
 created: 2026-12-01
-updated: 2026-12-02
+updated: 2026-12-06
 sources: ["[[SRC-042-requirements-for-types-and-templates]]"]
 related: ["[[ISS-023-no-goal-for-maintainers-evolving-the-method]]", "[[DT-027-metamodel]]", "[[STK-008-founders-and-maintainers]]", "[[QR-007-understandable-for-maintainers]]", "[[FR-041-check-the-metamodel-for-consistency]]", "[[FR-042-carry-method-changes-into-derived-projects]]"]
 tags: [functional-requirement]
@@ -36,7 +36,7 @@ Maintainers change the method's types, templates, frameworks, notations and work
 ## Hierarchy
 
 - **Parent:** none.
-- **Children:** [[FR-041-check-the-metamodel-for-consistency|FR-041]], [[FR-042-carry-method-changes-into-derived-projects|FR-042]].
+- **Children:** [[FR-041-check-the-metamodel-for-consistency|FR-041]], [[FR-042-carry-method-changes-into-derived-projects|FR-042]], [[FR-046-apply-project-specific-conventions|FR-046]], [[FR-047-offer-a-shared-skill-retrospective-in-meta|FR-047]].
 
 > [!note] Open points
 > - No goal is linked: a goal for the maintainers is missing, see
