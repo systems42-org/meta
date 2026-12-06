@@ -608,11 +608,16 @@ Migrate it first:  $0 migrate-stereotypes \"$target\"   (then review, commit, an
 $legacy
 Migrate it first:  $0 migrate-keys \"$target\"   (then review, commit, and sync again)"
   fi
-  if ! legacy="$(python3 "$HERE/migrate-roadmap.py" --check "$target")"; then
+  if legacy="$(python3 "$HERE/migrate-roadmap.py" --check "$target")"; then
+    :
+  elif [ "$?" -eq 1 ]; then
     die "sync: $target still needs the roadmap release migration for metamodel 0.7:
 $legacy
 Preview it:  $0 migrate-roadmap \"$target\" --preview
 Migrate it before syncing the new schema:  $0 migrate-roadmap \"$target\"   (then review, commit, and sync again)"
+  else
+    die "sync: could not check legacy roadmap release assignments in $target:
+$legacy"
   fi
 
   # sync overwrites the project's copies of the product files and deletes

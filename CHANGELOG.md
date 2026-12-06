@@ -26,7 +26,8 @@ Unreleased changes sit at the top until the next Starter Kit release.
 - **Breaking in metamodel 0.7:** the Story Map and backlog ranking use R5
   release assignments. The FR `release` field is retired. Run
   `new-project.sh migrate-roadmap <project> --preview`, review the plan,
-  then migrate and commit before `sync`. Keep the Starter Kit release on
+  then migrate and commit before `sync`. Empty fields and the exact values
+  `backlog` and `unscheduled` stay unplanned. Keep the Starter Kit release on
   hold until the pinned dashboard release reads the new grouping.
 - **The project language is a setting** (DR-045,
   [meta#65](https://github.com/systems42-org/meta/issues/65)).

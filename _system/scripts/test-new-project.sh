@@ -713,6 +713,9 @@ roadmap_project="$TMP/roadmap"
   || { cat "$TMP/roadmap-new.out"; exit 1; }
 grep -q '^## Roadmap$' "$roadmap_project/_system/index.md" && [ -f "$roadmap_project/wiki/roadmap/.gitkeep" ]
 check $? "new supplies the roadmap folder and index section"
+# A project from before 0.7 has neither the folder nor the Roadmap heading.
+rm "$roadmap_project/wiki/roadmap/.gitkeep" && rmdir "$roadmap_project/wiki/roadmap"
+sed -i.bak '/^## Roadmap$/d' "$roadmap_project/_system/index.md" && rm "$roadmap_project/_system/index.md.bak"
 legacy_fr="$roadmap_project/wiki/functional-requirements/FR-001-legacy.md"
 cat > "$legacy_fr" <<'EOF'
 ---
@@ -735,11 +738,22 @@ check $? "sync requires migration even with --force and keeps the original relea
 check $? "roadmap migration previews a new release without writing it"
 "$SCRIPT" migrate-roadmap "$roadmap_project" >"$TMP/roadmap-migration.out" 2>&1 \
   && ! grep -q '^release:' "$legacy_fr" \
-  && grep -q 'FR-001-legacy' "$roadmap_project/wiki/roadmap/RDM-001-v1-0.md"
-check $? "roadmap migration moves the assignment out of the legacy requirement"
+  && grep -q 'FR-001-legacy' "$roadmap_project/wiki/roadmap/RDM-001-v1-0.md" \
+  && awk '/^## Roadmap$/ { roadmap = 1 }
+    /^- \[RDM-001\].*Release "v1[.]0"[.]$/ { release = roadmap }
+    /^## Building blocks$/ { before_blocks = release }
+    END { exit !before_blocks }' "$roadmap_project/_system/index.md"
+check $? "roadmap migration creates the release and indexes its key before Building blocks"
 "$SCRIPT" sync "$roadmap_project" --force >"$TMP/roadmap-sync.out" 2>&1 \
   && python3 "$roadmap_project/_system/scripts/metamodel-lint.py" >/dev/null
 check $? "the migrated project syncs and passes metamodel lint"
+broken_fr="$roadmap_project/wiki/functional-requirements/FR-002-broken.md"
+printf '%s\n' '---' 'id: FR-002' 'type: functional-requirement' 'stereotype: agile' 'level: story' 'title: [broken' '---' > "$broken_fr"
+! "$SCRIPT" sync "$roadmap_project" --force >"$TMP/roadmap-sync.out" 2>&1 \
+  && grep -q 'could not check legacy roadmap release assignments' "$TMP/roadmap-sync.out" \
+  && grep -q 'FR-002-broken.md' "$TMP/roadmap-sync.out" \
+  && ! grep -q 'needs the roadmap release migration' "$TMP/roadmap-sync.out"
+check $? "sync distinguishes unreadable frontmatter from legacy release assignments"
 
 echo
 if [ "$failures" -eq 0 ]; then echo "all checks passed"; else echo "$failures check(s) failed"; exit 1; fi

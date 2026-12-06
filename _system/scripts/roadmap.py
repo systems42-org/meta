@@ -100,8 +100,8 @@ def implementable_stereotype(model: mm.Metamodel, page: Page) -> dict:
 
 def use_case_slices(body: str) -> set[str]:
     """Read the existing top-level Cockburn sections and directly listed extensions."""
-    chunks = re.split(r"^##\s+([^\n]+)\s*\n", body, flags=re.M)
-    sections = dict(zip(chunks[1::2], chunks[2::2]))
+    chunks = re.split(r"^##[ \t]+([^\n]+)\n", body, flags=re.M)
+    sections = {heading.strip(): content for heading, content in zip(chunks[1::2], chunks[2::2])}
     result = {"main"} if re.search(r"^\d+\.\s+\S", sections.get("Main flow", ""), re.M) else set()
     result.update(EXTENSION.findall(sections.get("Extensions", "")))
     return result

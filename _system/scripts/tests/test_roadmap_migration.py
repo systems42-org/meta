@@ -58,6 +58,11 @@ def test_sorted_mixed_precision_and_invalid_dates():
         raise AssertionError(f"Accepted invalid timing: {bad!r}")
 
 
+def test_cockburn_headings_accept_trailing_space():
+    body = "## Main flow \r\n\r\n1. Place an order.\r\n\r\n## Extensions  \r\n- *1a.* Out of stock.\r\n"
+    assert roadmap.use_case_slices(body) == {"main", "1a"}
+
+
 def test_exact_migration_and_retry_keep_existing_entries_and_requirement_text():
     with tempfile.TemporaryDirectory() as temp:
         root = Path(temp)
@@ -121,9 +126,45 @@ def test_legacy_value_removal_preserves_its_exact_yaml_spelling():
     assert yaml.safe_load(roadmap.remove_legacy_release("---\nstatus: draft\nrelease: 0.1\n---\n")[1].split("---")[1]) == {"status": "draft"}
 
 
+def test_invalid_existing_slice_is_reported_before_serializing_targets():
+    with tempfile.TemporaryDirectory() as temp:
+        root = Path(temp)
+        project(root)
+        requirement(root, 1, "v1.0")
+        requirement(root, 2, "unscheduled")
+        release = existing_release(root, 1, "v1.0")
+        text = release.read_text(encoding="utf-8").replace(
+            "targets: []", 'targets: [{to: "[[FR-002-example]]", slice: 2027-06-30}]')
+        release.write_text(text, encoding="utf-8")
+        before = snapshot(root)
+        result = run(root)
+        assert result.returncode == 2, result.stderr
+        assert "RDM-001-existing.md: slice must be a name" in result.stderr, result.stderr
+        assert snapshot(root) == before
+
+
+def test_removing_legacy_release_keeps_other_frontmatter_parseable():
+    with tempfile.TemporaryDirectory() as temp:
+        root = Path(temp)
+        project(root)
+        page = requirement(root, 1, "&legacy v1.0")
+        text = page.read_text(encoding="utf-8")
+        page.write_text(text.replace("release: &legacy v1.0\n", "release: &legacy v1.0\ntags: [*legacy]\n"),
+                        encoding="utf-8")
+        before = snapshot(root)
+        result = run(root)
+        assert result.returncode == 2, result.stdout
+        assert "FR-001-example.md: removing release would leave invalid frontmatter" in result.stderr, result.stderr
+        assert "undefined alias" in result.stderr
+        assert snapshot(root) == before
+
+
 if __name__ == "__main__":
     test_sorted_mixed_precision_and_invalid_dates()
+    test_cockburn_headings_accept_trailing_space()
     test_exact_migration_and_retry_keep_existing_entries_and_requirement_text()
     test_ambiguous_or_ineligible_legacy_assignments_stop_before_writing()
     test_legacy_value_removal_preserves_its_exact_yaml_spelling()
+    test_invalid_existing_slice_is_reported_before_serializing_targets()
+    test_removing_legacy_release_keeps_other_frontmatter_parseable()
     print("ALL PASSED")

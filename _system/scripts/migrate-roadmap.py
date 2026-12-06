@@ -29,6 +29,13 @@ def read(path: Path) -> str:
     return path.read_text(encoding="utf-8")
 
 
+def check_rewritten_page(path: Path, text: str, action: str) -> None:
+    try:
+        roadmap.load_page(text)
+    except (ValueError, yaml.YAMLError) as exc:
+        raise ValueError(f"{path}: {action} would leave invalid frontmatter: {exc}") from exc
+
+
 def legacy_pages(root: Path) -> dict[Path, tuple[str, str, str]]:
     legacy = {}
     for path in sorted((root / "wiki/functional-requirements").glob("*.md")):
@@ -38,6 +45,7 @@ def legacy_pages(root: Path) -> dict[Path, tuple[str, str, str]]:
         except (ValueError, yaml.YAMLError) as exc:
             raise ValueError(f"{path.relative_to(root)}: {exc}") from exc
         if value is not None:
+            check_rewritten_page(path.relative_to(root), updated, "removing release")
             legacy[path] = value, text, updated
     return legacy
 
@@ -75,7 +83,11 @@ def add_to_index(text: str, links: list[str]) -> str:
     heading = "## Roadmap\n"
     start = text.find(heading)
     if start == -1:
-        return text.rstrip() + "\n\n" + heading + "\n" + "\n".join(links) + "\n"
+        section = heading + "\n" + "\n".join(links) + "\n"
+        start = text.find("## Building blocks\n")
+        if start == -1:
+            return text.rstrip() + "\n\n" + section
+        return text[:start].rstrip() + "\n\n" + section + "\n" + text[start:]
     end = text.find("\n## ", start + len(heading))
     end = len(text) if end == -1 else end
     section = text[start:end].rstrip()
@@ -134,6 +146,7 @@ def plan(root: Path, legacy: dict[Path, tuple[str, str, str]]) -> dict[Path, Cha
     numbers = [int(value.rsplit("-", 1)[1]) for value in mm.used_ids(model, roadmap.TYPE)]
     number = max(numbers, default=0)
     assignments_in_index = []
+    pending = {}
     for key, stems in sorted(assignments.items()):
         path = releases.get(key)
         if path is None:
@@ -142,32 +155,38 @@ def plan(root: Path, legacy: dict[Path, tuple[str, str, str]]) -> dict[Path, Cha
             path = root / roadmap.FOLDER / f"{page_id}-{mm.slug(key)}.md"
             before = None
             text = new_release(root, page_id, key)
+            entry = roadmap.load_page(text)
             fields = {"kind": "release", "release-key": key}
             targets = []
         else:
             before = text = old_entries[path]
+            entry = entries[path]
             fields = {}
-            targets = entries[path].fields.get("targets")
+            targets = entry.fields.get("targets")
             if not isinstance(targets, list):
                 raise ValueError(f"{path.relative_to(root)}: targets must be a list before migration")
         already = {roadmap.target_stem(target.get("to")) for target in targets
                    if isinstance(target, dict) and target.get("slice") is None}
         additions = [{"to": f"[[{stem}]]"} for stem in sorted(set(stems) - already)]
         if before is None or additions:
-            after = update_fields(text, {**fields, "targets": targets + additions})
-            changes[path] = Change(before, after)
-            entries[path] = roadmap.load_page(after)
-        assignments_in_index.append((entries[path].fields.get("id", path.stem), path.relative_to(root).as_posix()))
+            fields["targets"] = targets + additions
+            entries[path] = roadmap.Page({**entry.fields, **fields}, entry.body)
+            pending[path] = (before, text, fields)
+        assignments_in_index.append((entry.fields.get("id", path.stem), path.relative_to(root).as_posix(), key))
 
     problems = roadmap.check_entries({path.relative_to(root): p for path, p in entries.items()},
                                    collect_targets(root, model), model)
     if problems:
         raise ValueError("\n".join(problems))
+    for path, (before, text, fields) in pending.items():
+        after = update_fields(text, fields)
+        check_rewritten_page(path.relative_to(root), after, "updating release targets")
+        changes[path] = Change(before, after)
     index = root / "_system/index.md"
     if index.is_file():
         before = read(index)
-        links = [f"- [{page_id}](../{path}) — Migrated release."
-                 for page_id, path in assignments_in_index if f"(../{path})" not in before]
+        links = [f"- [{page_id}](../{path}) — Release {json.dumps(key, ensure_ascii=False)}."
+                 for page_id, path, key in assignments_in_index if f"(../{path})" not in before]
         if links:
             changes[index] = Change(before, add_to_index(before, links))
     return changes
