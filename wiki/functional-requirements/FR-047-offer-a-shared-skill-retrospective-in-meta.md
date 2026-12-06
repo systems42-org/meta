@@ -17,8 +17,8 @@ release: unscheduled
 lane: platform
 order:
 goal: []
-delivery:
-delivery-checked:
+delivery: implemented
+delivery-checked: 2026-12-06T16:47:15+01:00
 ---
 
 # Offer a shared skill retrospective in Meta
