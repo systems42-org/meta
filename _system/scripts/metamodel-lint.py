@@ -36,6 +36,8 @@ raises when they drift, so this script diffs them:
   * diagram pages: the type's prefix or an old one, only declared fields,
     `diagram-type` and `syntax` from their lists, exactly one diagram block
     in the language `syntax` names, every `shows:` target an existing page;
+  * resource pages: valid kind, paired amount and unit, optional availability
+    dates and existing member links limited to teams;
   * every link in a relation field, on every page: its target is a page of
     a type the relation's edges allow for the type of the linking page
     (meta#154); `--no-targets` skips this check;
@@ -48,9 +50,10 @@ Exit status 1 on any finding. Requires PyYAML.
 from __future__ import annotations
 
 import argparse
+import math
 import re
 import sys
-from datetime import datetime
+from datetime import date, datetime
 from pathlib import Path
 
 try:
@@ -370,6 +373,63 @@ def lint_quality_requirements(spec: dict) -> None:
         for d in dims:
             if str(d) not in allowed:
                 fail(f"{where}: dimension {d} is not one of {', '.join(allowed)}")
+
+
+def lint_resources(spec: dict) -> None:
+    folder = ROOT / spec["folder"]
+    kinds = next((field.get("values", []) for field in spec.get("fields", [])
+                  if field.get("name") == "kind"), [])
+    wiki_pages = {path.stem for path in (ROOT / "wiki").rglob("*.md")}
+    for path in sorted(folder.glob("*.md")):
+        where = path.relative_to(ROOT)
+        data = frontmatter(path)
+        if not isinstance(data, dict):
+            fail(f"{where}: frontmatter must be a mapping")
+            continue
+        kind = data.get("kind")
+        if kind not in kinds:
+            fail(f"{where}: kind is required and must be one of {', '.join(kinds)}")
+
+        amount = data.get("amount")
+        unit = data.get("unit")
+        if (amount is None) != (unit is None):
+            fail(f"{where}: amount and unit must be recorded together")
+        if amount is not None and (type(amount) not in (int, float)
+                                   or isinstance(amount, float) and not math.isfinite(amount)):
+            fail(f"{where}: amount must be a finite number")
+        if unit is not None and (not isinstance(unit, str) or not unit.strip()):
+            fail(f"{where}: unit must be non-empty text")
+
+        available = data.get("available")
+        if available is not None:
+            if not isinstance(available, dict) or set(available) - {"from", "until"}:
+                fail(f"{where}: available must be a map with only from and until keys")
+            else:
+                for key, value in available.items():
+                    if value is None:
+                        continue
+                    text = str(value)
+                    try:
+                        valid = date.fromisoformat(text).isoformat() == text
+                    except ValueError:
+                        valid = False
+                    if not valid:
+                        fail(f"{where}: available.{key} must be a date in YYYY-MM-DD format")
+
+        members = data.get("members")
+        if members is None or members == []:
+            continue
+        if kind != "team":
+            fail(f"{where}: only a team can have members")
+        if not isinstance(members, list):
+            fail(f"{where}: members must be a list of wikilinks")
+            continue
+        for member in members:
+            links = linked_pages(member) if isinstance(member, str) else []
+            if not links:
+                fail(f"{where}: member {member} is not a wikilink")
+            elif links[0] not in wiki_pages:
+                fail(f"{where}: member {links[0]} does not name an existing wiki page")
 
 
 def check_translations(where, value) -> None:
@@ -868,6 +928,8 @@ def main() -> int:
         lint_diagrams(types["diagram"], universal)
     if "quality-requirement" in types:
         lint_quality_requirements(types["quality-requirement"])
+    if "resource" in types:
+        lint_resources(types["resource"])
 
     lint_unique_ids()
     lint_translations()

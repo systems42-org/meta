@@ -17,8 +17,8 @@ release: backlog
 lane: backbone
 order:
 goal: []
-delivery:
-delivery-checked:
+delivery: implemented
+delivery-checked: 2026-12-06T16:18:05+01:00
 ---
 
 # Record project resources and teams

@@ -407,6 +407,58 @@ def test_quality_requirements_name_q42_dimensions():
     assert "QR-001-ok" not in out, out
 
 
+def test_resource_pages_accept_budget_deadline_team_and_unquantified_funding():
+    def setup(root):
+        _page(root, "wiki/stakeholders", "STK-001-owner", "stakeholder")
+        _page(root, "wiki/resources", "RES-001-budget", "resource",
+              "kind: budget\namount: 120000\nunit: EUR\n"
+              "available: {from: 2027-01-01, until: 2027-06-30}\nmembers: []\n")
+        _page(root, "wiki/resources", "RES-002-deadline", "resource",
+              "kind: time\navailable: {until: 2027-06-30}\n")
+        _page(root, "wiki/resources", "RES-003-team", "resource",
+              'kind: team\namount: 2.5\nunit: FTE\navailable: {from: 2027-03-01}\n'
+              'members: ["[[STK-001-owner]]"]\n')
+        _page(root, "wiki/resources", "RES-004-funding", "resource",
+              "kind: budget\namount:\nunit:\navailable: {}\nmembers: []\n")
+
+    result = _lint_copy(setup)
+    assert "wiki/resources/" not in result.stdout, result.stdout
+    assert "Traceback" not in result.stderr, result.stderr
+
+
+def test_resource_pages_reject_invalid_fields_and_member_links():
+    def setup(root):
+        _page(root, "wiki/resources", "RES-001-missing-kind", "resource")
+        _page(root, "wiki/resources", "RES-002-bad-kind", "resource", "kind: staff\n")
+        _page(root, "wiki/resources", "RES-003-amount-only", "resource", "kind: budget\namount: 0\n")
+        _page(root, "wiki/resources", "RES-004-unit-only", "resource", "kind: budget\nunit: EUR\n")
+        _page(root, "wiki/resources", "RES-005-not-number", "resource", 'kind: budget\namount: "120,000"\nunit: EUR\n')
+        _page(root, "wiki/resources", "RES-006-bad-date-keys", "resource", "kind: time\navailable: {end: 2027-06-30}\n")
+        _page(root, "wiki/resources", "RES-007-bad-date-value", "resource", "kind: time\navailable: {until: June}\n")
+        _page(root, "wiki/stakeholders", "STK-001-owner", "stakeholder")
+        _page(root, "wiki/resources", "RES-008-non-team", "resource",
+              'kind: budget\nmembers: ["[[STK-001-owner]]"]\n')
+        _page(root, "wiki/resources", "RES-009-wrong-member", "resource",
+              'kind: team\nmembers: ["[[RES-008-non-team]]", "[[STK-002-missing]]", Alice]\n')
+
+    result = _lint_copy(setup)
+    assert "Traceback" not in result.stderr, result.stderr
+    for name, finding in (
+        ("RES-001-missing-kind", "kind is required"),
+        ("RES-002-bad-kind", "kind is required"),
+        ("RES-003-amount-only", "amount and unit must be recorded together"),
+        ("RES-004-unit-only", "amount and unit must be recorded together"),
+        ("RES-005-not-number", "amount must be a finite number"),
+        ("RES-006-bad-date-keys", "available must be a map with only from and until keys"),
+        ("RES-007-bad-date-value", "available.until must be a date in YYYY-MM-DD format"),
+        ("RES-008-non-team", "only a team can have members"),
+        ("RES-009-wrong-member", "members links RES-008-non-team (resource); relation members allows stakeholder"),
+        ("RES-009-wrong-member", "member STK-002-missing does not name an existing wiki page"),
+        ("RES-009-wrong-member", "member Alice is not a wikilink"),
+    ):
+        assert f"{name}.md: {finding}" in result.stdout, result.stdout
+
+
 def test_two_pages_never_share_an_id():
     """ISS-017: parallel branches can take the same number under different
     slugs. Git stays silent, the lint does not."""
@@ -642,6 +694,8 @@ if __name__ == "__main__":
     test_shipped_metamodel_pages_cite_no_decisions_or_requirements()
     test_keys_from_before_metamodel_0_6_are_findings()
     test_quality_requirements_name_q42_dimensions()
+    test_resource_pages_accept_budget_deadline_team_and_unquantified_funding()
+    test_resource_pages_reject_invalid_fields_and_member_links()
     test_two_pages_never_share_an_id()
     test_translations_map_language_codes_to_text()
     test_wiki_yaml_names_the_project_language()

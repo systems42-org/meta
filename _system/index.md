@@ -109,7 +109,7 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [FR-040](../wiki/functional-requirements/FR-040-evolve-the-method.md) — Evolve the method (epic, Must, enabler; maintainers change the method and deliver it to derived projects).
 - [FR-041](../wiki/functional-requirements/FR-041-check-the-metamodel-for-consistency.md) — Check the metamodel for consistency (story, Must; parent FR-040).
 - [FR-042](../wiki/functional-requirements/FR-042-carry-method-changes-into-derived-projects.md) — Carry method changes into derived projects (story, Must; sync keeps or reports project changes; parent FR-040).
-- [FR-044](../wiki/functional-requirements/FR-044-record-project-resources-and-teams.md) — Record project resources and teams in R4 (Resources & Teams) (story, Must; parent FR-045).
+- [FR-044](../wiki/functional-requirements/FR-044-record-project-resources-and-teams.md) — Record project resources and teams in R4 (Resources & Teams) (story, Must, implemented; parent FR-045).
 - [FR-045](../wiki/functional-requirements/FR-045-requirements-documentation-req42.md) — Requirements documentation (req42) in the same specification as architecture (feature).
 - [FR-046](../wiki/functional-requirements/FR-046-apply-project-specific-conventions.md) — Apply project-specific conventions (story, Should; parent FR-040).
 - [FR-047](../wiki/functional-requirements/FR-047-offer-a-shared-skill-retrospective-in-meta.md) — Offer a shared skill retrospective in Meta (story, Should; parent FR-040).
@@ -135,6 +135,10 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [CON-004](../wiki/constraints/CON-004-architecture-documented-with-arc42.md) — Architecture is documented with the full arc42 template (technical).
 - [CON-005](../wiki/constraints/CON-005-ubiquitous-language-is-english.md) — The ubiquitous language of this wiki is English; a per-project choice (organizational; formerly ADR-0005).
 - [CON-006](../wiki/constraints/CON-006-the-systems42-logo.md) — Systems42 carries the helix logo: colours, canonical files in `raw/`, rules; wordmark provisional (organizational).
+
+## Resources
+
+- [RES-001](../wiki/resources/RES-001-maintainer-funding.md) — Maintainer funding (budget, draft).
 
 ## Building blocks
 

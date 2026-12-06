@@ -392,6 +392,8 @@ every capture (`_system/workflows/capture.md`, step 7).
 
 ## Constraints
 
+## Resources
+
 ## Building blocks
 
 ## Decisions

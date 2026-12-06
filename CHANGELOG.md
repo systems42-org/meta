@@ -12,6 +12,12 @@ Unreleased changes sit at the top until the next Starter Kit release.
 
 ## [Unreleased]
 
+### Added
+- **Metamodel 0.7 brings R4 (Resources & Teams) into scope.** The `resource`
+  type uses `RES-NNN` IDs and `wiki/resources/`. Teams can link to existing
+  stakeholders with the `members` relation. Dashboard 0.23.0 shows a version
+  warning until a dashboard release supports 0.7.
+
 ### Changed
 - **The project language is a setting** (DR-045,
   [meta#65](https://github.com/systems42-org/meta/issues/65)).

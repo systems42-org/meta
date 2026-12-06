@@ -75,6 +75,8 @@ check $? "project 'make help' lists clean, not sync"
 [ ! -e "$TARGET/_system/adr" ]; check $? "no _system/adr/ (decisions are wiki content, DR-034)"
 [ -d "$TARGET/wiki/decisions" ] && only_gitkeep "$TARGET/wiki/decisions"; check $? "wiki/decisions exists and is empty"
 [ -e "$TARGET/_system/templates/en/template.decision-record.md" ]; check $? "ships the decision-record template"
+[ -e "$TARGET/_system/templates/en/template.resource.md" ] && grep -q '^## Resources$' "$TARGET/_system/index.md"
+check $? "new ships the resource template and an empty index section for resources"
 [ ! -e "$TARGET/_templates" ]; check $? "ships no _templates/ (DR-044)"
 [ -e "$TARGET/_system/anchors/madr.md" ]; check $? "ships the MADR anchor"
 # Shipped Markdown states its rules in place and links no decision of this
@@ -169,6 +171,10 @@ echo "mine" > "$TARGET/custom/stereotypes/stereotype.functional-requirement.them
 mkdir -p "$TARGET/custom/templates/en" && echo "mine" > "$TARGET/custom/templates/en/template.functional-requirement.theme-story.md"
 # a project from before the arc42 types (DR-040): their folders do not exist yet
 rm -rf "$TARGET/wiki/deployment-nodes" "$TARGET/wiki/runtime-scenarios"
+# a project from before R4 (Resources & Teams)
+rm "$TARGET/wiki/resources/.gitkeep" "$TARGET/_system/metamodel/types/type.resource.md" \
+  "$TARGET/_system/metamodel/relations/relation.members.md" "$TARGET/_system/templates/en/template.resource.md"
+rmdir "$TARGET/wiki/resources"
 # a project from before meta#102: an empty activity-models folder, no diagrams folder
 rm -rf "$TARGET/wiki/diagrams"
 mkdir -p "$TARGET/wiki/activity-models" && touch "$TARGET/wiki/activity-models/.gitkeep"
@@ -186,6 +192,10 @@ git -C "$TARGET" add -A && git -C "$TARGET" -c user.name=test -c user.email=test
 [ "$(cat "$TARGET/wiki/goals/GOAL-001-foo.md")" = "planted" ]; check $? "sync keeps wiki pages"
 [ -e "$TARGET/wiki/deployment-nodes/.gitkeep" ] && [ -e "$TARGET/wiki/runtime-scenarios/.gitkeep" ]
 check $? "sync creates the folders of content types added since"
+[ -e "$TARGET/wiki/resources/.gitkeep" ] && [ -e "$TARGET/_system/metamodel/types/type.resource.md" ] \
+  && [ -e "$TARGET/_system/metamodel/relations/relation.members.md" ] \
+  && [ -e "$TARGET/_system/templates/en/template.resource.md" ]
+check $? "sync adds the resource type, relation, template and empty folder"
 [ -e "$TARGET/wiki/diagrams/.gitkeep" ] && [ ! -e "$TARGET/wiki/activity-models" ]
 check $? "sync replaces the empty activity-models folder with diagrams (meta#102)"
 cmp -s "$SRC_ROOT/CLAUDE.md" "$TARGET/CLAUDE.md"; check $? "sync refreshes CLAUDE.md from the source"

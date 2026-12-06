@@ -43,13 +43,13 @@ framework pages in `_system/metamodel/frameworks/`.
 | 06 | Quality Requirements | `wiki/quality-requirements/` ([[Q42]] dimensions and quality scenario) |
 | 07 | Constraints | `wiki/constraints/` (arc42 categories) |
 | 08 | Domain Terminology | `wiki/domain-terms/` (ubiquitous language) |
-| 09 | Assets | *out of scope* — project resourcing |
-| 10 | Teams | *out of scope* — org/team setup |
+| 09 | Assets | `wiki/resources/` — R4 (Resources & Teams) |
+| 10 | Teams | `wiki/resources/` — teams in R4 (Resources & Teams) |
 | 11 | Roadmaps | *out of scope* — release planning |
 | 12 | Risks & Assumptions | `wiki/issues/` (`kind: risk`) + `> [!assumption]` flags |
 
-Sections 01–08 and 12 are modelled here; 09–11 are project-management concerns we
-deliberately don't capture. Section 03 has two types, Context and External interface.
+Section 11 (Roadmaps) remains out of scope. Section 03 has two types, Context
+and External interface.
 
 ## Checklist (audit / grill — coverage lens)
 - [ ] Goals are explicit and framed ([[PAM]]/[[SMART]]) — no silent work without goals.
