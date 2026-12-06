@@ -17,8 +17,17 @@ Unreleased changes sit at the top until the next Starter Kit release.
   type uses `RES-NNN` IDs and `wiki/resources/`. Teams can link to existing
   stakeholders with the `members` relation. Dashboard 0.23.0 shows a version
   warning until a dashboard release supports 0.7.
+- **Metamodel 0.7 adds R5 (Roadmap).** `roadmap-entry` pages use `RDM-NNN` IDs
+  in `wiki/roadmap/`. `roadmap-targets` links the planned work, `responsible`
+  links the person or team, and `uses` links resources. The optional
+  stereotype `slice-format` identifies supported use-case slices.
 
 ### Changed
+- **Breaking in metamodel 0.7:** the Story Map and backlog ranking use R5
+  release assignments. The FR `release` field is retired. Run
+  `new-project.sh migrate-roadmap <project> --preview`, review the plan,
+  then migrate and commit before `sync`. Keep the Starter Kit release on
+  hold until the pinned dashboard release reads the new grouping.
 - **The project language is a setting** (DR-045,
   [meta#65](https://github.com/systems42-org/meta/issues/65)).
   `language:` in `_system/wiki.yaml` names it as an ISO 639-1 code; pages are

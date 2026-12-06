@@ -137,6 +137,7 @@ harvest never carries back.
 | `levels` | optional: ordered list, coarse → fine; the values pages carry in `level:`; not the depth in the `parent:` graph. Today only the functional-requirement stereotypes have them |
 | `anchors` | checklists: a name for every level, or `{name, levels}` for some |
 | `implementable-levels` | the levels that are implemented directly and may carry `delivery` |
+| `slice-format` | optional identifier for resolving roadmap slice names, currently `cockburn` (main flow or a directly numbered extension) |
 | `delivery-states` | the `delivery` values this stereotype allows; `partial` only where a requirement is built in slices (use case) |
 | `summary` | optional: one line for the `/metamodel` page |
 

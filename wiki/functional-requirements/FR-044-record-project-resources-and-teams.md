@@ -13,7 +13,6 @@ level: story
 parent: ["[[FR-045-requirements-documentation-req42]]"]
 building-blocks: ["[[BB-002-metamodel]]"]
 priority: Must
-release: backlog
 lane: backbone
 order:
 goal: []

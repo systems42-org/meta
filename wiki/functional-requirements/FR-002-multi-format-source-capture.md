@@ -12,7 +12,6 @@ stereotype: agile
 level: feature
 parent: []
 priority: Must
-release: backlog
 lane: backbone
 order:
 goal: ["[[GOAL-002-reliable-specifications-faster]]", "[[GOAL-003-current-spec-at-near-zero-maintenance]]"]

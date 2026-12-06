@@ -12,7 +12,6 @@ stereotype: agile
 level: story
 parent: ["[[FR-020-block-scoped-requirement-ids]]"]
 priority: Should
-release: backlog
 lane: platform
 order: 2
 goal: ["[[GOAL-003-current-spec-at-near-zero-maintenance]]"]

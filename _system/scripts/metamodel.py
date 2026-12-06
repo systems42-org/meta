@@ -14,6 +14,8 @@ Requires PyYAML, except for the old-name table and `split`.
 from __future__ import annotations
 
 import re
+import subprocess
+import unicodedata
 from pathlib import Path
 
 try:
@@ -120,12 +122,39 @@ def template_keys(path: Path) -> list[str]:
     return KEY.findall(fm)
 
 
+def slug(title: str) -> str:
+    text = unicodedata.normalize("NFKD", title).encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")[:60].rstrip("-") or "page"
+
+
+def used_ids(model: Metamodel, type_name: str) -> dict[str, str]:
+    """Every ID of the type in use or once used, with a file that had it."""
+    spec = model.types[type_name]
+    prefix = str(spec["prefix"])
+    folder = model.root / str(spec["folder"])
+    names = [p.name for p in folder.glob("*.md")] if folder.is_dir() else []
+    # IDs are never reused: Git also knows pages that were deleted or renamed.
+    try:
+        names += subprocess.run(["git", "-C", str(model.root), "log", "--all", "--name-only",
+                                 "--format=", "--", str(spec["folder"])],
+                                capture_output=True, text=True, check=True).stdout.split()
+    except (OSError, subprocess.CalledProcessError):
+        pass
+    out: dict[str, str] = {}
+    for name in names:
+        base = name.rsplit("/", 1)[-1]
+        if m := re.match(rf"({re.escape(prefix)}-\d+)(?:-|\.md$)", base):
+            out.setdefault(m.group(1), base)
+    return out
+
+
 class Metamodel:
     """The metamodel of one wiki, rooted at `root`."""
 
-    def __init__(self, root: Path):
+    def __init__(self, root: Path, *, product_root: Path | None = None):
         self.root = Path(root)
-        self.mm = self.root / "_system" / "metamodel"
+        self.product_root = Path(product_root) if product_root is not None else self.root
+        self.mm = self.product_root / "_system" / "metamodel"
         self.meta = load_yaml((self.mm / "meta-metamodel.md").read_text(encoding="utf-8")) \
             if (self.mm / "meta-metamodel.md").is_file() else {}
         self.universal = [f["name"] for f in self.meta.get("universal-fields", [])]
@@ -247,8 +276,8 @@ class Metamodel:
     def template_dirs(self, language: str | None = None) -> list[Path]:
         lang = language or self.language
         # English is the fallback for a template the language lacks, as in the dashboard.
-        return [self.root / base / "templates" / code for code in dict.fromkeys([lang, "en"])
-                for base in ("_system", "custom")]
+        return [base / "templates" / code for code in dict.fromkeys([lang, "en"])
+                for base in (self.product_root / "_system", self.root / "custom")]
 
     def template(self, type_name: str, stereotype: str = "", language: str | None = None) -> Path | None:
         name = f"template.{type_name}.{stereotype}.md" if stereotype else f"template.{type_name}.md"
@@ -258,5 +287,5 @@ class Metamodel:
         return None
 
     def languages(self) -> list[str]:
-        base = self.root / "_system" / "templates"
+        base = self.product_root / "_system" / "templates"
         return sorted(p.name for p in base.iterdir() if p.is_dir()) if base.is_dir() else []

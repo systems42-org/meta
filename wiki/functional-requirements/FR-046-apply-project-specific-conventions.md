@@ -13,7 +13,6 @@ level: story
 parent: ["[[FR-040-evolve-the-method]]"]
 building-blocks: ["[[BB-004-product-export-and-sync]]"]
 priority: Should
-release: unscheduled
 lane: platform
 order:
 goal: []

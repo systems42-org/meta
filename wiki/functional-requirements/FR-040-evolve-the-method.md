@@ -13,7 +13,6 @@ level: epic
 parent: []
 building-blocks: ["[[BB-002-metamodel]]", "[[BB-003-metamodel-check]]", "[[BB-004-product-export-and-sync]]"]
 priority: Must
-release: backlog
 lane: platform
 order:
 goal: []

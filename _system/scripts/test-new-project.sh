@@ -707,5 +707,39 @@ echo "== sync refuses a non-project directory"
 mkdir -p "$TMP/not-a-project"
 ! "$SCRIPT" sync "$TMP/not-a-project" >/dev/null 2>&1; check $? "refuses a directory without _system/wiki.yaml"
 
+echo "== roadmap release migration (metamodel 0.7)"
+roadmap_project="$TMP/roadmap"
+"$SCRIPT" new "$roadmap_project" --name "Roadmap migration" --no-git >"$TMP/roadmap-new.out" 2>&1 \
+  || { cat "$TMP/roadmap-new.out"; exit 1; }
+grep -q '^## Roadmap$' "$roadmap_project/_system/index.md" && [ -f "$roadmap_project/wiki/roadmap/.gitkeep" ]
+check $? "new supplies the roadmap folder and index section"
+legacy_fr="$roadmap_project/wiki/functional-requirements/FR-001-legacy.md"
+cat > "$legacy_fr" <<'EOF'
+---
+id: FR-001
+type: functional-requirement
+title: Deliver an order
+stereotype: agile
+level: story
+release: v1.0
+---
+
+# Deliver an order
+EOF
+! "$SCRIPT" sync "$roadmap_project" --force >"$TMP/roadmap-sync.out" 2>&1 \
+  && grep -q 'migrate-roadmap' "$TMP/roadmap-sync.out" && grep -q '^release: v1.0$' "$legacy_fr"
+check $? "sync requires migration even with --force and keeps the original release field"
+"$SCRIPT" migrate-roadmap "$roadmap_project" --preview >"$TMP/roadmap-preview.out" 2>&1 \
+  && grep -q '^add wiki/roadmap/RDM-001-v1-0.md$' "$TMP/roadmap-preview.out" \
+  && [ ! -e "$roadmap_project/wiki/roadmap/RDM-001-v1-0.md" ]
+check $? "roadmap migration previews a new release without writing it"
+"$SCRIPT" migrate-roadmap "$roadmap_project" >"$TMP/roadmap-migration.out" 2>&1 \
+  && ! grep -q '^release:' "$legacy_fr" \
+  && grep -q 'FR-001-legacy' "$roadmap_project/wiki/roadmap/RDM-001-v1-0.md"
+check $? "roadmap migration moves the assignment out of the legacy requirement"
+"$SCRIPT" sync "$roadmap_project" --force >"$TMP/roadmap-sync.out" 2>&1 \
+  && python3 "$roadmap_project/_system/scripts/metamodel-lint.py" >/dev/null
+check $? "the migrated project syncs and passes metamodel lint"
+
 echo
 if [ "$failures" -eq 0 ]; then echo "all checks passed"; else echo "$failures check(s) failed"; exit 1; fi

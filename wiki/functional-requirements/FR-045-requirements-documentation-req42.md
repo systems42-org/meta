@@ -12,7 +12,6 @@ stereotype: agile
 level: feature
 parent: []
 building-blocks: []
-release: unscheduled
 lane: backbone
 order:
 goal: []

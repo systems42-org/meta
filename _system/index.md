@@ -140,6 +140,8 @@ every capture (`_system/workflows/capture.md`, step 7).
 
 - [RES-001](../wiki/resources/RES-001-maintainer-funding.md) — Maintainer funding (budget, draft).
 
+## Roadmap
+
 ## Building blocks
 
 - [BB-001](../wiki/building-blocks/BB-001-dashboard.md) — Dashboard: a top-level block directly under CTX-001; FR-010 is its driver; its requirements, quality requirements and decisions are in systems42-dashboard. Block code unset. draft.

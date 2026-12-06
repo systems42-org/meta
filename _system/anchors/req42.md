@@ -45,11 +45,10 @@ framework pages in `_system/metamodel/frameworks/`.
 | 08 | Domain Terminology | `wiki/domain-terms/` (ubiquitous language) |
 | 09 | Assets | `wiki/resources/` — R4 (Resources & Teams) |
 | 10 | Teams | `wiki/resources/` — teams in R4 (Resources & Teams) |
-| 11 | Roadmaps | *out of scope* — release planning |
+| 11 | Roadmaps | `wiki/roadmap/` — R5 (Roadmap) |
 | 12 | Risks & Assumptions | `wiki/issues/` (`kind: risk`) + `> [!assumption]` flags |
 
-Section 11 (Roadmaps) remains out of scope. Section 03 has two types, Context
-and External interface.
+Section 03 has two types, Context and External interface.
 
 ## Checklist (audit / grill — coverage lens)
 - [ ] Goals are explicit and framed ([[PAM]]/[[SMART]]) — no silent work without goals.

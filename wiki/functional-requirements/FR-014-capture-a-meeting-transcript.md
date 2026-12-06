@@ -12,7 +12,6 @@ stereotype: agile
 level: story
 parent: ["[[FR-002-multi-format-source-capture]]"]
 priority: Should
-release: backlog
 lane: backbone
 order:
 goal: ["[[GOAL-003-current-spec-at-near-zero-maintenance]]"]

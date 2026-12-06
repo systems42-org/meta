@@ -30,7 +30,7 @@ Each lives in its own `wiki/<folder>/`, one file per unit, frontmatter per the
 matching `_system/templates/<language>/` file, created with
 `_system/scripts/new-page.py` (never by hand). Never invent fields not in the template without a
 `CHANGELOG.md` entry, and a decision record if the field changes a type's meaning
-or a projection built on it (see *Decisions* below). The eighteen types:
+or a projection built on it (see *Decisions* below). The nineteen types:
 
 | Type | Folder | Purpose |
 |------|--------|---------|
@@ -44,6 +44,7 @@ or a projection built on it (see *Decisions* below). The eighteen types:
 | Quality requirement | `wiki/quality-requirements/` | One or more [[Q42]] dimensions (`dimensions:`) + a Q42 quality scenario (source/stimulus/environment/response/measure). |
 | Constraint | `wiki/constraints/` | Technical/organizational/legal limit on the solution space. |
 | Resource | `wiki/resources/` | R4 (Resources & Teams): budget, time, teams, infrastructure and other resources available to the project. |
+| Roadmap entry | `wiki/roadmap/` | R5 (Roadmap): planned deliverables, timing, responsibility, resources and release assignments. |
 | Building block | `wiki/building-blocks/` | arc42 section 5 (A2): one page per block as a black box; levels via `parent:` (empty or [[CTX-...]] = level 1), `uses:` dependencies, `drivers:` (the requirements it answers), `decisions:`. The white box is projected from the children, never drawn. Every architecture page (BB, SOL, RS, DN, CC) carries `state: outdated \| current \| planned \| target` and `superseded-by:`, so current and target show in one diagram. |
 | Solution strategy | `wiki/solution-strategy/` | arc42 section 4 (A1): a short, motivated summary of the fundamental decisions; `decisions:` links the decision records, never restates them; `drivers:`. |
 | Runtime scenario | `wiki/runtime-scenarios/` | arc42 section 6 (A4): how the parts interact in one architecturally relevant scenario; structured `steps:` (`{from, to, message}`) from which the sequence diagram is projected, `realizes:` (the FR it carries out). |
