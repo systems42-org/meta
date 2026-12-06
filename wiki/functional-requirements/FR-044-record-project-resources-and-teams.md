@@ -5,12 +5,12 @@ title: Record project resources and teams
 status: draft
 created: 2026-12-06
 updated: 2026-12-06
-sources: ["[[SRC-044-resources-teams-in-systems42]]", "[[SRC-003-assets-and-team]]"]
+sources: ["[[SRC-044-resources-teams-in-systems42]]", "[[SRC-003-assets-and-team]]", "[[SRC-045-requirements-documentation-req42]]"]
 related: ["[[ISS-004-term-asset-is-ambiguous]]", "[[ISS-005-req42-assets-and-teams-excluded-without-rationale]]"]
 tags: [functional-requirement]
 stereotype: agile
 level: story
-parent: []
+parent: ["[[FR-045-requirements-documentation-req42]]"]
 building-blocks: ["[[BB-002-metamodel]]"]
 priority: Must
 release: backlog
@@ -37,6 +37,6 @@ As a [[STK-003-product-owners|product owner]], I want **to record the resources 
 
 ## Hierarchy
 
-- **Parent:** none. The [[SRC-044-resources-teams-in-systems42#Closing round|closing round]] records the priority and scope of this story.
+- **Parent:** [[FR-045-requirements-documentation-req42|Requirements documentation (req42)]]. The [[SRC-044-resources-teams-in-systems42#Closing round|closing round]] records the priority and scope of this story.
 
 The [dashboard requirement](https://github.com/systems42-org/systems42-dashboard/blob/main/wiki/functional-requirements/FR-044-sections-come-from-the-repositorys-metamodel.md) covers browsing the resource pages.
