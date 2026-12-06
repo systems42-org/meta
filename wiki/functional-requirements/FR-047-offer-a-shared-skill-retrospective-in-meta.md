@@ -18,7 +18,7 @@ lane: platform
 order:
 goal: []
 delivery: implemented
-delivery-checked: 2026-12-06T16:47:15+01:00
+delivery-checked: 2026-12-06T17:52:53+01:00
 ---
 
 # Offer a shared skill retrospective in Meta
@@ -31,7 +31,7 @@ As a [[STK-008-founders-and-maintainers|maintainer]] I want the agent to offer a
 
 **Acceptance criteria.** > follows [[acceptance-criteria]]
 
-- When a Systems42 skill run ends in Meta, the agent offers one optional retrospective. If several skills participated, the invitation names them all.
+- After the entire Systems42 skill run in Meta completes and its result is committed, the agent offers one optional retrospective naming all participating skills. An outstanding approval, required push, or required PR opening postpones the invitation. This includes Recover and Report. A run without a commit ends without an invitation.
 - When the human accepts, the agent reviews the run with them. If they identify a concrete skill improvement, the agent can automatically draft an issue describing what happened and the proposed change.
 - Meta's retrospective invitation is a local convention under [[FR-046-apply-project-specific-conventions|FR-046]]. It stays in Meta when another project is created or synced from Meta.
 
