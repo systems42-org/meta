@@ -610,7 +610,7 @@ printf -- '---\nid: FR-001\ntype: functional-requirement\ntitle: Ship\nstatus: d
 chmod 640 "$OLDST/wiki/functional-requirements/FR-001-ship.md"
 printf -- '---\nid: GOAL-001\ntype: goal\ntitle: Vision\nstatus: draft\nstereotype: vision\nparent: []\nbeneficiary: []\nmetric:\ntarget: "a filled key stays"\n---\n\n# Vision\n' \
   > "$OLDST/wiki/goals/GOAL-001-vision.md"
-sed -i.bak 's/^# default_stereotypes:.*$/default_notation: ears/' "$OLDST/_system/wiki.yaml" && rm -f "$OLDST/_system/wiki.yaml.bak"
+sed -i.bak 's/^# default_stereotypes:.*$/"default_notation": ears/' "$OLDST/_system/wiki.yaml" && rm -f "$OLDST/_system/wiki.yaml.bak"
 commit_st "metamodel 0.4 layout"
 ! "$SCRIPT" sync "$OLDST" >"$TMP/oldst-sync.out" 2>&1 && grep -q 'migrate-stereotypes' "$TMP/oldst-sync.out"
 check $? "sync refuses a project from before metamodel 0.5 and names migrate-stereotypes"
@@ -633,6 +633,13 @@ printf -- '---\nid: GOAL-009\ntitle: [unclosed\n---\n' > "$OLDST/wiki/goals/GOAL
   && grep -q '^notation: ears$' "$OLDST/wiki/functional-requirements/FR-001-ship.md" && [ -f "$OLDST/_templates/goal.md" ]
 check $? "migrate-stereotypes refuses a page with broken frontmatter and writes nothing"
 git -C "$OLDST" rm -q wiki/goals/GOAL-009-broken.md && commit_st "broken page fixed"
+old_fr="$OLDST/wiki/functional-requirements/FR-001-ship.md"
+sed -i.bak 's/^notation: ears$/"notation": ears/' "$old_fr" && rm -f "$old_fr.bak"
+stereotype_rc=0
+python3 "$HERE/migrate-stereotypes.py" --check "$OLDST" >"$TMP/oldst-check.out" 2>&1 || stereotype_rc=$?
+[ "$stereotype_rc" -eq 1 ] && grep -q 'functional requirement(s) with notation:' "$TMP/oldst-check.out" \
+  && grep -q 'default_notation in _system/wiki.yaml' "$TMP/oldst-check.out"
+check $? "stereotype check finds quoted legacy keys in requirements and project settings"
 # a document linked from outside the project is left alone
 printf 'See [[type-goal]].\n' > "$TMP/outside.md" && mkdir -p "$OLDST/docs" && ln -s "$TMP/outside.md" "$OLDST/docs/linked.md" && commit_st "linked doc"
 "$SCRIPT" migrate-stereotypes "$OLDST" >"$TMP/oldst-migrate.out" 2>&1; check $? "migrate-stereotypes succeeds"
@@ -767,10 +774,24 @@ check $? "the migrated project syncs despite a Python warning and passes metamod
 broken_fr="$roadmap_project/wiki/functional-requirements/FR-002-broken.md"
 printf '%s\n' '---' 'id: FR-002' 'type: functional-requirement' 'stereotype: agile' 'level: story' 'title: [broken' '---' > "$broken_fr"
 ! "$SCRIPT" sync "$roadmap_project" --force >"$TMP/roadmap-sync.out" 2>&1 \
+  && grep -q 'migrate-domain-terms could not check' "$TMP/roadmap-sync.out" \
+  && grep -q 'FR-002-broken.md' "$TMP/roadmap-sync.out" \
+  && ! grep -q 'Migrate them first' "$TMP/roadmap-sync.out"
+check $? "sync reports malformed YAML as a check failure"
+printf '%s\n' '---' 'id: FR-002' 'type: functional-requirement' 'stereotype: agile' 'level: story' 'release: v1' 'release: v2' '---' > "$broken_fr"
+! "$SCRIPT" sync "$roadmap_project" --force >"$TMP/roadmap-sync.out" 2>&1 \
   && grep -q 'could not check legacy roadmap release assignments' "$TMP/roadmap-sync.out" \
   && grep -q 'FR-002-broken.md' "$TMP/roadmap-sync.out" \
   && ! grep -q 'needs the roadmap release migration' "$TMP/roadmap-sync.out"
-check $? "sync distinguishes unreadable frontmatter from legacy release assignments"
+check $? "sync reports duplicate release fields as a roadmap check failure"
+printf '\377\n' > "$broken_fr"
+for migration in migrate-requirements migrate-domain-terms migrate-stereotypes migrate-keys; do
+  migration_rc=0
+  python3 "$HERE/$migration.py" --check "$roadmap_project" >"$TMP/check-error.out" 2>&1 || migration_rc=$?
+  [ "$migration_rc" -eq 2 ] && grep -q "^$migration:" "$TMP/check-error.out" \
+    && ! grep -q 'Traceback' "$TMP/check-error.out"
+  check $? "$migration reports a read failure with exit code 2"
+done
 
 echo
 if [ "$failures" -eq 0 ]; then echo "all checks passed"; else echo "$failures check(s) failed"; exit 1; fi

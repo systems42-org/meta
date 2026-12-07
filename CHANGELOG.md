@@ -270,6 +270,8 @@ Unreleased changes sit at the top until the next Starter Kit release.
   report (meta#59).
 
 ### Fixed
+- `sync` distinguishes failed legacy migration checks from pending migrations.
+  The domain term and stereotype checks recognize quoted YAML keys.
 - `metamodel-lint` fails when two pages in `wiki/` or `raw/sources/` share an
   ID, which parallel branches can cause without a Git conflict (ISS-017).
   Two titles with an unquoted colon, in DR-041 and SRC-012, are quoted, so

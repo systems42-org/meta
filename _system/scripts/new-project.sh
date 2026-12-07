@@ -536,6 +536,18 @@ dirty_paths() {  # dirty_paths <target>
   done
 }
 
+check_migration() {  # check_migration <command> <target> <condition>
+  local migration="$1" target="$2" condition="$3" legacy rc=0
+  legacy="$(python3 "$HERE/$migration.py" --check "$target")" || rc=$?
+  if [ "$rc" -eq 1 ] && [ -n "$legacy" ]; then
+    die "sync: $target $condition:
+$legacy
+Migrate them first:  $0 $migration \"$target\"   (then review, commit, and sync again)"
+  elif [ "$rc" -ne 0 ]; then
+    die "sync: $migration could not check $target"
+  fi
+}
+
 cmd_sync() {  # sync <target-dir> [--force]
   local target="${1:-}" force=0
   [ -n "$target" ] || die "sync: missing <target-dir>"
@@ -563,19 +575,9 @@ custom/conventions.md. Then commit and sync again."
     die "sync: $target still keeps decisions in _system/adr/, which the synced dashboard no longer reads.
 Migrate them first:  $0 migrate-decisions \"$target\"   (then review, commit, and sync again)"
   fi
-  local legacy
-  if ! legacy="$(python3 "$HERE/migrate-requirements.py" --check "$target")"; then
-    die "sync: $target still has functional requirements or use cases in the pre-notation format,
-which the synced dashboard and lint no longer read:
-$legacy
-Migrate them first:  $0 migrate-requirements \"$target\"   (then review, commit, and sync again)"
-  fi
-
-  if ! legacy="$(python3 "$HERE/migrate-domain-terms.py" --check "$target")"; then
-    die "sync: $target still has legacy glossary or data-model content:
-$legacy
-Migrate it first:  $0 migrate-domain-terms \"$target\"   (then review, commit, and sync again)"
-  fi
+  check_migration migrate-requirements "$target" \
+    'still has functional requirements or use cases in the pre-notation format'
+  check_migration migrate-domain-terms "$target" 'still has legacy glossary or data-model content'
   if [ -n "$(find "$target/wiki/activity-models" -name '*.md' 2>/dev/null)" ]; then
     die "sync: $target still has activity models in wiki/activity-models/. The synced metamodel replaces
 that type with diagram (meta#102). Move each page to wiki/diagrams/ under the same file name, with
@@ -590,16 +592,11 @@ efficient, usable, safe, secure, suitable, operable (see _system/anchors/q42.md 
 https://quality.arc42.org for which dimensions an ISO characteristic belongs to). Then commit
 and sync again."
   fi
-  if ! legacy="$(python3 "$HERE/migrate-stereotypes.py" --check "$target")"; then
-    die "sync: $target still uses notations and the metamodel layout from before metamodel 0.5 (DR-044):
-$legacy
-Migrate it first:  $0 migrate-stereotypes \"$target\"   (then review, commit, and sync again)"
-  fi
-  if ! legacy="$(python3 "$HERE/migrate-keys.py" --check "$target")"; then
-    die "sync: $target still uses page keys from before metamodel 0.6 (meta#140):
-$legacy
-Migrate it first:  $0 migrate-keys \"$target\"   (then review, commit, and sync again)"
-  fi
+  check_migration migrate-stereotypes "$target" \
+    'still uses notations and the metamodel layout from before metamodel 0.5 (DR-044)'
+  check_migration migrate-keys "$target" 'still uses page keys from before metamodel 0.6 (meta#140)'
+
+  local legacy
   if legacy="$(python3 "$HERE/migrate-roadmap.py" --check "$target")"; then
     :
   elif [ "$?" -eq 1 ] && [ -n "$legacy" ]; then
