@@ -268,6 +268,9 @@ Unreleased changes sit at the top until the next Starter Kit release.
   report (meta#59).
 
 ### Fixed
+- `sync` reports missing PyYAML when a requirement needs a roadmap release
+  check. It can sync without PyYAML when no requirement has a possible legacy
+  release field.
 - `metamodel-lint` fails when two pages in `wiki/` or `raw/sources/` share an
   ID, which parallel branches can cause without a Git conflict (ISS-017).
   Two titles with an unquoted colon, in DR-041 and SRC-012, are quoted, so

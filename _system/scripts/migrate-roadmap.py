@@ -10,11 +10,12 @@ from collections import defaultdict
 from pathlib import Path
 from typing import NamedTuple
 
-import yaml
-
 import metamodel as mm
-import roadmap
-from stereotype_migration import _blocks, _inside, _write
+from stereotype_migration import FR_FOLDER, _blocks, _inside, _write
+
+yaml = mm.yaml
+if yaml is not None:
+    import roadmap
 
 
 PRODUCT = Path(__file__).resolve().parents[2]
@@ -36,9 +37,28 @@ def check_rewritten_page(path: Path, text: str, action: str) -> None:
         raise ValueError(f"{path}: {action} would leave invalid frontmatter: {exc}") from exc
 
 
-def legacy_pages(root: Path) -> dict[Path, tuple[str, str, str]]:
+def check_without_yaml(root: Path, requirements: list[Path], check: bool) -> int:
+    dependency = "Install PyYAML for the Python used by this script."
+    if not check:
+        print(f"migrate-roadmap: {dependency}", file=sys.stderr)
+        return 2
+    for path in requirements:
+        try:
+            frontmatter, _ = mm.split(read(path))
+        except (OSError, ValueError) as exc:
+            print(f"migrate-roadmap: {path.relative_to(root)}: {exc}")
+            return 2
+        # A release key must appear literally or use a YAML escape. Leave
+        # candidate pages to the YAML parser, including quoted and alias keys.
+        if "release" in frontmatter or "\\" in frontmatter:
+            print(f"migrate-roadmap: {path.relative_to(root)} needs a YAML check. {dependency}")
+            return 2
+    return 0
+
+
+def legacy_pages(root: Path, requirements: list[Path]) -> dict[Path, tuple[str, str, str]]:
     legacy = {}
-    for path in sorted((root / "wiki/functional-requirements").glob("*.md")):
+    for path in requirements:
         try:
             text = read(path)
             value, updated = roadmap.remove_legacy_release(text)
@@ -224,15 +244,19 @@ def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("project", type=Path)
     mode = parser.add_mutually_exclusive_group()
-    mode.add_argument("--check", action="store_true", help="list legacy FR pages and exit 1 if migration is needed")
+    mode.add_argument("--check", action="store_true",
+                      help="exit 0 if clean, 1 with legacy FR pages, or 2 if the check fails")
     mode.add_argument("--preview", action="store_true", help="validate and list changes without writing")
     args = parser.parse_args(argv)
     root = args.project.resolve()
     if not (root / "_system/wiki.yaml").is_file():
         print(f"migrate-roadmap: {root} is not a Systems42 project", file=sys.stderr)
         return 2
+    requirements = sorted((root / FR_FOLDER).glob("*.md"))
+    if yaml is None:
+        return check_without_yaml(root, requirements, args.check)
     try:
-        legacy = legacy_pages(root)
+        legacy = legacy_pages(root, requirements)
         if args.check:
             for path in legacy:
                 print(path.relative_to(root))

@@ -729,8 +729,17 @@ release: v1.0
 
 # Deliver an order
 EOF
+mkdir -p "$TMP/no-pyyaml"
+printf '%s\n' 'raise ModuleNotFoundError("No module named yaml", name="yaml")' > "$TMP/no-pyyaml/yaml.py"
+! PYTHONPATH="$TMP/no-pyyaml" "$SCRIPT" sync "$roadmap_project" --force >"$TMP/roadmap-sync.out" 2>&1 \
+  && grep -q 'Install PyYAML' "$TMP/roadmap-sync.out" \
+  && grep -q 'FR-001-legacy.md' "$TMP/roadmap-sync.out" \
+  && ! grep -Eq 'needs the roadmap release migration|Traceback' "$TMP/roadmap-sync.out"
+check $? "sync reports missing PyYAML when a requirement needs a YAML check"
 ! "$SCRIPT" sync "$roadmap_project" --force >"$TMP/roadmap-sync.out" 2>&1 \
-  && grep -q 'migrate-roadmap' "$TMP/roadmap-sync.out" && grep -q '^release: v1.0$' "$legacy_fr"
+  && grep -q 'needs the roadmap release migration' "$TMP/roadmap-sync.out" \
+  && grep -q '^wiki/functional-requirements/FR-001-legacy.md$' "$TMP/roadmap-sync.out" \
+  && grep -q '^release: v1.0$' "$legacy_fr"
 check $? "sync requires migration even with --force and keeps the original release field"
 "$SCRIPT" migrate-roadmap "$roadmap_project" --preview >"$TMP/roadmap-preview.out" 2>&1 \
   && grep -q '^add wiki/roadmap/RDM-001-v1-0.md$' "$TMP/roadmap-preview.out" \
@@ -747,6 +756,8 @@ check $? "roadmap migration creates the release and indexes its key before Build
 "$SCRIPT" sync "$roadmap_project" --force >"$TMP/roadmap-sync.out" 2>&1 \
   && python3 "$roadmap_project/_system/scripts/metamodel-lint.py" >/dev/null
 check $? "the migrated project syncs and passes metamodel lint"
+PYTHONPATH="$TMP/no-pyyaml" "$SCRIPT" sync "$roadmap_project" --force >"$TMP/roadmap-sync.out" 2>&1
+check $? "the migrated project syncs without PyYAML"
 broken_fr="$roadmap_project/wiki/functional-requirements/FR-002-broken.md"
 printf '%s\n' '---' 'id: FR-002' 'type: functional-requirement' 'stereotype: agile' 'level: story' 'title: [broken' '---' > "$broken_fr"
 ! "$SCRIPT" sync "$roadmap_project" --force >"$TMP/roadmap-sync.out" 2>&1 \

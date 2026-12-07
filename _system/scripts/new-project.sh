@@ -610,7 +610,7 @@ Migrate it first:  $0 migrate-keys \"$target\"   (then review, commit, and sync 
   fi
   if legacy="$(python3 "$HERE/migrate-roadmap.py" --check "$target")"; then
     :
-  elif [ "$?" -eq 1 ]; then
+  elif [ "$?" -eq 1 ] && [ -n "$legacy" ]; then
     die "sync: $target still needs the roadmap release migration for metamodel 0.7:
 $legacy
 Preview it:  $0 migrate-roadmap \"$target\" --preview
