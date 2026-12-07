@@ -37,28 +37,9 @@ def check_rewritten_page(path: Path, text: str, action: str) -> None:
         raise ValueError(f"{path}: {action} would leave invalid frontmatter: {exc}") from exc
 
 
-def check_without_yaml(root: Path, requirements: list[Path], check: bool) -> int:
-    dependency = "Install PyYAML for the Python used by this script."
-    if not check:
-        print(f"migrate-roadmap: {dependency}", file=sys.stderr)
-        return 2
-    for path in requirements:
-        try:
-            frontmatter, _ = mm.split(read(path))
-        except (OSError, ValueError) as exc:
-            print(f"migrate-roadmap: {path.relative_to(root)}: {exc}")
-            return 2
-        # A release key must appear literally or use a YAML escape. Leave
-        # candidate pages to the YAML parser, including quoted and alias keys.
-        if "release" in frontmatter or "\\" in frontmatter:
-            print(f"migrate-roadmap: {path.relative_to(root)} needs a YAML check. {dependency}")
-            return 2
-    return 0
-
-
-def legacy_pages(root: Path, requirements: list[Path]) -> dict[Path, tuple[str, str, str]]:
+def legacy_pages(root: Path) -> dict[Path, tuple[str, str, str]]:
     legacy = {}
-    for path in requirements:
+    for path in sorted((root / FR_FOLDER).glob("*.md")):
         try:
             text = read(path)
             value, updated = roadmap.remove_legacy_release(text)
@@ -252,11 +233,12 @@ def main(argv: list[str]) -> int:
     if not (root / "_system/wiki.yaml").is_file():
         print(f"migrate-roadmap: {root} is not a Systems42 project", file=sys.stderr)
         return 2
-    requirements = sorted((root / FR_FOLDER).glob("*.md"))
     if yaml is None:
-        return check_without_yaml(root, requirements, args.check)
+        print("migrate-roadmap: Install PyYAML with `python3 -m pip install PyYAML`.",
+              file=sys.stdout if args.check else sys.stderr)
+        return 2
     try:
-        legacy = legacy_pages(root, requirements)
+        legacy = legacy_pages(root)
         if args.check:
             for path in legacy:
                 print(path.relative_to(root))

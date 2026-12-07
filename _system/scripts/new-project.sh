@@ -165,28 +165,20 @@ pinned_version() {  # pinned_version <wiki.yaml>
 
 language_problem() {  # language_problem <code> | language_problem --file <wiki.yaml>
   # Prints why the code (or wiki.yaml's language:) is no ISO 639-1 code; empty if it is one.
-  # The same check as metamodel-lint.py; without PyYAML it reads the language: line itself.
+  # Apply the same language check as metamodel-lint.py.
   python3 - "$HERE" "$@" <<'PY'
 import sys
 sys.path.insert(0, sys.argv[1])
 import metamodel
 if sys.argv[2] == "--file":
-    text = open(sys.argv[3], encoding="utf-8").read()
+    yaml = metamodel.yaml
+    if yaml is None:
+        sys.exit("new-project.sh: sync: Install PyYAML with `python3 -m pip install PyYAML` before syncing.")
     try:
-        import yaml
-    except ImportError:  # sync runs without PyYAML: read the one top-level line
-        import re
-        m = re.search(r"^language:[ \t]*(.*?)[ \t]*(?:#.*)?$", text, re.M)
-        raw = m[1] if m else ""
-        value = raw[1:-1] if raw[:1] in "'\"" and raw[-1:] == raw[:1] and len(raw) > 1 else raw
-        unquoted = value == raw
-        data = {"language": None if unquoted and value in ("", "null", "~") else
-                False if unquoted and value in ("no", "No", "NO", "false", "False", "off", "n") else value}
-    else:
-        try:
-            data = yaml.safe_load(text) or {}
-        except yaml.YAMLError as e:
-            sys.exit(f"wiki.yaml does not parse: {e}")
+        with open(sys.argv[3], encoding="utf-8") as config:
+            data = yaml.safe_load(config) or {}
+    except (OSError, ValueError, yaml.YAMLError) as exc:
+        sys.exit(f"new-project.sh: sync: Could not read {sys.argv[3]}: {exc}")
     if not isinstance(data, dict) or data.get("language") is None:
         print("names no project language")
         sys.exit()
@@ -558,7 +550,7 @@ cmd_sync() {  # sync <target-dir> [--force]
   target="$(cd "$target" && pwd)"
   [ "$target" != "$SRC_ROOT" ] || die "sync: target is this project"
   local problem
-  problem="$(language_problem --file "$target/_system/wiki.yaml")" || die "sync: could not check the project language in $target/_system/wiki.yaml"
+  problem="$(language_problem --file "$target/_system/wiki.yaml")" || return 1
   if [ -n "$problem" ]; then
     die "sync: $target/_system/wiki.yaml $problem (meta#65). Set the language the
 wiki's pages are written in, as a two-letter code (ISO 639-1), e.g.

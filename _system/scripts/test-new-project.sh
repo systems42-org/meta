@@ -713,6 +713,17 @@ roadmap_project="$TMP/roadmap"
   || { cat "$TMP/roadmap-new.out"; exit 1; }
 grep -q '^## Roadmap$' "$roadmap_project/_system/index.md" && [ -f "$roadmap_project/wiki/roadmap/.gitkeep" ]
 check $? "new supplies the roadmap folder and index section"
+mkdir -p "$TMP/no-pyyaml"
+printf '%s\n' 'raise ModuleNotFoundError("No module named yaml", name="yaml")' > "$TMP/no-pyyaml/yaml.py"
+! PYTHONPATH="$TMP/no-pyyaml" "$SCRIPT" sync "$roadmap_project" --force >"$TMP/roadmap-sync.out" 2>&1 \
+  && grep -q 'python3 -m pip install PyYAML' "$TMP/roadmap-sync.out" \
+  && ! grep -Eq 'needs the roadmap release migration|Traceback' "$TMP/roadmap-sync.out"
+check $? "sync requires PyYAML even for a project without requirements"
+roadmap_check_rc=0
+PYTHONPATH="$TMP/no-pyyaml" python3 "$HERE/migrate-roadmap.py" --check "$roadmap_project" \
+  >"$TMP/roadmap-check.out" 2>&1 || roadmap_check_rc=$?
+[ "$roadmap_check_rc" -eq 2 ] && grep -q 'python3 -m pip install PyYAML' "$TMP/roadmap-check.out"
+check $? "roadmap check reports missing PyYAML with exit code 2"
 # A project from before 0.7 has neither the folder nor the Roadmap heading.
 rm "$roadmap_project/wiki/roadmap/.gitkeep" && rmdir "$roadmap_project/wiki/roadmap"
 sed -i.bak '/^## Roadmap$/d' "$roadmap_project/_system/index.md" && rm "$roadmap_project/_system/index.md.bak"
@@ -729,13 +740,6 @@ release: v1.0
 
 # Deliver an order
 EOF
-mkdir -p "$TMP/no-pyyaml"
-printf '%s\n' 'raise ModuleNotFoundError("No module named yaml", name="yaml")' > "$TMP/no-pyyaml/yaml.py"
-! PYTHONPATH="$TMP/no-pyyaml" "$SCRIPT" sync "$roadmap_project" --force >"$TMP/roadmap-sync.out" 2>&1 \
-  && grep -q 'Install PyYAML' "$TMP/roadmap-sync.out" \
-  && grep -q 'FR-001-legacy.md' "$TMP/roadmap-sync.out" \
-  && ! grep -Eq 'needs the roadmap release migration|Traceback' "$TMP/roadmap-sync.out"
-check $? "sync reports missing PyYAML when a requirement needs a YAML check"
 ! "$SCRIPT" sync "$roadmap_project" --force >"$TMP/roadmap-sync.out" 2>&1 \
   && grep -q 'needs the roadmap release migration' "$TMP/roadmap-sync.out" \
   && grep -q '^wiki/functional-requirements/FR-001-legacy.md$' "$TMP/roadmap-sync.out" \
@@ -753,11 +757,13 @@ check $? "roadmap migration previews a new release without writing it"
     /^## Building blocks$/ { before_blocks = release }
     END { exit !before_blocks }' "$roadmap_project/_system/index.md"
 check $? "roadmap migration creates the release and indexes its key before Building blocks"
-"$SCRIPT" sync "$roadmap_project" --force >"$TMP/roadmap-sync.out" 2>&1 \
+mkdir -p "$TMP/python-warning"
+printf '%s\n' 'import sys' 'print("Python startup warning", file=sys.stderr)' > "$TMP/python-warning/sitecustomize.py"
+PYTHONPATH="$TMP/python-warning${PYTHONPATH:+:$PYTHONPATH}" \
+  "$SCRIPT" sync "$roadmap_project" --force >"$TMP/roadmap-sync.out" 2>&1 \
+  && grep -q 'Python startup warning' "$TMP/roadmap-sync.out" \
   && python3 "$roadmap_project/_system/scripts/metamodel-lint.py" >/dev/null
-check $? "the migrated project syncs and passes metamodel lint"
-PYTHONPATH="$TMP/no-pyyaml" "$SCRIPT" sync "$roadmap_project" --force >"$TMP/roadmap-sync.out" 2>&1
-check $? "the migrated project syncs without PyYAML"
+check $? "the migrated project syncs despite a Python warning and passes metamodel lint"
 broken_fr="$roadmap_project/wiki/functional-requirements/FR-002-broken.md"
 printf '%s\n' '---' 'id: FR-002' 'type: functional-requirement' 'stereotype: agile' 'level: story' 'title: [broken' '---' > "$broken_fr"
 ! "$SCRIPT" sync "$roadmap_project" --force >"$TMP/roadmap-sync.out" 2>&1 \
