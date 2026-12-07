@@ -23,6 +23,8 @@ Unreleased changes sit at the top until the next Starter Kit release.
   stereotype `slice-format` identifies supported use-case slices.
 
 ### Changed
+- `sync` requires PyYAML in the Python environment that runs it. If PyYAML
+  is missing, `sync` stops with an installation command.
 - **Breaking in metamodel 0.7:** the Story Map and backlog ranking use R5
   release assignments. The FR `release` field is retired. Run
   `new-project.sh migrate-roadmap <project> --preview`, review the plan,
