@@ -12,6 +12,7 @@
 #   _system/scripts/new-project.sh migrate-domain-terms <target-dir>
 #   _system/scripts/new-project.sh migrate-stereotypes <target-dir>
 #   _system/scripts/new-project.sh migrate-keys <target-dir>
+#   _system/scripts/new-project.sh migrate-roadmap <target-dir> [--preview]
 #
 # `new`  copies the PRODUCT paths (schema, templates, anchors, workflows,
 #        skills, dashboard, docs) into an empty <target-dir>, resets the
@@ -67,6 +68,8 @@
 #        is pinned to the first release that reads 0.6. Run it after
 #        migrate-stereotypes. Uncommitted, for review. `sync` refuses a
 #        project that still needs it.
+# `migrate-roadmap` moves legacy release assignments to the roadmap before
+#        syncing metamodel 0.7. `--preview` validates the plan without writing.
 #
 # Run it from the project you want to copy FROM: every Systems42 instance
 # carries this script, so a customised wiki can spawn another in its image.
@@ -392,6 +395,10 @@ every capture (`_system/workflows/capture.md`, step 7).
 
 ## Constraints
 
+## Resources
+
+## Roadmap
+
 ## Building blocks
 
 ## Decisions
@@ -600,6 +607,17 @@ Migrate it first:  $0 migrate-stereotypes \"$target\"   (then review, commit, an
     die "sync: $target still uses page keys from before metamodel 0.6 (meta#140):
 $legacy
 Migrate it first:  $0 migrate-keys \"$target\"   (then review, commit, and sync again)"
+  fi
+  if legacy="$(python3 "$HERE/migrate-roadmap.py" --check "$target")"; then
+    :
+  elif [ "$?" -eq 1 ]; then
+    die "sync: $target still needs the roadmap release migration for metamodel 0.7:
+$legacy
+Preview it:  $0 migrate-roadmap \"$target\" --preview
+Migrate it before syncing the new schema:  $0 migrate-roadmap \"$target\"   (then review, commit, and sync again)"
+  else
+    die "sync: could not check legacy roadmap release assignments in $target:
+$legacy"
   fi
 
   # sync overwrites the project's copies of the product files and deletes
@@ -867,6 +885,11 @@ cmd_migrate_keys() {  # migrate-keys <target-dir>
   python3 "$HERE/migrate-keys.py" "$target"
 }
 
+cmd_migrate_roadmap() {  # migrate-roadmap <target-dir> [--preview]
+  [ "$#" -gt 0 ] || die "migrate-roadmap: missing <target-dir>"
+  python3 "$HERE/migrate-roadmap.py" "$@"
+}
+
 case "${1:-}" in
   new)     shift; cmd_new "$@" ;;
   sync)    shift; cmd_sync "$@" ;;
@@ -876,6 +899,7 @@ case "${1:-}" in
   migrate-domain-terms) shift; cmd_migrate_domain_terms "$@" ;;
   migrate-stereotypes) shift; cmd_migrate_stereotypes "$@" ;;
   migrate-keys) shift; cmd_migrate_keys "$@" ;;
+  migrate-roadmap) shift; cmd_migrate_roadmap "$@" ;;
   -h|--help|"") usage ;;
-  *) die "unknown command: $1 (expected new|sync|harvest|migrate-decisions|migrate-requirements|migrate-domain-terms|migrate-stereotypes|migrate-keys)" ;;
+  *) die "unknown command: $1 (expected new|sync|harvest|migrate-decisions|migrate-requirements|migrate-domain-terms|migrate-stereotypes|migrate-keys|migrate-roadmap)" ;;
 esac

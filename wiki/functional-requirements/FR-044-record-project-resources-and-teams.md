@@ -13,12 +13,11 @@ level: story
 parent: ["[[FR-045-requirements-documentation-req42]]"]
 building-blocks: ["[[BB-002-metamodel]]"]
 priority: Must
-release: backlog
 lane: backbone
 order:
 goal: []
-delivery:
-delivery-checked:
+delivery: implemented
+delivery-checked: 2026-12-06T16:18:05+01:00
 ---
 
 # Record project resources and teams

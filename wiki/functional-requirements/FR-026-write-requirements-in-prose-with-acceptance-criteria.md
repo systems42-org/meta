@@ -12,7 +12,6 @@ stereotype: agile
 level: story
 parent: ["[[FR-023-requirements-schemas]]"]
 priority: Could
-release: backlog
 lane: backbone
 order:
 goal: ["[[GOAL-002-reliable-specifications-faster]]", "[[GOAL-007-faster-product-delivery-with-ai]]"]

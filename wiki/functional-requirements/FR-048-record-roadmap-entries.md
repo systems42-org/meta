@@ -13,7 +13,6 @@ level: story
 parent: ["[[FR-045-requirements-documentation-req42]]"]
 building-blocks: []
 priority: Must
-release: unscheduled
 lane: backbone
 order:
 goal: []

@@ -12,7 +12,6 @@ stereotype: agile
 level: story
 parent: ["[[FR-029-implement-requirements]]"]
 priority: Should
-release: backlog
 lane: backbone
 order:
 goal: ["[[GOAL-004-spec-and-code-in-sync]]"]

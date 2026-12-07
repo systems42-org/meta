@@ -62,9 +62,10 @@ guidance at the step it concerns.
 4. **Extract by type.** For each piece of requirements knowledge, decide its type
    (domain-term / goal / stakeholder / context / external-interface /
    diagram / functional-requirement with `stereotype:` and `level:` /
-   quality-requirement / constraint / building-block / solution-strategy /
-   runtime-scenario / deployment-node / crosscutting-concept). Prefer extending an existing page
-   over creating a near-duplicate — check `_system/index.md` first.
+   quality-requirement / constraint / resource / roadmap-entry / building-block /
+   solution-strategy / runtime-scenario / deployment-node / crosscutting-concept).
+   Prefer extending an existing page over creating a near-duplicate — check
+   `_system/index.md` first.
 5. **Write / update pages.** Create every new page with
    `python3 _system/scripts/new-page.py <type> --title "…" [--stereotype <s>] [--level <l>]`;
    never assemble one by hand. It assembles the type's and stereotype's

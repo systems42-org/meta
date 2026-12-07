@@ -30,7 +30,7 @@ def test_broken_input_is_a_finding_not_a_crash():
         root = Path(tmp)
         for rel in ("_system/metamodel", "_system/anchors", "_system/templates"):
             shutil.copytree(REPO / rel, root / rel)
-        for rel in (LINT, LINT.with_name("fr_hierarchy.py"), LINT.with_name("metamodel.py")):
+        for rel in (LINT, LINT.with_name("fr_hierarchy.py"), LINT.with_name("metamodel.py"), LINT.with_name("roadmap.py")):
             (root / rel).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy(REPO / rel, root / rel)
         (root / "_system" / "templates" / "en" / "template.goal.md").write_text("# no frontmatter\n", encoding="utf-8")
@@ -52,7 +52,7 @@ def _lint_copy(setup, *args: str) -> subprocess.CompletedProcess:
         root = Path(tmp)
         for rel in ("_system/metamodel", "_system/anchors", "_system/templates"):
             shutil.copytree(REPO / rel, root / rel)
-        for rel in (LINT, LINT.with_name("fr_hierarchy.py"), LINT.with_name("metamodel.py")):
+        for rel in (LINT, LINT.with_name("fr_hierarchy.py"), LINT.with_name("metamodel.py"), LINT.with_name("roadmap.py")):
             (root / rel).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy(REPO / rel, root / rel)
         (root / "wiki" / "functional-requirements").mkdir(parents=True)
@@ -407,6 +407,143 @@ def test_quality_requirements_name_q42_dimensions():
     assert "QR-001-ok" not in out, out
 
 
+def test_resource_pages_accept_budget_deadline_team_and_unquantified_funding():
+    def setup(root):
+        _page(root, "wiki/stakeholders", "STK-001-owner", "stakeholder")
+        _page(root, "wiki/resources", "RES-001-budget", "resource",
+              "kind: budget\namount: 120000\nunit: EUR\n"
+              "available: {from: 2027-01-01, until: 2027-06-30}\nmembers: []\n")
+        _page(root, "wiki/resources", "RES-002-deadline", "resource",
+              "kind: time\navailable: {until: 2027-06-30}\n")
+        _page(root, "wiki/resources", "RES-003-team", "resource",
+              'kind: team\namount: 2.5\nunit: FTE\navailable: {from: 2027-03-01}\n'
+              'members: ["[[STK-001-owner]]"]\n')
+        _page(root, "wiki/resources", "RES-004-funding", "resource",
+              "kind: budget\namount:\nunit:\navailable: {}\nmembers: []\n")
+
+    result = _lint_copy(setup)
+    assert "wiki/resources/" not in result.stdout, result.stdout
+    assert "Traceback" not in result.stderr, result.stderr
+
+
+def test_resource_pages_reject_invalid_fields_and_member_links():
+    def setup(root):
+        _page(root, "wiki/resources", "RES-001-missing-kind", "resource")
+        _page(root, "wiki/resources", "RES-002-bad-kind", "resource", "kind: staff\n")
+        _page(root, "wiki/resources", "RES-003-amount-only", "resource", "kind: budget\namount: 0\n")
+        _page(root, "wiki/resources", "RES-004-unit-only", "resource", "kind: budget\nunit: EUR\n")
+        _page(root, "wiki/resources", "RES-005-not-number", "resource", 'kind: budget\namount: "120,000"\nunit: EUR\n')
+        _page(root, "wiki/resources", "RES-006-bad-date-keys", "resource", "kind: time\navailable: {end: 2027-06-30}\n")
+        _page(root, "wiki/resources", "RES-007-bad-date-value", "resource", "kind: time\navailable: {until: June}\n")
+        _page(root, "wiki/stakeholders", "STK-001-owner", "stakeholder")
+        _page(root, "wiki/resources", "RES-008-non-team", "resource",
+              'kind: budget\nmembers: ["[[STK-001-owner]]"]\n')
+        _page(root, "wiki/resources", "RES-009-wrong-member", "resource",
+              'kind: team\nmembers: ["[[RES-008-non-team]]", "[[STK-002-missing]]", Alice]\n')
+
+    result = _lint_copy(setup)
+    assert "Traceback" not in result.stderr, result.stderr
+    for name, finding in (
+        ("RES-001-missing-kind", "kind is required"),
+        ("RES-002-bad-kind", "kind is required"),
+        ("RES-003-amount-only", "amount and unit must be recorded together"),
+        ("RES-004-unit-only", "amount and unit must be recorded together"),
+        ("RES-005-not-number", "amount must be a finite number"),
+        ("RES-006-bad-date-keys", "available must be a map with only from and until keys"),
+        ("RES-007-bad-date-value", "available.until must be a date in YYYY-MM-DD format"),
+        ("RES-008-non-team", "only a team can have members"),
+        ("RES-009-wrong-member", "members links RES-008-non-team (resource); relation members allows stakeholder"),
+        ("RES-009-wrong-member", "member STK-002-missing does not name an existing wiki page"),
+        ("RES-009-wrong-member", "member Alice is not a wikilink"),
+    ):
+        assert f"{name}.md: {finding}" in result.stdout, result.stdout
+
+
+def _roadmap_fixtures(root):
+    for folder in (REPO / "wiki").iterdir():
+        if folder.is_dir():
+            (root / "wiki" / folder.name).mkdir(exist_ok=True)
+    (root / "raw/sources").mkdir(parents=True)
+    (root / "_system/wiki.yaml").write_text("language: en\n", encoding="utf-8")
+    _page(root, "wiki/stakeholders", "STK-001-owner", "stakeholder")
+    _page(root, "wiki/building-blocks", "BB-001-system", "building-block")
+    _page(root, "wiki/resources", "RES-001-team", "resource", "kind: team\n")
+    _page(root, "wiki/resources", "RES-002-budget", "resource", "kind: budget\n")
+    _fr(root, "FR-001-use-case", 'stereotype: use-case\nlevel: sea\nprimary-actor: "[[STK-001-owner]]"\n'
+        'scope-building-block: "[[BB-001-system]]"\n')
+    use_case = root / "wiki/functional-requirements/FR-001-use-case.md"
+    use_case.write_text(use_case.read_text(encoding="utf-8") +
+                        "\n## Main flow\n\n1. The user orders a product.\n\n"
+                        "## Extensions\n\n- *1a.* Ordering fails.\n  - *1a1.* A nested branch.\n", encoding="utf-8")
+    (root / "custom/stereotypes/stereotype.functional-requirement.scenario.md").write_text(
+        "---\ntype: metamodel\nconstruct: stereotype\nname: scenario\nextends: functional-requirement\n"
+        "levels: [requirement]\nimplementable-levels: [requirement]\nfields: []\n---\n", encoding="utf-8")
+    (root / "custom/templates/en/template.functional-requirement.scenario.md").write_text(
+        "# {{title}}\n\n<!-- levels: requirement -->\n\nA project requirement.\n", encoding="utf-8")
+    _fr(root, "FR-002-scenario", "stereotype: scenario\nlevel: requirement\n")
+    _fr(root, "FR-003-epic", "stereotype: agile\nlevel: epic\n")
+    _fr(root, "FR-004-prose", "stereotype: prose\nlevel: requirement\n")
+    _fr(root, "FR-005-ears", "stereotype: ears\nlevel: requirement\n")
+    _fr(root, "FR-006-story", "stereotype: agile\nlevel: story\n")
+
+
+def test_roadmap_accepts_disjoint_slices_and_whole_custom_requirements():
+    def setup(root):
+        _roadmap_fixtures(root)
+        _page(root, "wiki/roadmap", "RDM-001-main", "roadmap-entry",
+              'kind: release\nrelease-key: v1.0\ntarget-date: 2027-06\nresponsible: "[[RES-001-team]]"\n'
+              'targets: [{to: "[[FR-001-use-case]]", slice: main}]\nuses: ["[[RES-002-budget]]"]\n')
+        _page(root, "wiki/roadmap", "RDM-002-extension", "roadmap-entry",
+              'kind: release\nrelease-key: v1.1\ntarget-date: 2027-Q3\n'
+              'targets: [{to: "[[FR-001-use-case]]", slice: 1a}, {to: "[[FR-002-scenario]]"}, '
+              '{to: "[[FR-004-prose]]"}, {to: "[[FR-005-ears]]"}, {to: "[[FR-006-story]]"}]\n')
+        _page(root, "wiki/roadmap", "RDM-003-deliverable", "roadmap-entry",
+              'kind: deliverable\nresponsible: "[[STK-001-owner]]"\ntargets: [{to: "[[BB-001-system]]"}]\n')
+        _page(root, "wiki/roadmap", "RDM-004-plan", "roadmap-entry",
+              'kind: deliverable\ntargets: [{to: "[[FR-003-epic]]"}, {to: "[[FR-002-scenario]]"}]\n')
+
+    result = _lint_copy(setup)
+    assert result.returncode == 0, result.stdout + result.stderr
+
+
+def test_roadmap_reports_overlap_and_invalid_release_targets():
+    def setup(root):
+        _roadmap_fixtures(root)
+        for number, scope in enumerate((", slice: main", "", ", slice: 1a1", ", slice: 3c"), start=1):
+            _page(root, "wiki/roadmap", f"RDM-00{number}-release", "roadmap-entry",
+                  f'kind: release\nrelease-key: v{number}\ntargets: [{{to: "[[FR-001-use-case]]"{scope}}}]\n')
+        _page(root, "wiki/roadmap", "RDM-005-bad", "roadmap-entry",
+              'kind: release\nrelease-key: v2\ntarget-date: "2027-02-29"\nresponsible: "[[RES-002-budget]]"\n'
+              'targets: [{to: "[[FR-003-epic]]"}, {to: "[[FR-002-scenario]]", slice: main}, '
+              '{to: "[[BB-001-system]]"}]\nuses: ["[[BB-001-system]]"]\n')
+        _page(root, "wiki/roadmap", "RDM-006-invalid-yaml-date", "roadmap-entry",
+              'kind: deliverable\ntarget-date: 2027-02-29\ntargets: [{to: "[[FR-003-epic]]"}]\n')
+        _page(root, "wiki/roadmap", "RDM-007-repeated-slice", "roadmap-entry",
+              'kind: release\nrelease-key: v7\ntargets: [{to: "[[FR-001-use-case]]", slice: main}]\n')
+        _page(root, "wiki/roadmap", "RDM-008-repeated-whole", "roadmap-entry",
+              'kind: release\nrelease-key: v8\ntargets: [{to: "[[FR-001-use-case]]"}]\n')
+
+    result = _lint_copy(setup)
+    assert result.returncode == 1, result.stdout + result.stderr
+    assert "Traceback" not in result.stderr, result.stderr
+    for finding in (
+        "FR-001-use-case: overlapping scope (main, whole) in releases v1 and v2",
+        "FR-001-use-case: overlapping scope (main, main) in releases v1 and v7",
+        "FR-001-use-case: overlapping scope (whole, whole) in releases v2 and v8",
+        "slice 1a1 does not exist",
+        "slice 3c does not exist",
+        "duplicate release-key v2",
+        "target-date must name a valid date or period",
+        "RDM-006-invalid-yaml-date.md: day 29 must be in range",
+        "responsible must link an existing stakeholder or team resource",
+        "uses must list links to existing resources",
+        "requirement level is not directly implementable",
+        "stereotype does not define a supported slice format",
+        "targets must refer to requirements or to building blocks, using one type per entry",
+    ):
+        assert finding in result.stdout, result.stdout
+
+
 def test_two_pages_never_share_an_id():
     """ISS-017: parallel branches can take the same number under different
     slugs. Git stays silent, the lint does not."""
@@ -642,6 +779,10 @@ if __name__ == "__main__":
     test_shipped_metamodel_pages_cite_no_decisions_or_requirements()
     test_keys_from_before_metamodel_0_6_are_findings()
     test_quality_requirements_name_q42_dimensions()
+    test_resource_pages_accept_budget_deadline_team_and_unquantified_funding()
+    test_resource_pages_reject_invalid_fields_and_member_links()
+    test_roadmap_accepts_disjoint_slices_and_whole_custom_requirements()
+    test_roadmap_reports_overlap_and_invalid_release_targets()
     test_two_pages_never_share_an_id()
     test_translations_map_language_codes_to_text()
     test_wiki_yaml_names_the_project_language()

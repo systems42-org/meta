@@ -75,6 +75,8 @@ check $? "project 'make help' lists clean, not sync"
 [ ! -e "$TARGET/_system/adr" ]; check $? "no _system/adr/ (decisions are wiki content, DR-034)"
 [ -d "$TARGET/wiki/decisions" ] && only_gitkeep "$TARGET/wiki/decisions"; check $? "wiki/decisions exists and is empty"
 [ -e "$TARGET/_system/templates/en/template.decision-record.md" ]; check $? "ships the decision-record template"
+[ -e "$TARGET/_system/templates/en/template.resource.md" ] && grep -q '^## Resources$' "$TARGET/_system/index.md"
+check $? "new ships the resource template and an empty index section for resources"
 [ ! -e "$TARGET/_templates" ]; check $? "ships no _templates/ (DR-044)"
 [ -e "$TARGET/_system/anchors/madr.md" ]; check $? "ships the MADR anchor"
 # Shipped Markdown states its rules in place and links no decision of this
@@ -169,6 +171,10 @@ echo "mine" > "$TARGET/custom/stereotypes/stereotype.functional-requirement.them
 mkdir -p "$TARGET/custom/templates/en" && echo "mine" > "$TARGET/custom/templates/en/template.functional-requirement.theme-story.md"
 # a project from before the arc42 types (DR-040): their folders do not exist yet
 rm -rf "$TARGET/wiki/deployment-nodes" "$TARGET/wiki/runtime-scenarios"
+# a project from before R4 (Resources & Teams)
+rm "$TARGET/wiki/resources/.gitkeep" "$TARGET/_system/metamodel/types/type.resource.md" \
+  "$TARGET/_system/metamodel/relations/relation.members.md" "$TARGET/_system/templates/en/template.resource.md"
+rmdir "$TARGET/wiki/resources"
 # a project from before meta#102: an empty activity-models folder, no diagrams folder
 rm -rf "$TARGET/wiki/diagrams"
 mkdir -p "$TARGET/wiki/activity-models" && touch "$TARGET/wiki/activity-models/.gitkeep"
@@ -186,6 +192,10 @@ git -C "$TARGET" add -A && git -C "$TARGET" -c user.name=test -c user.email=test
 [ "$(cat "$TARGET/wiki/goals/GOAL-001-foo.md")" = "planted" ]; check $? "sync keeps wiki pages"
 [ -e "$TARGET/wiki/deployment-nodes/.gitkeep" ] && [ -e "$TARGET/wiki/runtime-scenarios/.gitkeep" ]
 check $? "sync creates the folders of content types added since"
+[ -e "$TARGET/wiki/resources/.gitkeep" ] && [ -e "$TARGET/_system/metamodel/types/type.resource.md" ] \
+  && [ -e "$TARGET/_system/metamodel/relations/relation.members.md" ] \
+  && [ -e "$TARGET/_system/templates/en/template.resource.md" ]
+check $? "sync adds the resource type, relation, template and empty folder"
 [ -e "$TARGET/wiki/diagrams/.gitkeep" ] && [ ! -e "$TARGET/wiki/activity-models" ]
 check $? "sync replaces the empty activity-models folder with diagrams (meta#102)"
 cmp -s "$SRC_ROOT/CLAUDE.md" "$TARGET/CLAUDE.md"; check $? "sync refreshes CLAUDE.md from the source"
@@ -696,6 +706,54 @@ check $? "harvest does not bring a leftover docs/req42/ back"
 echo "== sync refuses a non-project directory"
 mkdir -p "$TMP/not-a-project"
 ! "$SCRIPT" sync "$TMP/not-a-project" >/dev/null 2>&1; check $? "refuses a directory without _system/wiki.yaml"
+
+echo "== roadmap release migration (metamodel 0.7)"
+roadmap_project="$TMP/roadmap"
+"$SCRIPT" new "$roadmap_project" --name "Roadmap migration" --no-git >"$TMP/roadmap-new.out" 2>&1 \
+  || { cat "$TMP/roadmap-new.out"; exit 1; }
+grep -q '^## Roadmap$' "$roadmap_project/_system/index.md" && [ -f "$roadmap_project/wiki/roadmap/.gitkeep" ]
+check $? "new supplies the roadmap folder and index section"
+# A project from before 0.7 has neither the folder nor the Roadmap heading.
+rm "$roadmap_project/wiki/roadmap/.gitkeep" && rmdir "$roadmap_project/wiki/roadmap"
+sed -i.bak '/^## Roadmap$/d' "$roadmap_project/_system/index.md" && rm "$roadmap_project/_system/index.md.bak"
+legacy_fr="$roadmap_project/wiki/functional-requirements/FR-001-legacy.md"
+cat > "$legacy_fr" <<'EOF'
+---
+id: FR-001
+type: functional-requirement
+title: Deliver an order
+stereotype: agile
+level: story
+release: v1.0
+---
+
+# Deliver an order
+EOF
+! "$SCRIPT" sync "$roadmap_project" --force >"$TMP/roadmap-sync.out" 2>&1 \
+  && grep -q 'migrate-roadmap' "$TMP/roadmap-sync.out" && grep -q '^release: v1.0$' "$legacy_fr"
+check $? "sync requires migration even with --force and keeps the original release field"
+"$SCRIPT" migrate-roadmap "$roadmap_project" --preview >"$TMP/roadmap-preview.out" 2>&1 \
+  && grep -q '^add wiki/roadmap/RDM-001-v1-0.md$' "$TMP/roadmap-preview.out" \
+  && [ ! -e "$roadmap_project/wiki/roadmap/RDM-001-v1-0.md" ]
+check $? "roadmap migration previews a new release without writing it"
+"$SCRIPT" migrate-roadmap "$roadmap_project" >"$TMP/roadmap-migration.out" 2>&1 \
+  && ! grep -q '^release:' "$legacy_fr" \
+  && grep -q 'FR-001-legacy' "$roadmap_project/wiki/roadmap/RDM-001-v1-0.md" \
+  && awk '/^## Roadmap$/ { roadmap = 1 }
+    /^- \[RDM-001\].*Release "v1[.]0"[.]$/ { release = roadmap }
+    /^## Building blocks$/ { before_blocks = release }
+    END { exit !before_blocks }' "$roadmap_project/_system/index.md"
+check $? "roadmap migration creates the release and indexes its key before Building blocks"
+"$SCRIPT" sync "$roadmap_project" --force >"$TMP/roadmap-sync.out" 2>&1 \
+  && python3 "$roadmap_project/_system/scripts/metamodel-lint.py" >/dev/null
+check $? "the migrated project syncs and passes metamodel lint"
+broken_fr="$roadmap_project/wiki/functional-requirements/FR-002-broken.md"
+printf '%s\n' '---' 'id: FR-002' 'type: functional-requirement' 'stereotype: agile' 'level: story' 'title: [broken' '---' > "$broken_fr"
+! "$SCRIPT" sync "$roadmap_project" --force >"$TMP/roadmap-sync.out" 2>&1 \
+  && grep -q 'could not check legacy roadmap release assignments' "$TMP/roadmap-sync.out" \
+  && grep -q 'FR-002-broken.md' "$TMP/roadmap-sync.out" \
+  && ! grep -q 'needs the roadmap release migration' "$TMP/roadmap-sync.out"
+check $? "sync distinguishes unreadable frontmatter from legacy release assignments"
 
 echo
 if [ "$failures" -eq 0 ]; then echo "all checks passed"; else echo "$failures check(s) failed"; exit 1; fi

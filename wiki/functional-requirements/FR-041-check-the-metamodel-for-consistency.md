@@ -13,7 +13,6 @@ level: story
 parent: ["[[FR-040-evolve-the-method]]"]
 building-blocks: ["[[BB-003-metamodel-check]]", "[[BB-002-metamodel]]"]
 priority: Must
-release: backlog
 lane: backbone
 order:
 goal: []

@@ -109,7 +109,7 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [FR-040](../wiki/functional-requirements/FR-040-evolve-the-method.md) — Evolve the method (epic, Must, enabler; maintainers change the method and deliver it to derived projects).
 - [FR-041](../wiki/functional-requirements/FR-041-check-the-metamodel-for-consistency.md) — Check the metamodel for consistency (story, Must; parent FR-040).
 - [FR-042](../wiki/functional-requirements/FR-042-carry-method-changes-into-derived-projects.md) — Carry method changes into derived projects (story, Must; sync keeps or reports project changes; parent FR-040).
-- [FR-044](../wiki/functional-requirements/FR-044-record-project-resources-and-teams.md) — Record project resources and teams in R4 (Resources & Teams) (story, Must; parent FR-045).
+- [FR-044](../wiki/functional-requirements/FR-044-record-project-resources-and-teams.md) — Record project resources and teams in R4 (Resources & Teams) (story, Must, implemented; parent FR-045).
 - [FR-045](../wiki/functional-requirements/FR-045-requirements-documentation-req42.md) — Requirements documentation (req42) in the same specification as architecture (feature).
 - [FR-046](../wiki/functional-requirements/FR-046-apply-project-specific-conventions.md) — Apply project-specific conventions (story, Should; parent FR-040).
 - [FR-047](../wiki/functional-requirements/FR-047-offer-a-shared-skill-retrospective-in-meta.md) — Offer a shared skill retrospective in Meta (story, Should; parent FR-040).
@@ -135,6 +135,12 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [CON-004](../wiki/constraints/CON-004-architecture-documented-with-arc42.md) — Architecture is documented with the full arc42 template (technical).
 - [CON-005](../wiki/constraints/CON-005-ubiquitous-language-is-english.md) — The ubiquitous language of this wiki is English; a per-project choice (organizational; formerly ADR-0005).
 - [CON-006](../wiki/constraints/CON-006-the-systems42-logo.md) — Systems42 carries the helix logo: colours, canonical files in `raw/`, rules; wordmark provisional (organizational).
+
+## Resources
+
+- [RES-001](../wiki/resources/RES-001-maintainer-funding.md) — Maintainer funding (budget, draft).
+
+## Roadmap
 
 ## Building blocks
 
@@ -188,7 +194,7 @@ Former ADRs keep their number (ADR-NNNN → DR-NNN, see DR-034); gaps are record
 - [DR-043](../wiki/decisions/DR-043-q42-dimensions-classify-quality-requirements.md) — Q42 dimensions, one or more, classify quality requirements instead of the ISO 25010 attribute (meta#35). accepted.
 - [DR-044](../wiki/decisions/DR-044-types-and-stereotypes-hold-the-rules-templates-hold-only-the-page.md) — Types and stereotypes hold the rules, templates hold only the page: notations become FR stereotypes, a stereotype extends one type with its own fields and template (`<!-- super -->`), files are named `<construct>.<name>.md`. Amends DR-035, DR-038. Accepted.
 - [DR-045](../wiki/decisions/DR-045-the-product-is-multilingual-the-project-language-selects.md) — The product is multilingual; `language:` in `wiki.yaml` selects the project language, templates and labels; the product ships no req42 reading copy. Amends DR-007, DR-011. accepted.
-- [DR-046](../wiki/decisions/DR-046-roadmap-owns-release-assignments.md) — Roadmap owns release assignments for the story map. Amends DR-018. Draft.
+- [DR-046](../wiki/decisions/DR-046-roadmap-owns-release-assignments.md) — Roadmap owns release assignments for the story map. Amends DR-018. accepted.
 
 ## Issues
 

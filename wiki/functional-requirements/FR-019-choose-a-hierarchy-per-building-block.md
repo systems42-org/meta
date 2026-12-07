@@ -12,7 +12,6 @@ stereotype: agile
 level: story
 parent: ["[[FR-003-configurable-requirements-hierarchy]]"]
 priority: Could
-release: backlog
 lane: backbone
 order:
 goal: ["[[GOAL-005-fast-adoption]]"]

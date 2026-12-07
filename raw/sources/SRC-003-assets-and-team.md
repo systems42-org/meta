@@ -10,7 +10,7 @@ source-type: document
 origin: raw/ingested/Assets & Team.md
 captured: 2026-10-07
 sha256: efb9b71cfc5e8297cfc8d960f0ac055545b0828e8c411726618d6700dcaa1cfd
-ingested-pages: ["[[STK-008-founders-and-maintainers]]", "[[CON-002-open-source]]", "[[ISS-004-term-asset-is-ambiguous]]", "[[ISS-005-req42-assets-and-teams-excluded-without-rationale]]"]
+ingested-pages: ["[[STK-008-founders-and-maintainers]]", "[[CON-002-open-source]]", "[[ISS-004-term-asset-is-ambiguous]]", "[[ISS-005-req42-assets-and-teams-excluded-without-rationale]]", "[[RES-001-maintainer-funding]]"]
 ---
 
 # Assets & Team

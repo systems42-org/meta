@@ -13,7 +13,6 @@ level: story
 parent: ["[[FR-040-evolve-the-method]]"]
 building-blocks: []
 priority: Should
-release: unscheduled
 lane: platform
 order:
 goal: []

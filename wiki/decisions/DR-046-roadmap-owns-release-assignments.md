@@ -2,7 +2,7 @@
 id: DR-046
 type: decision-record
 title: Roadmap owns release assignments
-status: draft
+status: accepted
 created: 2026-12-06
 updated: 2026-12-06
 sources: ["[[SRC-047-record-roadmap-entries]]"]

@@ -13,7 +13,6 @@ level: feature
 parent: []
 building-blocks: []
 priority: Should
-release: unscheduled
 lane: backbone
 order: 
 goal: ["[[GOAL-004-spec-and-code-in-sync]]", "[[GOAL-006-predictable-change-effort]]"]

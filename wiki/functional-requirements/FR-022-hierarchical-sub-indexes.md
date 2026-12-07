@@ -12,7 +12,6 @@ stereotype: agile
 level: feature
 parent: []
 priority: Should
-release: backlog
 lane: platform
 order: 3
 goal: ["[[GOAL-003-current-spec-at-near-zero-maintenance]]", "[[GOAL-002-reliable-specifications-faster]]"]

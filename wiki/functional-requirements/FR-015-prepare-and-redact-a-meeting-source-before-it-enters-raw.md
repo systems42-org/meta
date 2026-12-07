@@ -12,7 +12,6 @@ stereotype: agile
 level: story
 parent: []
 priority: Won't
-release: backlog
 lane: platform
 order:
 goal: []
