@@ -118,7 +118,7 @@ every capture (`_system/workflows/capture.md`, step 7).
 ## Quality requirements
 
 - [QR-001](../wiki/quality-requirements/QR-001-model-independence.md) — Model independence (flexible; reference set: 2 frontier models, 1 local LLM). testable: true.
-- [QR-002](../wiki/quality-requirements/QR-002-harness-independence.md) — Harness independence (flexible; reference set: Claude Code, Codex, OpenCode). testable: true.
+- [QR-002](../wiki/quality-requirements/QR-002-harness-independence.md) — Harness independence (flexible; no step depends on one harness; must pass: Claude Code, Codex, OpenCode). testable: true.
 - [QR-003](../wiki/quality-requirements/QR-003-sub-index-navigability.md) — Sub-index navigability (maintainable, usable; ≤ 2 reads from root, ≤ ~100 entries per sub-index). testable: true.
 - [QR-005](../wiki/quality-requirements/QR-005-the-brand-is-legible.md) — The brand is legible (usable; text ≥ 4.5:1, logo and favicon strands ≥ 3:1, WCAG 2.2). testable: true.
 - [QR-006](../wiki/quality-requirements/QR-006-every-fact-in-one-place.md) — Every fact in one place (maintainable; each fact stated once, forgotten files named). testable: true.
