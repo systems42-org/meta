@@ -61,7 +61,16 @@ def _rename_key(text: str, key, name: str) -> str:
     start, end = key.start_mark.index, key.end_mark.index
     if not re.match(r"[ \t]*:", text[end:]):
         raise ValueError(f"{key.value} must be a key followed by a colon on the same line")
-    return text[:start] + name + text[end:]
+    renamed = text[:start] + name + text[end:]
+    expected = yaml.safe_load(text)
+    expected[name] = expected.pop(key.value)
+    try:
+        actual = yaml.safe_load(renamed)
+    except yaml.YAMLError as exc:
+        raise ValueError(f"renaming {key.value} would produce invalid YAML: {exc}") from exc
+    if actual != expected:
+        raise ValueError(f"renaming {key.value} would change other YAML fields")
+    return renamed
 
 
 def migrate_page(text: str, model: mm.Metamodel) -> str:
@@ -284,7 +293,7 @@ def migrate(root: Path, model_root: Path, log=print) -> list[str]:
         if new != old:
             writes[p] = new
     if broken:
-        raise SystemExit("these pages have frontmatter that is not valid YAML; fix them and run again:\n"
+        raise SystemExit("these pages could not be migrated safely; fix them and run again:\n"
                          + "\n".join(f"  {b}" for b in broken))
 
     wiki_yaml = root / "_system" / "wiki.yaml"
@@ -293,6 +302,7 @@ def migrate(root: Path, model_root: Path, log=print) -> list[str]:
         new = cfg
         key = _legacy_key(cfg, "default_notation")
         if key is not None:
+            # Normalize a quoted key before moving its value into the new field.
             new = _rename_key(cfg, key, "default_notation")
         m = re.search(r"^default_notation[ \t]*:[ \t]*([^#\n]*)(.*)$", new, re.M)
         if key is not None and not m:
