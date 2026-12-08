@@ -87,6 +87,13 @@ Unreleased changes sit at the top until the next Starter Kit release.
   `translations:` key that is not an ISO 639-1 code (`zz` failed to fail).
   An unquoted `no` (Norwegian), which YAML reads as false, gets a hint to
   quote it.
+- Titles of Agile functional requirements are verb plus object on every
+  level. Epics and features no longer take noun phrases: "Story map" becomes
+  "Map the stories". The `level:` field carries the granularity. Changed in
+  the Agile stereotype and the story-mapping anchor. The check stays
+  advisory: Inspect reports a noun title, and no project has to react.
+  Metamodel version stays 0.7
+  ([meta#158](https://github.com/systems42-org/meta/issues/158)).
 - A projection's `output` names the shape of what it shows (`list`,
   `nested-list`, `table`, `matrix`, `tree`, `graph`, `diagram`), never a
   format: `mermaid` becomes `diagram` or `tree`, `tree + diagram` becomes
