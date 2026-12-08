@@ -92,7 +92,7 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [FR-021](../wiki/functional-requirements/FR-021-move-a-requirement-to-another-building-block.md) — Move a requirement to another building block, atomic and deterministic (story, Should; parent FR-020). deprecated 2026-12-02 (ISS-017).
 - [FR-022](../wiki/functional-requirements/FR-022-hierarchical-sub-indexes.md) — Hierarchical sub-indexes, generated from frontmatter (feature, Should).
 - [FR-023](../wiki/functional-requirements/FR-023-requirements-schemas.md) — Requirement stereotypes: Agile, use-case, EARS, prose, report brief; each defines levels and form, with explicit per-FR override (feature, Should).
-- [FR-024](../wiki/functional-requirements/FR-024-write-requirements-as-cockburn-style-use-cases.md) — Write requirements in Cockburn use-case notation (`kite`, `sea`, `fish`; new IDs use FR prefix; story, Should).
+- [FR-024](../wiki/functional-requirements/FR-024-write-requirements-as-cockburn-style-use-cases.md) — Write requirements with the Cockburn use-case stereotype (`kite`, `sea`, `fish`; new IDs use FR prefix; story, Should).
 - [FR-025](../wiki/functional-requirements/FR-025-write-requirements-as-ears-sentences.md) — Write requirements with the EARS stereotype (story, Should; parent FR-023).
 - [FR-026](../wiki/functional-requirements/FR-026-write-requirements-in-prose-with-acceptance-criteria.md) — Write requirements with the prose stereotype with acceptance criteria (story, Could; parent FR-023).
 - [FR-027](../wiki/functional-requirements/FR-027-specify-an-information-need-as-report-brief-and-metric-definitions.md) — Specify information needs with the report-brief stereotype, with metric definitions (story, Could; parent FR-023).
