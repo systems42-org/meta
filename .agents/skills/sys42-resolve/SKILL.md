@@ -1,4 +1,14 @@
-# Workflow: Resolve
+---
+name: sys42-resolve
+description: >
+  Run the Resolve loop: decide an open Issue with the human and update the
+  affected pages, warning before a change to a requirement with an active
+  delivery record. Use when the user runs `/sys42-resolve`, names an ISS-NNN to
+  resolve or decide, or asks to work through the open Issues.
+argument-hint: "<ISS-NNN or Issue title>"
+---
+
+# Resolve
 
 Resolve an open Issue with the human and update the affected requirements.
 
@@ -11,7 +21,7 @@ Resolve an open Issue with the human and update the affected requirements.
    claim will be checked for drift and may become `outdated`.
 4. Update the affected page(s), set `updated:` to today and link the decision
    rationale where appropriate. Update the diagrams that show a changed page
-   (`shows:`) in the same commit, as in `capture.md` step 5, or ask the human
+   (`shows:`) in the same commit, as in step 5 of the `sys42-capture` skill, or ask the human
    when the change to a diagram is unclear. Do not automatically restore a prior delivery
    value after a typo or editorial correction. The human must review the diff
    and explicitly confirm that the meaning did not change.

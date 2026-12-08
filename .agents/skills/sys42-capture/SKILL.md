@@ -1,8 +1,42 @@
-# Workflow: Capture
+---
+name: sys42-capture
+description: >
+  Run the Capture loop on one source from the `raw/` inbox: an opening round of
+  questions, then typed, interlinked wiki pages, a closing round, the index and
+  one commit. Use when the user runs `/sys42-capture`, says "capture <file>",
+  "capture the new file in raw/", or otherwise asks to turn a source in the
+  `raw/` inbox (interview notes, transcript, spec, ticket, dictated loop
+  definition, recovery report) into wiki pages. Also use when a source has been
+  dropped into `raw/` and nobody has captured it yet. Not for inspecting the
+  wiki, reporting, or bootstrapping an empty vault.
+argument-hint: "[source file in the raw/ inbox, or empty to pick one]"
+---
 
-Turn one raw source into typed, interlinked wiki knowledge. This workflow was
+# Capture
+
+Turn one raw source into typed, interlinked wiki knowledge. This loop was
 called **ingest** until 2026-10; "capture" is the Systems42 name for the same
 loop (see [[DT-003-capture]] and [[ACT-001-capture]]).
+
+## Resolve the source
+
+The argument the user gave (`$ARGUMENTS` in Claude Code) names the source.
+Accept a path, a bare filename, or a distinctive fragment of the filename; match
+it against the top level of `raw/` (the inbox — not `raw/ingested/`,
+`raw/sources/`, `raw/assets/`, `raw/examples/`).
+
+| Argument | Do |
+|---|---|
+| matches exactly one inbox file | capture it |
+| matches several | list the matches, ask which one |
+| matches none / empty | list the inbox, ask which one — or, if there is exactly one file, propose it |
+| names a file in `raw/ingested/` | stop: already captured; point at its `SRC-NNN` record |
+
+Capture one source per run. If the human names several, run the loop once per
+source, in the order given, with one commit each.
+
+Read the vault's `AGENTS.md` (schema, conventions, ID scheme) and skim
+`_system/index.md`, so you extend existing pages instead of duplicating.
 
 ## The loop in one breath
 
@@ -14,20 +48,20 @@ loop (see [[DT-003-capture]] and [[ACT-001-capture]]).
 Steps 1–2 below realise loop step 1, steps 3–5 realise 2a, step 6 realises 2b.
 Steps 7–9 are the bookkeeping that keeps the wiki navigable.
 
-## Before you capture — mandatory: grill first
+## Before you capture — mandatory: the opening round
 
-Every capture is **gated by a grilling pass.** Before writing any page from a new
-source, activate the **grill-requirements** skill (load and follow
-`.agents/skills/grill-requirements/SKILL.md`) and stress-test the material against
-the existing wiki — sharpen the ubiquitous language, expose contradictions and
-gaps, and let decisions crystallise. Only once the grilling has settled the shared
-understanding do you proceed to the steps below. Do not skip this gate, even for
-sources that look obvious.
+Every capture is **gated by an opening round.** Before writing any page from a
+new source, follow [opening-round.md](opening-round.md): question the human
+about the material, one question at a time, against the existing wiki —
+sharpen the ubiquitous language, expose contradictions and gaps, and let
+decisions crystallise. The opening round writes no page and files no Issue;
+the steps below do both. Only once it has settled the shared understanding do
+you proceed. Do not skip this gate, even for sources that look obvious.
 
-**Two passes, and they are not the same one.** `grill-requirements` (this gate)
-stress-tests the *material* against the wiki before you write anything. The
-**closing round** (step 6) asks the *human* the questions that survive the
-writing. The first gates starting a capture; the second gates filing an Issue.
+**Two passes, and they are not the same one.** The **opening round** (this
+gate) asks one question at a time before you write anything. The **closing
+round** (step 6) asks the questions that survive the writing, as one numbered
+batch. The first gates starting a capture; the second gates filing an Issue.
 
 **Language:** You may grill and ask in any language, but every page you
 write below is captured **in the project language**, `language:` in
@@ -76,7 +110,7 @@ guidance at the step it concerns.
    existing domain term when needed. Keep one term page per meaning and context. If the page is the *same domain concept*
    as an existing page of another type (same slug/title — e.g. a building block that implements an
    existing domain term), add the reciprocal `related:` link on **both** pages now
-   (Tier 1 of `relations.md`, so the relationship inspection stays cleanup). Link the source
+   (Tier 1 of the relations check in the `sys42-inspect` skill, so the relationship inspection stays cleanup). Link the source
    in `sources:` and add the page to the source's `ingested-pages:`. Apply the relevant
    `_system/anchors/` standard (goal frame, story format/quality, priority) and
    cite it; flag conformance gaps as Issues per step 6.
@@ -180,3 +214,32 @@ guidance at the step it concerns.
 A single capture commonly touches 8–15 pages. If it touched only the source record,
 you under-extracted. If you created duplicates, you skipped step 4. If every open
 question became an Issue without the human ever being asked, you skipped step 6.
+
+## Done means
+
+The source has a `SRC-NNN` in `raw/sources/` with a sha256, the original is moved to
+`raw/ingested/` with `origin:` updated, every page created or touched is in
+`_system/index.md`, the source record holds the closing round and the grilling
+decisions, and one commit `Capture: <title> (…)` holds the run.
+
+Then report to the human, keeping these apart — never lump them under "still open":
+
+- **Created** and **updated** pages.
+- **Open decisions** — Issues with `status: open` this capture raised or touched.
+  They are recorded; what is missing is the decision. Name who decides.
+- **Parked follow-ups** — work deliberately deferred (e.g. schema changes waiting
+  for an Issue), and the page where it is noted.
+- **Not yet captured** — other sources still in the `raw/` inbox. Nothing about
+  them is recorded yet; each needs its own capture run.
+
+Say explicitly when the human answered every closing-round question, so no
+Issues were needed.
+
+## Red flags
+
+- You wrote a wiki page before the opening round → stop, run it.
+- Only `SRC-NNN` was created → you under-extracted (see the quality bar).
+- An `ISS-NNN` exists for a question the human was never asked → convert it to a
+  question first.
+- You edited a file under `raw/` other than moving the original → revert; `raw/` is
+  human-owned.

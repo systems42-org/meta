@@ -6,8 +6,8 @@ How that source comes about differs from team to team and from case to case.
 This folder describes the ways we have seen work.
 
 **These are descriptions, not rules.** Pick the one that fits, mix them, or find
-your own. The agent's procedures are in `_system/workflows/`; nothing here changes
-them.
+your own. The agent's procedures are in the loop skills in `.agents/skills/`; nothing
+here changes them.
 
 ## The patterns
 

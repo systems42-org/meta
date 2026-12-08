@@ -2,8 +2,9 @@
 
 You maintain a **software systems requirements wiki**. This file defines what the
 wiki is, how it is structured, and the conventions you must follow. The detailed
-*procedures* for operating it live in `_system/workflows/`. Read those before
-running a workflow.
+*procedures* for operating it live in the loop skills, one per loop, in
+`.agents/skills/sys42-<loop>/` (see *Harnesses and skills*). Load the loop's
+skill before running it.
 
 You own the `wiki/` layer entirely. The human owns `raw/`. You write; they curate.
 
@@ -91,11 +92,11 @@ never block or silently rewrite. The human decides.
   prefers. `_system/` machinery and `_system/anchors/` (method, not domain)
   stay English.
 - **Grill before capture** (formerly "ingest"): Every capture is gated by a grilling pass. Before writing
-  any page from a new source you **must** activate the `grill-requirements` skill
-  to stress-test the material first. A second, different pass closes the capture:
+  any page from a new source you **must** run Capture's opening round (the
+  `sys42-capture` skill) to stress-test the material first. A second, different pass closes the capture:
   a **closing round** of numbered questions to the **human**, each with your
   recommended answer, so the questions the writing threw up are answered before
-  any of them become Issues. See `_system/workflows/capture.md`, step 6.
+  any of them become Issues. See the `sys42-capture` skill, step 6.
 - **IDs**: `TYPE-NNN`, e.g. `DT-001`, `STK-003`, `FR-024`, `QR-004`, `ISS-009`.
   IDs are stable and never reused. Filenames: `TYPE-NNN-kebab-title.md`.
 - **Links**: use Obsidian wikilinks `[[FEAT-002-checkout]]`. Every cross-reference
@@ -179,7 +180,7 @@ commit message is the review trail. There is no operations log.
 | Resolving an Issue (`resolved`, `wontfix`) | Commit to `main`; PR only if it also promotes content to `accepted` or changes the schema |
 | Promoting a page to `accepted`, or demoting to `deprecated` | **PR** — only the human promotes; you never merge your own promotion |
 | Substantive edit to an `accepted` page | Set it back to `review` and commit to `main`, or open a PR |
-| `AGENTS.md`, `CLAUDE.md`, `.agents/skills/`, `_system/` (templates, metamodel, workflows, anchors, scripts, apps) | **PR** |
+| `AGENTS.md`, `CLAUDE.md`, `.agents/skills/`, `_system/` (templates, metamodel, anchors, scripts, apps) | **PR** |
 | `raw/` | Outside this policy — human-owned |
 
 Review of `draft` content happens in the grilling passes and by status promotion,
@@ -191,16 +192,20 @@ This wiki runs in any agentic harness that reads the open conventions. This
 file, `AGENTS.md`, is the schema; `CLAUDE.md` only imports it, for Claude Code.
 Skills live once, in `.agents/skills/<name>/SKILL.md`; `.claude/skills/<name>`
 is a symlink to each, because Claude Code reads only that folder. A new skill
-gets both. When a workflow says to activate a skill, use your harness's way of
-loading a skill by name; if it has none, read that `SKILL.md` and follow it.
+gets both. Each loop has its own skill: `sys42-bootstrap`, `sys42-capture`,
+`sys42-implement`, `sys42-inspect`, `sys42-recover`, `sys42-report`,
+`sys42-resolve`, plus `sys42-new-project`. A long procedure keeps parts in
+reference files in its skill folder, which the `SKILL.md` links. When a task
+or a skill names a skill, use your harness's way of loading a skill by name;
+if it has none, read that `SKILL.md` and follow it.
 
 ## Cold start
 
 If `_system/wiki.yaml` is still blank and the wiki is otherwise empty, run
-`_system/workflows/bootstrap.md` first — the first-30-minutes procedure that
+the Bootstrap loop first (the `sys42-bootstrap` skill) — the first-30-minutes procedure that
 names the system, seeds a vision, and captures the first terms and
-stakeholder. It is deliberately **not** grill-gated (see that file). Once
-bootstrap hands off, proceed with `capture.md` as normal.
+stakeholder. It is deliberately **not** grill-gated (see that skill). Once
+bootstrap hands off, proceed with Capture as normal.
 
 ## Files you maintain
 

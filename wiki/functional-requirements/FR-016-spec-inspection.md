@@ -4,7 +4,7 @@ type: functional-requirement
 title: Spec inspection
 status: draft
 created: 2026-10-13
-updated: 2026-10-13
+updated: 2026-12-08
 sources: ["[[SRC-007-team-meeting-2026-10-12]]"]
 related: ["[[DT-004-inspect]]", "[[ACT-002-inspect]]", "[[ISS-009-inspect-vocabulary-collides-with-constraint-type]]", "[[STK-002-requirements-engineers]]", "[[FR-029-implement-requirements]]", "[[FR-032-detect-requirement-drift]]"]
 tags: [functional-requirement]
@@ -28,8 +28,8 @@ check the spec for consistency and point out what belongs together**, so that
 **PROBLEM / GOAL**
 
 The [[DT-004-inspect|Inspect]] loop ([[ACT-002-inspect]]) runs today from
-prose instructions: the twelve Checks in `_system/workflows/inspect.md`, which
-that file calls "this wiki's guardrails". There is no explicit, checkable rule
+prose instructions: the twelve Checks in the `sys42-inspect` skill
+([[BB-006-loop-skills]]), which that skill calls "this wiki's guardrails". There is no explicit, checkable rule
 set, and no help in finding related requirements.
 
 **Success metric(s).** Share of Inspect findings produced by explicit rules

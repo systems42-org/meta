@@ -13,7 +13,7 @@ drivers: []
 decisions: ["[[DR-037-agents-md-and-agents-skills-as-canonical-locations]]"]
 uses: ["[[BB-002-metamodel]]"]
 location: _system/workflows/
-state: current
+state: outdated
 superseded-by: "[[BB-006-loop-skills]]"
 ---
 

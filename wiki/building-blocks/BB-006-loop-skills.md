@@ -13,7 +13,7 @@ drivers: ["[[FR-049-keep-each-loop-s-procedure-in-one-skill]]", "[[QR-002-harnes
 decisions: ["[[DR-037-agents-md-and-agents-skills-as-canonical-locations]]"]
 uses: ["[[BB-002-metamodel]]"]
 location: .agents/skills/
-state: planned
+state: current
 superseded-by:
 ---
 

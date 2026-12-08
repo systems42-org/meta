@@ -126,13 +126,13 @@ Ask for what you need, e.g.:
 ├── raw/                ← you drop sources here (AI never edits these)
 │   └── examples/       ← optional worked examples to seed a workshop
 ├── _system/templates/  ← page structures new-page.py assembles new pages from
-├── _system/            ← workflows, anchors, index.md (bookkeeping)
+├── _system/            ← metamodel, anchors, index.md (bookkeeping)
 │   ├── wiki.yaml       ← project identity (system name, tagline, dashboard release) read by the dashboard
 │   ├── dashboard.yaml  ← dashboard settings (hide list)
 │   └── scripts/        ← new-project.sh (spawn / refresh another wiki) and friends
 ├── docs/               ← this guide and other human documentation
-├── .agents/skills/     ← the AI skills: capture, grill-requirements, requirements-wiki,
-│                         new-project (hidden in Obsidian)
+├── .agents/skills/     ← the AI skills, one per loop: sys42-capture, sys42-inspect,
+│                         sys42-resolve, … (hidden in Obsidian)
 ├── .claude/skills/     ← links to the same skills, for Claude Code
 ├── AGENTS.md           ← the AI's schema/rules (read first if curious)
 ├── CLAUDE.md           ← one line: imports AGENTS.md for Claude Code

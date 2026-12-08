@@ -1,7 +1,7 @@
 # Meta-repository targets: create, sync and harvest project wikis. Included by
 # the Makefile; new-project.sh does not ship this file, so project wikis have
 # none of these targets. They wrap _system/scripts/new-project.sh; see that
-# file's header and the new-project skill.
+# file's header and the sys42-new-project skill.
 
 .PHONY: new sync harvest migrate-decisions migrate-requirements migrate-domain-terms
 

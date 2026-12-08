@@ -1,7 +1,7 @@
 # Changelog
 
 What changed in the Systems42 **product** — the method files a project ships
-with: `AGENTS.md`, templates, anchors, workflows, skills, dashboard, docs. One
+with: `AGENTS.md`, templates, anchors, skills, dashboard, docs. One
 entry per user-visible change, newest first. Decisions behind the changes are
 decision records in the Systems42 meta repository's `wiki/decisions/` (cited
 here as DR-NNN; they do not ship); day-to-day operations on *this* wiki's content are in
@@ -23,6 +23,28 @@ Unreleased changes sit at the top until the next Starter Kit release.
   stereotype `slice-format` identifies supported use-case slices.
 
 ### Changed
+- **Breaking: every loop is a skill, prefixed `sys42-`**
+  ([meta#191](https://github.com/systems42-org/meta/issues/191), FR-049).
+  Each loop's procedure moved from `_system/workflows/` into its own skill in
+  `.agents/skills/`: `sys42-bootstrap`, `sys42-capture`, `sys42-implement`,
+  `sys42-inspect`, `sys42-recover`, `sys42-report`, `sys42-resolve`, and
+  `new-project` became `sys42-new-project`. Long parts are reference files in
+  the skill folder: Capture's opening round (`opening-round.md`) and
+  Inspect's relations check (`relations.md`; run it alone with
+  `/sys42-inspect relations`). `_system/workflows/` is gone, and so are the
+  umbrella skill `requirements-wiki` and `grill-requirements`, whose
+  questioning pass is now Capture's opening round. **Retired:** pressure-testing
+  an idea outside a capture ("grill me on this") is no longer part of the
+  method: put the idea into `raw/` and capture it, or resolve an open Issue.
+  Slash commands now need the full name (`/sys42-capture`); plain requests
+  such as "capture raw/interview.md" work as before. DR-037 still holds; only
+  its list of skills changed. **For existing projects:** `sync` adds the new
+  skills but removes neither `_system/workflows/` nor the retired skills.
+  Delete `_system/workflows/`, `.agents/skills/` and `.claude/skills/` entries
+  `requirements-wiki`, `grill-requirements`, `grilling`, `capture`,
+  `implement`, `new-project` and `recover` by hand after the sync, and fix
+  links to workflow paths in the project's own pages. Clean a project up
+  before you harvest from it, or the harvest brings the retired skills back.
 - `sync` requires PyYAML in the Python environment that runs it. If PyYAML
   is missing, `sync` stops with an installation command.
 - **Breaking in metamodel 0.7:** the Story Map and backlog ranking use R5
