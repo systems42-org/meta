@@ -168,14 +168,16 @@ def test_a_child_inherits_the_stereotype_and_the_next_level():
         assert (d["stereotype"], d["level"], d["parent"]) == ("use-case", "sea", ["[[FR-001-kite]]"]), d
         r, d = _child(root, "--parent", "[[FR-002-sea]]")
         assert (d.get("stereotype"), d.get("level")) == ("use-case", "fish"), r.stderr
-        r, d = _child(root, "--parent", "FR-003-reporting")
-        assert (d.get("stereotype"), d.get("level")) == ("ears", "requirement"), r.stderr
-        # several parents: the level below the deepest, whatever their order
-        r, d = _child(root, "--parent", "FR-002", "--parent", "FR-001")
-        assert (d.get("stereotype"), d.get("level")) == ("use-case", "fish"), r.stderr
-        # no parent: the project default
+        # the parent comes before the project default
         (root / "_system" / "wiki.yaml").write_text(
             "default_stereotypes:\n  functional-requirement: prose\n", encoding="utf-8")
+        r, d = _child(root, "--parent", "FR-003-reporting")
+        assert (d.get("stereotype"), d.get("level")) == ("ears", "requirement"), r.stderr
+        # several parents: the level below the deepest, whatever their order; all are stored
+        r, d = _child(root, "--parent", "FR-002", "--parent", "FR-001")
+        assert (d.get("stereotype"), d.get("level")) == ("use-case", "fish"), r.stderr
+        assert d.get("parent") == ["[[FR-002-sea]]", "[[FR-001-kite]]"], d
+        # no parent: the project default
         r, d = _child(root)
         assert (d.get("stereotype"), d.get("level"), d.get("parent")) == ("prose", "feature", []), r.stderr
 

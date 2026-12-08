@@ -129,10 +129,13 @@ guidance at the step it concerns.
    `default_stereotypes` in `_system/wiki.yaml`; else the type's
    `default-stereotype`, `agile` (FR-004, FR-019, FR-023). Pass `--stereotype`
    only for the human's explicit choice; `new-page.py` takes the rest from the
-   parents, with the level directly below the deepest parent. When it stops
-   because the parents' stereotypes differ, or because a parent is at its
-   lowest level, ask the human and pass the answer as `--stereotype` and
-   `--level`. Mixing stereotypes across `parent:` is allowed but unusual. A
+   parents, with the level directly below the deepest parent. It stops in
+   three cases. Ask the human and run it again with the answer. The parents'
+   stereotypes differ: pass the chosen one as `--stereotype` (the level
+   follows from the parents that share it). The chosen stereotype is none of
+   the parents': pass `--level` too. A parent is at its stereotype's lowest
+   level: pass another `--stereotype` with `--level`, or pick another parent.
+   Mixing stereotypes across `parent:` is allowed but unusual. A
    use case sits strictly below each use-case parent and may skip a level.
    The stereotype lands in `stereotype:`, and you never change it later
    without asking. Set

@@ -43,16 +43,24 @@ def agile_children(pages: dict[str, dict]) -> dict[str, list[str]]:
 
 def refining_stories(stem: str, pages: dict[str, dict],
                      children: dict[str, list[str]]) -> tuple[list[str], list[str]]:
-    """Stories refining `stem`, directly or via a feature, and the features without stories."""
+    """Stories refining `stem`, directly or through features and epics below it,
+    and the direct children whose subtree holds no story."""
+    def below(node: str, seen: set[str]) -> list[str]:
+        if str(pages[node].get("level") or "") == "story":
+            return [node]
+        out: list[str] = []
+        for kid in children.get(node, []):
+            if kid not in seen:
+                seen.add(kid)
+                out += below(kid, seen)
+        return out
+
     stories: list[str] = []
     empty: list[str] = []
     for kid in children.get(stem, []):
-        if str(pages[kid].get("level") or "") == "story":
-            stories.append(kid)
-            continue
-        grand = [g for g in children.get(kid, []) if str(pages[g].get("level") or "") == "story"]
-        stories += grand
-        if not grand:
+        found = below(kid, {stem, kid})
+        stories += [s for s in found if s not in stories]
+        if not found:
             empty.append(kid)
     return stories, empty
 

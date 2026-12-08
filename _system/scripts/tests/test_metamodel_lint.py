@@ -780,6 +780,27 @@ def test_a_use_case_sits_below_each_use_case_parent():
     assert "FR-005-epic-under-kite" not in out, out
 
 
+def test_stories_under_an_epic_under_a_use_case_count():
+    """FR-019 allows an epic under a use case; its stories count towards the use case."""
+    ok = "delivery-checked: 2026-10-28T10:00:00+01:00\n"
+    uc = ("stereotype: use-case\nlevel: sea\nprimary-actor: \"[[STK-001-x]]\"\n"
+          "scope-building-block: \"[[BB-001-x]]\"\n")
+    def setup(root):
+        _fr(root, "FR-001-uc", uc + "delivery: implemented\n" + ok)
+        _fr(root, "FR-002-epic", "stereotype: agile\nlevel: epic\nparent: [\"[[FR-001-uc]]\"]\n")
+        _fr(root, "FR-003-feature", "stereotype: agile\nlevel: feature\nparent: [\"[[FR-002-epic]]\"]\n")
+        _fr(root, "FR-004-story", "stereotype: agile\nlevel: story\nparent: [\"[[FR-003-feature]]\"]\n"
+                                 "delivery: implemented\n" + ok)
+        _fr(root, "FR-005-uc-open", uc + "delivery: implemented\n" + ok)
+        _fr(root, "FR-006-epic-open", "stereotype: agile\nlevel: epic\nparent: [\"[[FR-005-uc-open]]\"]\n")
+        _fr(root, "FR-007-story-open", "stereotype: agile\nlevel: story\nparent: [\"[[FR-006-epic-open]]\"]\n")
+    r = _lint_copy(setup)
+    assert "Traceback" not in r.stderr, r.stderr
+    out = r.stdout
+    assert "FR-001-uc.md" not in out, out
+    assert "FR-005-uc-open.md: delivery implemented, but refining story FR-007-story-open is without delivery" in out, out
+
+
 if __name__ == "__main__":
     test_metamodel_lint_passes()
     test_broken_input_is_a_finding_not_a_crash()
@@ -816,4 +837,5 @@ if __name__ == "__main__":
     test_a_relation_without_an_edge_from_the_type_is_one_finding()
     test_no_targets_skips_the_target_check()
     test_a_use_case_sits_below_each_use_case_parent()
+    test_stories_under_an_epic_under_a_use_case_count()
     print("ALL PASSED")
