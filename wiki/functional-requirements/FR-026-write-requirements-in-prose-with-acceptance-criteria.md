@@ -24,7 +24,7 @@ goal: ["[[GOAL-002-reliable-specifications-faster]]", "[[GOAL-007-faster-product
 > follows [[user-story-format]], [[INVEST]]
 
 As a [[STK-002-requirements-engineers|requirements engineer]] I want **to choose
-the prose stereotype, so that captured requirements are written as prose with
+the prose stereotype and have captured requirements written as prose with
 acceptance criteria**, so that **rules with exceptions, and rules that need
 context, are stated in full instead of being forced into one sentence**.
 
@@ -43,8 +43,5 @@ context, are stated in full instead of being forced into one sentence**.
 
 > [!note] Open points
 > - The source calls prose "the fallback" and prefers EARS where a requirement
->   fits it ([[SRC-009-additional-requirement-types|SRC-009]]). The human made
->   prose is a stereotype of its own, not a fallback inside the EARS stereotype
->   (2026-10-15).
-> - Priority Could. Hierarchy Feature → Requirement by default (human,
->   2026-10-15).
+>   fits it ([[SRC-009-additional-requirement-types|SRC-009]]). Prose is a
+>   stereotype of its own, not a fallback inside the EARS stereotype.

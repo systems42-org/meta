@@ -24,7 +24,7 @@ goal: ["[[GOAL-002-reliable-specifications-faster]]", "[[GOAL-007-faster-product
 > follows [[user-story-format]], [[INVEST]]
 
 As a [[STK-002-requirements-engineers|requirements engineer]] I want **to choose
-the EARS stereotype, so that captured requirements are written as single
+the EARS stereotype and have captured requirements written as single
 [[DT-016-ears-requirement|EARS]] sentences**, so that **trigger, state and
 response of each rule are explicit and testable, without the noise of
 "As a … I want …"**.
@@ -45,5 +45,3 @@ response of each rule are explicit and testable, without the noise of
 > [!note] Open points
 > - EARS is lightweight and widely used, and the source says it fits ISO/IEC/IEEE
 >   29148 ([[SRC-009-additional-requirement-types|SRC-009]]).
-> - Priority Should. Hierarchy Feature → Requirement by default (human,
->   2026-10-15).
