@@ -31,7 +31,7 @@ As a [[STK-008-founders-and-maintainers|maintainer]] I want **each loop's proced
 **Acceptance criteria.** > follows [[acceptance-criteria]]
 
 - Every loop (Bootstrap, Capture, Implement, Inspect, Recover, Report, Resolve) can be started through its own skill, by command or in plain language.
-- No procedure step exists in two places. A rule that applies to every edit stands once in `AGENTS.md`.
+- No procedure step exists in two places. A rule that applies to every edit stands once, in the instructions every run reads.
 - The skills' names do not collide with a host repository's own skills.
 - The opening round before writing is part of Capture. No separate skill claims the same request.
 
