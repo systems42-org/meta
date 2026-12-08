@@ -114,6 +114,7 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [FR-046](../wiki/functional-requirements/FR-046-apply-project-specific-conventions.md) — Apply project-specific conventions (story, Should; parent FR-040).
 - [FR-047](../wiki/functional-requirements/FR-047-offer-a-shared-skill-retrospective-in-meta.md) — Offer a shared skill retrospective in Meta (story, Should; parent FR-040).
 - [FR-048](../wiki/functional-requirements/FR-048-record-roadmap-entries.md) — Record roadmap entries in R5 (Roadmap) (story, Must; parent FR-045).
+- [FR-049](../wiki/functional-requirements/FR-049-keep-each-loop-s-procedure-in-one-skill.md) — Keep each loop's procedure in one skill (story, Should; a skill per loop, no duplicated steps; parent FR-040).
 
 ## Quality requirements
 
@@ -148,6 +149,8 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [BB-002](../wiki/building-blocks/BB-002-metamodel.md) — Metamodel: types, relations, frameworks, notations and page templates; level 1. current.
 - [BB-003](../wiki/building-blocks/BB-003-metamodel-check.md) — Metamodel check: the automatic consistency check (`metamodel-lint.py`); uses BB-002; level 1. current.
 - [BB-004](../wiki/building-blocks/BB-004-product-export-and-sync.md) — Product export and sync: `new-project.sh` with `new` and `sync`; uses BB-002; level 1. current.
+- [BB-005](../wiki/building-blocks/BB-005-workflows.md) — Workflows: loop procedures in `_system/workflows/`, pointed to by thin skills; level 1. current, superseded by BB-006.
+- [BB-006](../wiki/building-blocks/BB-006-loop-skills.md) — Loop skills: one `sys42-<loop>` skill per loop in `.agents/skills/`, long parts as reference files; level 1. planned.
 
 ## Solution strategy
 
@@ -243,3 +246,4 @@ Former ADRs keep their number (ADR-NNNN → DR-NNN, see DR-034); gaps are record
 - [SRC-045](../raw/sources/SRC-045-requirements-documentation-req42.md) — Requirements documentation (req42). Origin: `raw/ingested/req42-requirements-documentation.md`.
 - [SRC-046](../raw/sources/SRC-046-project-conventions-and-meta-retrospectives.md) — Project conventions and Meta retrospectives. Origin: `raw/ingested/meta-skill-retrospectives.md`.
 - [SRC-047](../raw/sources/SRC-047-record-roadmap-entries.md) — Record roadmap entries. Origin: `raw/ingested/record-roadmap-entries.md`.
+- [SRC-048](../raw/sources/SRC-048-a-loop-s-procedure-belongs-in-its-skill.md) — A loop's procedure belongs in its skill (meta#191). Origin: `raw/ingested/workflows-into-skills.md`.
