@@ -2,7 +2,7 @@
 
 Note from 7 December 2026: a decision in MADR shape plus the concept for carrying it out. Not a decision record (see the end).
 
-**Decision.** Every loop's procedure moves from `_system/workflows/` into the loop's own Agent Skill. The umbrella skill `requirements-wiki` goes away, and so does `grill-requirements`, whose questioning pass moves into `capture`.
+**Decision.** Every loop's procedure moves from `_system/workflows/` into the loop's own Agent Skill. The umbrella skill `requirements-wiki` goes away, and so does `grill-requirements`, whose questioning pass moves into `sys42-capture`. Every skill gets the prefix `sys42-`.
 
 **Scope.** This meta repository and the two projects derived from it, systems42-dashboard and isaqb-atrium.
 
@@ -53,20 +53,28 @@ I do not consider this final. If a reason for the split comes up, such as many s
 
 ### Skills
 
-Eight skills: seven for the loop procedures (Relations goes into Inspect) plus `new-project`. `requirements-wiki` and `grill-requirements` go away.
+Eight skills: seven for the loop procedures (Relations goes into Inspect) plus `sys42-new-project`. `requirements-wiki` and `grill-requirements` go away.
 
 | Skill | Content |
 |---|---|
-| `bootstrap` | `bootstrap.md` |
-| `capture` | `capture.md`, plus the questioning pass from `grill-requirements` as a reference file. Other long parts as reference files too |
-| `implement` | `implement.md` |
-| `inspect` | `inspect.md`, plus `relations.md` as a reference file. A Relations-only run: `/inspect relations`, or ask the agent to "check the relations" |
-| `new-project` | unchanged |
-| `recover` | `recover.md` |
-| `report` | `report.md` |
-| `resolve` | `resolve.md` |
+| `sys42-bootstrap` | `bootstrap.md` |
+| `sys42-capture` | `capture.md`, plus the questioning pass from `grill-requirements` as a reference file. Other long parts as reference files too |
+| `sys42-implement` | `implement.md` |
+| `sys42-inspect` | `inspect.md`, plus `relations.md` as a reference file. A Relations-only run: `/sys42-inspect relations`, or ask the agent to "check the relations" |
+| `sys42-new-project` | `new-project`, renamed |
+| `sys42-recover` | `recover.md` |
+| `sys42-report` | `report.md` |
+| `sys42-resolve` | `resolve.md` |
 
 Short procedures go directly into the `SKILL.md`. Every current workflow is under 200 lines, well within Anthropic's guidance of about 500 lines for a `SKILL.md`.
+
+### Skill names
+
+Every skill gets the prefix `sys42-`, for example `/sys42-capture` and `/sys42-resolve`. Systems42 may one day install into an existing code repository, which usually has its own skills in `.agents/skills/`. Generic names like `capture`, `report` or `inspect` would collide with them. Other method libraries prefix their skills for the same reason (`openspec-…`, `bmad-…`, `gsd-…`).
+
+- **Hyphen, not underscore.** The Agent Skills specification allows only lowercase letters, digits and hyphens in a skill name, and the name must match its folder ([specification](https://agentskills.io/specification)).
+- **The prefix is technical only.** Docs and explanations keep the loop names (Capture, Resolve, …). A short table "loop → command" shows the skill names once.
+- **Calling a skill.** A slash command needs the full name, because the harness resolves it before the model sees the text. Plain language such as "capture raw/interview.md" or "resolve ISS-012" reaches the right skill through its description, with or without the prefix.
 
 ### Shared rules
 
@@ -74,11 +82,11 @@ Some rules appear in several workflows today. **A rule so central that it applie
 
 | Rule | Where |
 |---|---|
-| Diagrams follow their pages (update the diagrams that show a changed page in the same commit) | `AGENTS.md`, already there. Details such as the dashboard's diagram check go into `capture`. |
-| Delivery drift (warn before changing an FR with `delivery: implemented` or `partial`, never restore the old value without the human) | `AGENTS.md`, one new sentence. It is not there yet. Capture, Resolve and Implement all edit FRs. The check itself (`delivery.py`) belongs to `inspect`. |
-| Ask before you file an Issue | `AGENTS.md`. Today `AGENTS.md` contradicts itself: "Contradictions are not silently resolved" says to raise an Issue, "Issues are first-class, but ask before you file" says to ask the human first. The migration makes both say: ask first, file what stays open. The closing round's details go into `capture`. Recover keeps its own variant (one gap at a time). |
+| Diagrams follow their pages (update the diagrams that show a changed page in the same commit) | `AGENTS.md`, already there. Details such as the dashboard's diagram check go into `sys42-capture`. |
+| Delivery drift (warn before changing an FR with `delivery: implemented` or `partial`, never restore the old value without the human) | `AGENTS.md`, one new sentence. It is not there yet. Capture, Resolve and Implement all edit FRs. The check itself (`delivery.py`) belongs to `sys42-inspect`. |
+| Ask before you file an Issue | `AGENTS.md`. Today `AGENTS.md` contradicts itself: "Contradictions are not silently resolved" says to raise an Issue, "Issues are first-class, but ask before you file" says to ask the human first. The migration makes both say: ask first, file what stays open. The closing round's details go into `sys42-capture`. Recover keeps its own variant (one gap at a time). |
 | Index (`_system/index.md` lists every page) | `AGENTS.md`, already there. |
-| Concept identity (pages of different types with the same slug link each other) | `inspect`, in the Relations reference file. Capture names it in one sentence when it writes. |
+| Concept identity (pages of different types with the same slug link each other) | `sys42-inspect`, in the Relations reference file. Capture names it in one sentence when it writes. |
 
 ### requirements-wiki
 
@@ -93,7 +101,7 @@ Capture is the only procedure that calls it: Capture's workflow and skill call i
 - It raises an Issue on a contradiction right away. That follows one of the two conflicting rules in `AGENTS.md` (see *Shared rules*).
 - Capture already holds the second questioning pass, the closing round. Both passes in one skill make the difference clear: questions one at a time before writing, one batched round after.
 
-So the questioning pass becomes a reference file in the `capture` skill, without the repeated rules and following the "ask first" order. **Retired behaviour:** pressure-testing an idea outside a capture is no longer part of the method. The idea goes into `raw/` and gets questioned in Capture, and an open question in the wiki goes to Resolve. The changelog entry says so, for anyone who invoked `grill-requirements` directly.
+So the questioning pass becomes a reference file in the `sys42-capture` skill, without the repeated rules and following the "ask first" order. **Retired behaviour:** pressure-testing an idea outside a capture is no longer part of the method. The idea goes into `raw/` and gets questioned in Capture, and an open question in the wiki goes to Resolve. The changelog entry says so, for anyone who invoked `grill-requirements` directly.
 
 **The name.** "Grilling" is not a Requirements Engineering term, and "grill me on this feature" sounds odd. The pass is what IREB calls elicitation: asking the stakeholder until the requirements are precise. With the skill gone, the step gets a plain name. Candidates: *clarifying questions*, *elicitation round*. The source template's section "Decisions while grilling" and `AGENTS.md`'s "Grill before capture" follow the new name. Wiki pages that mention a past "grilling round" stay as they are.
 
@@ -101,7 +109,7 @@ So the questioning pass becomes a reference file in the `capture` skill, without
 
 Two commits, so each can be reviewed on its own, and no stubs:
 
-1. **Move.** A complete move that leaves every loop working. Move each workflow file unchanged into its skill folder and write the missing skills. Move the questioning pass from `grill-requirements` into the `capture` skill, point Capture's gate and every other caller there, and update the skill contract test. Then delete `_system/workflows/`, `requirements-wiki` and `grill-requirements` with their links in `.claude/skills/`, and add the links for the new skills.
+1. **Move.** A complete move that leaves every loop working. Move each workflow file unchanged into its skill folder and write the missing skills, all with the prefix `sys42-`. `new-project` is renamed to `sys42-new-project`. Move the questioning pass from `grill-requirements` into the `sys42-capture` skill, point Capture's gate and every other caller there, and update the skill contract test. Then delete `_system/workflows/`, `requirements-wiki` and `grill-requirements` with their links in `.claude/skills/`, and add the links for the new skills.
 2. **Consolidate.** Remove the duplicated rules, add the delivery-drift sentence to `AGENTS.md` and make its two Issue rules consistent, and rename the questioning step.
 
 In the same change:
@@ -110,7 +118,7 @@ In the same change:
 - **Skill contract test.** `test_skill_contract.py` checks that a doc names `grill-requirements`, and it scans `_system/workflows/`. It must scan the skills' reference files instead, so moving instructions out of `SKILL.md` does not shrink what it checks.
 - **Changelog** entry for the new skill list. [DR-037](../wiki/decisions/DR-037-agents-md-and-agents-skills-as-canonical-locations.md) stays as it is: its decision (skills canonical in `.agents/skills/`, links for Claude Code) still holds. Only its list of skills and the workflows in its confirmation change, and the changelog records that.
 
-**Derived projects: a one-time cleanup.** The method sync does not remove what meta retires. It merges `.agents/skills/` and keeps every skill it does not know, and it skips a folder such as `_system/workflows/` that no longer exists in meta. The vendored `grilling` skill shows the effect: meta removed it in October (DR-037), but systems42-dashboard and isaqb-atrium still carry it. With only these two derived projects, I clean them up by hand after their sync. First I check the retired paths for local changes and keep anything worth keeping, and I search the project's own docs, wiki pages and configuration for links to workflow paths, which the sync cannot fix. Then I delete `_system/workflows/`, `requirements-wiki`, `grill-requirements` and `grilling`, with their links in `.claude/skills/`. Both are cleaned up before either is harvested again, so a harvest cannot bring the retired skills back into meta. Teaching the sync to retire paths (one list used by sync, its safety check and harvest) stays a known limitation until more projects exist.
+**Derived projects: a one-time cleanup.** The method sync does not remove what meta retires. It merges `.agents/skills/` and keeps every skill it does not know, and it skips a folder such as `_system/workflows/` that no longer exists in meta. The vendored `grilling` skill shows the effect: meta removed it in October (DR-037), but systems42-dashboard and isaqb-atrium still carry it. With only these two derived projects, I clean them up by hand after their sync. First I check the retired paths for local changes and keep anything worth keeping, and I search the project's own docs, wiki pages and configuration for links to workflow paths, which the sync cannot fix. Then I delete `_system/workflows/`, `requirements-wiki`, `grill-requirements`, `grilling` and the old skills without prefix (`capture`, `implement`, `new-project`, `recover`), with their links in `.claude/skills/`. Both are cleaned up before either is harvested again, so a harvest cannot bring the retired skills back into meta. Teaching the sync to retire paths (one list used by sync, its safety check and harvest) stays a known limitation until more projects exist.
 
 ## Evidence
 
