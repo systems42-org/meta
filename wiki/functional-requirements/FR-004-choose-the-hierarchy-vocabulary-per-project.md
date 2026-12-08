@@ -31,17 +31,17 @@ one**.
 **Acceptance criteria.** > follows [[acceptance-criteria]]
 - Given a new project, when I configure nothing, then the hierarchy is
   Epic → Feature → Story (3 levels, req42 section 04).
-- Given a new project, when I choose a stereotype, then its ordered levels and
+- Given a new project, when I choose a requirement stereotype, then its ordered levels and
   writing form govern new functional requirements; the default is Agile with
   Epic → Feature → Story.
-- Given a team that wants a shorter hierarchy, when I define a custom stereotype
+- Given a team that wants a shorter hierarchy, when I define a custom requirement stereotype
   with two levels (e.g. Epic → Story), then the hierarchy has exactly those two
   levels.
-- Given none of the shipped stereotypes fits, when I define a custom stereotype
+- Given none of the shipped requirement stereotypes fits, when I define a custom one
   with 2–4 levels, then capture uses its levels and writing form.
 - Given a project with captured requirements, when I rename or add a level
   later, then existing requirements keep their place in the hierarchy.
-- Given a project with a default stereotype, when I explicitly choose a different
+- Given a project with a default requirement stereotype, when I explicitly choose a different
   stereotype while capturing one requirement, then that requirement uses the
   explicit stereotype; otherwise it uses its parent's stereotype or, without a
   parent, the project default ([[FR-023-requirements-schemas|FR-023]], [[FR-019-inherit-the-stereotype-from-the-parent-requirement|FR-019]]).

@@ -31,6 +31,6 @@ stereotype: null
 
 **Definition.** Synonym for [[DT-013-requirement-stereotype|requirement stereotype]]. Use *requirement stereotype* as the canonical term.
 
-**In context.** Older pages used *requirements schema* for a configured bundle of hierarchy vocabulary and stereotype. The current model treats the stereotype as the single choice: each stereotype defines its levels and writing form, and a project selects a default that a requirement passes on to its children ([[FR-023-requirements-schemas|FR-023]]). The default is Agile: Epic → Feature → Story, written as user stories.
+**In context.** Older pages used *requirements schema* for a configured bundle of hierarchy vocabulary and requirement stereotype. The current model treats the requirement stereotype as the single choice: each stereotype defines its levels and writing form, and a project selects a default that a requirement passes on to its children ([[FR-023-requirements-schemas|FR-023]]). The default is Agile: Epic → Feature → Story, written as user stories.
 
 **Distinguish from.** The wiki's *schema layer* (`AGENTS.md`, `_templates/`, `_system/anchors/`) is its rulebook. Use *requirement stereotype* for the format and levels of functional requirements.

@@ -36,8 +36,8 @@ Use Case → Activity → Subactivity, Bounded Context → …, or terms of thei
 and pushes teams to translate.
 
 **Refinement from [[SRC-008-backlog-structuring-requirements|SRC-008]]** (human-confirmed 2026-10-13; updated by [[SRC-012-functional-requirement-level-and-notation|SRC-012]]).
-- The chosen requirement hierarchy uses the ordered levels of its [[DT-013-requirement-stereotype|stereotype]]: **2–4 levels, default 3, Epic → Feature → Story** (req42 section 04). The stereotype defines available levels; the `parent:` graph records refinement and may skip a level.
-- Shipped stereotypes include **Agile** (`epic`, `feature`, `story`), **Cockburn use case** (`kite`, `sea`, `fish`), **EARS** (`feature`, `requirement`) and **prose** (`feature`, `requirement`). Whether Activity Models remain stored or Activity Diagrams become projections remains open on [[ISS-019-use-cases-folder-redundant|ISS-019]].
+- The chosen requirement hierarchy uses the ordered levels of its [[DT-013-requirement-stereotype|requirement stereotype]]: **2–4 levels, default 3, Epic → Feature → Story** (req42 section 04). The stereotype defines available levels; the `parent:` graph records refinement and may skip a level.
+- Shipped requirement stereotypes include **Agile** (`epic`, `feature`, `story`), **Cockburn use case** (`kite`, `sea`, `fish`), **EARS** (`feature`, `requirement`) and **prose** (`feature`, `requirement`). Whether Activity Models remain stored or Activity Diagrams become projections remains open on [[ISS-019-use-cases-folder-redundant|ISS-019]].
 - Items on another vocabulary stay available and linked ("realized by"); the setting decides which hierarchy the backlog and story map project along.
 - A separate business-process layer (e.g. ARIS-style) was considered and **rejected** as unnecessary complexity: cloud/kite-level use cases cover business processes.
 - Prerequisite: an arc42 building block view ([[CON-004-architecture-documented-with-arc42|CON-004]], [[FR-007-record-the-level-1-building-block-view|FR-007]]).
@@ -45,7 +45,7 @@ and pushes teams to translate.
 **Success metric(s).** A project can switch its hierarchy vocabulary and level
 count by configuration alone, without editing templates or renaming pages.
 
-**Scope.** in: a hierarchy of 2–4 levels supplied by the selected stereotype;
+**Scope.** in: a hierarchy of 2–4 levels supplied by the selected requirement stereotype;
 linking any level to architecture building blocks; adjusting stereotype levels
 later while preserving requirement placement. · out: an arc42 building block as a decomposition axis of its own
 (it is a link target, see [[FR-005-link-a-requirement-to-a-building-block|FR-005]]).

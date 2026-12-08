@@ -57,7 +57,7 @@ figure has one meaning, and an agent can write a correct query and test from it*
 > - Delivery, scheduling, permissions and performance of reports are not part
 >   of the brief. They stay behavioural or quality requirements
 >   ([[SRC-009-additional-requirement-types|SRC-009]]), written in the
->   project's default stereotype even when their parent uses the report-brief stereotype
+>   project's default requirement stereotype even when their parent uses the report-brief stereotype
 >   (human, 2026-10-15; parent instead of building block since 2026-12-08).
 > - The report-brief stereotype is typically chosen for the top requirement of one
 >   area, e.g. "Reporting", and its children inherit it; this gives [[FR-019-inherit-the-stereotype-from-the-parent-requirement|FR-019]]

@@ -32,6 +32,6 @@ stereotype: null
 
 **Definition.** The hierarchy along which functional requirements are refined through `parent:` links and projected. A selected [[DT-013-requirement-stereotype|requirement stereotype]] supplies the ordered vocabulary of levels; by default that is **Epic → Feature → Story** (req42 section 04).
 
-**In context.** A project's stereotype, or the stereotype a requirement takes from its parent, defines the levels available for its requirements ([[FR-003-configurable-requirements-hierarchy|FR-003]], [[FR-004-choose-the-hierarchy-vocabulary-per-project|FR-004]], [[FR-019-inherit-the-stereotype-from-the-parent-requirement|FR-019]]). The level recorded on a requirement is independent of its depth in the `parent:` graph; levels can be skipped ([[FR-023-requirements-schemas|FR-023]]).
+**In context.** A project's requirement stereotype, or the one a requirement takes from its parent, defines the levels available for its requirements ([[FR-003-configurable-requirements-hierarchy|FR-003]], [[FR-004-choose-the-hierarchy-vocabulary-per-project|FR-004]], [[FR-019-inherit-the-stereotype-from-the-parent-requirement|FR-019]]). The level recorded on a requirement is independent of its depth in the `parent:` graph; levels can be skipped ([[FR-023-requirements-schemas|FR-023]]).
 
 **Distinguish from.** [[DT-007-building-block-level|Building-block level]] is structural depth in the architecture tree. Requirement `level:` is a stereotype-defined property, while the parent graph expresses refinement.

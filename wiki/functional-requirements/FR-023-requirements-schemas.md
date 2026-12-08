@@ -23,7 +23,7 @@ goal: ["[[GOAL-002-reliable-specifications-faster]]", "[[GOAL-007-faster-product
 
 As a [[STK-002-requirements-engineers|requirements engineer]] I want **to write
 the functional requirements of a project, or of one building block, in the
-[[DT-013-requirement-stereotype|stereotype]] that fits them**, so that **flows with
+[[DT-013-requirement-stereotype|requirement stereotype]] that fits them**, so that **flows with
 failure paths, single rules and information needs are stated completely, and an
 AI agent acting on them has nothing to guess**.
 
@@ -64,7 +64,7 @@ requirement may skip a level. All functional requirements, including use cases,
 remain one type in `wiki/functional-requirements/`. New use-case requirements
 use `FR-NNN` IDs and `stereotype: use-case`; existing IDs, if any, remain stable.
 
-The default stereotype is Agile. An explicitly selected stereotype on one FR has
+The default requirement stereotype is Agile. An explicitly selected stereotype on one FR has
 highest priority. Without that explicit choice, a new FR takes its parent's
 stereotype, and an FR without a parent takes the project default. If an FR has
 parents with different stereotypes, Capture asks which stereotype applies
@@ -82,7 +82,7 @@ stereotype. Missing content is an Inspect finding; Capture remains advisory
 Building Block records requirements that `drive` that block. These are distinct
 relations and may both connect the same pair ([[FR-005-link-a-requirement-to-a-building-block|FR-005]]).
 
-Project-specific stereotypes may be added as custom stereotype files. They survive
+Project-specific requirement stereotypes may be added as custom stereotype files. They survive
 `make sync`, are not overwritten or deleted, and are not harvested back into
 the product repository ([[DR-038-functional-requirement-notations-and-levels|DR-038]]).
 
@@ -91,7 +91,7 @@ on without a clarifying question or a wrong guess, measured while Systems42 is
 built with itself ([[CON-003-systems42-is-built-with-systems42|CON-003]]). No
 baseline or target yet (human, 2026-10-15).
 
-**Scope.** in: shipped and custom stereotypes; per-project defaults and
+**Scope.** in: shipped and custom requirement stereotypes; per-project defaults and
 the parent's stereotype as default; explicit per-FR stereotype; a rationale in every stereotype. · out:
 delivery, scheduling, permissions and performance of reports. These stay
 behavioural or quality requirements even when their parent uses the report-brief
