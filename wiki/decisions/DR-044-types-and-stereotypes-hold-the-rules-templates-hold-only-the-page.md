@@ -6,7 +6,7 @@ status: accepted
 created: 2026-12-01
 updated: 2026-12-03
 sources: []
-related: ["[[DT-027-metamodel]]", "[[DT-013-requirement-notation]]", "[[QR-006-every-fact-in-one-place]]", "[[BB-002-metamodel]]", "[[BB-003-metamodel-check]]", "[[BB-004-product-export-and-sync]]", "[[FR-042-carry-method-changes-into-derived-projects]]", "[[FR-017-define-consistency-rules-as-checkable-guardrails]]"]
+related: ["[[DT-027-metamodel]]", "[[DT-013-requirement-stereotype]]", "[[QR-006-every-fact-in-one-place]]", "[[BB-002-metamodel]]", "[[BB-003-metamodel-check]]", "[[BB-004-product-export-and-sync]]", "[[FR-042-carry-method-changes-into-derived-projects]]", "[[FR-017-define-consistency-rules-as-checkable-guardrails]]"]
 tags: [decision-record]
 aliases: []
 kind: architecture
@@ -150,7 +150,7 @@ Inspect checks the pages themselves ([[FR-017-define-consistency-rules-as-checka
 - Bad: a script to maintain, which every harness must be able to run.
 - Bad: the frontmatter keys are still in two places, the metamodel page and the template. The check keeps them in step. Option 1d would remove this; it is left for later.
 - Bad: renames across the product: `notation:` on every FR page, `default_notation`, `custom/notations/`, all metamodel file names and the placeholders in every template. The dashboard reads the old prefixes and `notation:` in its Python, Go and Swift code and needs a matching change. Existing projects need one migration ([[FR-042-carry-method-changes-into-derived-projects|FR-042]]).
-- Bad: the word *stereotype* now also names what [[DT-013-requirement-notation|DT-013]] calls a requirement notation. The term and the FR pages that use it follow the rename.
+- Bad: the word *stereotype* now also names what [[DT-013-requirement-stereotype|DT-013]] calls a requirement notation. The term and the FR pages that use it follow the rename.
 
 ### Confirmation
 

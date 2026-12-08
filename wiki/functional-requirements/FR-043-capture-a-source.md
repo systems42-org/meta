@@ -13,7 +13,6 @@ level: feature
 parent: []
 building-blocks: []
 priority: Must
-release: unscheduled
 lane: backbone
 order:
 goal: ["[[GOAL-002-reliable-specifications-faster]]", "[[GOAL-003-current-spec-at-near-zero-maintenance]]"]

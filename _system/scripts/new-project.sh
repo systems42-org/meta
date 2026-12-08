@@ -4,7 +4,7 @@
 # method files of an existing one — without ever copying project content
 # (DR-031, resolving ISS-006).
 #
-#   _system/scripts/new-project.sh new     <target-dir> --name "<System>" [--tagline "<one line>"] [--no-git]
+#   _system/scripts/new-project.sh new     <target-dir> --name "<System>" [--tagline "<one line>"] [--language <code>] [--no-git]
 #   _system/scripts/new-project.sh sync    <target-dir> [--force]
 #   _system/scripts/new-project.sh harvest <target-dir> [--out <patch-file>]
 #   _system/scripts/new-project.sh migrate-decisions <target-dir>
@@ -12,6 +12,7 @@
 #   _system/scripts/new-project.sh migrate-domain-terms <target-dir>
 #   _system/scripts/new-project.sh migrate-stereotypes <target-dir>
 #   _system/scripts/new-project.sh migrate-keys <target-dir>
+#   _system/scripts/new-project.sh migrate-roadmap <target-dir> [--preview]
 #
 # `new`  copies the PRODUCT paths (schema, templates, anchors, workflows,
 #        skills, dashboard, docs) into an empty <target-dir>, resets the
@@ -19,10 +20,14 @@
 #        project's own README.md (a copy of this one), CHANGELOG.md (empty),
 #        Makefile and .gitignore, installs the launcher dashboard.sh of the
 #        dashboard release it pins, and makes an initial git commit.
+#        `--language` sets the project language in wiki.yaml (ISO 639-1,
+#        default en): pages are captured in it (meta#65).
 # `sync` re-copies the product paths into an existing project so that method
 #        fixes made here flow forward. It never touches wiki/, raw/, wiki.yaml,
 #        index.md, README.md, CHANGELOG.md, Makefile, .gitignore, nor an older project's log.md (decision records are wiki content, so they never
 #        travel either way), and keeps skills and docs the project added.
+#        It stops when wiki.yaml names no `language:`, so a project whose
+#        language is recorded only in a file sync replaces sets it first.
 #        It replaces dashboard.sh with the launcher of the dashboard release
 #        the project pins (meta#132).
 #        A project's own stereotypes stay in custom/stereotypes/ and
@@ -63,6 +68,8 @@
 #        is pinned to the first release that reads 0.6. Run it after
 #        migrate-stereotypes. Uncommitted, for review. `sync` refuses a
 #        project that still needs it.
+# `migrate-roadmap` moves legacy release assignments to the roadmap before
+#        syncing metamodel 0.7. `--preview` validates the plan without writing.
 #
 # Run it from the project you want to copy FROM: every Systems42 instance
 # carries this script, so a customised wiki can spawn another in its image.
@@ -90,7 +97,7 @@ PROJECT_STARTER_FILES=(Makefile .gitignore)
 # the version (the tests use file://).
 LAUNCHER_URL="${DASH_LAUNCHER_URL:-https://raw.githubusercontent.com/systems42-org/systems42-dashboard/v%s/dashboard.sh}"
 # Directories owned entirely by the product: mirrored, stale files removed on sync.
-PRODUCT_DIRS_MIRROR=(_system/templates _system/anchors _system/metamodel _system/workflows _system/scripts raw/examples)
+PRODUCT_DIRS_MIRROR=(_system/templates _system/anchors _system/metamodel _system/scripts raw/examples)
 # Directories the product ships but a project may add to: merged, nothing removed.
 # .obsidian carries the vault settings the guide relies on (excluded files, themes);
 # workspace.json is gitignored and never travels. Skills live in .agents/skills;
@@ -154,6 +161,34 @@ fetch_launcher() {  # fetch_launcher <version> <out>
 
 pinned_version() {  # pinned_version <wiki.yaml>
   sed -n 's/^dashboard_version:[[:space:]]*"\{0,1\}\([^"#[:space:]]*\).*/\1/p' "$1" | head -n 1
+}
+
+language_problem() {  # language_problem <code> | language_problem --file <wiki.yaml>
+  # Prints why the code (or wiki.yaml's language:) is no ISO 639-1 code; empty if it is one.
+  # Apply the same language check as metamodel-lint.py.
+  python3 - "$HERE" "$@" <<'PY'
+import sys
+sys.path.insert(0, sys.argv[1])
+import metamodel
+if sys.argv[2] == "--file":
+    yaml = metamodel.yaml
+    if yaml is None:
+        sys.exit("new-project.sh: sync: Install PyYAML with `python3 -m pip install PyYAML` before syncing.")
+    try:
+        with open(sys.argv[3], encoding="utf-8") as config:
+            data = yaml.safe_load(config) or {}
+    except (OSError, ValueError, yaml.YAMLError) as exc:
+        sys.exit(f"new-project.sh: sync: Could not read {sys.argv[3]}: {exc}")
+    if not isinstance(data, dict) or data.get("language") is None:
+        print("names no project language")
+        sys.exit()
+    code = data["language"]
+else:
+    code = sys.argv[2]
+problem = metamodel.language_code_problem(code)
+if problem:
+    print(f"language {problem}")
+PY
 }
 
 ensure_starter_files() {  # ensure_starter_files <target>: add a missing Makefile or .gitignore
@@ -236,7 +271,7 @@ entry_changes() {  # entry_changes <src> <target> <rel>
 
 # The paths on stdin that are one of the <dirty> paths or lie below one.
 # git reports a submodule with uncommitted changes as a single path
-# (`docs/req42`), not as the files inside it.
+# (`docs/patterns`), not as the files inside it.
 under_dirty() {  # under_dirty <dirty paths, one per line>  < paths
   DIRTY="$1" awk '
     BEGIN { n = split(ENVIRON["DIRTY"], D, "\n"); for (i = 1; i <= n; i++) if (D[i] != "") dirty[D[i]] = 1 }
@@ -332,7 +367,7 @@ write_index() {  # write_index <target>
 # Index
 
 Content catalog, one line per page, grouped by type. The agent updates this on
-every capture (`_system/workflows/capture.md`, step 7).
+every capture (the `sys42-capture` skill, step 7).
 
 ## Domain terms
 
@@ -352,6 +387,10 @@ every capture (`_system/workflows/capture.md`, step 7).
 
 ## Constraints
 
+## Resources
+
+## Roadmap
+
 ## Building blocks
 
 ## Decisions
@@ -363,8 +402,8 @@ EOF
   } > "$target/_system/index.md"
 }
 
-write_wiki_yaml() {  # write_wiki_yaml <target> <name> <tagline>
-  local target="$1" name="$2" tagline="$3" version
+write_wiki_yaml() {  # write_wiki_yaml <target> <name> <tagline> <language>
+  local target="$1" name="$2" tagline="$3" language="$4" version
   # The new project runs the dashboard release this repository runs.
   version="$(pinned_version "$SRC_ROOT/_system/wiki.yaml")"
   cat > "$target/_system/wiki.yaml" <<EOF
@@ -376,7 +415,7 @@ tagline: "$tagline"  # one line, shown under the name in the dashboard hero
 # about: docs/<folder>/README.md  # optional: a page under docs/ shown at /about (hero mark + link)
 # about_label: ""                  # optional: link text and page title; empty → "About <system_name>"
 # default_stereotypes: {functional-requirement: agile}  # optional: the stereotype new pages get, per type (FR-004)
-# language: en                     # optional: the language of the templates in _system/templates/; empty → en
+language: "$language"  # the project language (ISO 639-1): pages are captured in it; templates come from _system/templates/<language>/, else en
 # brand: brand/                    # optional: a folder with this wiki's marks, favicon and intro; empty → systems42
 dashboard_version: "$version"  # the dashboard release this wiki runs; \`./dashboard.sh update\` names the newest
 EOF
@@ -408,11 +447,12 @@ EOF
 }
 
 cmd_new() {
-  local target="" name="" tagline="" do_git=1
+  local target="" name="" tagline="" language="en" do_git=1
   while [ $# -gt 0 ]; do
     case "$1" in
       --name)    name="${2:-}"; shift 2 ;;
       --tagline) tagline="${2:-}"; shift 2 ;;
+      --language) language="${2:-}"; shift 2 ;;
       --no-git)  do_git=0; shift ;;
       -h|--help) usage ;;
       -*)        die "unknown option: $1" ;;
@@ -421,6 +461,9 @@ cmd_new() {
   done
   [ -n "$target" ] || die "new: missing <target-dir>"
   [ -n "$name" ]   || die "new: --name is required (the system whose requirements the new wiki holds)"
+  local problem
+  problem="$(language_problem "$language")" || die "new: could not check --language"
+  [ -z "$problem" ] || die "new: --language: $problem; use a two-letter ISO 639-1 code, e.g. en or de"
   if [ -e "$target" ] && [ -n "$(ls -A "$target" 2>/dev/null)" ]; then
     die "new: $target exists and is not empty — use 'sync' to refresh an existing project"
   fi
@@ -444,7 +487,7 @@ cmd_new() {
   fi
   rsync -a "$SRC_ROOT/README.md" "$target/README.md"
   write_changelog "$target" "$name" "$ref"
-  write_wiki_yaml "$target" "$name" "$tagline"
+  write_wiki_yaml "$target" "$name" "$tagline" "$language"
   write_dashboard_yaml "$target"
   write_index "$target"
   ensure_about "$target"
@@ -493,6 +536,18 @@ dirty_paths() {  # dirty_paths <target>
   done
 }
 
+check_migration() {  # check_migration <command> <target> <condition>
+  local migration="$1" target="$2" condition="$3" legacy rc=0
+  legacy="$(python3 "$HERE/$migration.py" --check "$target")" || rc=$?
+  if [ "$rc" -eq 1 ] && [ -n "$legacy" ]; then
+    die "sync: $target $condition:
+$legacy
+Migrate them first:  $0 $migration \"$target\"   (then review, commit, and sync again)"
+  elif [ "$rc" -ne 0 ]; then
+    die "sync: $migration could not check $target"
+  fi
+}
+
 cmd_sync() {  # sync <target-dir> [--force]
   local target="${1:-}" force=0
   [ -n "$target" ] || die "sync: missing <target-dir>"
@@ -506,23 +561,23 @@ cmd_sync() {  # sync <target-dir> [--force]
   [ -f "$target/_system/wiki.yaml" ] || die "sync: $target is not a Systems42 project (no _system/wiki.yaml)"
   target="$(cd "$target" && pwd)"
   [ "$target" != "$SRC_ROOT" ] || die "sync: target is this project"
+  local problem
+  problem="$(language_problem --file "$target/_system/wiki.yaml")" || return 1
+  if [ -n "$problem" ]; then
+    die "sync: $target/_system/wiki.yaml $problem (meta#65). Set the language the
+wiki's pages are written in, as a two-letter code (ISO 639-1), e.g.
+  language: en
+If the project records a language elsewhere (a Constraint, custom/conventions.md, or a Language
+rule in AGENTS.md, which sync replaces), use that one, and move a rule from AGENTS.md to
+custom/conventions.md. Then commit and sync again."
+  fi
   if [ -d "$target/_system/adr" ]; then
     die "sync: $target still keeps decisions in _system/adr/, which the synced dashboard no longer reads.
 Migrate them first:  $0 migrate-decisions \"$target\"   (then review, commit, and sync again)"
   fi
-  local legacy
-  if ! legacy="$(python3 "$HERE/migrate-requirements.py" --check "$target")"; then
-    die "sync: $target still has functional requirements or use cases in the pre-notation format,
-which the synced dashboard and lint no longer read:
-$legacy
-Migrate them first:  $0 migrate-requirements \"$target\"   (then review, commit, and sync again)"
-  fi
-
-  if ! legacy="$(python3 "$HERE/migrate-domain-terms.py" --check "$target")"; then
-    die "sync: $target still has legacy glossary or data-model content:
-$legacy
-Migrate it first:  $0 migrate-domain-terms \"$target\"   (then review, commit, and sync again)"
-  fi
+  check_migration migrate-requirements "$target" \
+    'still has functional requirements or use cases in the pre-notation format'
+  check_migration migrate-domain-terms "$target" 'still has legacy glossary or data-model content'
   if [ -n "$(find "$target/wiki/activity-models" -name '*.md' 2>/dev/null)" ]; then
     die "sync: $target still has activity models in wiki/activity-models/. The synced metamodel replaces
 that type with diagram (meta#102). Move each page to wiki/diagrams/ under the same file name, with
@@ -537,15 +592,21 @@ efficient, usable, safe, secure, suitable, operable (see _system/anchors/q42.md 
 https://quality.arc42.org for which dimensions an ISO characteristic belongs to). Then commit
 and sync again."
   fi
-  if ! legacy="$(python3 "$HERE/migrate-stereotypes.py" --check "$target")"; then
-    die "sync: $target still uses notations and the metamodel layout from before metamodel 0.5 (DR-044):
+  check_migration migrate-stereotypes "$target" \
+    'still uses notations and the metamodel layout from before metamodel 0.5 (DR-044)'
+  check_migration migrate-keys "$target" 'still uses page keys from before metamodel 0.6 (meta#140)'
+
+  local legacy
+  if legacy="$(python3 "$HERE/migrate-roadmap.py" --check "$target")"; then
+    :
+  elif [ "$?" -eq 1 ] && [ -n "$legacy" ]; then
+    die "sync: $target still needs the roadmap release migration for metamodel 0.7:
 $legacy
-Migrate it first:  $0 migrate-stereotypes \"$target\"   (then review, commit, and sync again)"
-  fi
-  if ! legacy="$(python3 "$HERE/migrate-keys.py" --check "$target")"; then
-    die "sync: $target still uses page keys from before metamodel 0.6 (meta#140):
-$legacy
-Migrate it first:  $0 migrate-keys \"$target\"   (then review, commit, and sync again)"
+Preview it:  $0 migrate-roadmap \"$target\" --preview
+Migrate it before syncing the new schema:  $0 migrate-roadmap \"$target\"   (then review, commit, and sync again)"
+  else
+    die "sync: could not check legacy roadmap release assignments in $target:
+$legacy"
   fi
 
   # sync overwrites the project's copies of the product files and deletes
@@ -608,6 +669,12 @@ or run again with --force to overwrite them."
     rm -f "$launcher"
   else
     echo "  dashboard.sh unchanged: no launcher for dashboard_version \"${version:-}\" could be downloaded" >&2
+  fi
+  # sync never deletes under docs/, so a copy the product no longer ships
+  # stays; name it, so a project that wants no German knows (meta#65).
+  if [ -e "$target/docs/req42" ]; then
+    echo "  docs/req42/ is no longer shipped (meta#65): the req42 anchor links the upstream text."
+    echo "    Delete it if nobody reads it (git rm -r docs/req42, or rm -r outside git)."
   fi
   echo
   echo "Done. Review with: git -C \"$target\" status"
@@ -689,6 +756,9 @@ cmd_harvest() {  # harvest <target-dir> [--out <patch-file>]
       mkdir -p "$work/$side/$p"
       rsync -a "${RSYNC_EXCLUDES[@]}" "$src/$p/" "$work/$side/$p/"
     done
+    # retired (meta#65): a project synced before keeps its copy; harvesting
+    # it must not bring the copy back here
+    rm -rf "$work/$side/docs/req42"
   done
   # Diff into the scratch dir first: `git diff` exits 1 for "there are
   # differences", which a failed redirect into an unwritable $out would also
@@ -804,6 +874,11 @@ cmd_migrate_keys() {  # migrate-keys <target-dir>
   python3 "$HERE/migrate-keys.py" "$target"
 }
 
+cmd_migrate_roadmap() {  # migrate-roadmap <target-dir> [--preview]
+  [ "$#" -gt 0 ] || die "migrate-roadmap: missing <target-dir>"
+  python3 "$HERE/migrate-roadmap.py" "$@"
+}
+
 case "${1:-}" in
   new)     shift; cmd_new "$@" ;;
   sync)    shift; cmd_sync "$@" ;;
@@ -813,6 +888,7 @@ case "${1:-}" in
   migrate-domain-terms) shift; cmd_migrate_domain_terms "$@" ;;
   migrate-stereotypes) shift; cmd_migrate_stereotypes "$@" ;;
   migrate-keys) shift; cmd_migrate_keys "$@" ;;
+  migrate-roadmap) shift; cmd_migrate_roadmap "$@" ;;
   -h|--help|"") usage ;;
-  *) die "unknown command: $1 (expected new|sync|harvest|migrate-decisions|migrate-requirements|migrate-domain-terms|migrate-stereotypes|migrate-keys)" ;;
+  *) die "unknown command: $1 (expected new|sync|harvest|migrate-decisions|migrate-requirements|migrate-domain-terms|migrate-stereotypes|migrate-keys|migrate-roadmap)" ;;
 esac

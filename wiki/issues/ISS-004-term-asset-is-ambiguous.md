@@ -27,7 +27,7 @@ this wiki. There is no glossary entry fixing its meaning.
 
 **Context / evidence.** Meanings currently in play:
 1. **req42 section 09 "Assets" (Betriebsmittel & Personal)** — budget, time, staff,
-   infrastructure given to the Product Owner (`docs/req42/req42-framework-DE.md`).
+   infrastructure given to the Product Owner (<https://github.com/Hruschka/req42-framework>).
    Marked *out of scope* for this vault (`_system/anchors/req42.md`).
 2. **Intellectual foundations** — req42 and arc42 as existing resources Systems42
    builds on; the human calls these assets in the req42 sense (2026-10-07).

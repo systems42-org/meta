@@ -21,9 +21,10 @@ accessible, including a free website.
 consulting/training offers" ([[SRC-002-visions-and-goals|SRC-002]]); the human
 confirmed open source as fixed (2026-10-07).
 
-**Business-model context.** Systems42 is built and financed by its
-[[STK-008-founders-and-maintainers|founders and maintainers]]; ongoing
-maintenance is only possible when consulting and training around the framework
+**Business-model context.** The
+[[STK-008-founders-and-maintainers|founders and maintainers]] build Systems42.
+See [[RES-001-maintainer-funding|Maintainer funding]]. Ongoing maintenance is
+only possible when consulting and training around the framework
 succeed ([[SRC-003-assets-and-team|SRC-003]]). This dependency is accepted
 knowingly by the maintainers (human decision, 2026-10-07) and is context, not a
 goal: the creators are deliberately not a beneficiary in the goal tree.

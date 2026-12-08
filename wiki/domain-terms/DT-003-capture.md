@@ -4,9 +4,10 @@ type: domain-term
 title: Capture
 status: draft
 created: 2026-10-06
-updated: 2026-12-04
+updated: 2026-12-08
 sources:
 - '[[raw/sources/SRC-005-capture-loop-definition]]'
+- '[[SRC-048-a-loop-s-procedure-belongs-in-its-skill]]'
 related:
 - '[[ACT-001-capture]]'
 - '[[DT-004-inspect]]'
@@ -30,7 +31,7 @@ stereotype: null
 
 **Definition.** The loop in which humans provide raw input and trigger the AI to fill the Systems42 spec: the input is transformed into clean, uniform markdown, filed into the spec chapters it belongs to and cross-linked, and whatever cannot be filed becomes questions or Issues for a human to answer.
 
-**In context.** Capture is the entry point of all requirements knowledge into a Systems42 spec. This wiki runs its own instance of the loop as `_system/workflows/capture.md`; the loop's flow is modelled in [[ACT-001-capture]]. Until ADR-0029 the loop was called *ingest*; the storage folder `raw/ingested/` still carries that name.
+**In context.** Capture is the entry point of all requirements knowledge into a Systems42 spec. This wiki runs its own instance of the loop as the `sys42-capture` skill ([[BB-006-loop-skills]]); the loop's flow is modelled in [[ACT-001-capture]]. Until ADR-0029 the loop was called *ingest*; the storage folder `raw/ingested/` still carries that name. Capture asks the human twice: the **opening round** asks one question at a time before any page is written, and the **closing round** asks the remaining questions as one numbered batch after writing.
 
 **Distinguish from.** [[DT-004-inspect|Inspect]] — checks the spec against its rules and raises findings; never adds knowledge, only judges what Capture filed. [[DT-020-resolve|Resolve]] — the human-driven loop that answers the questions Capture leaves behind ([[ISS-008-clarify-loop-is-referenced-but-undefined]]).
 

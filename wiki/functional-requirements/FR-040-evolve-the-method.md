@@ -4,16 +4,15 @@ type: functional-requirement
 title: Evolve the method
 status: draft
 created: 2026-12-01
-updated: 2026-12-04
+updated: 2026-12-08
 sources: ["[[SRC-042-requirements-for-types-and-templates]]"]
-related: ["[[ISS-023-no-goal-for-maintainers-evolving-the-method]]", "[[DT-027-metamodel]]", "[[STK-008-founders-and-maintainers]]", "[[QR-007-understandable-for-maintainers]]", "[[FR-041-check-the-metamodel-for-consistency]]", "[[FR-042-carry-method-changes-into-derived-projects]]"]
+related: ["[[ISS-023-no-goal-for-maintainers-evolving-the-method]]", "[[DT-027-metamodel]]", "[[STK-008-founders-and-maintainers]]", "[[QR-007-understandable-for-maintainers]]", "[[FR-041-check-the-metamodel-for-consistency]]", "[[FR-042-carry-method-changes-into-derived-projects]]", "[[FR-049-keep-each-loop-s-procedure-in-one-skill]]"]
 tags: [functional-requirement]
 stereotype: agile
 level: epic
 parent: []
 building-blocks: ["[[BB-002-metamodel]]", "[[BB-003-metamodel-check]]", "[[BB-004-product-export-and-sync]]"]
 priority: Must
-release: backlog
 lane: platform
 order:
 goal: []
@@ -27,7 +26,7 @@ As a [[STK-008-founders-and-maintainers|maintainer]] I want **to change the meth
 
 **PROBLEM / GOAL**
 
-Maintainers change the method's types, templates, frameworks, notations and workflows (the [[DT-027-metamodel|metamodel]] and what surrounds it). A change can leave contradictions behind, and it has to reach existing projects without destroying their work.
+Maintainers change the method's types, templates, frameworks, stereotypes and workflows (the [[DT-027-metamodel|metamodel]] and what surrounds it). A change can leave contradictions behind, and it has to reach existing projects without destroying their work.
 
 **Success metric(s).** Not yet defined.
 
@@ -36,7 +35,7 @@ Maintainers change the method's types, templates, frameworks, notations and work
 ## Hierarchy
 
 - **Parent:** none.
-- **Children:** [[FR-041-check-the-metamodel-for-consistency|FR-041]], [[FR-042-carry-method-changes-into-derived-projects|FR-042]].
+- **Children:** [[FR-041-check-the-metamodel-for-consistency|FR-041]], [[FR-042-carry-method-changes-into-derived-projects|FR-042]], [[FR-046-apply-project-specific-conventions|FR-046]], [[FR-047-offer-a-shared-skill-retrospective-in-meta|FR-047]], [[FR-049-keep-each-loop-s-procedure-in-one-skill|FR-049]].
 
 > [!note] Open points
 > - No goal is linked. This epic is an enabler and needs no goal of its own

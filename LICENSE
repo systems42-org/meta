@@ -17,8 +17,6 @@ docs/, custom/), this repository's own wiki (wiki/, raw/) and the brand files
 and the ShareAlike clause applies to content derived from them.
 
 Third-party files keep their own licences:
-- docs/req42/req42-framework-DE.md mirrors the req42 template
-  (https://github.com/Hruschka/req42-framework), CC BY-SA 4.0, by its authors.
 - .obsidian/plugins/terminal/ is the Obsidian Terminal plugin by polyipseity
   (https://github.com/polyipseity/obsidian-terminal), under the licence its
   repository states.

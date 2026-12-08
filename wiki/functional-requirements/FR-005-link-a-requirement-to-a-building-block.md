@@ -12,7 +12,6 @@ stereotype: agile
 level: story
 parent: ["[[FR-003-configurable-requirements-hierarchy]]", "[[FR-006-architecture-documentation-arc42]]"]
 priority: Must
-release: backlog
 lane: backbone
 order:
 goal: ["[[GOAL-004-spec-and-code-in-sync]]", "[[GOAL-006-predictable-change-effort]]"]

@@ -6,7 +6,7 @@ status: accepted
 created: 2026-10-27
 updated: 2026-12-03
 sources: ["[[SRC-012-functional-requirement-level-and-notation]]", "[[SRC-014-dashboard-building-block]]", "[[SRC-015-dashboard-scope-and-traceability-review]]"]
-related: ["[[FR-003-configurable-requirements-hierarchy]]", "[[FR-005-link-a-requirement-to-a-building-block]]", "[[FR-023-requirements-schemas]]", "[[DT-013-requirement-notation]]", "[[ISS-019-use-cases-folder-redundant]]"]
+related: ["[[FR-003-configurable-requirements-hierarchy]]", "[[FR-005-link-a-requirement-to-a-building-block]]", "[[FR-023-requirements-schemas]]", "[[DT-013-requirement-stereotype]]", "[[ISS-019-use-cases-folder-redundant]]"]
 tags: [decision-record]
 aliases: []
 kind: architecture
@@ -73,7 +73,17 @@ The preferred way to slice a use case remains its own flows (main success
 scenario, extensions); the edge is permitted, not recommended. Decided by
 Peter Gerstbach in a review session on 2026-10-29; no source note in `raw/`.
 
-Rules that follow from this are requirements, not part of this decision: the choice of notation per project, building block and requirement and the custom notation files in [[FR-023-requirements-schemas|FR-023]] and [[FR-019-choose-a-hierarchy-per-building-block|FR-019]], the levels per project in [[FR-003-configurable-requirements-hierarchy|FR-003]] and [[FR-004-choose-the-hierarchy-vocabulary-per-project|FR-004]], and the assignment of requirements to building blocks (`concerns`) next to the building blocks' `drivers:` in [[FR-005-link-a-requirement-to-a-building-block|FR-005]].
+**Amendment (2026-12-08): mixing stereotypes is allowed.** The restriction
+"an epic never names a use case, and a kite-level use case takes no Agile
+children" is lifted. Any functional requirement may name a parent with
+another stereotype. It is unusual, and nothing enforces it either way. The
+only hard rule is within the use-case stereotype: a use case sits strictly
+below each use-case parent and may skip a level
+([[FR-019-inherit-the-stereotype-from-the-parent-requirement|FR-019]]).
+Decided by Peter Gerstbach on 2026-12-08, after a design review of the FR-019
+plan; no source note in `raw/`.
+
+Rules that follow from this are requirements, not part of this decision: the choice of notation per project, building block and requirement and the custom notation files in [[FR-023-requirements-schemas|FR-023]] and [[FR-019-inherit-the-stereotype-from-the-parent-requirement|FR-019]], the levels per project in [[FR-003-configurable-requirements-hierarchy|FR-003]] and [[FR-004-choose-the-hierarchy-vocabulary-per-project|FR-004]], and the assignment of requirements to building blocks (`concerns`) next to the building blocks' `drivers:` in [[FR-005-link-a-requirement-to-a-building-block|FR-005]].
 
 ### Consequences
 
@@ -85,7 +95,7 @@ Rules that follow from this are requirements, not part of this decision: the cho
 
 ## Implementation status
 
-Implemented with PR #29, merged on 2026-10-29. [[DR-044-types-and-stereotypes-hold-the-rules-templates-hold-only-the-page|DR-044]] later made the notations stereotypes of the functional requirement (`stereotype:` instead of `notation:`, files in `_system/metamodel/stereotypes/`); the text below describes the state before it. Functional requirements carry `notation:` and notation-specific `level:`, and the existing FR pages were migrated. Use cases are the `use-case` notation, and the `altitude-scale` construct and the separate use-case type and template are gone. Each notation is one file in `_system/metamodel/notations/` (a project's own in `_system/notations/`) that is both definition and page template. The metamodel lint and the dashboard read these files, and `new-project.sh migrate-requirements` upgrades older projects. Not implemented yet: building-block notation defaults ([[FR-019-choose-a-hierarchy-per-building-block|FR-019]]) and the report-brief notation ([[FR-027-specify-an-information-need-as-report-brief-and-metric-definitions|FR-027]]).
+Implemented with PR #29, merged on 2026-10-29. [[DR-044-types-and-stereotypes-hold-the-rules-templates-hold-only-the-page|DR-044]] later made the notations stereotypes of the functional requirement (`stereotype:` instead of `notation:`, files in `_system/metamodel/stereotypes/`); the text below describes the state before it. Functional requirements carry `notation:` and notation-specific `level:`, and the existing FR pages were migrated. Use cases are the `use-case` notation, and the `altitude-scale` construct and the separate use-case type and template are gone. Each notation is one file in `_system/metamodel/notations/` (a project's own in `_system/notations/`) that is both definition and page template. The metamodel lint and the dashboard read these files, and `new-project.sh migrate-requirements` upgrades older projects. Not implemented yet: building-block notation defaults ([[FR-019-inherit-the-stereotype-from-the-parent-requirement|FR-019]]) and the report-brief notation ([[FR-027-specify-an-information-need-as-report-brief-and-metric-definitions|FR-027]]).
 
 ## More Information
 

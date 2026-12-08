@@ -11,12 +11,11 @@ lifecycle: content
 default-stereotype: agile
 stereotypes-open: true
 fields:
-  - {name: stereotype, kind: enum, values: [agile, use-case, ears, prose], required: true, doc: "writing form and level vocabulary. The product stereotypes; on this open type a project stereotype under custom/stereotypes/ is valid too. An explicit choice, else default_stereotypes.functional-requirement in wiki.yaml, else default-stereotype"}
+  - {name: stereotype, kind: enum, values: [agile, use-case, ears, prose], required: true, doc: "writing form and level vocabulary. The product stereotypes; on this open type a project stereotype under custom/stereotypes/ is valid too. An explicit choice, else the parents' shared stereotype, else default_stereotypes.functional-requirement in wiki.yaml, else default-stereotype"}
   - {name: level, kind: scalar, required: true, doc: "one of the stereotype's levels; independent of graph depth"}
   - {name: parent, kind: link-list, relation: parent, doc: "coarser item(s); several allowed, so the hierarchy is a graph"}
   - {name: building-blocks, kind: link-list, relation: concerns, doc: "building blocks this requirement concerns; assignment, set at capture"}
   - {name: priority, kind: enum, values: [Must, Should, Could, "Won't"], doc: "MoSCoW"}
-  - {name: release, kind: scalar, doc: "release/milestone tag; `unscheduled` = not planned"}
   - {name: lane, kind: enum, values: [backbone, platform, display], doc: "story-map lane"}
   - {name: order, kind: int, doc: "narrative order within the lane"}
   - {name: goal, kind: link-list, relation: goal, doc: "goals served; [] = explicit enabler"}
@@ -49,10 +48,14 @@ values of `stereotype:` next to the product's.
   preserves that prior baseline.
 - `goal: []` is a statement, not an omission: the item is an enabler
   ([[projection.goal-coverage]]).
-- `parent:` may cross stereotypes in one case: an Agile feature or story may
-  refine a use case at level `sea` or `fish` (a slice of its flows). An epic
-  never names a use case, and a kite-level use case takes no Agile children.
-  The use case's page shows what realizes it; it is projected, never stored.
+- A new requirement takes its parents' stereotype and the level directly
+  below its deepest parent, unless a stereotype is chosen explicitly. A use
+  case sits strictly below each use-case parent and may skip a level
+  ([[rule.use-case-child-below-parent]]).
+- `parent:` may cross stereotypes. It is unusual and not enforced. The common
+  case is an Agile feature or story that refines a use case at level `sea` or
+  `fish` (a slice of its flows). The use case's page shows what realizes it;
+  it is projected, never stored.
 
 ## Writing a page
 

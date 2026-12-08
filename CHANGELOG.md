@@ -1,7 +1,7 @@
 # Changelog
 
 What changed in the Systems42 **product** — the method files a project ships
-with: `AGENTS.md`, templates, anchors, workflows, skills, dashboard, docs. One
+with: `AGENTS.md`, templates, anchors, skills, dashboard, docs. One
 entry per user-visible change, newest first. Decisions behind the changes are
 decision records in the Systems42 meta repository's `wiki/decisions/` (cited
 here as DR-NNN; they do not ship); day-to-day operations on *this* wiki's content are in
@@ -12,7 +12,81 @@ Unreleased changes sit at the top until the next Starter Kit release.
 
 ## [Unreleased]
 
+### Added
+- **A new functional requirement inherits from its parent.**
+  `new-page.py --parent FR-NNN` (repeatable) writes `parent:` and takes the
+  parents' stereotype and the level directly below the deepest parent, unless
+  `--stereotype` or `--level` is given. It stops and asks when the parents'
+  stereotypes differ, when an explicit stereotype differs from the parents'
+  and no level is given, and when a parent is at its lowest level. The new
+  rule `use-case-child-below-parent` makes the lint report a use case on the
+  same or a higher level than a use-case parent; skipping a level stays
+  allowed. Mixing stereotypes across `parent:` is now allowed (DR-038
+  amendment).
+- **Metamodel 0.7 brings R4 (Resources & Teams) into scope.** The `resource`
+  type uses `RES-NNN` IDs and `wiki/resources/`. Teams can link to existing
+  stakeholders with the `members` relation. Dashboard 0.23.0 shows a version
+  warning until a dashboard release supports 0.7.
+- **Metamodel 0.7 adds R5 (Roadmap).** `roadmap-entry` pages use `RDM-NNN` IDs
+  in `wiki/roadmap/`. `roadmap-targets` links the planned work, `responsible`
+  links the person or team, and `uses` links resources. The optional
+  stereotype `slice-format` identifies supported use-case slices.
+
 ### Changed
+- **Breaking: every loop is a skill, prefixed `sys42-`**
+  ([meta#191](https://github.com/systems42-org/meta/issues/191), FR-049).
+  Each loop's procedure moved from `_system/workflows/` into its own skill in
+  `.agents/skills/`: `sys42-bootstrap`, `sys42-capture`, `sys42-implement`,
+  `sys42-inspect`, `sys42-recover`, `sys42-report`, `sys42-resolve`, and
+  `new-project` became `sys42-new-project`. Long parts are reference files in
+  the skill folder: Capture's opening round (`opening-round.md`) and
+  Inspect's relations check (`relations.md`; run it alone with
+  `/sys42-inspect relations`). `_system/workflows/` is gone, and so are the
+  umbrella skill `requirements-wiki` and `grill-requirements`, whose
+  questioning pass is now Capture's opening round. **Retired:** pressure-testing
+  an idea outside a capture ("grill me on this") is no longer part of the
+  method: put the idea into `raw/` and capture it, or resolve an open Issue.
+  Slash commands now need the full name (`/sys42-capture`); plain requests
+  such as "capture raw/interview.md" work as before. DR-037 still holds; only
+  its list of skills changed. **For existing projects:** `sync` adds the new
+  skills but removes neither `_system/workflows/` nor the retired skills.
+  Delete `_system/workflows/`, `.agents/skills/` and `.claude/skills/` entries
+  `requirements-wiki`, `grill-requirements`, `grilling`, `capture`,
+  `implement`, `new-project` and `recover` by hand after the sync, and fix
+  links to workflow paths in the project's own pages. Clean a project up
+  before you harvest from it, or the harvest brings the retired skills back.
+- **The questioning pass before writing is the opening round** (meta#191). It
+  pairs with the closing round and replaces "grilling" in `AGENTS.md`
+  ("Opening round before capture"), the skills and the docs. The source
+  template's heading "Decisions while grilling" is now "Decisions in the
+  opening round"; existing source records keep theirs.
+- `AGENTS.md` states the **Delivery drift** rule once, for every loop that
+  edits functional requirements; Capture and Resolve point to it. Its
+  contradiction rule now asks first, like "Issues are first-class, but ask
+  before you file": a contradiction becomes an Issue only when the human
+  leaves it unanswered.
+- `sync` requires PyYAML in the Python environment that runs it. If PyYAML
+  is missing, `sync` stops with an installation command.
+- **Breaking in metamodel 0.7:** the Story Map and backlog ranking use R5
+  release assignments. The FR `release` field is retired. Run
+  `new-project.sh migrate-roadmap <project> --preview`, review the plan,
+  then migrate and commit before `sync`. Empty fields and the exact values
+  `backlog` and `unscheduled` stay unplanned. Keep the Starter Kit release on
+  hold until the pinned dashboard release reads the new grouping.
+- **The project language is a setting** (DR-045,
+  [meta#65](https://github.com/systems42-org/meta/issues/65)).
+  `language:` in `_system/wiki.yaml` names it as an ISO 639-1 code; pages are
+  captured in it, from `_system/templates/<language>/`. `new` writes it
+  (`--language`, `make new … LANGUAGE=de`; default `en`). **Breaking for
+  existing projects:** `sync` stops until `wiki.yaml` has `language:`. Take
+  it from the project's language Constraint, and move a language rule kept
+  in `AGENTS.md` to `custom/conventions.md`. `AGENTS.md`, the capture and
+  bootstrap workflows and the skills now say "the project language" instead
+  of "English"; bootstrap sets the setting instead of writing a convention.
+- The metamodel check rejects a missing or unknown project language and any
+  `translations:` key that is not an ISO 639-1 code (`zz` failed to fail).
+  An unquoted `no` (Norwegian), which YAML reads as false, gets a hint to
+  quote it.
 - A projection's `output` names the shape of what it shows (`list`,
   `nested-list`, `table`, `matrix`, `tree`, `graph`, `diagram`), never a
   format: `mermaid` becomes `diagram` or `tree`, `tree + diagram` becomes
@@ -238,6 +312,8 @@ Unreleased changes sit at the top until the next Starter Kit release.
   report (meta#59).
 
 ### Fixed
+- `sync` distinguishes failed legacy migration checks from pending migrations.
+  The domain term and stereotype checks recognize quoted YAML keys.
 - `metamodel-lint` fails when two pages in `wiki/` or `raw/sources/` share an
   ID, which parallel branches can cause without a Git conflict (ISS-017).
   Two titles with an unquoted colon, in DR-041 and SRC-012, are quoted, so
@@ -313,6 +389,10 @@ Unreleased changes sit at the top until the next Starter Kit release.
   badge and filter belong to systems42-dashboard (its FR-048).
 
 ### Removed
+- `docs/req42/` (the req42 reading copy and the German req42 framework
+  text). Agents read the `req42` anchor; the full text is upstream,
+  <https://github.com/Hruschka/req42-framework>. Existing projects keep their
+  copy as a file of their own; `sync` names it, delete it if nobody reads it.
 - The dashboard's requirements left this wiki; they live in
   [systems42-dashboard](https://github.com/systems42-org/systems42-dashboard)
   (meta issue #49). Retired IDs, never reused: FR-011, FR-012, FR-013, FR-034,

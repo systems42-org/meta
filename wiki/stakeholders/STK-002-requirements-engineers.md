@@ -4,15 +4,15 @@ type: stakeholder
 title: Requirements Engineers
 status: draft
 created: 2026-10-06
-updated: 2026-10-24
-sources: ["[[SRC-001-stakeholder-initial-version]]"]
+updated: 2026-12-08
+sources: ["[[SRC-001-stakeholder-initial-version]]", "[[SRC-048-a-loop-s-procedure-belongs-in-its-skill]]"]
 related: ["[[GOAL-001-systems42-vision]]", "[[DT-001-living-spec]]", "[[FR-038-answer-recovery-gaps-in-a-closing-round]]", "[[FR-035-recover-requirements-and-architecture-from-existing-code]]", "[[FR-036-recover-a-scope-into-a-recovery-report]]"]
 tags: [stakeholder]
 aliases: []
 role: Requirements Engineer
 influence: high
 interest: high
-provides: ["curation decisions on raw/ sources", "answers during grilling sessions"]
+provides: ["curation decisions on raw/ sources", "answers in Capture's opening and closing rounds"]
 receives: ["the full wiki/ — every typed page, Issues, decision records"]
 nature: person
 context-role:

@@ -4,15 +4,14 @@ type: functional-requirement
 title: Specify an information need as report brief and metric definitions
 status: draft
 created: 2026-10-15
-updated: 2026-12-04
+updated: 2026-12-08
 sources: ["[[SRC-009-additional-requirement-types]]", "[[SRC-012-functional-requirement-level-and-notation]]"]
-related: ["[[DT-017-report-brief]]", "[[DT-019-metric-definition]]", "[[DT-013-requirement-notation]]", "[[FR-019-choose-a-hierarchy-per-building-block]]", "[[ISS-020-metric-definition-versus-glossary-term]]", "[[STK-001-business-analysts]]", "[[STK-002-requirements-engineers]]"]
+related: ["[[DT-017-report-brief]]", "[[DT-019-metric-definition]]", "[[DT-013-requirement-stereotype]]", "[[FR-019-inherit-the-stereotype-from-the-parent-requirement]]", "[[ISS-020-metric-definition-versus-glossary-term]]", "[[STK-001-business-analysts]]", "[[STK-002-requirements-engineers]]"]
 tags: [functional-requirement]
 stereotype: agile
 level: story
 parent: ["[[FR-023-requirements-schemas]]"]
 priority: Could
-release: backlog
 lane: backbone
 order:
 goal: ["[[GOAL-002-reliable-specifications-faster]]", "[[GOAL-007-faster-product-delivery-with-ai]]"]
@@ -25,13 +24,13 @@ goal: ["[[GOAL-002-reliable-specifications-faster]]", "[[GOAL-007-faster-product
 > follows [[user-story-format]], [[INVEST]]
 
 As a [[STK-001-business-analysts|business analyst]] I want **to use the
-report-brief notation and have reports, dashboards, exports and KPIs captured as a
+report-brief stereotype and have reports, dashboards, exports and KPIs captured as a
 [[DT-017-report-brief|report brief]] plus one
 [[DT-019-metric-definition|metric definition]] per figure**, so that **every
 figure has one meaning, and an agent can write a correct query and test from it**.
 
 **Acceptance criteria.** > follows [[acceptance-criteria]]
-- Given a project or building block on the report-brief notation, when a source describes
+- Given a project or parent requirement with the report-brief stereotype, when a source describes
   a report, dashboard, export or KPI, then capture writes a report brief with:
   purpose (the decision or action it supports), audience, guiding questions,
   included metrics, dimensions and filters with granularity, data freshness and
@@ -58,8 +57,8 @@ figure has one meaning, and an agent can write a correct query and test from it*
 > - Delivery, scheduling, permissions and performance of reports are not part
 >   of the brief. They stay behavioural or quality requirements
 >   ([[SRC-009-additional-requirement-types|SRC-009]]), written in the
->   project's default notation even when the building block uses the report-brief notation.
-> - The report-brief notation is typically chosen for one building block, e.g.
->   "Reporting" ([[FR-019-choose-a-hierarchy-per-building-block|FR-019]]).
+>   project's default requirement stereotype even when their parent uses the report-brief stereotype.
+> - The report-brief stereotype is typically chosen for the top requirement of one
+>   area, e.g. "Reporting", and its children inherit it ([[FR-019-inherit-the-stereotype-from-the-parent-requirement|FR-019]]).
 > - A metric definition is a domain term with the stereotype `metric`
 >   ([[ISS-020-metric-definition-versus-glossary-term|ISS-020]]).

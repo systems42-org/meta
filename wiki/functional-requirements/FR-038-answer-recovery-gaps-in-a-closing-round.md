@@ -13,7 +13,6 @@ level: story
 parent: ["[[FR-035-recover-requirements-and-architecture-from-existing-code]]"]
 building-blocks: []
 priority: Should
-release: unscheduled
 lane: backbone
 order: 3
 goal: ["[[GOAL-004-spec-and-code-in-sync]]", "[[GOAL-006-predictable-change-effort]]"]

@@ -14,7 +14,6 @@ level: feature
 building-blocks: ["[[BB-001-dashboard]]"]
 parent: []
 priority: Must
-release: backlog
 lane: display
 order:
 goal: ["[[GOAL-005-fast-adoption]]", "[[GOAL-002-reliable-specifications-faster]]"]

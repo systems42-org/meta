@@ -1,7 +1,7 @@
 # Index
 
 Content catalog, one line per page, grouped by type. The agent updates this on
-every capture (`_system/workflows/capture.md`, step 7).
+every capture (the `sys42-capture` skill, step 7).
 
 ## Domain terms
 
@@ -11,14 +11,14 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [DT-004](../wiki/domain-terms/DT-004-inspect.md) — Inspect: the loop in which the AI checks the spec against its rules and files findings as Issues. draft.
 - [DT-005](../wiki/domain-terms/DT-005-decision-record.md) — Decision record: a recorded decision of kind architecture, business or undefined. draft.
 - [DT-006](../wiki/domain-terms/DT-006-building-block.md) — Building block: arc42 static structural unit (section 5), refined level by level; block codes belong to the proposed numbering scheme and are currently unset on Dashboard. draft.
-- [DT-007](../wiki/domain-terms/DT-007-building-block-level.md) — Building-block level: arc42 tree depth; distinct from notation-defined requirement levels. draft.
+- [DT-007](../wiki/domain-terms/DT-007-building-block-level.md) — Building-block level: arc42 tree depth; distinct from stereotype-defined requirement levels. draft.
 - [DT-008](../wiki/domain-terms/DT-008-req42-section.md) — req42 section: one of req42's 12 chapters; never called "building block". draft.
-- [DT-009](../wiki/domain-terms/DT-009-goal-level.md) — Goal level: Cockburn's cloud/kite/sea/fish/clam; use-case notation currently uses kite/sea/fish. draft.
+- [DT-009](../wiki/domain-terms/DT-009-goal-level.md) — Goal level: Cockburn's cloud/kite/sea/fish/clam; use-case stereotype currently uses kite/sea/fish. draft.
 - [DT-010](../wiki/domain-terms/DT-010-scope-building-block.md) — Use-case scope: exactly one building block or the context for the whole system. draft.
-- [DT-011](../wiki/domain-terms/DT-011-backlog-axis.md) — Backlog axis: FR refinement through `parent:` links; notation supplies the ordered level vocabulary. draft.
+- [DT-011](../wiki/domain-terms/DT-011-backlog-axis.md) — Backlog axis: FR refinement through `parent:` links; the stereotype supplies the ordered level vocabulary. draft.
 - [DT-012](../wiki/domain-terms/DT-012-sub-index.md) — Sub-index: generated per-building-block catalog nested under the root index. draft.
-- [DT-013](../wiki/domain-terms/DT-013-requirement-notation.md) — Requirement notation: writing form and ordered levels for an FR; canonical term, with “requirements schema” as synonym. draft.
-- [DT-015](../wiki/domain-terms/DT-015-requirements-schema.md) — Requirements schema: synonym of [[DT-013-requirement-notation|requirement notation]]; retain for existing links. draft.
+- [DT-013](../wiki/domain-terms/DT-013-requirement-stereotype.md) — Requirement stereotype: writing form and ordered levels for an FR; canonical term (formerly “requirement notation”), with “requirements schema” as synonym. draft.
+- [DT-015](../wiki/domain-terms/DT-015-requirements-schema.md) — Requirements schema: synonym of [[DT-013-requirement-stereotype|requirement stereotype]]; retain for existing links. draft.
 - [DT-016](../wiki/domain-terms/DT-016-ears-requirement.md) — EARS requirement: one testable sentence in one of five EARS patterns; obligation in the sentence, priority separate. draft.
 - [DT-017](../wiki/domain-terms/DT-017-report-brief.md) — Report brief: an information need described by purpose, audience and content. draft.
 - [DT-019](../wiki/domain-terms/DT-019-metric-definition.md) — Metric definition: what one figure means and how it is computed; calculation rule and worked example mandatory. draft.
@@ -29,7 +29,7 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [DT-024](../wiki/domain-terms/DT-024-use-case-slice.md) — Use-case slice: part of a use-case flow implemented and checked in one run. draft.
 - [DT-025](../wiki/domain-terms/DT-025-recover-loop.md) — Recover loop (alias Archeology): the fifth loop; existing code at a fixed revision → top-down abstractions, evidence and gaps in a report for Capture. draft.
 - [DT-026](../wiki/domain-terms/DT-026-abstraction.md) — Abstraction: a capability, boundary, building block or quality the code implements but never names; the opposite of duplicating code. draft.
-- [DT-027](../wiki/domain-terms/DT-027-metamodel.md) — Metamodel: the method's types, relations, frameworks and notations, one page each, with the page templates. `agreed: false`.
+- [DT-027](../wiki/domain-terms/DT-027-metamodel.md) — Metamodel: the method's types, relations, frameworks and stereotypes, one page each, with the page templates. `agreed: false`.
 - [DT-028](../wiki/domain-terms/DT-028-rule.md) — Rule: a check Inspect runs against the spec, declared in the metamodel; not a constraint. `agreed: false`.
 
 ## Goals
@@ -74,8 +74,8 @@ every capture (`_system/workflows/capture.md`, step 7).
 
 - [FR-001](../wiki/functional-requirements/FR-001-order-objectives-by-importance.md) — Order objectives by importance (story, Should).
 - [FR-002](../wiki/functional-requirements/FR-002-multi-format-source-capture.md) — Capture a source in the format it arrives in (feature, Must; text Must, graphics/slides Should, audio Could; parent FR-043).
-- [FR-003](../wiki/functional-requirements/FR-003-configurable-requirements-hierarchy.md) — Structure requirements as a hierarchy in the team's vocabulary (feature, Must; notation supplies levels; parent graph may skip levels; DR-038 records the selected model).
-- [FR-004](../wiki/functional-requirements/FR-004-choose-the-hierarchy-vocabulary-per-project.md) — Choose project notation (story, Must; default Agile, explicit per-FR override allowed; parent FR-003).
+- [FR-003](../wiki/functional-requirements/FR-003-configurable-requirements-hierarchy.md) — Structure requirements as a hierarchy in the team's vocabulary (feature, Must; the stereotype supplies levels; parent graph may skip levels; DR-038 records the selected model).
+- [FR-004](../wiki/functional-requirements/FR-004-choose-the-hierarchy-vocabulary-per-project.md) — Choose project stereotype (story, Must; default Agile, explicit per-FR override allowed; parent FR-003).
 - [FR-005](../wiki/functional-requirements/FR-005-link-a-requirement-to-a-building-block.md) — Link requirements and Building Blocks through distinct `concerns` and `drives` relations (story, Must; parents FR-003 and FR-006; no delivery recorded yet).
 - [FR-006](../wiki/functional-requirements/FR-006-architecture-documentation-arc42.md) — Document the architecture with arc42: content types and schema (feature, Must).
 - [FR-007](../wiki/functional-requirements/FR-007-record-the-level-1-building-block-view.md) — Record the level-1 building block view (story, Must, implemented; parent FR-006).
@@ -86,15 +86,15 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [FR-016](../wiki/functional-requirements/FR-016-spec-inspection.md) — Inspect the spec against its rules (feature, Should).
 - [FR-017](../wiki/functional-requirements/FR-017-define-consistency-rules-as-checkable-guardrails.md) — Define consistency rules (story, Could; parent FR-016).
 - [FR-018](../wiki/functional-requirements/FR-018-suggest-related-requirements.md) — Suggest related requirements (story, Could; parent FR-016).
-- [FR-019](../wiki/functional-requirements/FR-019-choose-a-hierarchy-per-building-block.md) — Choose a notation per Building Block; ask when multiple defaults conflict (story, Could; parent FR-003).
+- [FR-019](../wiki/functional-requirements/FR-019-inherit-the-stereotype-from-the-parent-requirement.md) — Inherit the stereotype and the next lower level from the parent requirement; ask when parents conflict (story, Could; parent FR-003).
 - [FR-020](../wiki/functional-requirements/FR-020-block-scoped-requirement-ids.md) — Block-scoped requirement IDs, `FR-DASH-001` (feature, Should). deprecated 2026-12-02 (ISS-017).
 - [FR-021](../wiki/functional-requirements/FR-021-move-a-requirement-to-another-building-block.md) — Move a requirement to another building block, atomic and deterministic (story, Should; parent FR-020). deprecated 2026-12-02 (ISS-017).
 - [FR-022](../wiki/functional-requirements/FR-022-hierarchical-sub-indexes.md) — Hierarchical sub-indexes, generated from frontmatter (feature, Should).
-- [FR-023](../wiki/functional-requirements/FR-023-requirements-schemas.md) — Requirement notations: Agile, use-case, EARS, prose, report brief; each defines levels and form, with explicit per-FR override (feature, Should).
-- [FR-024](../wiki/functional-requirements/FR-024-write-requirements-as-cockburn-style-use-cases.md) — Write requirements in Cockburn use-case notation (`kite`, `sea`, `fish`; new IDs use FR prefix; story, Should).
-- [FR-025](../wiki/functional-requirements/FR-025-write-requirements-as-ears-sentences.md) — Write requirements in EARS notation (story, Should; parent FR-023).
-- [FR-026](../wiki/functional-requirements/FR-026-write-requirements-in-prose-with-acceptance-criteria.md) — Write requirements in prose notation with acceptance criteria (story, Could; parent FR-023).
-- [FR-027](../wiki/functional-requirements/FR-027-specify-an-information-need-as-report-brief-and-metric-definitions.md) — Specify information needs in report-brief notation, with metric definitions (story, Could; parent FR-023).
+- [FR-023](../wiki/functional-requirements/FR-023-requirements-schemas.md) — Requirement stereotypes: Agile, use-case, EARS, prose, report brief; each defines levels and form, with explicit per-FR override (feature, Should).
+- [FR-024](../wiki/functional-requirements/FR-024-write-requirements-as-cockburn-style-use-cases.md) — Write requirements with the Cockburn use-case stereotype (`kite`, `sea`, `fish`; new IDs use FR prefix; story, Should).
+- [FR-025](../wiki/functional-requirements/FR-025-write-requirements-as-ears-sentences.md) — Write requirements with the EARS stereotype (story, Should; parent FR-023).
+- [FR-026](../wiki/functional-requirements/FR-026-write-requirements-in-prose-with-acceptance-criteria.md) — Write requirements with the prose stereotype and acceptance criteria (story, Could; parent FR-023).
+- [FR-027](../wiki/functional-requirements/FR-027-specify-an-information-need-as-report-brief-and-metric-definitions.md) — Specify information needs with the report-brief stereotype, with metric definitions (story, Could; parent FR-023).
 - [FR-028](../wiki/functional-requirements/FR-028-resolve-open-issues-with-the-ai.md) — Resolve an open Issue (feature, Should).
 - [FR-029](../wiki/functional-requirements/FR-029-implement-requirements.md) — Implement requirements (feature, Should; approved, traceable implementation loop).
 - [FR-030](../wiki/functional-requirements/FR-030-approve-and-build-a-requirement-slice.md) — Approve and build a requirement slice (story, Should; parent FR-029).
@@ -109,11 +109,17 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [FR-041](../wiki/functional-requirements/FR-041-check-the-metamodel-for-consistency.md) — Check the metamodel for consistency (story, Must; parent FR-040).
 - [FR-042](../wiki/functional-requirements/FR-042-carry-method-changes-into-derived-projects.md) — Carry method changes into derived projects (story, Must; project changes are kept or reported; parent FR-040).
 - [FR-043](../wiki/functional-requirements/FR-043-capture-a-source.md) — Capture a source (feature, Must; the Capture loop: a source is filed into the spec and cross-linked, the rest becomes questions or Issues).
+- [FR-044](../wiki/functional-requirements/FR-044-record-project-resources-and-teams.md) — Record project resources and teams in R4 (Resources & Teams) (story, Must, implemented; parent FR-045).
+- [FR-045](../wiki/functional-requirements/FR-045-requirements-documentation-req42.md) — Requirements documentation (req42) in the same specification as architecture (feature).
+- [FR-046](../wiki/functional-requirements/FR-046-apply-project-specific-conventions.md) — Apply project-specific conventions (story, Should; parent FR-040).
+- [FR-047](../wiki/functional-requirements/FR-047-offer-a-shared-skill-retrospective-in-meta.md) — Offer a shared skill retrospective in Meta (story, Should; parent FR-040).
+- [FR-048](../wiki/functional-requirements/FR-048-record-roadmap-entries.md) — Record roadmap entries in R5 (Roadmap) (story, Must; parent FR-045).
+- [FR-049](../wiki/functional-requirements/FR-049-keep-each-loop-s-procedure-in-one-skill.md) — Keep each loop's procedure in one skill (story, Should; a skill per loop, no duplicated steps; parent FR-040).
 
 ## Quality requirements
 
 - [QR-001](../wiki/quality-requirements/QR-001-model-independence.md) — Model independence (flexible; reference set: 2 frontier models, 1 local LLM). testable: true.
-- [QR-002](../wiki/quality-requirements/QR-002-harness-independence.md) — Harness independence (flexible; reference set: Claude Code, Codex, OpenCode). testable: true.
+- [QR-002](../wiki/quality-requirements/QR-002-harness-independence.md) — Harness independence (flexible; no step depends on one harness; must pass: Claude Code, Codex, OpenCode). testable: true.
 - [QR-003](../wiki/quality-requirements/QR-003-sub-index-navigability.md) — Sub-index navigability (maintainable, usable; ≤ 2 reads from root, ≤ ~100 entries per sub-index). testable: true.
 - [QR-005](../wiki/quality-requirements/QR-005-the-brand-is-legible.md) — The brand is legible (usable; text ≥ 4.5:1, logo and favicon strands ≥ 3:1, WCAG 2.2). testable: true.
 - [QR-006](../wiki/quality-requirements/QR-006-every-fact-in-one-place.md) — Every fact in one place (maintainable; each fact stated once, forgotten files named). testable: true.
@@ -131,12 +137,20 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [CON-005](../wiki/constraints/CON-005-ubiquitous-language-is-english.md) — The ubiquitous language of this wiki is English; a per-project choice (organizational; formerly ADR-0005).
 - [CON-006](../wiki/constraints/CON-006-the-systems42-logo.md) — Systems42 carries the helix logo: colours, canonical files in `raw/`, rules; wordmark provisional (organizational).
 
+## Resources
+
+- [RES-001](../wiki/resources/RES-001-maintainer-funding.md) — Maintainer funding (budget, draft).
+
+## Roadmap
+
 ## Building blocks
 
 - [BB-001](../wiki/building-blocks/BB-001-dashboard.md) — Dashboard: a top-level block directly under CTX-001; FR-010 is its driver; its requirements, quality requirements and decisions are in systems42-dashboard. Block code unset. draft.
-- [BB-002](../wiki/building-blocks/BB-002-metamodel.md) — Metamodel: types, relations, frameworks, notations and page templates; level 1. current.
+- [BB-002](../wiki/building-blocks/BB-002-metamodel.md) — Metamodel: types, relations, frameworks, stereotypes and page templates; level 1. current.
 - [BB-003](../wiki/building-blocks/BB-003-metamodel-check.md) — Metamodel check: the automatic consistency check (`metamodel-lint.py`); uses BB-002; level 1. current.
 - [BB-004](../wiki/building-blocks/BB-004-product-export-and-sync.md) — Product export and sync: `new-project.sh` with `new` and `sync`; uses BB-002; level 1. current.
+- [BB-005](../wiki/building-blocks/BB-005-workflows.md) — Workflows: loop procedures in `_system/workflows/`, pointed to by thin skills; level 1. outdated, superseded by BB-006.
+- [BB-006](../wiki/building-blocks/BB-006-loop-skills.md) — Loop skills: one `sys42-<loop>` skill per loop in `.agents/skills/`, long parts as reference files; level 1. current.
 
 ## Solution strategy
 
@@ -182,6 +196,8 @@ Former ADRs keep their number (ADR-NNNN → DR-NNN, see DR-034); gaps are record
 - [DR-042](../wiki/decisions/DR-042-diagrams-in-a-text-syntax-replace-activity-models.md) — Diagrams in a text syntax (PlantUML, Mermaid) replace activity models: one page, one fenced block, `shows:` keeps them current. accepted.
 - [DR-043](../wiki/decisions/DR-043-q42-dimensions-classify-quality-requirements.md) — Q42 dimensions, one or more, classify quality requirements instead of the ISO 25010 attribute (meta#35). accepted.
 - [DR-044](../wiki/decisions/DR-044-types-and-stereotypes-hold-the-rules-templates-hold-only-the-page.md) — Types and stereotypes hold the rules, templates hold only the page: notations become FR stereotypes, a stereotype extends one type with its own fields and template (`<!-- super -->`), files are named `<construct>.<name>.md`. Amends DR-035, DR-038. Accepted.
+- [DR-045](../wiki/decisions/DR-045-the-product-is-multilingual-the-project-language-selects.md) — The product is multilingual; `language:` in `wiki.yaml` selects the project language, templates and labels; the product ships no req42 reading copy. Amends DR-007, DR-011. accepted.
+- [DR-046](../wiki/decisions/DR-046-roadmap-owns-release-assignments.md) — Roadmap owns release assignments for the story map. Amends DR-018. accepted.
 
 ## Issues
 
@@ -226,3 +242,8 @@ Former ADRs keep their number (ADR-NNNN → DR-NNN, see DR-034); gaps are record
 - [SRC-040](../raw/sources/SRC-040-systems42-logo.md) — The systems42 logo, its files and rules. Origin: `raw/ingested/systems42-logo/`.
 - [SRC-041](../raw/sources/SRC-041-systems42-site-product-users.md) — systems42.org PRODUCT.md, section "Users". Origin: `raw/ingested/systems42-site-product-users.md`.
 - [SRC-042](../raw/sources/SRC-042-requirements-for-types-and-templates.md) — Requirements for the method's types and templates (inspired by meta#77). Origin: `raw/ingested/issue-77-types-and-templates.md`.
+- [SRC-044](../raw/sources/SRC-044-resources-teams-in-systems42.md) — Resources & Teams in Systems42. Origin: `raw/ingested/resources-and-teams.md`.
+- [SRC-045](../raw/sources/SRC-045-requirements-documentation-req42.md) — Requirements documentation (req42). Origin: `raw/ingested/req42-requirements-documentation.md`.
+- [SRC-046](../raw/sources/SRC-046-project-conventions-and-meta-retrospectives.md) — Project conventions and Meta retrospectives. Origin: `raw/ingested/meta-skill-retrospectives.md`.
+- [SRC-047](../raw/sources/SRC-047-record-roadmap-entries.md) — Record roadmap entries. Origin: `raw/ingested/record-roadmap-entries.md`.
+- [SRC-048](../raw/sources/SRC-048-a-loop-s-procedure-belongs-in-its-skill.md) — A loop's procedure belongs in its skill (meta#191). Origin: `raw/ingested/workflows-into-skills.md`.

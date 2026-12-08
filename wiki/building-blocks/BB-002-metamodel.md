@@ -4,7 +4,7 @@ type: building-block
 title: Metamodel
 status: draft
 created: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-08
 sources: ["[[SRC-042-requirements-for-types-and-templates]]"]
 related: ["[[DT-027-metamodel]]"]
 tags: [building-block]
@@ -23,7 +23,7 @@ superseded-by:
 
 ## Purpose / Responsibility
 
-Holds the [[DT-027-metamodel|metamodel]]: the method's types, relations, frameworks and notations, one page each, together with the page templates.
+Holds the [[DT-027-metamodel|metamodel]]: the method's types, relations, frameworks and stereotypes, one page each, together with the page templates.
 
 ## Interfaces
 
