@@ -232,12 +232,3 @@ Then report to the human, keeping these apart — never lump them under "still o
 
 Say explicitly when the human answered every closing-round question, so no
 Issues were needed.
-
-## Red flags
-
-- You wrote a wiki page before the opening round → stop, run it.
-- Only `SRC-NNN` was created → you under-extracted (see the quality bar).
-- An `ISS-NNN` exists for a question the human was never asked → convert it to a
-  question first.
-- You edited a file under `raw/` other than moving the original → revert; `raw/` is
-  human-owned.

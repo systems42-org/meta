@@ -161,7 +161,8 @@ never block or silently rewrite. The human decides.
   or orphaned reference, put it to the human first (as in Capture's closing round, step 6 of the
   `sys42-capture` skill); an Issue is
   where a question goes when the human has *not* answered it, not the first
-  place you take it. Issues are content units in `wiki/issues/` like any
+  place you take it. Inspect is the exception: its findings become Issues
+  for Resolve. Issues are content units in `wiki/issues/` like any
   other type; there is no standing dashboard — ask for an open-issues report when
   you want the current view.
 

@@ -57,8 +57,7 @@ from the first real capture onward.
    `Bootstrap: <system name> (GOAL-001, …)`.
 7. **Hand off to Capture.** Once the vault has a name, a vision, a handful
    of terms, and a stakeholder, bootstrap is done. Point the group at their
-   first real source — a live interview, a dropped-in document, or, if nothing
-   is ready yet, `raw/examples/interview-notes-example.md` — and proceed with
+   first real source — a live interview or a dropped-in document — and proceed with
    a normal capture with the `sys42-capture` skill, opening round included.
 
 ## Quality bar
