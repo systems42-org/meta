@@ -6,7 +6,7 @@ status: draft
 created: 2026-10-15
 updated: 2026-12-08
 sources: ["[[SRC-009-additional-requirement-types]]", "[[SRC-012-functional-requirement-level-and-notation]]"]
-related: ["[[DT-017-report-brief]]", "[[DT-019-metric-definition]]", "[[DT-013-requirement-notation]]", "[[FR-019-choose-a-hierarchy-per-building-block]]", "[[ISS-020-metric-definition-versus-glossary-term]]", "[[STK-001-business-analysts]]", "[[STK-002-requirements-engineers]]"]
+related: ["[[DT-017-report-brief]]", "[[DT-019-metric-definition]]", "[[DT-013-requirement-notation]]", "[[FR-019-inherit-the-stereotype-from-the-parent-requirement]]", "[[ISS-020-metric-definition-versus-glossary-term]]", "[[STK-001-business-analysts]]", "[[STK-002-requirements-engineers]]"]
 tags: [functional-requirement]
 stereotype: agile
 level: story
@@ -60,7 +60,7 @@ figure has one meaning, and an agent can write a correct query and test from it*
 >   project's default notation even when their parent uses the report-brief notation
 >   (human, 2026-10-15; parent instead of building block since 2026-12-08).
 > - The report-brief notation is typically chosen for the top requirement of one
->   area, e.g. "Reporting", and its children inherit it; this gives [[FR-019-choose-a-hierarchy-per-building-block|FR-019]]
+>   area, e.g. "Reporting", and its children inherit it; this gives [[FR-019-inherit-the-stereotype-from-the-parent-requirement|FR-019]]
 >   the structuring approach it was missing. Priority Could, like FR-019 (human,
 >   2026-10-15).
 > - How a metric definition relates to a glossary term of the same name is open

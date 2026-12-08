@@ -14,7 +14,7 @@ related:
 - '[[DT-006-building-block]]'
 - '[[FR-023-requirements-schemas]]'
 - '[[FR-004-choose-the-hierarchy-vocabulary-per-project]]'
-- '[[FR-019-choose-a-hierarchy-per-building-block]]'
+- '[[FR-019-inherit-the-stereotype-from-the-parent-requirement]]'
 tags:
 - domain-term
 aliases:

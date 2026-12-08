@@ -55,7 +55,7 @@ later while preserving requirement placement. · out: an arc42 building block as
 - **Parent:** none.
 - **Children:** [[FR-004-choose-the-hierarchy-vocabulary-per-project|FR-004]],
   [[FR-005-link-a-requirement-to-a-building-block|FR-005]],
-  [[FR-019-choose-a-hierarchy-per-building-block|FR-019]].
+  [[FR-019-inherit-the-stereotype-from-the-parent-requirement|FR-019]].
 - **Related features** from the same source: [[FR-020-block-scoped-requirement-ids|FR-020]]
   (IDs per building block), [[FR-022-hierarchical-sub-indexes|FR-022]] (sub-indexes).
 - **Related feature:** [[FR-023-requirements-schemas|FR-023]] defines the
