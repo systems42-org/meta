@@ -4,7 +4,7 @@ type: domain-term
 title: Resolve
 status: draft
 created: 2026-10-16
-updated: 2026-12-01
+updated: 2026-12-08
 sources:
 - '[[SRC-010-clarify-loop-definition]]'
 related:
@@ -34,7 +34,7 @@ stereotype: null
 
 **Definition.** The loop in which a human picks an open Issue, discusses it with the AI and decides it, and the AI applies the decision to the Systems42 spec or to its rules, guardrails and constraints. The loop ends with the Issue `resolved`, or `wontfix` when the human decides not to act on it.
 
-**In context.** Resolve is the third Systems42 loop and the one that drains what the other two produce: [[DT-003-capture|Capture]] leaves questions and Issues for input it cannot place, and [[DT-004-inspect|Inspect]] adds a finding per breach of a rule. The AI presents the spec and the list of Issues as a dashboard; the human chooses any Issue; the AI updates the spec on request. Unlike the other two loops it is always started by a human. The flow is modelled in [[ACT-003-resolve]]. This wiki runs its own instance of the loop as `_system/workflows/resolve.md`. Until 2026-12-01 the loop was called *Clarify* ([[ISS-022-rename-the-clarify-loop-to-resolve|ISS-022]]).
+**In context.** Resolve is the third Systems42 loop and the one that drains what the other two produce: [[DT-003-capture|Capture]] leaves questions and Issues for input it cannot place, and [[DT-004-inspect|Inspect]] adds a finding per breach of a rule. The AI presents the spec and the list of Issues as a dashboard; the human chooses any Issue; the AI updates the spec on request. Unlike the other two loops it is always started by a human. The flow is modelled in [[ACT-003-resolve]]. This wiki runs its own instance of the loop as the `sys42-resolve` skill ([[BB-006-loop-skills]]). Until 2026-12-01 the loop was called *Clarify* ([[ISS-022-rename-the-clarify-loop-to-resolve|ISS-022]]).
 
 **Distinguish from.** [[DT-003-capture|Capture]] — brings *new* raw input into the spec. [[DT-004-inspect|Inspect]] — only *finds* problems. Resolve neither imports nor detects: it *decides*, with a human ("Inspect finds, Resolve decides"). The **Issue list** is Resolve's input, not Resolve itself ([[ISS-008-clarify-loop-is-referenced-but-undefined|ISS-008]], option 3).
 

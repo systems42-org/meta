@@ -1,7 +1,7 @@
 # Index
 
 Content catalog, one line per page, grouped by type. The agent updates this on
-every capture (`_system/workflows/capture.md`, step 7).
+every capture (the `sys42-capture` skill, step 7).
 
 ## Domain terms
 
@@ -149,8 +149,8 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [BB-002](../wiki/building-blocks/BB-002-metamodel.md) — Metamodel: types, relations, frameworks, stereotypes and page templates; level 1. current.
 - [BB-003](../wiki/building-blocks/BB-003-metamodel-check.md) — Metamodel check: the automatic consistency check (`metamodel-lint.py`); uses BB-002; level 1. current.
 - [BB-004](../wiki/building-blocks/BB-004-product-export-and-sync.md) — Product export and sync: `new-project.sh` with `new` and `sync`; uses BB-002; level 1. current.
-- [BB-005](../wiki/building-blocks/BB-005-workflows.md) — Workflows: loop procedures in `_system/workflows/`, pointed to by thin skills; level 1. current, superseded by BB-006.
-- [BB-006](../wiki/building-blocks/BB-006-loop-skills.md) — Loop skills: one `sys42-<loop>` skill per loop in `.agents/skills/`, long parts as reference files; level 1. planned.
+- [BB-005](../wiki/building-blocks/BB-005-workflows.md) — Workflows: loop procedures in `_system/workflows/`, pointed to by thin skills; level 1. outdated, superseded by BB-006.
+- [BB-006](../wiki/building-blocks/BB-006-loop-skills.md) — Loop skills: one `sys42-<loop>` skill per loop in `.agents/skills/`, long parts as reference files; level 1. current.
 
 ## Solution strategy
 
