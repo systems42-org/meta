@@ -14,6 +14,7 @@ related:
 - '[[DT-020-resolve]]'
 - '[[ISS-008-clarify-loop-is-referenced-but-undefined]]'
 - '[[DT-025-recover-loop]]'
+- '[[FR-043-capture-a-source]]'
 tags:
 - domain-term
 aliases:

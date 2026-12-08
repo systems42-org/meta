@@ -4,13 +4,13 @@ type: functional-requirement
 title: Capture a meeting transcript
 status: draft
 created: 2026-10-13
-updated: 2026-10-13
+updated: 2026-12-04
 sources: ["[[SRC-007-team-meeting-2026-10-12]]"]
-related: ["[[DT-003-capture]]", "[[ACT-001-capture]]", "[[STK-001-business-analysts]]", "[[FR-015-prepare-and-redact-a-meeting-source-before-it-enters-raw]]"]
+related: ["[[DT-003-capture]]", "[[ACT-001-capture]]", "[[STK-001-business-analysts]]"]
 tags: [functional-requirement]
 stereotype: agile
 level: story
-parent: ["[[FR-002-multi-format-source-capture]]"]
+parent: ["[[FR-043-capture-a-source]]"]
 priority: Should
 lane: backbone
 order:
@@ -37,9 +37,4 @@ points from the meeting reach the spec without me rewriting them**.
 
 ## Hierarchy
 
-- **Parent:** [[FR-002-multi-format-source-capture|FR-002]].
-
-> [!note] Open points
-> - This very capture (meeting of 2026-10-12) is the first instance; the
->   decided-vs-idea split came up for the ID question
->   ([[ISS-017-id-allocation-across-parallel-branches|ISS-017]]).
+- **Parent:** [[FR-043-capture-a-source|FR-043]].
