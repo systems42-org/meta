@@ -6,7 +6,7 @@ status: draft
 created: 2026-10-13
 updated: 2026-12-08
 sources: ["[[SRC-008-backlog-structuring-requirements]]", "[[SRC-009-additional-requirement-types]]", "[[SRC-012-functional-requirement-level-and-notation]]"]
-related: ["[[DT-011-backlog-axis]]", "[[DT-013-requirement-notation]]", "[[FR-004-choose-the-hierarchy-vocabulary-per-project]]", "[[FR-022-hierarchical-sub-indexes]]", "[[FR-023-requirements-schemas]]", "[[DT-015-requirements-schema]]", "[[FR-027-specify-an-information-need-as-report-brief-and-metric-definitions]]"]
+related: ["[[DT-011-backlog-axis]]", "[[DT-013-requirement-stereotype]]", "[[FR-004-choose-the-hierarchy-vocabulary-per-project]]", "[[FR-022-hierarchical-sub-indexes]]", "[[FR-023-requirements-schemas]]", "[[DT-015-requirements-schema]]", "[[FR-027-specify-an-information-need-as-report-brief-and-metric-definitions]]"]
 tags: [functional-requirement]
 stereotype: agile
 level: story

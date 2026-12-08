@@ -26,7 +26,7 @@ As a [[STK-008-founders-and-maintainers|maintainer]] I want **to change the meth
 
 **PROBLEM / GOAL**
 
-Maintainers change the method's types, templates, frameworks, notations and workflows (the [[DT-027-metamodel|metamodel]] and what surrounds it). Until now no requirement described this work. A change can leave contradictions behind, and it has to reach existing projects without destroying their work.
+Maintainers change the method's types, templates, frameworks, stereotypes and workflows (the [[DT-027-metamodel|metamodel]] and what surrounds it). Until now no requirement described this work. A change can leave contradictions behind, and it has to reach existing projects without destroying their work.
 
 **Success metric(s).** Not yet defined.
 

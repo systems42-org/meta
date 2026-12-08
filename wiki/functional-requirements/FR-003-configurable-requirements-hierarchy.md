@@ -4,7 +4,7 @@ type: functional-requirement
 title: Configurable requirements hierarchy
 status: draft
 created: 2026-10-13
-updated: 2026-10-27
+updated: 2026-12-08
 sources: ["[[SRC-007-team-meeting-2026-10-12]]", "[[SRC-008-backlog-structuring-requirements]]", "[[SRC-009-additional-requirement-types]]", "[[SRC-012-functional-requirement-level-and-notation]]"]
 related: ["[[DR-012-functional-requirement-stereotypes]]", "[[FR-006-architecture-documentation-arc42]]", "[[STK-002-requirements-engineers]]", "[[STK-003-product-owners]]", "[[ISS-017-id-allocation-across-parallel-branches]]", "[[CON-004-architecture-documented-with-arc42]]", "[[DT-011-backlog-axis]]", "[[ISS-019-use-cases-folder-redundant]]", "[[FR-020-block-scoped-requirement-ids]]", "[[FR-022-hierarchical-sub-indexes]]", "[[FR-023-requirements-schemas]]", "[[DT-015-requirements-schema]]"]
 tags: [functional-requirement]
@@ -36,8 +36,8 @@ Use Case → Activity → Subactivity, Bounded Context → …, or terms of thei
 and pushes teams to translate.
 
 **Refinement from [[SRC-008-backlog-structuring-requirements|SRC-008]]** (human-confirmed 2026-10-13; updated by [[SRC-012-functional-requirement-level-and-notation|SRC-012]]).
-- The chosen requirement hierarchy uses the ordered levels of its [[DT-013-requirement-notation|notation]]: **2–4 levels, default 3, Epic → Feature → Story** (req42 section 04). The notation defines available levels; the `parent:` graph records refinement and may skip a level.
-- Shipped notations include **Agile** (`epic`, `feature`, `story`), **Cockburn use case** (`kite`, `sea`, `fish`), **EARS** (`feature`, `requirement`) and **prose** (`feature`, `requirement`). Whether Activity Models remain stored or Activity Diagrams become projections remains open on [[ISS-019-use-cases-folder-redundant|ISS-019]].
+- The chosen requirement hierarchy uses the ordered levels of its [[DT-013-requirement-stereotype|stereotype]]: **2–4 levels, default 3, Epic → Feature → Story** (req42 section 04). The stereotype defines available levels; the `parent:` graph records refinement and may skip a level.
+- Shipped stereotypes include **Agile** (`epic`, `feature`, `story`), **Cockburn use case** (`kite`, `sea`, `fish`), **EARS** (`feature`, `requirement`) and **prose** (`feature`, `requirement`). Whether Activity Models remain stored or Activity Diagrams become projections remains open on [[ISS-019-use-cases-folder-redundant|ISS-019]].
 - Items on another vocabulary stay available and linked ("realized by"); the setting decides which hierarchy the backlog and story map project along.
 - A separate business-process layer (e.g. ARIS-style) was considered and **rejected** as unnecessary complexity: cloud/kite-level use cases cover business processes.
 - Prerequisite: an arc42 building block view ([[CON-004-architecture-documented-with-arc42|CON-004]], [[FR-007-record-the-level-1-building-block-view|FR-007]]).
@@ -45,8 +45,8 @@ and pushes teams to translate.
 **Success metric(s).** A project can switch its hierarchy vocabulary and level
 count by configuration alone, without editing templates or renaming pages.
 
-**Scope.** in: a hierarchy of 2–4 levels supplied by the selected notation;
-linking any level to architecture building blocks; adjusting notation levels
+**Scope.** in: a hierarchy of 2–4 levels supplied by the selected stereotype;
+linking any level to architecture building blocks; adjusting stereotype levels
 later while preserving requirement placement. · out: an arc42 building block as a decomposition axis of its own
 (it is a link target, see [[FR-005-link-a-requirement-to-a-building-block|FR-005]]).
 
@@ -59,10 +59,10 @@ later while preserving requirement placement. · out: an arc42 building block as
 - **Related features** from the same source: [[FR-020-block-scoped-requirement-ids|FR-020]]
   (IDs per building block), [[FR-022-hierarchical-sub-indexes|FR-022]] (sub-indexes).
 - **Related feature:** [[FR-023-requirements-schemas|FR-023]] defines the
-  requirement notations and their ordered levels.
+  requirement stereotypes and their ordered levels.
 
 > [!note] Relation to req42
-> req42 section 04 structures the backlog as Epics → Features → User Stories; that stays the default. The [[req42]] anchor's mapping lists use cases under section 05 (Supporting Models). The human confirmed during this capture that a use case **is** a functional requirement (section 04), written in use-case notation; Activity Models versus Activity Diagrams remain open on [[ISS-019-use-cases-folder-redundant|ISS-019]].
+> req42 section 04 structures the backlog as Epics → Features → User Stories; that stays the default. The [[req42]] anchor's mapping lists use cases under section 05 (Supporting Models). The human confirmed during this capture that a use case **is** a functional requirement (section 04), written with the use-case stereotype; Activity Models versus Activity Diagrams remain open on [[ISS-019-use-cases-folder-redundant|ISS-019]].
 
 > [!note] Open points
 > - Decided at the team meeting of 2026-10-12, priority Must confirmed by the

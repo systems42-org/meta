@@ -6,7 +6,7 @@ status: resolved
 created: 2026-10-13
 updated: 2026-12-02
 sources: ["[[SRC-008-backlog-structuring-requirements]]", "[[SRC-007-team-meeting-2026-10-12]]", "[[SRC-009-additional-requirement-types]]", "[[SRC-012-functional-requirement-level-and-notation]]"]
-related: ["[[FR-003-configurable-requirements-hierarchy]]", "[[FR-004-choose-the-hierarchy-vocabulary-per-project]]", "[[DT-011-backlog-axis]]", "[[DT-009-goal-level]]", "[[DT-008-req42-section]]", "[[ACT-001-capture]]", "[[ACT-002-inspect]]", "[[DR-012-functional-requirement-stereotypes]]", "[[DR-018-projections-from-typed-edges]]", "[[DR-038-functional-requirement-notations-and-levels]]", "[[STK-008-founders-and-maintainers]]", "[[FR-023-requirements-schemas]]", "[[FR-024-write-requirements-as-cockburn-style-use-cases]]", "[[DT-013-requirement-notation]]", "[[DR-042-diagrams-in-a-text-syntax-replace-activity-models]]"]
+related: ["[[FR-003-configurable-requirements-hierarchy]]", "[[FR-004-choose-the-hierarchy-vocabulary-per-project]]", "[[DT-011-backlog-axis]]", "[[DT-009-goal-level]]", "[[DT-008-req42-section]]", "[[ACT-001-capture]]", "[[ACT-002-inspect]]", "[[DR-012-functional-requirement-stereotypes]]", "[[DR-018-projections-from-typed-edges]]", "[[DR-038-functional-requirement-notations-and-levels]]", "[[STK-008-founders-and-maintainers]]", "[[FR-023-requirements-schemas]]", "[[FR-024-write-requirements-as-cockburn-style-use-cases]]", "[[DT-013-requirement-stereotype]]", "[[DR-042-diagrams-in-a-text-syntax-replace-activity-models]]"]
 tags: [issue]
 severity: major
 kind: question
