@@ -4,7 +4,7 @@ type: source
 title: Backlog structuring requirements
 status: ingested
 created: 2026-10-13
-updated: 2026-10-13
+updated: 2026-12-08
 tags: [source]
 source-type: document
 origin: raw/ingested/backlog-requirements.md
@@ -16,3 +16,6 @@ ingested-pages: ["[[DT-006-building-block]]", "[[DT-007-building-block-level]]",
 # Backlog structuring requirements
 
 Three requirements on Systems42's backlog — configurable hierarchy (use-case or epic/feature/story axis, building blocks as cross-reference), block-scoped IDs, hierarchical sub-indexes — plus the unrecorded arc42 prerequisite; refines SRC-007's hierarchy requirements.
+
+## Answers during capture
+- Can user stories or use cases describe every part of a system? → No. "Reporting" in a business application, for example, is described badly by both, so a team may want another stereotype for such a part. Priority Could, for later (human, 2026-10-13; now [[FR-019-inherit-the-stereotype-from-the-parent-requirement]]).

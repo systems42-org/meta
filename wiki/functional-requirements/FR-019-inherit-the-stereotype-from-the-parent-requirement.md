@@ -16,7 +16,7 @@ lane: backbone
 order:
 goal: ["[[GOAL-005-fast-adoption]]"]
 delivery: implemented
-delivery-checked: 2026-12-08T17:35:52+01:00
+delivery-checked: 2026-12-08T20:38:57+01:00
 ---
 
 # Inherit the stereotype from the parent requirement
@@ -38,9 +38,3 @@ As a [[STK-002-requirements-engineers|requirements engineer]] I want **a new req
 ## Hierarchy
 
 - **Parent:** [[FR-003-configurable-requirements-hierarchy|FR-003]].
-
-> [!note] Open points
-> - Origin: [[SRC-008-backlog-structuring-requirements|SRC-008]] ("different teams or contexts may want different structuring strategies"). The human's example (2026-10-13): "reporting" in a business application cannot be described well with user stories or use cases. Priority Could, for later.
-> - The human decided on 2026-12-08 that the parent requirement, not the building block, supplies the default requirement stereotype. The stereotype describes the kind of requirement, and the `building-blocks:` assignment is often unknown when a requirement is captured. A mix of stereotypes below one parent is a deliberate exception, such as an Agile story that refines a sea- or fish-level use case ([[DR-038-functional-requirement-notations-and-levels|DR-038]]). Skipping a level stays allowed, because an intermediate requirement may be added later and the children moved under it (human, 2026-12-08).
-> - The criterion that the sub-index below a parent uses that parent's stereotype levels moved to [[FR-022-hierarchical-sub-indexes|FR-022]], where sub-indexes are built (human, 2026-12-08).
-> - Reporting uses its chosen stereotype ([[FR-023-requirements-schemas|FR-023]], [[FR-027-specify-an-information-need-as-report-brief-and-metric-definitions|FR-027]]). The parent-to-child rule extends the default order of the `stereotype` field (explicit choice, then parent, then project, then the type's default), so the metamodel needs one more step there.
