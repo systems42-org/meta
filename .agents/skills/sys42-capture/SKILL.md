@@ -107,7 +107,10 @@ guidance at the step it concerns.
    templates, keeps the blocks of the page's level and takes the next free
    `TYPE-NNN`: one above the highest ID ever used, never a retired one of this
    wiki (it asks Git for retired pages too). Then replace or delete every
-   `{…}` placeholder on the page. Wikilink every cross-reference. Add a stereotype and structure to an
+   `{…}` placeholder on the page. Wikilink every cross-reference. Write what
+   is required, not how the page came about: no dates, no "the human said",
+   no History section; a former title goes into `aliases:`
+   (`_system/writing-style.md`). Add a stereotype and structure to an
    existing domain term when needed. Keep one term page per meaning and context. If the page is the *same domain concept*
    as an existing page of another type (same slug/title — e.g. a building block that implements an
    existing domain term), add the reciprocal `related:` link on **both** pages now
@@ -174,7 +177,8 @@ guidance at the step it concerns.
    passage to the recorded answer in the source record. Record every question
    with its answer there, under **Closing round**, and every decision the human
    took in the opening round under **Decisions in the opening round**: one line each, in
-   words a colleague understands.
+   words a colleague understands. The pages get the content of an answer,
+   never a dated note about it.
    Keep the existing wording wherever the answer does not change it; add to a
    page rather than rephrase it, above all on a page someone else wrote. Before
    finishing this step, read the diff of every page and remove what no answer

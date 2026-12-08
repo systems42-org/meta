@@ -13,7 +13,7 @@ As a {[[STK-...]]} **{role}** I want **{goal}**, so that **{benefit}**.
 <!-- levels: epic, feature -->
 **PROBLEM / GOAL**
 
-{the user and business problem this addresses}
+{the users' or the business's problem this solves, in their terms; not the state of the spec or the tools}
 
 <!-- levels: epic, feature -->
 **Success metric(s).**
@@ -30,8 +30,5 @@ As a {[[STK-...]]} **{role}** I want **{goal}**, so that **{benefit}**.
 - **Children:** {finer items, or rely on `parent:` backlinks}
 
 > [!note] Open points
-> {ambiguities, missing children, untestable criteria → raise as [[ISS-...]]}
-
-<!-- levels: epic, feature, story -->
-## History
+> {what is still unresolved (ambiguities, missing children, untestable criteria), one line each, linking its [[ISS-...]]; no dates, no names; remove a point once settled, leave the block out when nothing is open; an `accepted` page should have none; never delete an open point to make a page ready, settle it or turn it into an Issue}
 

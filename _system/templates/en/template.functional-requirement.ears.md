@@ -22,8 +22,5 @@ While {precondition}, when {trigger}, the {system} shall {response}.
 - **Children:** {finer requirements, or rely on `parent:` backlinks}
 
 > [!note] Open points
-> {ambiguities → raise as [[ISS-...]]}
-
-<!-- levels: feature, requirement -->
-## History
+> {what is still unresolved, one line each, linking its [[ISS-...]]; no dates, no names; remove a point once settled, leave the block out when nothing is open; an `accepted` page should have none; never delete an open point to make a page ready, settle it or turn it into an Issue}
 

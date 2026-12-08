@@ -59,7 +59,13 @@ values of `stereotype:` next to the product's.
 
 ## Writing a page
 
-- Title: see the stereotype's page.
+- Title: see the stereotype's page. On every stereotype the title says what a
+  person does or gets: "Record decisions in one place", not "Decision
+  records" (a thing); "Browse the wiki in a dashboard", not "Requirements
+  dashboard" (a solution); "Redact a meeting source before capture", not
+  "… before it enters raw" (a folder).
+- A problem statement describes the problem of the users or the business,
+  not the state of the spec or the tools ("no requirement covers this yet").
 - `parent:` is a graph and may skip levels.
 - Title language: the wiki's ubiquitous language (AGENTS.md).
 - Leave `delivery` and `delivery-checked` blank: only an Implement run sets

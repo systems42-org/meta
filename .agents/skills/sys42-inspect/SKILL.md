@@ -57,6 +57,12 @@ and skip the checks below.
 - **Untestable quality requirements** — any `QR-NNN` with `testable: false` or no
   quantified measure → Issue.
 - **Unsourced claims** — assertions with empty `sources:` and no `> [!assumption]`.
+- **Page history and open points** — pages that tell how they came about: a
+  History section, dated notes such as "(human, 2026-10-13)", a former name
+  in the text instead of `aliases:` (`_system/writing-style.md`). Open points
+  that are settled, and any open points on an `accepted` page. Propose moving
+  what is not recorded elsewhere to the source record and deleting the rest;
+  for an open point on an `accepted` page, propose an Issue or `review`.
 - **Source drift** — recompute sha256 for each `SRC-NNN` against the file at its
   `origin:` path (archived sources live in `raw/ingested/`); mismatch means
   the raw file changed after capture → re-capture. A missing file at `origin:` is itself
