@@ -13,6 +13,16 @@ Unreleased changes sit at the top until the next Starter Kit release.
 ## [Unreleased]
 
 ### Added
+- **A new functional requirement inherits from its parent.**
+  `new-page.py --parent FR-NNN` (repeatable) writes `parent:` and takes the
+  parents' stereotype and the level directly below the deepest parent, unless
+  `--stereotype` or `--level` is given. It stops and asks when the parents'
+  stereotypes differ, when an explicit stereotype differs from the parents'
+  and no level is given, and when a parent is at its lowest level. The new
+  rule `use-case-child-below-parent` makes the lint report a use case on the
+  same or a higher level than a use-case parent; skipping a level stays
+  allowed. Mixing stereotypes across `parent:` is now allowed (DR-038
+  amendment).
 - **Metamodel 0.7 brings R4 (Resources & Teams) into scope.** The `resource`
   type uses `RES-NNN` IDs and `wiki/resources/`. Teams can link to existing
   stakeholders with the `members` relation. Dashboard 0.23.0 shows a version
