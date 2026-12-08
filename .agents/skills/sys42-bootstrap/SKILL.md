@@ -15,13 +15,14 @@ description: >
 Turn a naked vault into a working one in the first 30 minutes of a workshop.
 Run this once, at the very start, before there is any real source to capture.
 
-## Not grill-gated
+## No opening round
 
-Capture's opening round (the `sys42-capture` skill) applies to **capturing sources** — it stress-tests new
-material against a wiki that already has some shared vocabulary to push against.
-A cold-start vault has none yet. Gating the very first page behind a grilling
-pass would stall the workshop before it began, so bootstrap **skips the gate**.
-Grilling resumes as normal from the first real capture onward.
+Capture's opening round (the `sys42-capture` skill) applies to **capturing
+sources** — it questions new material against a wiki that already has some
+shared vocabulary to push against. A cold-start vault has none yet. Gating the
+very first page behind an opening round would stall the workshop before it
+began, so bootstrap **skips the gate**. The opening round applies as normal
+from the first real capture onward.
 
 ## Steps
 

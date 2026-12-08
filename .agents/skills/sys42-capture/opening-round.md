@@ -21,9 +21,9 @@ answer now goes into the closing round.
 
 ## Orient first
 
-Read `AGENTS.md` for the schema, skim `_system/index.md` for what already
-exists, and note the `_system/anchors/` standards in play (SMART, PAM,
-user-story-format, INVEST, MoSCoW). The wiki is your source of truth.
+Capture has already read `AGENTS.md` and the index. Note the
+`_system/anchors/` standards in play (SMART, PAM, user-story-format, INVEST,
+MoSCoW). The wiki is your source of truth.
 
 ## Questioning techniques
 

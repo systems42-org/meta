@@ -45,6 +45,16 @@ Unreleased changes sit at the top until the next Starter Kit release.
   `implement`, `new-project` and `recover` by hand after the sync, and fix
   links to workflow paths in the project's own pages. Clean a project up
   before you harvest from it, or the harvest brings the retired skills back.
+- **The questioning pass before writing is the opening round** (meta#191). It
+  pairs with the closing round and replaces "grilling" in `AGENTS.md`
+  ("Opening round before capture"), the skills and the docs. The source
+  template's heading "Decisions while grilling" is now "Decisions in the
+  opening round"; existing source records keep theirs.
+- `AGENTS.md` states the **Delivery drift** rule once, for every loop that
+  edits functional requirements; Capture and Resolve point to it. Its
+  contradiction rule now asks first, like "Issues are first-class, but ask
+  before you file": a contradiction becomes an Issue only when the human
+  leaves it unanswered.
 - `sync` requires PyYAML in the Python environment that runs it. If PyYAML
   is missing, `sync` stops with an installation command.
 - **Breaking in metamodel 0.7:** the Story Map and backlog ranking use R5

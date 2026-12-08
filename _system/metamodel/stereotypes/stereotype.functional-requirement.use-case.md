@@ -41,7 +41,7 @@ cases to draft. A Kite needs an overarching goal and enough of the interaction
 to summarize it. A Sea use case needs a distinct user goal, its primary actor
 and an observable outcome. Either level can stand on its own if the evidence
 supports that level alone. If it is unclear whether to create a use case or
-which level applies, ask in the initial grilling pass. Draft that use case
+which level applies, ask in Capture's opening round. Draft that use case
 only once the evidence supports the decision.
 
 When the evidence supports both levels, capture the Kite and its supported Sea

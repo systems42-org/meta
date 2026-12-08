@@ -71,14 +71,15 @@ since it's generated fresh each time. This is your "what do we still need to nai
 down?" view. **The AI never silently resolves an ambiguity — it asks you.** (You can
 also just browse the `wiki/issues/` folder directly.)
 
-### 5. When you're unsure, get grilled
-Before committing to a feature or when a requirement feels fuzzy, say
-**"Grill me on this."** The AI runs a focused interview — one question at a time,
-each with its recommended answer — challenging your wording against the agreed
-vocabulary, poking at edge cases, and pushing every goal toward a measurable form
-and every "must-have" toward an honest priority. As answers firm up, it writes them
-straight into the wiki and flags leftover questions as Issues. It's the fastest way
-to turn a half-formed idea into clean, captured requirements.
+### 5. When you're unsure, write it down and capture it
+A half-formed idea goes into `raw/` like any other source: a few lines are enough.
+Capture starts with an **opening round**: a focused interview, one question at a
+time, each with its recommended answer, that challenges your wording against the
+agreed vocabulary, pokes at edge cases, and pushes every goal toward a measurable
+form and every "must-have" toward an honest priority. Only then does the AI write
+the pages, and it asks what is still open in a closing round before anything
+becomes an Issue. For an open question already in the wiki, say
+**"Resolve ISS-012"** instead.
 
 ### 6. Periodically, tidy up
 Say **"Inspect the wiki."** It checks for contradictions, stale claims, orphaned

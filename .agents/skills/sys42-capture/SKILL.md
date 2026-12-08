@@ -63,7 +63,7 @@ gate) asks one question at a time before you write anything. The **closing
 round** (step 6) asks the questions that survive the writing, as one numbered
 batch. The first gates starting a capture; the second gates filing an Issue.
 
-**Language:** You may grill and ask in any language, but every page you
+**Language:** You may ask in any language, but every page you
 write below is captured **in the project language**, `language:` in
 `_system/wiki.yaml` (see the **Language** convention in `AGENTS.md`).
 
@@ -79,7 +79,7 @@ guidance at the step it concerns.
    `python3 _system/scripts/new-page.py source --title "…"` — only frontmatter plus a one-line summary — in **`raw/sources/`**. Compute
    a body sha256 for drift detection (`shasum -a 256 <file>`); record it in frontmatter.
    The record holds no narrative. Step 6 adds the closing round and the
-   grilling decisions to it.
+   opening-round decisions to it.
 2. **Normalise to clean markdown.** If the input is not already clean, uniform
    markdown — slides, audio, PDF, images, chat exports, mixed-language notes —
    transcribe it into plain markdown first so the extraction below works on text.
@@ -130,10 +130,8 @@ guidance at the step it concerns.
    `new-page.py --stereotype`; it lands in `stereotype:`, and you never change it
    later without asking. Set
    `building-blocks:` to the blocks the requirement concerns (FR-005).
-   Before changing an FR with `delivery: implemented` or `partial`, tell the
-   human that this edit makes its implementation claim subject to a drift check.
-   After the edit, Inspect marks it `outdated`; do not restore its former value
-   without the human's explicit confirmation that the meaning did not change.
+   Before changing an FR with `delivery: implemented` or `partial`, follow the
+   **Delivery drift** convention in `AGENTS.md`.
 6. **Ask first, then flag.** Every contradiction with existing content, gap,
    ambiguity, untestable quality goal or missing stakeholder is a **question
    before it is an Issue.** Collect them all and put them to the human in a
@@ -165,7 +163,7 @@ guidance at the step it concerns.
    When a human answer adds or changes a requirement, link from the affected
    passage to the recorded answer in the source record. Record every question
    with its answer there, under **Closing round**, and every decision the human
-   took while grilling under **Decisions while grilling**: one line each, in
+   took in the opening round under **Decisions in the opening round**: one line each, in
    words a colleague understands.
    Keep the existing wording wherever the answer does not change it; add to a
    page rather than rephrase it, above all on a page someone else wrote. Before
@@ -219,7 +217,7 @@ question became an Issue without the human ever being asked, you skipped step 6.
 
 The source has a `SRC-NNN` in `raw/sources/` with a sha256, the original is moved to
 `raw/ingested/` with `origin:` updated, every page created or touched is in
-`_system/index.md`, the source record holds the closing round and the grilling
+`_system/index.md`, the source record holds the closing round and the opening-round
 decisions, and one commit `Capture: <title> (…)` holds the run.
 
 Then report to the human, keeping these apart — never lump them under "still open":
