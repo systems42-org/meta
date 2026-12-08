@@ -73,6 +73,16 @@ The preferred way to slice a use case remains its own flows (main success
 scenario, extensions); the edge is permitted, not recommended. Decided by
 Peter Gerstbach in a review session on 2026-10-29; no source note in `raw/`.
 
+**Amendment (2026-12-08): mixing stereotypes is allowed.** The restriction
+"an epic never names a use case, and a kite-level use case takes no Agile
+children" is lifted. Any functional requirement may name a parent with
+another stereotype. It is unusual, and nothing enforces it either way. The
+only hard rule is within the use-case stereotype: a use case sits strictly
+below each use-case parent and may skip a level
+([[FR-019-inherit-the-stereotype-from-the-parent-requirement|FR-019]]).
+Decided by Peter Gerstbach on 2026-12-08, after a design review of the FR-019
+plan; no source note in `raw/`.
+
 Rules that follow from this are requirements, not part of this decision: the choice of notation per project, building block and requirement and the custom notation files in [[FR-023-requirements-schemas|FR-023]] and [[FR-019-inherit-the-stereotype-from-the-parent-requirement|FR-019]], the levels per project in [[FR-003-configurable-requirements-hierarchy|FR-003]] and [[FR-004-choose-the-hierarchy-vocabulary-per-project|FR-004]], and the assignment of requirements to building blocks (`concerns`) next to the building blocks' `drivers:` in [[FR-005-link-a-requirement-to-a-building-block|FR-005]].
 
 ### Consequences

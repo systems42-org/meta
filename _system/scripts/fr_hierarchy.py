@@ -55,3 +55,25 @@ def refining_stories(stem: str, pages: dict[str, dict],
         if not grand:
             empty.append(kid)
     return stories, empty
+
+
+def use_case_parents_not_above(meta: dict, pages: dict[str, dict],
+                               levels: list[str]) -> list[tuple[str, str]]:
+    """The use-case parents of a use case that are not on a higher level than it
+    (FR-019): `(parent stem, parent level)`. A use case sits strictly below each
+    use-case parent; it may skip a level. Parents with another stereotype, or
+    with a level outside `levels`, are not checked (mixing is allowed)."""
+    if str(meta.get("stereotype") or "") != "use-case":
+        return []
+    level = str(meta.get("level") or "")
+    if level not in levels:
+        return []
+    out = []
+    for parent in parent_stems(meta):
+        p = pages.get(parent)
+        if not p or str(p.get("stereotype") or "") != "use-case":
+            continue
+        p_level = str(p.get("level") or "")
+        if p_level in levels and levels.index(level) <= levels.index(p_level):
+            out.append((parent, p_level))
+    return out
