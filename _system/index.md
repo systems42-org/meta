@@ -87,7 +87,7 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [FR-016](../wiki/functional-requirements/FR-016-spec-inspection.md) — Spec inspection (feature, Should).
 - [FR-017](../wiki/functional-requirements/FR-017-define-consistency-rules-as-checkable-guardrails.md) — Define consistency rules as checkable guardrails (story, Could; parent FR-016).
 - [FR-018](../wiki/functional-requirements/FR-018-suggest-related-requirements.md) — Suggest related requirements (story, Could; parent FR-016).
-- [FR-019](../wiki/functional-requirements/FR-019-choose-a-hierarchy-per-building-block.md) — Choose a notation per Building Block; ask when multiple defaults conflict (story, Could; parent FR-003).
+- [FR-019](../wiki/functional-requirements/FR-019-choose-a-hierarchy-per-building-block.md) — Inherit the notation and the next lower level from the parent requirement; ask when parents conflict (story, Could; parent FR-003).
 - [FR-020](../wiki/functional-requirements/FR-020-block-scoped-requirement-ids.md) — Block-scoped requirement IDs, `FR-DASH-001` (feature, Should). deprecated 2026-12-02 (ISS-017).
 - [FR-021](../wiki/functional-requirements/FR-021-move-a-requirement-to-another-building-block.md) — Move a requirement to another building block, atomic and deterministic (story, Should; parent FR-020). deprecated 2026-12-02 (ISS-017).
 - [FR-022](../wiki/functional-requirements/FR-022-hierarchical-sub-indexes.md) — Hierarchical sub-indexes, generated from frontmatter (feature, Should).
