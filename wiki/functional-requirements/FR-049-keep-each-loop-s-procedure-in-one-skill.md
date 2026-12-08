@@ -16,8 +16,8 @@ priority: Should
 lane: platform
 order:
 goal: []
-delivery:
-delivery-checked:
+delivery: implemented
+delivery-checked: 2026-12-08T11:51:22+01:00
 ---
 
 # Keep each loop's procedure in one skill
