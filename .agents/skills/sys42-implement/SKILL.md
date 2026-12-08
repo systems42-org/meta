@@ -25,7 +25,9 @@ source of intent; the implementation PR records the plan and evidence.
 2. **Check readiness.** List selected criteria, the page's open points, open
    Issues, and applicable quality requirements and constraints. Mark each
    blocking or non-blocking for this slice. Settle a blocking open point with
-   the human in this run, write the answer into the page and remove the point.
+   the human in this run. After the plan is approved, write the answer into
+   the page on the implementation branch and remove the point; for a page
+   with active delivery, give the drift notice first (`AGENTS.md`).
    A blocking Issue goes to [[ACT-003-resolve|Resolve]]; do not implement
    around it. A maturity value (`draft`, `review`, `accepted`) is not
    a gate. The human's explicit approval of the concrete plan is the gate.
