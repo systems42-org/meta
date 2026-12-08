@@ -132,7 +132,7 @@ never block or silently rewrite. The human decides.
   type-specific fields per template.
 - **Status lifecycle**: `draft → review → accepted → deprecated`. Issues use
   `open → in-progress → resolved → wontfix`. An `accepted` page should have
-  no open points. Before you propose a page for `accepted`, name its open
+  no open points: its Open points block says "None.". Before you propose a page for `accepted`, name its open
   points to the human, who settles each, turns it into an Issue or keeps the
   page at `review`. Never delete an open point to make a page ready.
 - **Delivery drift**: before you change a functional requirement with

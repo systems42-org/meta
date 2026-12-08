@@ -31,4 +31,4 @@ user roles' `provides:`/`receives:` edges; not hand-maintained here.
 **Explanation.** {Narrative tying the diagram together: which neighbours matter and why.}
 
 > [!note] Open points
-> {what is still unresolved (ambiguities, missing external systems or user roles), one line each, with a link to its [[ISS-...]] if one exists; no dates, no names; remove a point once settled, leave the block out when nothing is open; an `accepted` page should have none; never delete an open point to make a page ready, settle it or turn it into an Issue}
+> {what is still unresolved (ambiguities, missing external systems or user roles), one line each, with a link to its [[ISS-...]] if one exists; no dates, no names; remove a point once settled; keep the block and write "None." in the project language when nothing is open; an `accepted` page should say "None."; never delete an open point to make a page ready, settle it or turn it into an Issue}

@@ -41,9 +41,10 @@ Unreleased changes sit at the top until the next Starter Kit release.
   title says what a person does or gets, not a thing, solution or folder, and
   a problem statement describes the users' problem, not the state of the
   spec. The Open points placeholders say what belongs there: only what is
-  unresolved, undated, and an `accepted` page should have none. Before a page
-  is proposed for `accepted`, the agent names its open points to the human
-  and never deletes one to make the page ready. Implement lists the page's
+  unresolved, undated; the block stays and says "None." when nothing is
+  open, and an `accepted` page should say "None.". Before a page is
+  proposed for `accepted`, the agent names its open points to the human and
+  never deletes one to make the page ready. Implement lists the page's
   open points in its readiness check and settles a blocking one with the
   human. Capture writes no dated notes, and Inspect reports page history and
   open points on `accepted` pages. Existing pages keep their text until

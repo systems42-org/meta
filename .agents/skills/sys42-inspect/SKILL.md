@@ -59,11 +59,14 @@ and skip the checks below.
 - **Unsourced claims** — assertions with empty `sources:` and no `> [!assumption]`.
 - **Page history and open points** — pages that tell how they came about: a
   History section, dated notes such as "(human, 2026-10-13)", a former name
-  in the text instead of `aliases:` (`_system/writing-style.md`). Open points
-  that are settled, and any open points on an `accepted` page. Propose moving
-  what is not recorded elsewhere to the source record and deleting the rest,
-  but keep any requirement content of such a note in the page body;
-  for an open point on an `accepted` page, propose an Issue or `review`.
+  in the text instead of `aliases:` (`_system/writing-style.md`). An Open
+  points block that is missing where the template has one, open points that
+  are settled, and an `accepted` page whose block says anything but "None."
+  (in the project language). Propose moving what is not recorded elsewhere
+  to the source record and deleting the rest, but keep any requirement
+  content of such a note in the page body; for a missing block, propose
+  adding it; for an open point on an `accepted` page, propose an Issue or
+  `review`.
 - **Source drift** — recompute sha256 for each `SRC-NNN` against the file at its
   `origin:` path (archived sources live in `raw/ingested/`); mismatch means
   the raw file changed after capture → re-capture. A missing file at `origin:` is itself
