@@ -2,16 +2,16 @@
 id: ISS-005
 type: issue
 title: Why are req42 sections 09 Assets and 10 Teams out of scope?
-status: in-progress
+status: resolved
 created: 2026-10-07
-updated: 2026-12-02
+updated: 2026-12-09
 sources: ["[[SRC-003-assets-and-team]]"]
 related: ["[[ISS-004-term-asset-is-ambiguous]]", "[[STK-008-founders-and-maintainers]]", "[[req42]]"]
 tags: [issue]
 severity: major
 kind: gap
 raised-by: "[[STK-008-founders-and-maintainers]]"
-resolved: null
+resolved: 2026-12-09
 ---
 
 # Why are req42 sections 09 Assets and 10 Teams out of scope?
@@ -62,4 +62,4 @@ else and does not place deadlines in section 07. The `resource` type page
 names the tip and this reading. Roadmap elements (R5) link the resources they draw on with
 `uses:` ([meta#104](https://github.com/systems42-org/meta/issues/104)). Block 11 Roadmaps follows in [meta#104](https://github.com/systems42-org/meta/issues/104). The human
 chose no decision record: the issue text in [meta#100](https://github.com/systems42-org/meta/issues/100) carries the
-choice. Resolve this Issue when [meta#100](https://github.com/systems42-org/meta/issues/100) merges.
+choice. The change was merged in [meta#187](https://github.com/systems42-org/meta/pull/187).
