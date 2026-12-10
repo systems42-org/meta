@@ -93,7 +93,7 @@ guidance at the step it concerns.
    describes that state. Before using a finding, check it against the current
    wiki and, if the code has changed since, against the current code. Tell the
    human which findings no longer hold before asking about them.
-4. **Extract by type.** For each piece of requirements knowledge, decide its type
+4. **Extract by type.** For each piece of knowledge, decide its type
    (domain-term / goal / stakeholder / context / external-interface /
    diagram / functional-requirement with `stereotype:` and `level:` /
    quality-requirement / constraint / resource / roadmap-entry / building-block /
