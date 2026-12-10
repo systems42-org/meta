@@ -33,6 +33,11 @@ Unreleased changes sit at the top until the next Starter Kit release.
   stereotype `slice-format` identifies supported use-case slices.
 
 ### Changed
+- **The wiki is a specification wiki.** `AGENTS.md` calls the wiki a
+  specification wiki holding specification knowledge, and Capture extracts
+  every piece of knowledge, not only requirements knowledge. The living spec
+  holds requirements and architecture knowledge, including the decisions
+  behind them ([meta#166](https://github.com/systems42-org/meta/issues/166)).
 - **Breaking: every loop is a skill, prefixed `sys42-`**
   ([meta#191](https://github.com/systems42-org/meta/issues/191), FR-049).
   Each loop's procedure moved from `_system/workflows/` into its own skill in
