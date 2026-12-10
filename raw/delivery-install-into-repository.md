@@ -212,6 +212,7 @@ Sources: [OpenSpec README](https://raw.githubusercontent.com/Fission-AI/OpenSpec
 - [meta#157](https://github.com/systems42-org/meta/issues/157): the question this note replaces. To be closed with a pointer to the new issue.
 - [meta#193](https://github.com/systems42-org/meta/issues/193): rename `meta` to `systems42`. Independent, but the release and the install script should use the final name.
 - [meta#191](https://github.com/systems42-org/meta/issues/191) and [meta#192](https://github.com/systems42-org/meta/pull/192): loop procedures in `sys42-` skills, merged on 8 December.
+- [meta-directories-reworked.md](meta-directories-reworked.md): Hruschka's definitions of every directory in `meta`, with why each exists, from [meta#179](https://github.com/systems42-org/meta/pull/179). Capture both sources together: the `sys42/` layout should keep what those definitions say each folder is for. The same PR raised the question this note answers (ISS-024 there, never merged): "How do we plan to extract the starter kit from meta?"
 
 ## Why this is not a decision record
 
