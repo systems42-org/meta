@@ -4,7 +4,7 @@ type: domain-term
 title: Living Spec
 status: draft
 created: 2026-10-06
-updated: 2026-10-07
+updated: 2026-12-10
 sources:
 - '[[SRC-002-visions-and-goals]]'
 related:
@@ -25,7 +25,8 @@ stereotype: null
 # Living Spec
 
 **Definition.** A specification that is the single source of truth for a
-product's requirements knowledge and stays current and consistent as new
+product's requirements and architecture knowledge, including the decisions
+behind them, and stays current and consistent as new
 sources arrive, instead of freezing at a point in time. When implementation
 runs in tandem, a living spec is additionally kept in sync with the code — but
 code sync is an optional extension, not part of the core meaning.
@@ -45,4 +46,5 @@ system's own implementation of a living spec, per the Karpathy LLM-wiki pattern.
 > continuously in sync with the implementation", which excluded analyst-only
 > teams. Still `agreed: false` — the mechanism that keeps the spec current
 > (what triggers an update, who/what verifies drift) is not yet captured as a
-> requirement.
+> requirement. Broadened on 2026-12-10 (human decision, [meta#166](https://github.com/systems42-org/meta/issues/166)): the spec
+> holds architecture knowledge and decisions as well as requirements.

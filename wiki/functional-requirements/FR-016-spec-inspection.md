@@ -4,7 +4,7 @@ type: functional-requirement
 title: Inspect the spec against its rules
 status: draft
 created: 2026-10-13
-updated: 2026-12-08
+updated: 2026-12-10
 sources: ["[[SRC-007-team-meeting-2026-10-12]]", "[[SRC-006-inspect-loop-definition]]", "[[SRC-013-implement-loop-definition]]"]
 related: ["[[DT-004-inspect]]", "[[ACT-002-inspect]]", "[[ISS-009-inspect-vocabulary-collides-with-constraint-type]]", "[[STK-002-requirements-engineers]]", "[[FR-029-implement-requirements]]", "[[FR-032-detect-requirement-drift]]"]
 tags: [functional-requirement]
@@ -34,7 +34,7 @@ In the [[DT-004-inspect|Inspect]] loop ([[ACT-002-inspect]]) the AI checks the
 content of the spec against predefined [[DT-028-rule|rules]] and adds every
 finding to the list of Issues for a human to [[DT-020-resolve|resolve]].
 Inspect runs after a capture, at fixed intervals, or when a human asks for it.
-It adds no requirements knowledge. It only judges what
+It adds no knowledge. It only judges what
 [[DT-003-capture|Capture]] has filed.
 
 **Success metric(s).** Share of Inspect findings produced by explicit rules
