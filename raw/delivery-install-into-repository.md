@@ -1,6 +1,6 @@
 # How Systems42 is delivered: installed into a repository
 
-Note from 10 December 2026, written by Claude from a discussion with pgerstbach on 7 to 10 December. It replaces the question of [meta#157](https://github.com/systems42-org/meta/issues/157) (how to split `meta`) and collects the proposal for a new issue. Not a decision record (see the end).
+Note from 10 December 2026, written by Claude from a discussion with pgerstbach on 7 to 10 December, with the folder layout agreed on 10 December. It replaces the question of [meta#157](https://github.com/systems42-org/meta/issues/157) (how to split `meta`) and collects the proposal for a new issue. Not a decision record (see the end).
 
 **Proposal.** Systems42 installs into a repository, the way speckit, GSD, OpenSpec and BMAD do. A standalone wiki is an install into an empty repository. A system has one living spec, which may cover several code repositories. A release is a snapshot of the method with a manifest, and `meta` itself runs its own HEAD.
 
@@ -74,9 +74,74 @@ The dashboard reads the metamodel, so a project needs a dashboard release that c
 
 The effort of two PRs and a version step per cross-cutting change is a consequence DR-005 named. Point 4 lowers it without reversing DR-005. A count of cross-cutting PR pairs would show whether it ever outweighs the reasons.
 
-### 5. Method and living spec get a folder each, both visible
+### 5. Everything in one visible `sys42/` folder: `method/` and `spec/`
 
-The installer owns the method folder. The project owns the living spec. Systems42 adds a managed block to the project's own `AGENTS.md` and never replaces the file ([meta#142](https://github.com/systems42-org/meta/issues/142) moved project rules into `custom/conventions.md`). The skills already carry the `sys42-` prefix ([meta#192](https://github.com/systems42-org/meta/pull/192)).
+Systems42 installs into one folder, `sys42/`, in the root of the repository. Inside it, the installer owns `method/` and the project owns everything else. Outside `sys42/`, Systems42 touches only the skills and a managed block in the project's own `AGENTS.md`, which it never replaces ([meta#142](https://github.com/systems42-org/meta/issues/142) moved project rules into `custom/conventions.md`). The skills already carry the `sys42-` prefix ([meta#192](https://github.com/systems42-org/meta/pull/192)).
+
+**Example: a shop installed into its existing code repository.**
+
+```text
+shop/                             the existing code repository
+├── AGENTS.md                     the project's file, with a managed block that points to sys42/method/AGENTS.md
+├── CLAUDE.md                     imports AGENTS.md (Claude Code only)
+├── .agents/skills/
+│   ├── sys42-bootstrap/          installed, listed in the manifest
+│   ├── sys42-capture/
+│   ├── …                         one per loop
+│   └── deploy/                   the project's own skill, untouched
+├── .claude/skills/sys42-* → ../../.agents/skills/sys42-*
+├── src/                          the project's code, untouched
+├── package.json
+└── sys42/                        the Obsidian vault
+    ├── sys42.yaml                project config: system name, language, brand, code-repos (today's wiki.yaml and dashboard.yaml)
+    ├── method/                   owned by the installer, replaced on upgrade
+    │   ├── manifest.json         release, dashboard release, every installed file and its hash
+    │   ├── AGENTS.md             the schema the managed block points to
+    │   ├── CHANGELOG.md          the method's release notes
+    │   ├── writing-style.md
+    │   ├── anchors/
+    │   ├── metamodel/
+    │   ├── templates/
+    │   ├── scripts/              new-page.py, metamodel-lint.py, dashboard launcher, …
+    │   └── docs/
+    ├── spec/                     owned by the project: the living spec
+    │   ├── index.md
+    │   ├── raw/
+    │   │   ├── ingested/
+    │   │   └── sources/
+    │   └── wiki/
+    │       ├── domain-terms/
+    │       ├── goals/
+    │       ├── functional-requirements/
+    │       └── …                 one folder per type
+    ├── custom/                   owned by the project: its own rules and variants
+    │   ├── conventions.md
+    │   ├── stereotypes/
+    │   ├── templates/
+    │   └── brand/
+    └── .obsidian/                Obsidian's own settings
+```
+
+The rule for an upgrade is short: it writes `sys42/method/` and the files outside `sys42/` that the manifest lists, and nothing else. A local change to one of them is detected by its hash and reported, not overwritten ([meta#84](https://github.com/systems42-org/meta/issues/84)).
+
+`custom/` sits next to `spec/`, not inside it, because it adapts the method rather than describing the system.
+
+**In `meta`, `sys42/method/` is the source.** `meta` runs its own HEAD (point 3), so the folder the installer owns in a user project is where the method is written in `meta`. A release is built from it.
+
+```text
+meta/
+├── AGENTS.md                     managed block, as in any project
+├── .agents/skills/sys42-*/       the skills' source
+├── sys42/
+│   ├── sys42.yaml
+│   ├── method/                   the method's source; a release is a snapshot of it
+│   ├── spec/                     Systems42's own living spec (today's wiki/ and raw/)
+│   └── custom/
+├── tests/                        install and upgrade tests for the release (today's test-new-project.sh)
+└── .github/workflows/release.yml builds the release and the manifest
+```
+
+Maintainer scripts that users do not need (`harvest`, the migrations, the release tests) live outside `sys42/method/`, so they are not shipped. That settles the first cleanup step of [meta#157](https://github.com/systems42-org/meta/issues/157).
 
 **No hidden folders.** Tools hide a folder (`.git`, `.venv`) when people should not read it. The method is meant to be read: anchors, metamodel, templates, writing style. Hidden folders also cost:
 
@@ -84,18 +149,17 @@ The installer owns the method folder. The project owns the living spec. Systems4
 - Obsidian does not index dot folders, so templates and anchors disappear from the vault.
 - People new to code ([STK-010](../wiki/stakeholders/STK-010-people-new-to-code.md)) do not see them in Finder or Explorer.
 
-The skills are the exception: harnesses read them only from `.agents/skills/` and `.claude/skills/`. The manifest lists them like every other installed file.
+The skills are the exception: harnesses read them only from `.agents/skills/` and `.claude/skills/`.
 
-**`spec`, not `wiki`, for the content.** The content folder holds `raw/` and `wiki/`, so `wiki` would name the folder after one of its parts. "Living spec" is the domain term for the whole ([DT-001](../wiki/domain-terms/DT-001-living-spec.md)). `spec/` alone is out, because Ruby projects keep their RSpec tests there. The `sys42` prefix solves that.
+**`spec`, not `wiki`, for the content.** The folder holds `raw/` and `wiki/`, so `wiki` would name it after one of its parts. "Living spec" is the domain term for the whole ([DT-001](../wiki/domain-terms/DT-001-living-spec.md)). Inside `sys42/`, `spec/` does not collide with the RSpec tests that Ruby projects keep in a root `spec/` folder.
 
-Two layouts:
+**One folder, not `sys42-method/` and `sys42-spec/` side by side**, for three reasons:
 
-| Layout | For | Against |
-|---|---|---|
-| `sys42-method/` + `sys42-spec/` | Short paths, the boundary between installer and project is at the top level | Two entries in the root of a code repository. An Obsidian vault that shows both has to open the repository root, with all its other Markdown files |
-| `sys42/method/` + `sys42/spec/` | One entry in the root, one path for linters and CI to exclude, `sys42/` is the Obsidian vault | One folder level more in every path |
+- One entry in the root of someone else's repository, and one path for linters, CI and code coverage to exclude.
+- `sys42/` is the Obsidian vault and holds method and spec together. Wikilinks such as `[[MADR]]` resolve to the anchors. With two folders side by side, the vault would have to be the repository root, and Obsidian would index every other Markdown file in the code repository.
+- Uninstalling is deleting `sys42/` plus the files the manifest lists outside it.
 
-Recommendation: `sys42/method/` + `sys42/spec/`, because an existing code repository is the normal case and the vault question has only this clean answer.
+The cost is one folder level more in every path.
 
 ### 6. Spec changes travel with the code
 
@@ -109,7 +173,7 @@ For go-live, the release is a download built by a GitHub Action, plus an install
 
 - An npm package can follow if users ask for one.
 - No container image for the kit: it is a set of files. The dashboard has its own image.
-- No harness plugin marketplace as the main channel: a plugin carries skills but not the method folder and living spec, and depends on one harness ([QR-002](../wiki/quality-requirements/QR-002-harness-independence.md)).
+- No harness plugin marketplace as the main channel: a plugin carries skills but not `sys42/`, and depends on one harness ([QR-002](../wiki/quality-requirements/QR-002-harness-independence.md)).
 
 [DT-002](../wiki/domain-terms/DT-002-starter-kit.md) still says "distributed as a ZIP and via npm / npx" and needs updating.
 
@@ -130,10 +194,10 @@ Sources: [OpenSpec README](https://raw.githubusercontent.com/Fission-AI/OpenSpec
 
 ## Open questions
 
-1. **Layout:** `sys42-method/` + `sys42-spec/`, or `sys42/method/` + `sys42/spec/` (point 5)?
-2. **Scope of 1.0:** does 1.0 ship installing into an existing repository, or only an install into an empty repository, with the layout already designed for existing ones (content folder, manifest, managed block, repository in delivery records)?
+1. **Code repositories without the spec:** does a repository listed in `code-repos:` get anything installed, for example a managed block in its `AGENTS.md` that points to the home repository, or nothing?
+2. **Scope of 1.0:** does 1.0 ship installing into an existing repository, or only an install into an empty repository, with the layout already designed for existing ones (the `sys42/` folder, manifest, managed block, repository in delivery records)?
 3. **Command names:** what are `new`, `sync` and `harvest` called in the installer, and what does `harvest` become once a project has a manifest? It could be a diff against the installed release.
-4. **Migration:** how do `meta`, systems42-dashboard and isaqb-atrium move to the new layout? All three have their wiki at the repository root today.
+4. **Migration:** how do `meta`, systems42-dashboard and isaqb-atrium move to the new layout? All three have their wiki at the repository root today, and every path in the skills and scripts (`_system/`, `wiki/`, `raw/`) changes.
 5. **Users who are not developers:** how do business analysts and product owners work in a code repository with branch protection? The dashboard and Capture through an agent carry part of it. Is that enough?
 
 ## What this needs
