@@ -106,7 +106,7 @@ The rule for an upgrade is short: it writes `sys42/method/` and the files outsid
 **In `meta`, `sys42/method/` is the source.** `meta` runs its own HEAD ([delivery-releases-with-a-manifest.md](delivery-releases-with-a-manifest.md)), so the folder the installer owns in a user project is where the method is written in `meta`. A release is built from it.
 
 ```text
-meta/
+systems42/                   today's meta, renamed (meta#193)
 ├── AGENTS.md                managed block, as in any project
 ├── .agents/skills/sys42-*/  the skills' source
 ├── sys42/
@@ -158,7 +158,7 @@ Sources: [OpenSpec README](https://raw.githubusercontent.com/Fission-AI/OpenSpec
 
 1. **Code repositories without the spec:** does a repository listed in `code-repos:` get anything installed, for example a managed block in its `AGENTS.md` that points to the home repository, or nothing?
 2. **Scope of 1.0:** does 1.0 ship installing into an existing repository, or only an install into an empty repository, with the layout already designed for existing ones (the `sys42/` folder, manifest, managed block, repository in delivery records)?
-3. **Migration:** how do `meta`, systems42-dashboard and isaqb-atrium move to the new layout? All three have their wiki at the repository root today, and every path in the skills and scripts (`_system/`, `wiki/`, `raw/`) changes.
+3. **Migration:** how do `meta`, systems42-dashboard and isaqb-atrium move to the new layout? All three have their wiki at the repository root today, and every path in the skills and scripts (`_system/`, `wiki/`, `raw/`) changes. `meta` moves in the same PR that follows its rename to `systems42` ([meta#193](https://github.com/systems42-org/meta/issues/193)), so its paths and links break only once.
 4. **Users who are not developers:** how do business analysts and product owners work in a code repository with branch protection? The dashboard and Capture through an agent carry part of it. Is that enough?
 
 ## What this needs
@@ -169,5 +169,6 @@ Sources: [OpenSpec README](https://raw.githubusercontent.com/Fission-AI/OpenSpec
 ## Related
 
 - [meta#157](https://github.com/systems42-org/meta/issues/157): the question this note replaces. To be closed with a pointer to the new issue.
+- [meta#193](https://github.com/systems42-org/meta/issues/193): rename `meta` to `systems42`, agreed in a call. The move to the `sys42/` layout follows it in the same PR.
 - [meta#191](https://github.com/systems42-org/meta/issues/191) and [meta#192](https://github.com/systems42-org/meta/pull/192): loop procedures in `sys42-` skills, merged on 8 December.
 - [meta-directories-reworked.md](meta-directories-reworked.md): Hruschka's definitions of every directory in `meta`, with why each exists, from [meta#179](https://github.com/systems42-org/meta/pull/179). Capture both sources together: the `sys42/` layout should keep what those definitions say each folder is for. The same PR raised the question this note answers (ISS-024 there, never merged): "How do we plan to extract the starter kit from meta?"
