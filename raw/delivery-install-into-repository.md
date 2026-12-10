@@ -54,30 +54,30 @@ Systems42 installs into one folder, `sys42/`, in the root of the repository. Ins
 **Example: a shop installed into its existing code repository.**
 
 ```text
-shop/                             the existing code repository
-├── AGENTS.md                     the project's file, with a managed block that points to sys42/method/AGENTS.md
-├── CLAUDE.md                     imports AGENTS.md (Claude Code only)
+shop/                      the existing code repository
+├── AGENTS.md              the project's own, with a managed block
+├── CLAUDE.md              imports AGENTS.md (Claude Code only)
 ├── .agents/skills/
-│   ├── sys42-bootstrap/          installed, listed in the manifest
+│   ├── sys42-bootstrap/   installed, listed in the manifest
 │   ├── sys42-capture/
-│   ├── …                         one per loop
-│   └── deploy/                   the project's own skill, untouched
+│   ├── …                  one per loop
+│   └── deploy/            the project's own skill, untouched
 ├── .claude/skills/sys42-* → ../../.agents/skills/sys42-*
-├── src/                          the project's code, untouched
+├── src/                   the project's code, untouched
 ├── package.json
-└── sys42/                        the Obsidian vault
-    ├── sys42.yaml                project config: system name, language, brand, code-repos (today's wiki.yaml and dashboard.yaml)
-    ├── method/                   owned by the installer, replaced on upgrade
-    │   ├── manifest.json         release, dashboard release, every installed file and its hash
-    │   ├── AGENTS.md             the schema the managed block points to
-    │   ├── CHANGELOG.md          the method's release notes
+└── sys42/                 the Obsidian vault
+    ├── sys42.yaml         system name, language, brand, code-repos
+    ├── method/            owned by the installer, replaced on upgrade
+    │   ├── manifest.json  release, dashboard release, file hashes
+    │   ├── AGENTS.md      the schema the managed block points to
+    │   ├── CHANGELOG.md   the method's release notes
     │   ├── writing-style.md
     │   ├── anchors/
     │   ├── metamodel/
     │   ├── templates/
-    │   ├── scripts/              new-page.py, metamodel-lint.py, dashboard launcher, …
+    │   ├── scripts/       new-page.py, metamodel-lint.py, …
     │   └── docs/
-    ├── spec/                     owned by the project: the living spec
+    ├── spec/              owned by the project: the living spec
     │   ├── index.md
     │   ├── raw/
     │   │   ├── ingested/
@@ -86,16 +86,18 @@ shop/                             the existing code repository
     │       ├── domain-terms/
     │       ├── goals/
     │       ├── functional-requirements/
-    │       └── …                 one folder per type
-    ├── custom/                   owned by the project: its own rules and variants
+    │       └── …          one folder per type
+    ├── custom/            owned by the project: rules and variants
     │   ├── conventions.md
     │   ├── stereotypes/
     │   ├── templates/
     │   └── brand/
-    └── .obsidian/                Obsidian's own settings
+    └── .obsidian/         Obsidian's own settings
 ```
 
 How the installer knows which files are its own: see [delivery-releases-with-a-manifest.md](delivery-releases-with-a-manifest.md).
+
+`sys42.yaml` replaces today's `wiki.yaml` and `dashboard.yaml`. The managed block in `AGENTS.md` points to `sys42/method/AGENTS.md`.
 
 The rule for an upgrade is short: it writes `sys42/method/` and the files outside `sys42/` that the manifest lists, and nothing else. A local change to one of them is detected by its hash and reported, not overwritten ([meta#84](https://github.com/systems42-org/meta/issues/84)).
 
@@ -105,15 +107,16 @@ The rule for an upgrade is short: it writes `sys42/method/` and the files outsid
 
 ```text
 meta/
-├── AGENTS.md                     managed block, as in any project
-├── .agents/skills/sys42-*/       the skills' source
+├── AGENTS.md                managed block, as in any project
+├── .agents/skills/sys42-*/  the skills' source
 ├── sys42/
 │   ├── sys42.yaml
-│   ├── method/                   the method's source; a release is a snapshot of it
-│   ├── spec/                     Systems42's own living spec (today's wiki/ and raw/)
+│   ├── method/              the method's source
+│   ├── spec/                Systems42's own spec (today's wiki/, raw/)
 │   └── custom/
-├── tests/                        install and upgrade tests for the release (today's test-new-project.sh)
-└── .github/workflows/release.yml builds the release and the manifest
+├── tests/                   release tests (today's test-new-project.sh)
+└── .github/workflows/
+    └── release.yml          builds the release and the manifest
 ```
 
 Maintainer scripts that users do not need (`harvest`, the migrations, the release tests) live outside `sys42/method/`, so they are not shipped. That settles the first cleanup step of [meta#157](https://github.com/systems42-org/meta/issues/157).
