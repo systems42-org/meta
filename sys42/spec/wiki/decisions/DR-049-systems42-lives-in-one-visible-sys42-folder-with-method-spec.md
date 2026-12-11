@@ -62,6 +62,7 @@ sys42/                 the Obsidian vault
 - The installer owns `sys42/method/`: schema (`AGENTS.md`), changelog, license notice, writing style, anchors, metamodel, templates, scripts including the migrations, docs, and the systems42 brand. It also owns the dashboard starter `sys42/dashboard.sh`, which sits outside `method/` so people find and type it. The project owns everything else in `sys42/`.
 - A project with a brand of its own puts it in `custom/brand/`. Without one, the dashboard shows the brand in `method/`.
 - `sys42.yaml` replaces `_system/wiki.yaml`. `dashboard.yaml` is dropped: the dashboard keeps hidden sections only for the session.
+- Paths in `sys42.yaml`, such as `brand:` and `about:`, are relative to `sys42/`, and the dashboard reads nothing outside `sys42/`. A project's brand folder and About page live in `sys42/custom/`.
 - Systems42 ships no `Makefile`: one in the root collides with a code repository's own and needs Make, which Windows lacks.
 - Outside `sys42/`, Systems42 writes only its `sys42-` skills in `.agents/skills/` with their links in `.claude/skills/`, and a managed block in the project's `AGENTS.md` that points to `sys42/method/AGENTS.md`. It never replaces the project's `AGENTS.md`.
 - `spec`, not `wiki`, names the folder that holds `raw/` and `wiki/`, after the [[DT-001-living-spec|living spec]]. Inside `sys42/` it does not collide with a root `spec/` of RSpec tests.

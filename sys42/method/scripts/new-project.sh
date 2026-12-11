@@ -399,11 +399,11 @@ write_config() {  # write_config <target> <name> <tagline> <language>
 # The dashboard reads this file live; edit it and refresh the browser.
 system_name: "$name"  # the system whose specification this vault holds
 tagline: "$tagline"  # one line, shown under the name in the dashboard hero
-# about: docs/<folder>/README.md  # optional: a page shown at /about (hero mark + link), relative to the repository
+# about: custom/about/README.md   # optional: a page in sys42/custom/ shown at /about (hero mark + link); paths here are relative to sys42/
 # about_label: ""                  # optional: link text and page title; empty → "About <system_name>"
 # default_stereotypes: {functional-requirement: agile}  # optional: the stereotype new pages get, per type (FR-004)
 language: "$language"  # the project language (ISO 639-1): pages are captured in it; templates come from method/templates/<language>/, else en
-# brand: custom/brand/             # optional: a folder in sys42/ with this wiki's marks, favicon and intro; empty → the method's
+# brand: custom/brand/             # optional: a folder in sys42/custom/ with this wiki's marks, favicon and intro; empty → systems42
 dashboard_version: "$version"  # the dashboard release this wiki runs; \`./sys42/dashboard.sh update\` names the newest
 EOF
 }

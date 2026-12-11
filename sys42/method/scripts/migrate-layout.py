@@ -16,7 +16,7 @@ Old layout: `_system/`, `wiki/`, `raw/`, `custom/`, `docs/`, `AGENTS.md`,
     │   ├── index.md        was _system/index.md
     │   ├── raw/            captured sources in raw/captured/, was raw/ingested/
     │   └── wiki/
-    ├── custom/             with brand/ when the project names a brand folder
+    ├── custom/             with the brand folder the project names, under its own name
     └── .obsidian/
 
 The root `AGENTS.md` keeps only a managed block that points to
@@ -197,7 +197,12 @@ def move_all(run: Run, method_source: bool) -> None:
         brand = re.search(r"^brand:\s*([^\s#]+)", cfg.read_text(encoding="utf-8"), re.M) if cfg.exists() else None
         folder = brand.group(1).strip("\"'").rstrip("/") if brand else ""
         if folder and (run.root / folder).is_dir():
-            run.move(folder, "sys42/custom/brand")
+            # It keeps its name; a folder of that name already in custom/ would be overwritten.
+            dest = f"sys42/custom/{Path(folder).name}"
+            if (run.root / dest).exists():
+                sys.exit(f"migrate-layout: brand: names {folder}/, but {dest}/ exists already. "
+                         "Rename one of them, commit, and run again.")
+            run.move(folder, dest)
 
 
 JUNK = {"__pycache__", ".DS_Store", ".pytest_cache"}
@@ -241,16 +246,24 @@ def path_map(method_source: bool) -> list[tuple[str, str]]:
     return sorted(pairs, key=lambda p: len(p[0]), reverse=True)
 
 
+SHIPPED_BRANDS = {"systems42"}
+
+
 def rewrite_config(run: Run, method_source: bool) -> None:
     rel = "sys42/sys42.yaml"
     path = run.root / rel
     if not path.exists():
         return
     text = path.read_text(encoding="utf-8")
-    # Folders in sys42.yaml are relative to sys42/. The first run moved the
-    # brand folder the project named, whatever it was called, to custom/brand/.
-    if (run.root / "sys42" / "custom" / "brand").is_dir():
-        new = re.sub(r"^(brand:[ \t]*)[^\s#]+", r"\1custom/brand/", text, flags=re.M)
+    # Paths in sys42.yaml are relative to sys42/. A brand: that already names a
+    # folder there (one inside custom/ moved with it) or the shipped brand stays;
+    # otherwise the first run moved the folder it named into custom/, under its name.
+    m = re.search(r"^brand:[ \t]*([^\s#]+)", text, re.M)
+    value = m.group(1).strip("\"'").rstrip("/") if m else ""
+    keep = not value or value in SHIPPED_BRANDS or (run.root / "sys42" / value).is_dir()
+    moved = f"custom/{Path(value).name}" if value else ""
+    if not keep and (run.root / "sys42" / moved).is_dir():
+        new = re.sub(r"^(brand:[ \t]*)[^\s#]+", rf"\g<1>{moved}/", text, flags=re.M)
     elif method_source:
         new = re.sub(r"^(brand:[ \t]*)[\"']?brand/?[\"']?(?=\s|$)", r"\1method/brand/", text, flags=re.M)
     else:

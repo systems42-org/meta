@@ -52,8 +52,11 @@ Unreleased changes sit at the top until the next Starter Kit release.
   `raw/` and `index.md`. `sys42/custom/` keeps the project's own conventions,
   stereotypes, templates and brand, and `sys42/sys42.yaml` (formerly
   `_system/wiki.yaml`) its identity. The launcher is `sys42/dashboard.sh`, and
-  Obsidian opens `sys42/` as the vault. The root `AGENTS.md` belongs to the
-  project; Systems42 keeps only a marked block in it that points to the
+  Obsidian opens `sys42/` as the vault. Paths in `sys42/sys42.yaml` are
+  relative to `sys42/`, and the dashboard reads nothing outside it: a
+  project's brand folder and its `about:` page live in `sys42/custom/`.
+  `migrate-layout.py` moves the brand folder; an About page under `docs/`
+  moves by hand. The root `AGENTS.md` belongs to the project; Systems42 keeps only a marked block in it that points to the
   schema. To move a project, run `sys42/method/scripts/migrate-layout.py
   <project>` twice from a method checkout and commit after each run: the
   first run only moves files, so Git keeps their history; the second

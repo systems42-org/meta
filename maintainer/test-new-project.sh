@@ -449,20 +449,38 @@ mv "$PRJ/brand" "$PRJ/branding"
 sed -i.bak 's|^brand:.*|brand: branding/  # own marks|' "$PRJ/_system/wiki.yaml" && rm "$PRJ/_system/wiki.yaml.bak"
 printf '%s\n' '[pinned](https://github.com/acme/foo-shop/blob/1ace642/_system/README.md)' \
   '[live](https://github.com/acme/foo-shop/blob/main/_system/README.md)' > "$PRJ/docs/links.md"
+mkdir -p "$PRJ/custom/brand" && echo "unrelated" > "$PRJ/custom/brand/notes.md"
 prjq add -A && prjq commit -q -m "old layout"
+cp -R "$PRJ" "$TMP/nested-brand"
 echo '{"active": "x"}' > "$PRJ/.obsidian/workspace.json"
 python3 "$ML" "$PRJ" >"$TMP/prj-1.out" 2>&1 && prjq add -A \
   && [ -z "$(git -C "$PRJ" diff --cached --name-only | grep workspace)" ] \
   && grep -qx 'sys42/.obsidian/workspace.json' "$PRJ/.gitignore" && [ -f "$PRJ/sys42/.obsidian/workspace.json" ]
 check $? "the move keeps Obsidian's window state out of git at its new place"
 prjq commit -q -m moves && python3 "$ML" "$PRJ" >"$TMP/prj-2.out" 2>&1 && prjq add -A && prjq commit -q -m rewrites
-[ -f "$PRJ/sys42/custom/brand/mark-light.svg" ] && grep -q '^brand: custom/brand/  # own marks' "$PRJ/sys42/sys42.yaml"
-check $? "a brand folder of any name moves to sys42/custom/brand/, and sys42.yaml names it there"
+[ -f "$PRJ/sys42/custom/branding/mark-light.svg" ] && grep -q '^brand: custom/branding/  # own marks' "$PRJ/sys42/sys42.yaml" \
+  && [ "$(cat "$PRJ/sys42/custom/brand/notes.md")" = "unrelated" ]
+check $? "the brand folder moves into sys42/custom/ under its own name, and sys42.yaml names it there"
 grep -qF 'blob/1ace642/_system/README.md' "$PRJ/sys42/method/docs/links.md" 2>/dev/null \
   || grep -qF 'blob/1ace642/_system/README.md' "$PRJ/docs/links.md"
 check $? "a link pinned to a commit keeps its path"
 grep -rqF 'blob/main/sys42/method/README.md' "$PRJ/docs/links.md" "$PRJ/sys42/method/docs/" 2>/dev/null
 check $? "a link to a branch follows the move"
+NB="$TMP/nested-brand"
+mv "$NB/branding" "$NB/custom/branding"
+sed -i.bak 's|^brand:.*|brand: custom/branding/  # own marks|' "$NB/_system/wiki.yaml" && rm "$NB/_system/wiki.yaml.bak"
+nbq() { git -C "$NB" -c user.name=test -c user.email=test@example.invalid "$@"; }
+nbq add -A && nbq commit -q -m "brand inside custom" && python3 "$ML" "$NB" >/dev/null 2>&1 \
+  && nbq add -A && nbq commit -q -m moves && python3 "$ML" "$NB" >/dev/null 2>&1 \
+  && grep -q '^brand: custom/branding/' "$NB/sys42/sys42.yaml" && [ -f "$NB/sys42/custom/branding/mark-light.svg" ] \
+  && [ "$(cat "$NB/sys42/custom/brand/notes.md")" = "unrelated" ]
+check $? "a brand folder inside custom/ keeps its name, beside an unrelated custom/brand/"
+CL="$TMP/clash-brand"
+cp -R "$TMP/nested-brand" "$CL" 2>/dev/null; git -C "$CL" reset -q --hard HEAD~2
+mkdir -p "$CL/custom/branding" && echo "other" > "$CL/custom/branding/x.md"
+git -C "$CL" add -A && git -C "$CL" -c user.name=test -c user.email=test@example.invalid commit -q -m clash
+! python3 "$ML" "$CL" >"$TMP/clash.out" 2>&1 && grep -q 'exists already' "$TMP/clash.out" && [ -d "$CL/_system" ]
+check $? "a brand folder whose name custom/ already uses stops the move"
 
 echo "== sync stops when wiki.yaml names no language (meta#65)"
 "$SCRIPT" new "$TMP/nolang" --name "No Lang" --no-git >/dev/null 2>&1
