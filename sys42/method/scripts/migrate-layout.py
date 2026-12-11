@@ -81,11 +81,14 @@ METHOD_SOURCE_MOVES = [
     ("_system/scripts/test-new-project.sh", "maintainer/test-new-project.sh"),
 ]
 
-DROPPED = ["_system/dashboard.yaml", "raw/examples/.gitkeep"]
+# Dropped: dashboard.yaml (no dashboard reads it), the empty examples folder,
+# and leftovers of older methods: the workflows that became skills and the
+# operations log, which the schema no longer keeps. Git history holds them.
+DROPPED = ["_system/dashboard.yaml", "raw/examples/.gitkeep", "_system/workflows", "_system/log.md"]
 
 # What _system/ may hold. Anything else stops the run.
 KNOWN_SYSTEM = {"anchors", "metamodel", "templates", "scripts", "writing-style.md",
-                "README.md", "index.md", "wiki.yaml", "dashboard.yaml"}
+                "README.md", "index.md", "wiki.yaml", "dashboard.yaml", "workflows", "log.md"}
 
 SCHEMA_HEADINGS = ("# Specification Wiki — Agent Schema", "# Requirements Wiki — Agent Schema")
 BLOCK_BEGIN = "<!-- sys42:begin (managed by Systems42; do not edit inside) -->"
@@ -134,7 +137,7 @@ class Run:
         if (self.root / rel).exists():
             self.note(f"remove {rel}")
             if not self.dry:
-                git(self.root, "rm", "-q", rel)
+                git(self.root, "rm", "-r", "-q", rel)
 
     def write(self, rel: str, text: str) -> None:
         path = self.root / rel

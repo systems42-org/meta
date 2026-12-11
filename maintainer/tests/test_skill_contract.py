@@ -20,14 +20,14 @@ that exists in one folder but not the other passes an existence check and is
 still invisible to half the harnesses.
 
 Run from the repository root:
-    python3 _system/scripts/tests/test_skill_contract.py
+    python3 maintainer/tests/test_skill_contract.py
 """
 import os
 import re
 import sys
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parents[3]
+REPO = Path(__file__).resolve().parents[2]
 SKILLS = REPO / ".agents" / "skills"
 CLAUDE_LINKS = REPO / ".claude" / "skills"
 # every file in a skill folder counts: a reference file is as much an

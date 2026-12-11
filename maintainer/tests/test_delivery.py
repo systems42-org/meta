@@ -1,9 +1,9 @@
-"""`_system/scripts/delivery.py` (FR-031, FR-032) against a throwaway Git
+"""`sys42/method/scripts/delivery.py` (FR-031, FR-032) against a throwaway Git
 repository: the baseline is found and the right content is compared. No pytest
 dependency.
 
 Run from the repository root:
-    python3 _system/scripts/tests/test_delivery.py
+    python3 maintainer/tests/test_delivery.py
 """
 import os
 import subprocess
@@ -11,8 +11,8 @@ import sys
 import tempfile
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parents[3]
-SCRIPT = REPO / "_system" / "scripts" / "delivery.py"
+REPO = Path(__file__).resolve().parents[2]
+SCRIPT = REPO / "sys42" / "method" / "scripts" / "delivery.py"
 ENV = {**os.environ, "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@localhost",
        "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@localhost"}
 
@@ -38,7 +38,7 @@ delivery: next-day
 class Vault:
     def __init__(self, root: Path):
         self.root = root
-        self.wiki = root / "wiki" / "functional-requirements"
+        self.wiki = root / "sys42" / "spec" / "wiki" / "functional-requirements"
         self.wiki.mkdir(parents=True)
         self.git("init", "-q")
 
@@ -168,7 +168,7 @@ def _uc_with_story(v, parent_link="[[UC-001-order-goods]]"):
 
 def test_path_qualified_parent_link_still_finds_the_story():
     def run(v):
-        story = _uc_with_story(v, "[[wiki/functional-requirements/UC-001-order-goods|order]]")
+        story = _uc_with_story(v, "[[sys42/spec/wiki/functional-requirements/UC-001-order-goods|order]]")
         story.write_text(story.read_text(encoding="utf-8").replace("shipped.", "shipped today."),
                          encoding="utf-8")
         out = v.check("--dry-run", "FR-001")

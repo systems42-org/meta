@@ -139,7 +139,7 @@ def used_ids(model: Metamodel, type_name: str) -> dict[str, str]:
     # IDs are never reused: Git also knows pages that were deleted or renamed,
     # also from before the move into sys42/spec/ (DR-049), hence any parent folder.
     try:
-        names += subprocess.run(["git", "-C", str(model.spec), "log", "--all", "--name-only",
+        names += subprocess.run(["git", "-C", str(model.root), "log", "--all", "--name-only",
                                  "--format=", "--", f":(top,glob)**/{spec['folder']}/*"],
                                 capture_output=True, text=True, check=True).stdout.split()
     except (OSError, subprocess.CalledProcessError):

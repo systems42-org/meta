@@ -1,9 +1,9 @@
-"""`_system/scripts/new-page.py` (DR-044): every type, stereotype and level
+"""`sys42/method/scripts/new-page.py` (DR-044): every type, stereotype and level
 assembles into a page whose frontmatter parses and carries only the keys the
 metamodel allows, with no template markers left. No pytest dependency.
 
 Run from the repository root:
-    python3 _system/scripts/tests/test_new_page.py
+    python3 maintainer/tests/test_new_page.py
 """
 import shutil
 import subprocess
@@ -13,14 +13,14 @@ from pathlib import Path
 
 import yaml
 
-REPO = Path(__file__).resolve().parents[3]
-SCRIPT = REPO / "_system" / "scripts" / "new-page.py"
-sys.path.insert(0, str(REPO / "_system" / "scripts"))
+REPO = Path(__file__).resolve().parents[2]
+SCRIPT = REPO / "sys42" / "method" / "scripts" / "new-page.py"
+sys.path.insert(0, str(REPO / "sys42" / "method" / "scripts"))
 import metamodel as mm  # noqa: E402
 
 
 def new_page(*args, root: Path = REPO) -> subprocess.CompletedProcess:
-    return subprocess.run([sys.executable, str(SCRIPT), *args, "--root", str(root)],
+    return subprocess.run([sys.executable, str(SCRIPT), *args, "--root", str(root / "sys42")],
                           capture_output=True, text=True)
 
 
@@ -37,7 +37,7 @@ def _combinations(model: mm.Metamodel):
 
 
 def test_every_combination_assembles():
-    model = mm.Metamodel(REPO)
+    model = mm.Metamodel(REPO / "sys42")
     seen = 0
     for type_name, st, level in _combinations(model):
         prefix = model.types[type_name]["prefix"]
@@ -88,9 +88,9 @@ def test_an_explicit_id_is_checked():
     assert r.returncode == 2 and "CON-NNN" in r.stderr, r.stderr
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
-        for rel in ("_system/metamodel", "_system/templates"):
+        for rel in ("sys42/method/metamodel", "sys42/method/templates"):
             shutil.copytree(REPO / rel, root / rel)
-        folder = root / "wiki" / "constraints"
+        folder = root / "sys42" / "spec" / "wiki" / "constraints"
         folder.mkdir(parents=True)
         (folder / "CON-007-old-title.md").write_text("---\nid: CON-007\n---\n", encoding="utf-8")
         r = new_page("constraint", "--title", "New title", "--id", "CON-007", root=root)
@@ -102,7 +102,7 @@ def test_an_explicit_id_is_checked():
         git = lambda *a: subprocess.run(["git", "-C", str(root), *a], check=True, capture_output=True,
                                         env={**__import__("os").environ, **env})
         git("init", "-q"); git("add", "-A"); git("commit", "-q", "-m", "c")
-        git("rm", "-q", "wiki/constraints/CON-007-old-title.md"); git("commit", "-q", "-m", "retire")
+        git("rm", "-q", "sys42/spec/wiki/constraints/CON-007-old-title.md"); git("commit", "-q", "-m", "retire")
         r = new_page("constraint", "--title", "New title", "--id", "CON-007", root=root)
         assert r.returncode == 1 and "CON-007-old-title.md" in r.stderr, r.stderr
         r = new_page("constraint", "--title", "New title", "--id", "CON-070", root=root)
@@ -112,9 +112,9 @@ def test_an_explicit_id_is_checked():
 def test_a_project_default_applies_to_an_optional_stereotype():
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
-        for rel in ("_system/metamodel", "_system/templates"):
+        for rel in ("sys42/method/metamodel", "sys42/method/templates"):
             shutil.copytree(REPO / rel, root / rel)
-        (root / "_system" / "wiki.yaml").write_text(
+        (root / "sys42" / "sys42.yaml").write_text(
             "default_stereotypes:\n  domain-term: entity\n", encoding="utf-8")
         r = new_page("domain-term", "--title", "Order", "--id", "DT-999", "--stdout", root=root)
         assert r.returncode == 0, r.stderr
@@ -127,12 +127,12 @@ def test_a_project_default_applies_to_an_optional_stereotype():
 def test_a_template_the_language_lacks_falls_back_to_english():
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
-        for rel in ("_system/metamodel", "_system/templates"):
+        for rel in ("sys42/method/metamodel", "sys42/method/templates"):
             shutil.copytree(REPO / rel, root / rel)
-        de = root / "_system" / "templates" / "de"
+        de = root / "sys42" / "method" / "templates" / "de"
         de.mkdir()
-        shutil.copy(REPO / "_system/templates/en/template.functional-requirement.md", de)
-        (root / "_system" / "wiki.yaml").write_text("language: de\n", encoding="utf-8")
+        shutil.copy(REPO / "sys42/method/templates/en/template.functional-requirement.md", de)
+        (root / "sys42" / "sys42.yaml").write_text("language: de\n", encoding="utf-8")
         r = new_page("functional-requirement", "--title", "x", "--id", "FR-999", "--stdout",
                      "--stereotype", "agile", "--level", "story", root=root)
         assert r.returncode == 0, r.stderr
@@ -141,9 +141,9 @@ def test_a_template_the_language_lacks_falls_back_to_english():
 
 def _fr_tree(root: Path, pages: dict[str, tuple[str, str]]) -> None:
     """A schema copy plus FR pages `{stem: (stereotype, level)}`."""
-    for rel in ("_system/metamodel", "_system/templates"):
+    for rel in ("sys42/method/metamodel", "sys42/method/templates"):
         shutil.copytree(REPO / rel, root / rel)
-    folder = root / "wiki" / "functional-requirements"
+    folder = root / "sys42" / "spec" / "wiki" / "functional-requirements"
     folder.mkdir(parents=True)
     for stem, (stereotype, level) in pages.items():
         (folder / f"{stem}.md").write_text(
@@ -169,7 +169,7 @@ def test_a_child_inherits_the_stereotype_and_the_next_level():
         r, d = _child(root, "--parent", "[[FR-002-sea]]")
         assert (d.get("stereotype"), d.get("level")) == ("use-case", "fish"), r.stderr
         # the parent comes before the project default
-        (root / "_system" / "wiki.yaml").write_text(
+        (root / "sys42" / "sys42.yaml").write_text(
             "default_stereotypes:\n  functional-requirement: prose\n", encoding="utf-8")
         r, d = _child(root, "--parent", "FR-003-reporting")
         assert (d.get("stereotype"), d.get("level")) == ("ears", "requirement"), r.stderr
