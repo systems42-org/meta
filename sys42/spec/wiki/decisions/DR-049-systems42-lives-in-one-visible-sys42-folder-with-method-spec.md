@@ -67,7 +67,7 @@ sys42/                 the Obsidian vault
 - `spec`, not `wiki`, names the folder that holds `raw/` and `wiki/`, after the [[DT-001-living-spec|living spec]]. Inside `sys42/` it does not collide with a root `spec/` of RSpec tests.
 - `raw/captured/` replaces `raw/ingested/` for sources that have been captured, after the loop's name.
 - `custom/` sits next to `spec/` because it adapts the method ([[FR-046-apply-project-specific-conventions|FR-046]]) rather than describing the system.
-- In `meta`, `sys42/method/` is the method's source and `sys42/spec/` is Systems42's own living spec. Maintainer scripts and files that users do not need, such as `harvest`, the release tests, the maintainer `Makefile` and `docs/superpowers/`, live outside `sys42/method/` and are never shipped.
+- In `meta`, `sys42/method/` is the method's source and `sys42/spec/` is Systems42's own living spec. Maintainer files that users do not need, such as the release tests, the maintainer `Makefile` and the design notes, live in `maintainer/` and the root, outside `sys42/method/`, and are never shipped. `harvest` stays in `new-project.sh` until the installer ([[FR-051-install-systems42-into-an-empty-repository|FR-051]]) replaces it.
 
 ### Consequences
 
