@@ -1,7 +1,7 @@
 # Dictation
 
 One person knows what they want and says it, by voice or by typing it out in one go.
-The text goes into `raw/` as it was said.
+The text goes into `sys42/spec/raw/` as it was said.
 
 ## When it fits
 
@@ -13,7 +13,7 @@ The text goes into `raw/` as it was said.
 
 1. **Dictate.** Speak or type the idea as it comes. Do not structure it into
    requirements.
-2. **Save it into `raw/` as it was said,** including half sentences. A voice note
+2. **Save it into `sys42/spec/raw/` as it was said,** including half sentences. A voice note
    goes in as it is; the agent derives a text copy to work from.
 3. **Opening round.** Before it writes any page, the agent asks about what the dictation left
    vague, one question at a time. Most of the precision comes from this step.
@@ -21,7 +21,7 @@ The text goes into `raw/` as it was said.
    up to you in a numbered closing round, and in a further round if an answer opens a
    new question.
 
-## What lands in `raw/`
+## What lands in `sys42/spec/raw/`
 
 The dictated text, unedited, with the date. For a voice note, the recording is the
 original; the transcript is a derived copy.
