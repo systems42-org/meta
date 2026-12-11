@@ -4,7 +4,7 @@ type: domain-term
 title: Requirements schema
 status: draft
 created: 2026-10-15
-updated: 2026-12-08
+updated: 2026-12-11
 sources:
 - '[[SRC-009-additional-requirement-types]]'
 - '[[SRC-012-functional-requirement-level-and-notation]]'
@@ -33,4 +33,4 @@ stereotype: null
 
 **In context.** Older pages used *requirements schema* for a configured bundle of hierarchy vocabulary and requirement stereotype. The current model treats the requirement stereotype as the single choice: each stereotype defines its levels and writing form, and a project selects a default that a requirement passes on to its children ([[FR-023-requirements-schemas|FR-023]]). The default is Agile: Epic → Feature → Story, written as user stories.
 
-**Distinguish from.** The wiki's *schema layer* (`AGENTS.md`, `_templates/`, `_system/anchors/`) is its rulebook. Use *requirement stereotype* for the format and levels of functional requirements.
+**Distinguish from.** The wiki's *schema layer* (the method in `sys42/method/`: schema, templates, anchors) is its rulebook. Use *requirement stereotype* for the format and levels of functional requirements.

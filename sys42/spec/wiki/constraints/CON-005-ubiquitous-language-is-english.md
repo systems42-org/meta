@@ -4,7 +4,7 @@ type: constraint
 title: The ubiquitous language of this wiki is English
 status: accepted
 created: 2026-09-06
-updated: 2026-10-17
+updated: 2026-12-11
 sources: []
 related: ["[[DT-005-decision-record]]", "[[ISS-018-several-adrs-are-requirements-in-disguise]]", "[[DR-034-decisions-as-madr-records-in-the-wiki]]"]
 tags: [constraint]
@@ -18,7 +18,7 @@ context and external-interface pages, data and activity models, use cases,
 functional and quality requirements, constraints, decision records and issues —
 is written in English. The agent may converse and ask clarifying questions in
 any language the human prefers; only content written into `wiki/` pages is bound
-to English. The `_system/` machinery and the anchors are English too.
+to English. The method in `sys42/method/` and the anchors are English too.
 
 **Rationale / origin.** Recorded as [[CON-005-ubiquitous-language-is-english|CON-005]] on 2026-09-06 and re-filed as a
 constraint on 2026-10-17: it is a standing rule, not a decision among

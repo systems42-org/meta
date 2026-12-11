@@ -4,7 +4,7 @@ type: building-block
 title: Dashboard
 status: draft
 created: 2026-10-28
-updated: 2026-11-19
+updated: 2026-12-11
 sources: ["[[SRC-014-dashboard-building-block]]", "[[SRC-007-team-meeting-2026-10-12]]", "[[SRC-015-dashboard-scope-and-traceability-review]]", "[[SRC-036-dashboard-requirements-one-home]]"]
 related: ["[[DT-006-building-block]]", "[[DT-007-building-block-level]]", "[[DT-010-scope-building-block]]"]
 tags: [building-block]
@@ -39,7 +39,7 @@ requirements retain their existing IDs.
 The Dashboard's code, tests, own requirements and decisions live in the
 [systems42-dashboard](https://github.com/systems42-org/systems42-dashboard)
 repository. meta runs its published image, at the release pinned as
-`dashboard_version` in `_system/wiki.yaml`.
+`dashboard_version` in `sys42/sys42.yaml`.
 
 ## Interfaces
 

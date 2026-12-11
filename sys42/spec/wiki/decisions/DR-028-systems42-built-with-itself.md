@@ -4,7 +4,7 @@ type: decision-record
 title: "Systems42 is built with itself, in this repository"
 status: accepted
 created: 2026-10-07
-updated: 2026-10-17
+updated: 2026-12-11
 sources: []
 related: ["[[CON-003-systems42-is-built-with-systems42]]", "[[ISS-006-separate-product-from-project-content]]"]
 tags: [decision-record]
@@ -49,3 +49,12 @@ they will be separated later, by a mechanism still to be chosen (ISS-006).
   Starter Kit.
 - A later separation (submodule, subtree, export step or template repo) has a
   migration cost that grows with the repository.
+
+## Amendment (2026-12-11, method and spec in separate folders)
+
+[[DR-049-systems42-lives-in-one-visible-sys42-folder-with-method-spec|DR-049]] separates the product from this repository's own content inside the
+repository: the method lives in `sys42/method/`, which every project receives
+as a whole, and Systems42's own requirements in `sys42/spec/`. Tooling only
+the maintainers need sits in `maintainer/` and the `Makefile` and never ships.
+Systems42 is still built with itself; the separation is now a folder, not a
+rule about which files may carry project content.

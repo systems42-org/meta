@@ -4,7 +4,7 @@ type: decision-record
 title: "The schema lives in AGENTS.md and skills in .agents/skills; Claude Code reaches both through an import and symlinks"
 status: accepted
 created: 2026-10-24
-updated: 2026-12-03
+updated: 2026-12-11
 sources: []
 related: ["[[QR-002-harness-independence]]", "[[ISS-007-pass-thresholds-for-model-and-harness-independence]]", "[[DR-031-product-export-via-allow-list-script]]", "[[DR-034-decisions-as-madr-records-in-the-wiki]]"]
 tags: [decision-record]
@@ -180,3 +180,12 @@ generator step breaks `git clone` as the whole install.
 - GitHub Copilot: agent skills (docs.github.com/en/copilot/concepts/customizations/agent-skills).
 - ID note: DR-035 and DR-036 are taken on unmerged branches
   (`arc42-metamodel`), so this record is DR-037.
+
+## Amendment (2026-12-11, the schema moves into `sys42/method/`)
+
+[[DR-049-systems42-lives-in-one-visible-sys42-folder-with-method-spec|DR-049]] moves the schema to `sys42/method/AGENTS.md`. The root `AGENTS.md` now
+belongs to the repository Systems42 is installed into; Systems42 keeps only a
+marked block in it (`<!-- sys42:begin -->` … `<!-- sys42:end -->`) that
+points to the schema, and a sync renews only that block. `CLAUDE.md` still
+imports the root `AGENTS.md`. Skills stay in `.agents/skills/` with links in
+`.claude/skills/`.

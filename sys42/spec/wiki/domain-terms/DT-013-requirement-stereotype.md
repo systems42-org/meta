@@ -4,7 +4,7 @@ type: domain-term
 title: Requirement stereotype
 status: draft
 created: 2026-10-15
-updated: 2026-12-08
+updated: 2026-12-11
 sources:
 - '[[SRC-009-additional-requirement-types]]'
 - '[[SRC-012-functional-requirement-level-and-notation]]'
@@ -41,4 +41,4 @@ stereotype: null
 - *Content type*: one of the wiki's page types (FR, QR, UC, …). A stereotype is how a functional requirement is written, not which page type holds it. "Type" stays reserved for content types.
 - *Domain-term stereotype*: entity, value object or sum type. The same metamodel mechanism on another type. This term means the stereotypes of the functional requirement only.
 - *Style*: a variant within a stereotype, e.g. a Cockburn-style use case.
-- *Schema layer*: the wiki's rules and templates, defined by `AGENTS.md`, `_templates/` and `_system/`. "Requirements schema" is a synonym for requirement stereotype, not a separate project configuration bundle.
+- *Schema layer*: the wiki's rules and templates, defined by the method in `sys42/method/`. "Requirements schema" is a synonym for requirement stereotype, not a separate project configuration bundle.

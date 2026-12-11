@@ -4,7 +4,7 @@ type: decision-record
 title: "raw/ as inbox, ingested originals move to raw/ingested/"
 status: accepted
 created: 2026-05-24
-updated: 2026-10-17
+updated: 2026-12-11
 sources: []
 related: []
 tags: [decision-record]
@@ -56,3 +56,11 @@ upkeep of the `origin:` path. Trade-off of the chosen **flat** layout:
 `sources/` (records) and `ingested/` (files) are similarly named siblings —
 accepted deliberately, to keep human originals out of the agent-owned
 `raw/sources/` (clear ownership).
+
+## Amendment (2026-12-11, `raw/captured/`)
+
+[[DR-049-systems42-lives-in-one-visible-sys42-folder-with-method-spec|DR-049]] moves the inbox into `sys42/spec/raw/` and renames the archive after the
+loop: a captured source's original moves to **`sys42/spec/raw/captured/`**
+instead of `raw/ingested/`, and its record says `status: captured` and
+`captured-pages:`. The shape stays the same: the top level is the inbox, the
+archive holds the unchanged originals, so every sha256 baseline stays valid.

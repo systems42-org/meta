@@ -4,7 +4,7 @@ type: building-block
 title: Product export and sync
 status: draft
 created: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-11
 sources: ["[[SRC-042-requirements-for-types-and-templates]]"]
 related: ["[[DT-002-starter-kit]]"]
 tags: [building-block]
@@ -12,7 +12,7 @@ parent: "[[CTX-001-systems42-scope]]"
 drivers: ["[[FR-042-carry-method-changes-into-derived-projects]]", "[[QR-008-safe-evolution-of-derived-projects]]"]
 decisions: ["[[DR-044-types-and-stereotypes-hold-the-rules-templates-hold-only-the-page]]"]
 uses: ["[[BB-002-metamodel]]"]
-location: _system/scripts/new-project.sh
+location: sys42/method/scripts/new-project.sh
 state: current
 superseded-by:
 ---
