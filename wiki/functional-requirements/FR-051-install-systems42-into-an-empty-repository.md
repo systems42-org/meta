@@ -1,0 +1,42 @@
+---
+id: FR-051
+type: functional-requirement
+title: Install Systems42 into an empty repository
+status: draft
+created: 2026-12-11
+updated: 2026-12-11
+sources: ["[[SRC-049-how-systems42-is-delivered-installed-into-a-repository]]"]
+related: ["[[DR-047-systems42-installs-into-a-repository]]"]
+tags: [functional-requirement]
+stereotype: agile
+level: story
+parent: ["[[FR-050-install-systems42-into-a-repository]]"]
+building-blocks: []
+priority: Must
+lane: backbone
+order:
+goal: []
+delivery:
+delivery-checked:
+---
+
+# Install Systems42 into an empty repository
+
+## Story
+
+> follows [[user-story-format]], [[INVEST]]
+
+As a [[STK-002-requirements-engineers|requirements engineer]] I want **to install Systems42 into an empty repository**, so that **I can start a living spec before any code exists**.
+
+**Acceptance criteria.** > follows [[acceptance-criteria]]
+
+- **Given** an empty repository **when** the installer runs **then** the repository holds the method, an empty spec, the project config, Systems42's own skills for every supported harness, and agent instructions that point to the method.
+- **Given** the install has finished **when** the requirements engineer starts the Bootstrap loop **then** it runs without further setup.
+
+## Hierarchy
+
+- **Parent:** [[FR-050-install-systems42-into-a-repository|FR-050]].
+- **Children:** none.
+
+> [!note] Open points
+> None.

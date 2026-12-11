@@ -4,7 +4,7 @@ type: functional-requirement
 title: Keep each loop's procedure in one skill
 status: draft
 created: 2026-12-08
-updated: 2026-12-08
+updated: 2026-12-11
 sources: ["[[SRC-048-a-loop-s-procedure-belongs-in-its-skill]]"]
 related: ["[[QR-002-harness-independence]]", "[[QR-010-small-agent-context]]", "[[DT-003-capture]]"]
 tags: [functional-requirement]
@@ -35,7 +35,7 @@ As a [[STK-008-founders-and-maintainers|maintainer]] I want **each loop's proced
 - The skills' names do not collide with a host repository's own skills.
 - The opening round before writing is part of Capture. No separate skill claims the same request.
 
-> [!assumption] Systems42 may one day be installed into an existing code repository with its own skills. The wiki does not describe that scenario yet; the third criterion rests on it.
+The third criterion follows from installing Systems42 into an existing repository with its own skills ([[FR-052-install-systems42-into-an-existing-repository-without-changi|FR-052]]).
 
 ## Hierarchy
 

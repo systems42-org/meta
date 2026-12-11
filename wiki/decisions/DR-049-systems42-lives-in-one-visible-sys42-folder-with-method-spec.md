@@ -1,0 +1,73 @@
+---
+id: DR-049
+type: decision-record
+title: Systems42 lives in one visible sys42 folder with method, spec and custom
+status: review
+created: 2026-12-11
+updated: 2026-12-11
+sources: ["[[SRC-049-how-systems42-is-delivered-installed-into-a-repository]]"]
+related: ["[[DR-047-systems42-installs-into-a-repository]]", "[[DR-048-one-living-spec-per-system-in-a-home-repository]]", "[[FR-052-install-systems42-into-an-existing-repository-without-changi]]", "[[FR-046-apply-project-specific-conventions]]"]
+tags: [decision-record]
+aliases: []
+kind: architecture
+decided:
+decision-makers: [Peter Gerstbach, Gernot Starke]
+consulted: [Peter Hruschka]
+informed: []
+drivers: ["[[QR-002-harness-independence]]", "[[FR-052-install-systems42-into-an-existing-repository-without-changi]]"]
+amends: ["[[DR-037-agents-md-and-agents-skills-as-canonical-locations]]", "[[DR-028-systems42-built-with-itself]]"]
+superseded-by: []
+---
+
+# Systems42 lives in one visible sys42 folder with method, spec and custom
+
+> follows [[MADR]]
+
+## Context and Problem Statement
+
+Systems42 installs into a repository that may already hold code ([[DR-047-systems42-installs-into-a-repository|DR-047]]). Today the method and the spec spread over the repository root: `_system/`, `wiki/`, `raw/`, `custom/`, `docs/`, `AGENTS.md`. In someone else's repository that collides with their files, and an upgrade cannot tell its files from the project's. Where do the method and the spec go?
+
+## Decision Drivers
+
+- An install leaves the repository's own files alone ([[FR-052-install-systems42-into-an-existing-repository-without-changi|FR-052]]).
+- The method is meant to be read: anchors, metamodel, templates, writing style. [[STK-010-people-new-to-code|People new to code]] find it in Finder or Explorer.
+- Harnesses read skills only from `.agents/skills/` and `.claude/skills/` ([[QR-002-harness-independence|QR-002]]).
+- Obsidian opens one folder as a vault, and wikilinks such as `[[MADR]]` must resolve to the anchors.
+
+## Considered Options
+
+1. **Everything in the repository root**, as today.
+2. **One hidden folder**, such as `.sys42/`.
+3. **Two visible folders side by side**, `sys42-method/` and `sys42-spec/`.
+4. **One visible folder `sys42/`** with `method/`, `spec/` and `custom/`.
+
+## Decision Outcome
+
+Chosen option: **4, one visible `sys42/` folder**, because it is one entry in a foreign root, one path for linters, CI and coverage to exclude, and one Obsidian vault that holds method and spec together.
+
+```text
+sys42/                 the Obsidian vault
+├── sys42.yaml         system name, language, brand, code-repos
+├── method/            owned by the installer, replaced on upgrade
+├── spec/              owned by the project: the living spec
+│   ├── index.md
+│   ├── raw/
+│   └── wiki/
+├── custom/            owned by the project: rules and variants
+└── .obsidian/
+```
+
+- The installer owns `sys42/method/`: schema (`AGENTS.md`), changelog, writing style, anchors, metamodel, templates, scripts, docs. The project owns everything else in `sys42/`.
+- `sys42.yaml` replaces `_system/wiki.yaml` and `dashboard.yaml`.
+- Outside `sys42/`, Systems42 writes only its `sys42-` skills in `.agents/skills/` with their links in `.claude/skills/`, and a managed block in the project's `AGENTS.md` that points to `sys42/method/AGENTS.md`. It never replaces the project's `AGENTS.md`.
+- `spec`, not `wiki`, names the folder that holds `raw/` and `wiki/`, after the [[DT-001-living-spec|living spec]]. Inside `sys42/` it does not collide with a root `spec/` of RSpec tests.
+- `custom/` sits next to `spec/` because it adapts the method ([[FR-046-apply-project-specific-conventions|FR-046]]) rather than describing the system.
+- In `meta`, `sys42/method/` is the method's source and `sys42/spec/` is Systems42's own living spec. Maintainer scripts that users do not need, such as `harvest` and the release tests, live outside `sys42/method/`.
+
+### Consequences
+
+- Good: uninstalling is deleting `sys42/` plus the skills and the managed block.
+- Good: ripgrep, fd and Obsidian index the method, which they skip in hidden folders.
+- Bad: every path gets one folder level more, and every path in skills, scripts and pages changes once.
+- Amends [[DR-037-agents-md-and-agents-skills-as-canonical-locations|DR-037]]: the schema moves from the root `AGENTS.md` to `sys42/method/AGENTS.md`, and the root `AGENTS.md` belongs to the project. Skills stay in `.agents/skills/` with links in `.claude/skills/`.
+- Amends [[DR-028-systems42-built-with-itself|DR-028]]: product and project content stay in one repository, separated by `sys42/method/` and `sys42/spec/`.

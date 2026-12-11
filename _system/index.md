@@ -31,6 +31,7 @@ every capture (the `sys42-capture` skill, step 7).
 - [DT-026](../wiki/domain-terms/DT-026-abstraction.md) — Abstraction: a capability, boundary, building block or quality the code implements but never names; the opposite of duplicating code. draft.
 - [DT-027](../wiki/domain-terms/DT-027-metamodel.md) — Metamodel: the method's types, relations, frameworks and stereotypes, one page each, with the page templates. `agreed: false`.
 - [DT-028](../wiki/domain-terms/DT-028-rule.md) — Rule: a check Inspect runs against the spec, declared in the metamodel; not a constraint. `agreed: false`.
+- [DT-037](../wiki/domain-terms/DT-037-home-repository.md) — Home repository: the one repository that holds a system's living spec, may hold code too; distinct from code repositories. `agreed: false`.
 
 ## Goals
 
@@ -116,6 +117,11 @@ every capture (the `sys42-capture` skill, step 7).
 - [FR-047](../wiki/functional-requirements/FR-047-offer-a-shared-skill-retrospective-in-meta.md) — Offer a shared skill retrospective in Meta (story, Should; parent FR-040).
 - [FR-048](../wiki/functional-requirements/FR-048-record-roadmap-entries.md) — Record roadmap entries in R5 (Roadmap) (story, Must; parent FR-045).
 - [FR-049](../wiki/functional-requirements/FR-049-keep-each-loop-s-procedure-in-one-skill.md) — Keep each loop's procedure in one skill (story, Should; a skill per loop, no duplicated steps; parent FR-040).
+- [FR-050](../wiki/functional-requirements/FR-050-install-systems42-into-a-repository.md) — Install Systems42 into a repository, empty or existing (feature, Must; goals GOAL-005, GOAL-004; DR-047).
+- [FR-051](../wiki/functional-requirements/FR-051-install-systems42-into-an-empty-repository.md) — Install Systems42 into an empty repository (story, Must, built first; parent FR-050).
+- [FR-052](../wiki/functional-requirements/FR-052-install-systems42-into-an-existing-repository-without-changi.md) — Install Systems42 into an existing repository without changing its files (story, Must; parent FR-050).
+- [FR-053](../wiki/functional-requirements/FR-053-name-the-code-repositories-a-spec-covers.md) — Name the code repositories a spec covers (story, Should; parent FR-050; DR-048).
+- [FR-054](../wiki/functional-requirements/FR-054-name-the-code-repository-of-a-delivery.md) — Name the code repository of a delivery (story, Could; mechanism open; parent FR-029).
 
 ## Quality requirements
 
@@ -199,6 +205,9 @@ Former ADRs keep their number (ADR-NNNN → DR-NNN, see DR-034); gaps are record
 - [DR-044](../wiki/decisions/DR-044-types-and-stereotypes-hold-the-rules-templates-hold-only-the-page.md) — Types and stereotypes hold the rules, templates hold only the page: notations become FR stereotypes, a stereotype extends one type with its own fields and template (`<!-- super -->`), files are named `<construct>.<name>.md`. Amends DR-035, DR-038. Accepted.
 - [DR-045](../wiki/decisions/DR-045-the-product-is-multilingual-the-project-language-selects.md) — The product is multilingual; `language:` in `wiki.yaml` selects the project language, templates and labels; the product ships no req42 reading copy. Amends DR-007, DR-011. accepted.
 - [DR-046](../wiki/decisions/DR-046-roadmap-owns-release-assignments.md) — Roadmap owns release assignments for the story map. Amends DR-018. accepted.
+- [DR-047](../wiki/decisions/DR-047-systems42-installs-into-a-repository.md) — Systems42 installs into a repository, empty or existing; a standalone wiki is an install into an empty repository. review.
+- [DR-048](../wiki/decisions/DR-048-one-living-spec-per-system-in-a-home-repository.md) — One living spec per system, in a home repository that names the code repositories it covers. review.
+- [DR-049](../wiki/decisions/DR-049-systems42-lives-in-one-visible-sys42-folder-with-method-spec.md) — One visible `sys42/` folder with `method/`, `spec/` and `custom/`; amends DR-037 and DR-028. review.
 
 ## Issues
 
@@ -248,3 +257,4 @@ Former ADRs keep their number (ADR-NNNN → DR-NNN, see DR-034); gaps are record
 - [SRC-046](../raw/sources/SRC-046-project-conventions-and-meta-retrospectives.md) — Project conventions and Meta retrospectives. Origin: `raw/ingested/meta-skill-retrospectives.md`.
 - [SRC-047](../raw/sources/SRC-047-record-roadmap-entries.md) — Record roadmap entries. Origin: `raw/ingested/record-roadmap-entries.md`.
 - [SRC-048](../raw/sources/SRC-048-a-loop-s-procedure-belongs-in-its-skill.md) — A loop's procedure belongs in its skill (meta#191). Origin: `raw/ingested/workflows-into-skills.md`.
+- [SRC-049](../raw/sources/SRC-049-how-systems42-is-delivered-installed-into-a-repository.md) — How Systems42 is delivered: installed into a repository. Origin: `raw/ingested/delivery-install-into-repository.md`.
