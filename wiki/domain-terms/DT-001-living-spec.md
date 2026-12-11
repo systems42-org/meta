@@ -7,6 +7,7 @@ created: 2026-10-06
 updated: 2026-12-11
 sources:
 - '[[SRC-002-visions-and-goals]]'
+- '[[SRC-043-meta-directory-definitions]]'
 related:
 - '[[GOAL-001-systems42-vision]]'
 - '[[GOAL-003-current-spec-at-near-zero-maintenance]]'

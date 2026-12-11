@@ -30,7 +30,7 @@ As a [[STK-004-software-system-architects|software architect]] I want **to name 
 
 **Acceptance criteria.** > follows [[acceptance-criteria]]
 
-- **Given** a system whose code lies in several repositories **when** the architect names them in the project config **then** [[FR-029-implement-requirements|Implement]] and [[FR-035-recover-requirements-and-architecture-from-existing-code|Recover]] accept each of them as a target.
+- **Given** a system whose code lies in several repositories **when** the architect names them in the project config **then** [[FR-029-implement-requirements|Implement]] and [[FR-035-recover-requirements-and-architecture-from-existing-code|Recover]] offer each of them as the repository to work in, and read and change code only in the one chosen.
 - **Given** the project config names no code repository **when** Implement or Recover runs **then** the [[DT-037-home-repository|home repository]] is the only code repository.
 
 ## Hierarchy
