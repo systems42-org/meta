@@ -31,6 +31,12 @@ every capture (the `sys42-capture` skill, step 7).
 - [DT-026](../wiki/domain-terms/DT-026-abstraction.md) — Abstraction: a capability, boundary, building block or quality the code implements but never names; the opposite of duplicating code. draft.
 - [DT-027](../wiki/domain-terms/DT-027-metamodel.md) — Metamodel: the method's types, relations, frameworks and stereotypes, one page each, with the page templates. `agreed: false`.
 - [DT-028](../wiki/domain-terms/DT-028-rule.md) — Rule: a check Inspect runs against the spec, declared in the metamodel; not a constraint. `agreed: false`.
+- [DT-029](../wiki/domain-terms/DT-029-specification-wiki.md) — Specification wiki: the folder structure that holds a living spec with its method; what an install creates. `agreed: false`.
+- [DT-031](../wiki/domain-terms/DT-031-semantic-anchor.md) — Semantic anchor: a well-known methodological standard cited by name instead of restated (concept by Ralf D. Müller). `agreed: false`.
+- [DT-033](../wiki/domain-terms/DT-033-skill.md) — Skill: a packaged procedure an agent loads by name; one `sys42-<loop>` skill per loop. `agreed: false`.
+- [DT-034](../wiki/domain-terms/DT-034-projection.md) — Projection: a view computed from typed pages and links, never stored. `agreed: false`.
+- [DT-035](../wiki/domain-terms/DT-035-page-template.md) — Page template: the skeleton of a new page for one type or stereotype in one language. `agreed: false`.
+- [DT-036](../wiki/domain-terms/DT-036-project-convention.md) — Project convention: a project's own rule in its conventions file, adds to the schema. `agreed: false`.
 - [DT-037](../wiki/domain-terms/DT-037-home-repository.md) — Home repository: the one repository that holds a system's living spec, may hold code too; distinct from code repositories. `agreed: false`.
 
 ## Goals
@@ -252,6 +258,7 @@ Former ADRs keep their number (ADR-NNNN → DR-NNN, see DR-034); gaps are record
 - [SRC-040](../raw/sources/SRC-040-systems42-logo.md) — The systems42 logo, its files and rules. Origin: `raw/ingested/systems42-logo/`.
 - [SRC-041](../raw/sources/SRC-041-systems42-site-product-users.md) — systems42.org PRODUCT.md, section "Users". Origin: `raw/ingested/systems42-site-product-users.md`.
 - [SRC-042](../raw/sources/SRC-042-requirements-for-types-and-templates.md) — Requirements for the method's types and templates (inspired by meta#77). Origin: `raw/ingested/issue-77-types-and-templates.md`.
+- [SRC-043](../raw/sources/SRC-043-meta-directory-definitions.md) — Meta repository directory definitions (Peter Hruschka, meta#179). Origin: `raw/ingested/meta-directories-reworked.md`.
 - [SRC-044](../raw/sources/SRC-044-resources-teams-in-systems42.md) — Resources & Teams in Systems42. Origin: `raw/ingested/resources-and-teams.md`.
 - [SRC-045](../raw/sources/SRC-045-requirements-documentation-req42.md) — Requirements documentation (req42). Origin: `raw/ingested/req42-requirements-documentation.md`.
 - [SRC-046](../raw/sources/SRC-046-project-conventions-and-meta-retrospectives.md) — Project conventions and Meta retrospectives. Origin: `raw/ingested/meta-skill-retrospectives.md`.

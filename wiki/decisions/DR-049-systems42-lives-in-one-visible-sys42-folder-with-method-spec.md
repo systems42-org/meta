@@ -5,8 +5,8 @@ title: Systems42 lives in one visible sys42 folder with method, spec and custom
 status: review
 created: 2026-12-11
 updated: 2026-12-11
-sources: ["[[SRC-049-how-systems42-is-delivered-installed-into-a-repository]]"]
-related: ["[[DR-047-systems42-installs-into-a-repository]]", "[[DR-048-one-living-spec-per-system-in-a-home-repository]]", "[[FR-052-install-systems42-into-an-existing-repository-without-changi]]", "[[FR-046-apply-project-specific-conventions]]"]
+sources: ["[[SRC-049-how-systems42-is-delivered-installed-into-a-repository]]", "[[SRC-043-meta-directory-definitions]]"]
+related: ["[[DT-029-specification-wiki]]", "[[DR-047-systems42-installs-into-a-repository]]", "[[DR-048-one-living-spec-per-system-in-a-home-repository]]", "[[FR-052-install-systems42-into-an-existing-repository-without-changi]]", "[[FR-046-apply-project-specific-conventions]]"]
 tags: [decision-record]
 aliases: []
 kind: architecture
@@ -47,6 +47,7 @@ Chosen option: **4, one visible `sys42/` folder**, because it is one entry in a 
 
 ```text
 sys42/                 the Obsidian vault
+├── dashboard.sh       starts the dashboard, owned by the installer
 ├── sys42.yaml         system name, language, brand, code-repos
 ├── method/            owned by the installer, replaced on upgrade
 ├── spec/              owned by the project: the living spec
@@ -58,17 +59,20 @@ sys42/                 the Obsidian vault
 └── .obsidian/
 ```
 
-- The installer owns `sys42/method/`: schema (`AGENTS.md`), changelog, writing style, anchors, metamodel, templates, scripts, docs. The project owns everything else in `sys42/`.
+- The installer owns `sys42/method/`: schema (`AGENTS.md`), changelog, license notice, writing style, anchors, metamodel, templates, scripts including the migrations, docs, and the systems42 brand. It also owns the dashboard starter `sys42/dashboard.sh`, which sits outside `method/` so people find and type it. The project owns everything else in `sys42/`.
+- A project with a brand of its own puts it in `custom/brand/`. Without one, the dashboard shows the brand in `method/`.
 - `sys42.yaml` replaces `_system/wiki.yaml` and `dashboard.yaml`.
+- Systems42 ships no `Makefile`: one in the root collides with a code repository's own and needs Make, which Windows lacks.
 - Outside `sys42/`, Systems42 writes only its `sys42-` skills in `.agents/skills/` with their links in `.claude/skills/`, and a managed block in the project's `AGENTS.md` that points to `sys42/method/AGENTS.md`. It never replaces the project's `AGENTS.md`.
 - `spec`, not `wiki`, names the folder that holds `raw/` and `wiki/`, after the [[DT-001-living-spec|living spec]]. Inside `sys42/` it does not collide with a root `spec/` of RSpec tests.
 - `raw/captured/` replaces `raw/ingested/` for sources that have been captured, after the loop's name.
 - `custom/` sits next to `spec/` because it adapts the method ([[FR-046-apply-project-specific-conventions|FR-046]]) rather than describing the system.
-- In `meta`, `sys42/method/` is the method's source and `sys42/spec/` is Systems42's own living spec. Maintainer scripts that users do not need, such as `harvest` and the release tests, live outside `sys42/method/`.
+- In `meta`, `sys42/method/` is the method's source and `sys42/spec/` is Systems42's own living spec. Maintainer scripts and files that users do not need, such as `harvest`, the release tests, the maintainer `Makefile` and `docs/superpowers/`, live outside `sys42/method/` and are never shipped.
 
 ### Consequences
 
 - Good: uninstalling is deleting `sys42/` plus the skills and the managed block.
+- Bad: the installer owns one file outside `method/`, the dashboard starter, so ownership is not one folder alone. An upgrade finds it through the list of installed files.
 - Good: ripgrep, fd and Obsidian index the method, which they skip in hidden folders.
 - Bad: every path gets one folder level more, and every path in skills, scripts and pages changes once.
 - Amends [[DR-037-agents-md-and-agents-skills-as-canonical-locations|DR-037]]: the schema moves from the root `AGENTS.md` to `sys42/method/AGENTS.md`, and the root `AGENTS.md` belongs to the project. Skills stay in `.agents/skills/` with links in `.claude/skills/`.
