@@ -33,6 +33,22 @@ Unreleased changes sit at the top until the next Starter Kit release.
   stereotype `slice-format` identifies supported use-case slices.
 
 ### Changed
+- **Pages state the capability, not their history.** The
+  functional-requirement templates and stereotypes no longer have a History
+  section, and `_system/writing-style.md` says that who said what and when
+  belongs in the source record and the commit, a former title in `aliases:`.
+  The functional-requirement type adds two rules for every stereotype: a
+  title says what a person does or gets, not a thing, solution or folder, and
+  a problem statement describes the users' problem, not the state of the
+  spec. The Open points placeholders say what belongs there: only what is
+  unresolved, undated; the block stays and says "None." when nothing is
+  open, and an `accepted` page should say "None.". Before a page is
+  proposed for `accepted`, the agent names its open points to the human and
+  never deletes one to make the page ready. Implement lists the page's
+  open points in its readiness check and settles a blocking one with the
+  human. Capture writes no dated notes, and Inspect reports page history and
+  open points on `accepted` pages. Existing pages keep their text until
+  someone edits them.
 - **The wiki is a specification wiki.** `AGENTS.md` calls the wiki a
   specification wiki holding specification knowledge, and Capture extracts
   every piece of knowledge, not only requirements knowledge. The living spec
