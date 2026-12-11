@@ -207,7 +207,7 @@ Former ADRs keep their number (ADR-NNNN → DR-NNN, see DR-034); gaps are record
 - [DR-046](../wiki/decisions/DR-046-roadmap-owns-release-assignments.md) — Roadmap owns release assignments for the story map. Amends DR-018. accepted.
 - [DR-047](../wiki/decisions/DR-047-systems42-installs-into-a-repository.md) — Systems42 installs into a repository, empty or existing; a standalone wiki is an install into an empty repository. review.
 - [DR-048](../wiki/decisions/DR-048-one-living-spec-per-system-in-a-home-repository.md) — One living spec per system, in a home repository that names the code repositories it covers. review.
-- [DR-049](../wiki/decisions/DR-049-systems42-lives-in-one-visible-sys42-folder-with-method-spec.md) — One visible `sys42/` folder with `method/`, `spec/` and `custom/`; amends DR-037 and DR-028. review.
+- [DR-049](../wiki/decisions/DR-049-systems42-lives-in-one-visible-sys42-folder-with-method-spec.md) — One visible `sys42/` folder with `method/`, `spec/` and `custom/`; captured sources in `raw/captured/`; amends DR-037, DR-028 and DR-008. review.
 
 ## Issues
 

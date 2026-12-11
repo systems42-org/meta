@@ -15,7 +15,7 @@ decision-makers: [Peter Gerstbach, Gernot Starke]
 consulted: [Peter Hruschka]
 informed: []
 drivers: ["[[QR-002-harness-independence]]", "[[FR-052-install-systems42-into-an-existing-repository-without-changi]]"]
-amends: ["[[DR-037-agents-md-and-agents-skills-as-canonical-locations]]", "[[DR-028-systems42-built-with-itself]]"]
+amends: ["[[DR-037-agents-md-and-agents-skills-as-canonical-locations]]", "[[DR-028-systems42-built-with-itself]]", "[[DR-008-raw-inbox-ingested-archive]]"]
 superseded-by: []
 ---
 
@@ -52,6 +52,7 @@ sys42/                 the Obsidian vault
 ├── spec/              owned by the project: the living spec
 │   ├── index.md
 │   ├── raw/
+│   │   └── captured/
 │   └── wiki/
 ├── custom/            owned by the project: rules and variants
 └── .obsidian/
@@ -61,6 +62,7 @@ sys42/                 the Obsidian vault
 - `sys42.yaml` replaces `_system/wiki.yaml` and `dashboard.yaml`.
 - Outside `sys42/`, Systems42 writes only its `sys42-` skills in `.agents/skills/` with their links in `.claude/skills/`, and a managed block in the project's `AGENTS.md` that points to `sys42/method/AGENTS.md`. It never replaces the project's `AGENTS.md`.
 - `spec`, not `wiki`, names the folder that holds `raw/` and `wiki/`, after the [[DT-001-living-spec|living spec]]. Inside `sys42/` it does not collide with a root `spec/` of RSpec tests.
+- `raw/captured/` replaces `raw/ingested/` for sources that have been captured, after the loop's name.
 - `custom/` sits next to `spec/` because it adapts the method ([[FR-046-apply-project-specific-conventions|FR-046]]) rather than describing the system.
 - In `meta`, `sys42/method/` is the method's source and `sys42/spec/` is Systems42's own living spec. Maintainer scripts that users do not need, such as `harvest` and the release tests, live outside `sys42/method/`.
 
@@ -70,4 +72,5 @@ sys42/                 the Obsidian vault
 - Good: ripgrep, fd and Obsidian index the method, which they skip in hidden folders.
 - Bad: every path gets one folder level more, and every path in skills, scripts and pages changes once.
 - Amends [[DR-037-agents-md-and-agents-skills-as-canonical-locations|DR-037]]: the schema moves from the root `AGENTS.md` to `sys42/method/AGENTS.md`, and the root `AGENTS.md` belongs to the project. Skills stay in `.agents/skills/` with links in `.claude/skills/`.
+- Amends [[DR-008-raw-inbox-ingested-archive|DR-008]]: captured sources move to `raw/captured/` instead of `raw/ingested/`.
 - Amends [[DR-028-systems42-built-with-itself|DR-028]]: product and project content stay in one repository, separated by `sys42/method/` and `sys42/spec/`.

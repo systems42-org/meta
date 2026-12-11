@@ -5,7 +5,7 @@ title: Keep each loop's procedure in one skill
 status: draft
 created: 2026-12-08
 updated: 2026-12-11
-sources: ["[[SRC-048-a-loop-s-procedure-belongs-in-its-skill]]"]
+sources: ["[[SRC-048-a-loop-s-procedure-belongs-in-its-skill]]", "[[SRC-049-how-systems42-is-delivered-installed-into-a-repository]]"]
 related: ["[[QR-002-harness-independence]]", "[[QR-010-small-agent-context]]", "[[DT-003-capture]]"]
 tags: [functional-requirement]
 stereotype: agile
