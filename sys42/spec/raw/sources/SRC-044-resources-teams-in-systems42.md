@@ -2,15 +2,15 @@
 id: SRC-044
 type: source
 title: Resources & Teams in Systems42
-status: ingested
+status: captured
 created: 2026-12-06
 updated: 2026-12-06
 tags: [source]
 source-type: document
-origin: raw/ingested/resources-and-teams.md
+origin: raw/captured/resources-and-teams.md
 captured: 2026-12-06
 sha256: 15c0242c9a58c8dc857adb2bed4a74c8815d298c47f6c88b9e1d9ffd80985de5
-ingested-pages: ["[[FR-044-record-project-resources-and-teams]]"]
+captured-pages: ["[[FR-044-record-project-resources-and-teams]]"]
 ---
 
 # Resources & Teams in Systems42

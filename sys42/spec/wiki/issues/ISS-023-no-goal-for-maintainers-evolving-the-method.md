@@ -30,7 +30,7 @@ resolved: 2026-12-02
 
 **Resolution.** Decided by the human on 2026-12-02, a third option:
 [[FR-040-evolve-the-method|FR-040]] is an enabler (`lane: platform`). It needs
-no goal of its own, as [rule-fr-traces-to-goal](https://github.com/systems42-org/meta/blob/main/_system/metamodel/rules/rule.fr-traces-to-goal.md)
+no goal of its own, as [rule-fr-traces-to-goal](https://github.com/systems42-org/meta/blob/main/sys42/method/metamodel/rules/rule.fr-traces-to-goal.md)
 allows for enablers. A method that improves without breaking its projects
 serves [[GOAL-003-current-spec-at-near-zero-maintenance|GOAL-003]] and
 [[GOAL-005-fast-adoption|GOAL-005]] indirectly.

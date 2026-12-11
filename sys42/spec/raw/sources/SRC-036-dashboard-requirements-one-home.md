@@ -2,15 +2,15 @@
 id: SRC-036
 type: source
 title: "Dashboard requirements: one home in systems42-dashboard"
-status: ingested
+status: captured
 created: 2026-11-19
 updated: 2026-11-19
 tags: [source]
 source-type: document
-origin: raw/ingested/dashboard-requirements-one-home.md
+origin: raw/captured/dashboard-requirements-one-home.md
 captured: 2026-11-19
 sha256: b0f1044d158b9867ec90f93af4b4228e82989fe2e7a4e21b8d4d94d863305ee0
-ingested-pages: ["[[FR-010-requirements-dashboard]]", "[[BB-001-dashboard]]"]
+captured-pages: ["[[FR-010-requirements-dashboard]]", "[[BB-001-dashboard]]"]
 ---
 
 # Dashboard requirements: one home in systems42-dashboard

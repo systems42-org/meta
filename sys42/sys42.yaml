@@ -7,6 +7,6 @@ tagline: ""               # one line, shown under the name in the dashboard hero
 # about: docs/<folder>/README.md  # optional: a page under docs/ shown at /about (hero mark + link)
 # about_label: ""                  # optional: link text and page title; empty → "About <system_name>"
 # default_stereotypes: {functional-requirement: agile}  # optional: the stereotype new pages get, per type (FR-004)
-language: en                       # the project language (ISO 639-1): pages are captured in it; templates come from _system/templates/<language>/, else en
-brand: brand/  # the folder with this wiki's marks, favicon and intro (the systems42 logo)
+language: en                       # the project language (ISO 639-1): pages are captured in it; templates come from method/templates/<language>/, else en
+brand: custom/brand/  # the folder with this wiki's marks, favicon and intro (the systems42 logo)
 dashboard_version: "0.25.0"  # the dashboard release this wiki uses, quoted

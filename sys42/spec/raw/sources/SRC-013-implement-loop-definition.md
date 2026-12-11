@@ -2,15 +2,15 @@
 id: SRC-013
 type: source
 title: Implement — the fourth loop (v1)
-status: ingested
+status: captured
 created: 2026-10-27
 updated: 2026-10-27
 tags: [source]
 source-type: spec
-origin: raw/ingested/Implement - the fourth loop.md
+origin: raw/captured/Implement - the fourth loop.md
 captured: 2026-10-27
 sha256: 78a927e00d2a77edabf1991d62bcfc8c88c810aa90b9c1898108a9d3bb2ea231
-ingested-pages:
+captured-pages:
   - "[[DT-021-implement-loop]]"
   - "[[DT-022-delivery-status]]"
   - "[[DT-023-implementation-baseline]]"

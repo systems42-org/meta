@@ -2,15 +2,15 @@
 id: SRC-043
 type: source
 title: Meta repository directory definitions
-status: ingested
+status: captured
 created: 2026-12-05
 updated: 2026-12-11
 tags: [source]
 source-type: document
-origin: raw/ingested/meta-directories-reworked.md
+origin: raw/captured/meta-directories-reworked.md
 captured: 2026-12-11
 sha256: f47c791c2f5dccf501b175ddae0c4308fd1b8c82b790ace609a416386e13ed88
-ingested-pages: ["[[DT-001-living-spec]]", "[[DT-029-specification-wiki]]", "[[DT-031-semantic-anchor]]", "[[DT-033-skill]]", "[[DT-034-projection]]", "[[DT-035-page-template]]", "[[DT-036-project-convention]]", "[[DR-049-systems42-lives-in-one-visible-sys42-folder-with-method-spec]]"]
+captured-pages: ["[[DT-001-living-spec]]", "[[DT-029-specification-wiki]]", "[[DT-031-semantic-anchor]]", "[[DT-033-skill]]", "[[DT-034-projection]]", "[[DT-035-page-template]]", "[[DT-036-project-convention]]", "[[DR-049-systems42-lives-in-one-visible-sys42-folder-with-method-spec]]"]
 ---
 
 # Meta repository directory definitions

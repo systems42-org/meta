@@ -52,4 +52,4 @@ record's closing round holds what was decided from it.
 No interview has been captured in the Systems42 meta repository yet. What it has
 is a requirement for supporting this pattern: capture a
 meeting transcript or minutes
-([meta FR-014](https://github.com/systems42-org/meta/blob/main/wiki/functional-requirements/FR-014-capture-a-meeting-transcript.md)).
+([meta FR-014](https://github.com/systems42-org/meta/blob/main/sys42/spec/wiki/functional-requirements/FR-014-capture-a-meeting-transcript.md)).

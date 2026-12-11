@@ -2,15 +2,15 @@
 id: SRC-042
 type: source
 title: Requirements for the method's types and templates
-status: ingested
+status: captured
 created: 2026-12-01
 updated: 2026-12-01
 tags: [source]
 source-type: document
-origin: raw/ingested/issue-77-types-and-templates.md
+origin: raw/captured/issue-77-types-and-templates.md
 captured: 2026-12-01
 sha256: 66665bf9122f3a369b8dde8f72c92d30de9e3a7f632c7616270d288bdcfb21b7
-ingested-pages:
+captured-pages:
   - "[[DT-027-metamodel]]"
   - "[[FR-040-evolve-the-method]]"
   - "[[FR-041-check-the-metamodel-for-consistency]]"

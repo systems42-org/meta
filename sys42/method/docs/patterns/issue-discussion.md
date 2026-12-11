@@ -59,7 +59,7 @@ In the Systems42 meta repository, the dashboard's requirements had two homes.
 the sub-issue [meta #49](https://github.com/systems42-org/meta/issues/49) took one
 point, and its comments recorded the comparison and each decision. A note in
 `raw/` summarised the issue
-([meta SRC-036](https://github.com/systems42-org/meta/blob/main/raw/sources/SRC-036-dashboard-requirements-one-home.md)),
+([meta SRC-036](https://github.com/systems42-org/meta/blob/main/sys42/spec/raw/sources/SRC-036-dashboard-requirements-one-home.md)),
 was grilled and captured, and the result went out as
 [meta #51](https://github.com/systems42-org/meta/pull/51). The same day, a second
 person had worked on the same point without claiming it in the issue, which led to

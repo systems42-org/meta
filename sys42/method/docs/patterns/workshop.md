@@ -52,7 +52,7 @@ says so in the closing round; anything else goes back to the group.
 
 The Systems42 team met on 2026-10-12 and recorded its decisions as a table of
 topics, priorities and status
-([meta SRC-007](https://github.com/systems42-org/meta/blob/main/raw/sources/SRC-007-team-meeting-2026-10-12.md)).
+([meta SRC-007](https://github.com/systems42-org/meta/blob/main/sys42/spec/raw/sources/SRC-007-team-meeting-2026-10-12.md)).
 One person captured it alone the next day. The grilling had nine questions, all
 answered, and mapped the minutes' scale to MoSCoW: "Hoch" became Should, "Mittel"
 became Could, and every Must was set explicitly. A month later, the minutes were still the

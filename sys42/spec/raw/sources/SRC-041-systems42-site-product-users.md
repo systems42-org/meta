@@ -2,15 +2,15 @@
 id: SRC-041
 type: source
 title: systems42.org PRODUCT.md, section "Users"
-status: ingested
+status: captured
 created: 2026-12-01
 updated: 2026-12-01
 tags: [source]
 source-type: document
-origin: raw/ingested/systems42-site-product-users.md
+origin: raw/captured/systems42-site-product-users.md
 captured: 2026-12-01
 sha256: 7cb65ca58d7dc783edfd1b3a576e98ce0babf470f86f79fc2e85c65e5e5aeaae
-ingested-pages:
+captured-pages:
   - "[[GOAL-001-systems42-vision]]"
   - "[[STK-005-development-teams]]"
   - "[[STK-007-subject-matter-experts]]"

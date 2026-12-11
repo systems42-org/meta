@@ -2,15 +2,15 @@
 id: SRC-037
 type: source
 title: Recover (archeology) — derive requirements and architecture from existing code
-status: ingested
+status: captured
 created: 2026-11-21
 updated: 2026-11-21
 tags: [source]
 source-type: document
-origin: raw/ingested/derive-requirements-from-existing-implementations.md
+origin: raw/captured/derive-requirements-from-existing-implementations.md
 captured: 2026-11-21
 sha256: 88a65cd25253cdfe1fb11557c1d85936a8670cc0c738317fc276318bec1f01ce
-ingested-pages:
+captured-pages:
   - "[[DT-025-recover-loop]]"
   - "[[DT-026-abstraction]]"
   - "[[ACT-005-recover]]"

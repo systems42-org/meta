@@ -2,15 +2,15 @@
 id: SRC-039
 type: source
 title: Verify the delivery of stories that are already built
-status: ingested
+status: captured
 created: 2026-11-25
 updated: 2026-11-25
 tags: [source]
 source-type: document
-origin: raw/ingested/verify-delivery-of-already-built-stories.md
+origin: raw/captured/verify-delivery-of-already-built-stories.md
 captured: 2026-11-25
 sha256: 86c073cf8e4a60e120dc021c74ff07a1f068f721d92af67f195b642563fd1676
-ingested-pages:
+captured-pages:
   - "[[FR-039-verify-the-delivery-of-a-story-that-is-already-built]]"
   - "[[FR-029-implement-requirements]]"
   - "[[FR-031-track-requirement-delivery]]"

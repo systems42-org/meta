@@ -2,15 +2,15 @@
 id: SRC-048
 type: source
 title: A loop's procedure belongs in its skill
-status: ingested
+status: captured
 created: 2026-12-08
 updated: 2026-12-08
 tags: [source]
 source-type: document
-origin: raw/ingested/workflows-into-skills.md
+origin: raw/captured/workflows-into-skills.md
 captured: 2026-12-08
 sha256: 841836f88dbed393b9b44073197f0537993f5986c4956aa7e53e25dd0401e4d5
-ingested-pages: ["[[FR-049-keep-each-loop-s-procedure-in-one-skill]]", "[[BB-005-workflows]]", "[[BB-006-loop-skills]]", "[[DT-003-capture]]", "[[FR-040-evolve-the-method]]", "[[STK-002-requirements-engineers]]"]
+captured-pages: ["[[FR-049-keep-each-loop-s-procedure-in-one-skill]]", "[[BB-005-workflows]]", "[[BB-006-loop-skills]]", "[[DT-003-capture]]", "[[FR-040-evolve-the-method]]", "[[STK-002-requirements-engineers]]"]
 ---
 
 # A loop's procedure belongs in its skill
