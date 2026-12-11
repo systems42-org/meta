@@ -3,7 +3,7 @@
 What changed in the Systems42 **product** — the method files a project ships
 with: `AGENTS.md`, templates, anchors, skills, dashboard, docs. One
 entry per user-visible change, newest first. Decisions behind the changes are
-decision records in the Systems42 meta repository's `wiki/decisions/` (cited
+decision records in the Systems42 meta repository's `sys42/spec/wiki/decisions/` (cited
 here as DR-NNN; they do not ship); day-to-day operations on *this* wiki's content are in
 the git history, not here.
 
@@ -11,6 +11,18 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Unreleased changes sit at the top until the next Starter Kit release.
 
 ## [Unreleased]
+
+### Removed
+- **The migrations from before metamodel 0.7.** `new-project.sh` no longer
+  has `migrate-decisions`, `migrate-requirements`, `migrate-domain-terms`,
+  `migrate-stereotypes`, `migrate-keys` or `migrate-roadmap`. A project
+  older than 0.7 first takes them from the last root-layout method (commit
+  38a597f of systems42-org/systems42), then `migrate-layout.py`.
+- **No Makefile ships.** Start the dashboard with `./sys42/dashboard.sh`.
+  A project keeps a Makefile it already has; the method no longer adds one.
+- **`_system/dashboard.yaml`, `_system/log.md` and `_system/workflows/`.**
+  The dashboard keeps hidden sections for the session, the git history is
+  the log, and the loops are skills. `migrate-layout.py` deletes them.
 
 ### Added
 - **A new functional requirement inherits from its parent.**
@@ -33,6 +45,25 @@ Unreleased changes sit at the top until the next Starter Kit release.
   stereotype `slice-format` identifies supported use-case slices.
 
 ### Changed
+- **Everything Systems42 adds to a repository sits in `sys42/` (DR-049).**
+  `sys42/method/` holds the method and is replaced as a whole on every sync:
+  the schema (`sys42/method/AGENTS.md`), metamodel, templates, anchors,
+  scripts, docs and brand. `sys42/spec/` holds the specification: `wiki/`,
+  `raw/` and `index.md`. `sys42/custom/` keeps the project's own conventions,
+  stereotypes, templates and brand, and `sys42/sys42.yaml` (formerly
+  `_system/wiki.yaml`) its identity. The launcher is `sys42/dashboard.sh`, and
+  Obsidian opens `sys42/` as the vault. The root `AGENTS.md` belongs to the
+  project; Systems42 keeps only a marked block in it that points to the
+  schema. To move a project, run `sys42/method/scripts/migrate-layout.py
+  <project>` twice from a method checkout and commit after each run: the
+  first run only moves files, so Git keeps their history; the second
+  rewrites paths, index links and source fields. Then sync.
+- **Metamodel 0.8: a captured source is `captured`.** Source records say
+  `status: captured` and `captured-pages:` instead of `ingested` and
+  `ingested-pages:`, and the archived originals sit in
+  `sys42/spec/raw/captured/` instead of `raw/ingested/`. `migrate-layout.py`
+  rewrites existing records. The dashboard reads 0.8 from the release that
+  supports the new layout on.
 - **Pages state the capability, not their history.** The
   functional-requirement templates and stereotypes no longer have a History
   section, and `_system/writing-style.md` says that who said what and when
