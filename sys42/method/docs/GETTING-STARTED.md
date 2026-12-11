@@ -193,8 +193,9 @@ environment with `python3 -m pip install PyYAML`.
 A project from before metamodel 0.8 still has `_system/`, `wiki/` and `raw/`
 at its top level, so sync refuses it. Run
 `sys42/method/scripts/migrate-layout.py ../foo-shop` twice: the first run
-moves the files into `sys42/`, the second rewrites paths and fields. Commit in
-the project after each run, then sync.
+moves the files into `sys42/`, the second rewrites paths and fields and lists
+what is left to do by hand, such as moving a brand folder into `sys42/custom/`.
+Commit in the project after each run and after those steps, then sync.
 
 **Bringing method changes back.** Sometimes the method has to grow inside a
 project, because only real content shows what a new type or template should

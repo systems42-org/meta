@@ -64,7 +64,9 @@ If it is unclear, ask. Don't guess from the presence of a directory.
    project still in the old root layout (`_system/`, `wiki/` and `raw/` at the
    top, before metamodel 0.8): run `sys42/method/scripts/migrate-layout.py
    <target-dir>` from this repository, have the user commit the moves, run it
-   a second time for the rewrites, and have the user commit again, then sync.
+   a second time for the rewrites, and have the user commit again. If it
+   lists steps left to do by hand (a brand folder or About page to move into
+   `sys42/custom/`), do them with the user and commit, then sync.
    It refuses a project whose metamodel is older than 0.7; such a project
    first takes the migrations of the last root-layout release (the script
    names the commit), then this one.

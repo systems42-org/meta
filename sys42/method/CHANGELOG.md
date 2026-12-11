@@ -55,8 +55,7 @@ Unreleased changes sit at the top until the next Starter Kit release.
   Obsidian opens `sys42/` as the vault. Paths in `sys42/sys42.yaml` are
   relative to `sys42/`, and the dashboard reads nothing outside it: a
   project's brand folder and its `about:` page live in `sys42/custom/`.
-  `migrate-layout.py` moves the brand folder; an About page under `docs/`
-  moves by hand. The root `AGENTS.md` belongs to the project; Systems42 keeps only a marked block in it that points to the
+  `migrate-layout.py` leaves those in place and says how to move them. The root `AGENTS.md` belongs to the project; Systems42 keeps only a marked block in it that points to the
   schema. To move a project, run `sys42/method/scripts/migrate-layout.py
   <project>` twice from a method checkout and commit after each run: the
   first run only moves files, so Git keeps their history; the second

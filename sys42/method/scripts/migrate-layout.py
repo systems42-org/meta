@@ -16,7 +16,7 @@ Old layout: `_system/`, `wiki/`, `raw/`, `custom/`, `docs/`, `AGENTS.md`,
     │   ├── index.md        was _system/index.md
     │   ├── raw/            captured sources in raw/captured/, was raw/ingested/
     │   └── wiki/
-    ├── custom/             with the brand folder the project names, under its own name
+    ├── custom/             the project's own conventions, stereotypes, templates
     └── .obsidian/
 
 The root `AGENTS.md` keeps only a managed block that points to
@@ -192,17 +192,6 @@ def move_all(run: Run, method_source: bool) -> None:
                     run.move(f"raw/{child.name}", f"sys42/spec/raw/{child.name}")
         else:
             run.move(old, new)
-    if not method_source:
-        cfg = run.root / "sys42" / "sys42.yaml"
-        brand = re.search(r"^brand:\s*([^\s#]+)", cfg.read_text(encoding="utf-8"), re.M) if cfg.exists() else None
-        folder = brand.group(1).strip("\"'").rstrip("/") if brand else ""
-        if folder and (run.root / folder).is_dir():
-            # It keeps its name; a folder of that name already in custom/ would be overwritten.
-            dest = f"sys42/custom/{Path(folder).name}"
-            if (run.root / dest).exists():
-                sys.exit(f"migrate-layout: brand: names {folder}/, but {dest}/ exists already. "
-                         "Rename one of them, commit, and run again.")
-            run.move(folder, dest)
 
 
 JUNK = {"__pycache__", ".DS_Store", ".pytest_cache"}
@@ -249,26 +238,40 @@ def path_map(method_source: bool) -> list[tuple[str, str]]:
 SHIPPED_BRANDS = {"systems42"}
 
 
-def rewrite_config(run: Run, method_source: bool) -> None:
+def hand_moves(root: Path) -> list[str]:
+    """What the script leaves to the human or their agent: paths in sys42.yaml
+    are relative to sys42/, and the dashboard reads nothing outside it, so a
+    brand folder or About page elsewhere in the repository has to move into
+    sys42/custom/. Moving it needs judgement (names, linked files), so the
+    script only says what to do."""
+    cfg = root / "sys42" / "sys42.yaml"
+    if not cfg.exists():
+        return []
+    text = cfg.read_text(encoding="utf-8")
+    todo = []
+    m = re.search(r"^brand:[ \t]*([^\s#]+)", text, re.M)
+    brand = m.group(1).strip("\"'").rstrip("/") if m else ""
+    if brand and brand not in SHIPPED_BRANDS and not (root / "sys42" / brand).is_dir():
+        name = Path(brand).name
+        todo.append(f"brand: names {brand}/. Move that folder into sys42/custom/ "
+                    f"(git mv {brand} sys42/custom/{name}) and set brand: custom/{name}/ "
+                    "in sys42/sys42.yaml.")
+    m = re.search(r"^about:[ \t]*([^\s#]+)", text, re.M)
+    about = m.group(1).strip("\"'") if m else ""
+    if about and not (root / "sys42" / about).is_file():
+        todo.append(f"about: names {about}. Move that page, with the images and pages it "
+                    "links to, into a folder in sys42/custom/ (e.g. sys42/custom/about/) and "
+                    "set about: to its path relative to sys42/, e.g. custom/about/README.md.")
+    return todo
+
+
+def rewrite_config(run: Run) -> None:
     rel = "sys42/sys42.yaml"
     path = run.root / rel
     if not path.exists():
         return
     text = path.read_text(encoding="utf-8")
-    # Paths in sys42.yaml are relative to sys42/. A brand: that already names a
-    # folder there (one inside custom/ moved with it) or the shipped brand stays;
-    # otherwise the first run moved the folder it named into custom/, under its name.
-    m = re.search(r"^brand:[ \t]*([^\s#]+)", text, re.M)
-    value = m.group(1).strip("\"'").rstrip("/") if m else ""
-    keep = not value or value in SHIPPED_BRANDS or (run.root / "sys42" / value).is_dir()
-    moved = f"custom/{Path(value).name}" if value else ""
-    if not keep and (run.root / "sys42" / moved).is_dir():
-        new = re.sub(r"^(brand:[ \t]*)[^\s#]+", rf"\g<1>{moved}/", text, flags=re.M)
-    elif method_source:
-        new = re.sub(r"^(brand:[ \t]*)[\"']?brand/?[\"']?(?=\s|$)", r"\1method/brand/", text, flags=re.M)
-    else:
-        new = text
-    new = new.replace("_system/templates/", "method/templates/")
+    new = text.replace("_system/templates/", "method/templates/")
     run.write(rel, new)
 
 
@@ -373,7 +376,7 @@ def main() -> None:
                   "again with the same options to rewrite paths and fields.")
         return
     # Phase 2: rewrites. Each one leaves a file it already rewrote unchanged.
-    rewrite_config(run, args.method_source)
+    rewrite_config(run)
     rewrite_index(run)
     rewrite_sources(run)
     rewrite_github_links(run, repos, args.method_source)
@@ -387,6 +390,11 @@ def main() -> None:
         print("\nmigrate-layout: done. Next: sync the method into sys42/method/, change "
               "anything of your own that calls ./dashboard.sh to ./sys42/dashboard.sh, and "
               "pin a dashboard release that reads sys42/.")
+    todo = hand_moves(root)
+    if todo:
+        print("\nmigrate-layout: left for you (or your agent) to do by hand, then commit:")
+        for item in todo:
+            print(f"  - {item}")
 
 
 if __name__ == "__main__":
