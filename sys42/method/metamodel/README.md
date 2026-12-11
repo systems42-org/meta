@@ -17,7 +17,7 @@ Two levels, deliberately separated:
 | **Meta-meta** — the *language* | `meta-metamodel.md` | stable, framework-agnostic | the seven constructs a metamodel is written in: `type`, `stereotype`, `relation`, `framework`, `projection`, `anchor`, `rule` — and the frontmatter each one carries |
 | **Meta** — the *instances* | `types/`, `stereotypes/`, `relations/`, `frameworks/`, `projections/`, `rules/` | specific, grows with the method | the content types, their stereotypes, fields and relations, the functional-requirement levels, the req42 / arc42 / commons blocks, and the projections the dashboard renders |
 
-Reuse in another project: copy the whole folder with `make new` (it is a product
+Reuse in another project: copy the whole folder with `new-project.sh new` (it is a product
 path). Adding arc42 means adding `types/` and a `frameworks/framework.arc42.md`
 section list — the meta-meta level does not change.
 

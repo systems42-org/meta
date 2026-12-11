@@ -61,51 +61,35 @@ If it is unclear, ask. Don't guess from the presence of a directory.
 
 1. **Confirm the target** was created from this repository (it has
    `sys42/sys42.yaml`). The script refuses anything else. It also refuses a
-   project that still has `_system/adr/` (spawned before decisions became
-   wiki pages): run `sys42/method/scripts/new-project.sh migrate-decisions
-   <target-dir>` (or `make migrate-decisions TARGET=<dir>`) first, have the
-   user set each new record's `kind`, review and commit in the target, then
-   sync. Likewise it refuses a project whose functional requirements still
-   carry a level in `stereotype:` (`epic`, `feature`, `story`, and no `level:`)
-   or that still has `sys42/spec/wiki/use-cases/` pages: run
-   `sys42/method/scripts/new-project.sh migrate-requirements <target-dir>` (or
-   `make migrate-requirements TARGET=<dir>`) first, have the user fill in each
-   migrated use case's `scope-building-block:`, review and commit, then sync.
-   For legacy glossary or data-model pages, preview with
-   `sys42/method/scripts/migrate-domain-terms.py --dry-run <target-dir>`, then run
-   `make migrate-domain-terms TARGET=<dir>` with PyYAML installed. Review
-   merged pages, rewritten links and ID changes before committing and syncing.
-   Last, it refuses a project from before metamodel 0.5 (DR-044): FR pages
-   with `notation:`, `_templates/`, project notations or `default_notation`.
-   Run `sys42/method/scripts/new-project.sh migrate-stereotypes <target-dir>`
-   (after `migrate-requirements` where that is due). It stops without a
-   change if a file it would delete is uncommitted or ignored by git, or if
-   the project has its own notations (create those as stereotypes by hand,
-   see `sys42/custom/stereotypes/README.md`). Review the rewritten pages and links,
-   commit, then sync.
-   A project that keeps its own rules in `AGENTS.md` (language rules, for
-   example) moves them to `sys42/custom/conventions.md` first, since sync replaces
-   `AGENTS.md`. Sync also stops until `sys42/sys42.yaml` names the project
+   project still in the old root layout (`_system/`, `wiki/` and `raw/` at the
+   top, before metamodel 0.8): run `sys42/method/scripts/migrate-layout.py
+   <target-dir>` from this repository, have the user commit the moves, run it
+   a second time for the rewrites, and have the user commit again, then sync.
+   It refuses a project whose metamodel is older than 0.7; such a project
+   first takes the migrations of the last root-layout release (the script
+   names the commit), then this one.
+   A project keeps its own rules in `sys42/custom/conventions.md`; the root
+   `AGENTS.md` belongs to the project, sync only renews the Systems42 block
+   in it. Sync also stops until `sys42/sys42.yaml` names the project
    language (`language: <code>`); take it from the project's language
    Constraint or rule, and ask the user if there is none.
    If a write fails, correct the reported problem and rerun the same command.
    It resumes the saved plan and checks for intervening edits before applying
    each remaining change.
-2. **Warn once** that `sync` overwrites `AGENTS.md`, `CLAUDE.md`,
-   the product's skills (turning old real `.claude/skills/` folders into links),
-   `sys42/method/anchors/`, `sys42/method/scripts/`,
-   `sys42/method/templates/`, `sys42/method/metamodel/`, `sys42/method/README.md` and
-   `sys42/method/writing-style.md` in the target. It replaces `dashboard.sh` with the
+2. **Warn once** that `sync` overwrites `CLAUDE.md`, the whole of
+   `sys42/method/` and the product's skills (turning old real
+   `.claude/skills/` folders into links) in the target. It replaces `sys42/dashboard.sh` with the
    launcher of the dashboard release the target pins (meta#132). Of `sys42/custom/stereotypes/` and `sys42/custom/templates/`
    only the READMEs are refreshed; the project's own stereotypes and templates there are never touched. Skills and docs the project added are
-   kept; its `sys42/spec/wiki/` (decision records included), `sys42/spec/raw/`, `wiki.yaml`,
-   `index.md`, `README.md`, `CHANGELOG.md`, `Makefile`, `.gitignore` and `sys42/custom/conventions.md` are never touched. If the user edited any of the overwritten
+   kept; its `sys42/spec/wiki/` (decision records included), `sys42/spec/raw/`, `sys42/sys42.yaml`,
+   `sys42/spec/index.md`, `README.md`, `CHANGELOG.md`, `.gitignore`, the root
+   `AGENTS.md` outside its Systems42 block and `sys42/custom/conventions.md` are never touched. If the user edited any of the overwritten
    files in the target, those edits are lost — the fix belongs here, then sync.
    The script therefore refuses when a file it would overwrite or delete has
    uncommitted changes in the target, or when it would change any file in a
    target that is not a git repository (files it keeps, such as the project's
    own docs, never block it): have the user commit there (and `harvest` first if the edits are method changes
-   worth keeping). Pass `--force` (`make sync TARGET=<dir> FORCE=1`) only when
+   worth keeping). Pass `--force` only when
    the user says to overwrite them.
 3. **Run** `sys42/method/scripts/new-project.sh sync <target-dir>`.
 4. **Tell the user to review and commit in the target**:
@@ -122,8 +106,7 @@ a new template or content type should look like. `harvest` is the way back.
    `method:` (a template, an anchor, a skill, a
    new `sys42/spec/wiki/<type>/` folder). Project pages never travel; only the product
    paths of the allow-list do.
-2. **Run here** `sys42/method/scripts/new-project.sh harvest <target-dir>` (or
-   `make harvest TARGET=<dir>`). It writes `harvest-<project>-<date>.patch`
+2. **Run here** `sys42/method/scripts/new-project.sh harvest <target-dir>`. It writes `harvest-<project>-<date>.patch`
    into this repository (git-ignored) with every difference on the product
    paths, and prints two lists: `sys42/spec/wiki/` folders the project has and this
    repository lacks, and the project's decision records with this

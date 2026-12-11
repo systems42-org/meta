@@ -162,7 +162,7 @@ if problem:
 PY
 }
 
-ensure_starter_files() {  # ensure_starter_files <target>: add a missing Makefile or .gitignore
+ensure_starter_files() {  # ensure_starter_files <target>: add a missing .gitignore
   local p
   for p in "${PROJECT_STARTER_FILES[@]}"; do
     if [ -f "$SRC_ROOT/$p" ] && [ ! -e "$1/$p" ]; then

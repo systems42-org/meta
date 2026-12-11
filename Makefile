@@ -1,26 +1,40 @@
-# Thin wrapper around dashboard.sh, the launcher: `make dev` instead of
-# `./dashboard.sh up`. `./dashboard.sh logs|update` have no target here; call
-# the script directly.
-#
-# This file ships to every project wiki. The targets that create and sync
-# project wikis live in meta.mk, which exists only in the meta repository.
+# Maintainer targets of the Systems42 meta repository. new-project.sh never
+# ships this file: a project wiki has no Makefile of its own (DR-049).
+# They wrap sys42/method/scripts/new-project.sh; see its header and the
+# sys42-new-project skill. The dashboard starts with ./sys42/dashboard.sh.
 
 .DEFAULT_GOAL := help
+SCRIPTS := sys42/method/scripts
 
-.PHONY: help dev down clean
+.PHONY: help new sync harvest test lint
 
-help::
-	@echo "make dev      start the dashboard release this wiki names (Docker), opens your browser"
-	@echo "make down     stop the dashboard"
-	@echo "make clean    remove what can be rebuilt (container, caches); never content"
+help:
+	@echo "make new TARGET=../foo NAME=\"Foo Shop\" [TAGLINE=\"...\"] [LANGUAGE=de]"
+	@echo "              create a fresh wiki beside this one: method files, no content"
+	@echo "make sync TARGET=../foo [FORCE=1]"
+	@echo "              refresh the method files in a wiki created with 'make new'"
+	@echo "              (refuses uncommitted changes to them there; FORCE=1 overwrites)"
+	@echo "make harvest TARGET=../foo [OUT=file.patch]"
+	@echo "              bring method changes made in that wiki back here as a patch to review"
+	@echo "make lint     check templates, wiki folders and anchors against the metamodel"
+	@echo "make test     run the maintainer tests (needs PyYAML)"
 
-dev:
-	./dashboard.sh up
+new:
+	@test -n "$(TARGET)" || { echo "usage: make new TARGET=<dir> NAME=\"<System>\" [TAGLINE=\"<line>\"] [LANGUAGE=<code>]"; exit 2; }
+	@test -n "$(NAME)"   || { echo "usage: make new TARGET=<dir> NAME=\"<System>\" [TAGLINE=\"<line>\"] [LANGUAGE=<code>]"; exit 2; }
+	./$(SCRIPTS)/new-project.sh new "$(TARGET)" --name "$(NAME)" --tagline "$(TAGLINE)" --language "$(or $(LANGUAGE),en)"
 
-down:
-	./dashboard.sh down
+sync:
+	@test -n "$(TARGET)" || { echo "usage: make sync TARGET=<dir> [FORCE=1]"; exit 2; }
+	./$(SCRIPTS)/new-project.sh sync "$(TARGET)" $(if $(FORCE),--force,)
 
-clean:
-	./dashboard.sh clean
+harvest:
+	@test -n "$(TARGET)" || { echo "usage: make harvest TARGET=<dir> [OUT=<patch-file>]"; exit 2; }
+	./$(SCRIPTS)/new-project.sh harvest "$(TARGET)" $(if $(OUT),--out "$(OUT)",)
 
--include meta.mk
+lint:
+	python3 $(SCRIPTS)/metamodel-lint.py
+
+test:
+	for t in maintainer/tests/test_*.py; do python3 "$$t" || exit 1; done
+	bash maintainer/test-new-project.sh

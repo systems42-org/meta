@@ -38,7 +38,7 @@ says so in the closing round; anything else goes back to the group.
 ## Pitfalls
 
 - **Priorities in the minutes use another scale.** "High" and "low" are not
-  [MoSCoW](../../_system/anchors/moscow.md). The agent asks how they map before it
+  [MoSCoW](../../anchors/moscow.md). The agent asks how they map before it
   writes pages.
 - **An idea is taken for a decision.** The minutes mention something that was only
   floated. The agent asks whether it was agreed; if not, it is recorded as an idea,

@@ -53,16 +53,15 @@ anything unclear. Watch it happen live in Obsidian's file list and graph view.
 ### 3. Review what it built
 Open `sys42/spec/index.md` for the catalog, or use the **graph view** to see how everything
 connects. Follow the links. If something's off, just tell the agent. Prefer a browser
-to Obsidian? Run `./dashboard.sh` for a live, read-only view of the wiki —
+to Obsidian? Run `./sys42/dashboard.sh` for a live, read-only view of the wiki —
 handy for a quick check or for showing someone else without installing anything.
 (That path needs Docker. It runs the dashboard release that `dashboard_version:`
-in `sys42/sys42.yaml` names; `./dashboard.sh update` names the newest.) In the dashboard, <kbd>⌘K</kbd>
+in `sys42/sys42.yaml` names; `./sys42/dashboard.sh update` names the newest.) In the dashboard, <kbd>⌘K</kbd>
 (<kbd>Ctrl K</kbd> on Windows/Linux) jumps to search from any page. The dashboard follows the Systems42 sections
 model: Requirements and Architecture as two areas, plus the Commons they share.
 The ≡ menu holds Configure, Theme, Who's here, Help, Reload and Disconnect all;
-Configure (facilitator only) hides sections you do not need, saved to the
-hand-editable `_system/dashboard.yaml`. Hidden sections stay reachable by URL
-and search.
+Configure (facilitator only) hides sections you do not need for the
+session. Hidden sections stay reachable by URL and search.
 
 ### 4. Check what's still unknown
 Ask **"Report open issues."** The AI reads the `sys42/spec/wiki/issues/` folder and gives you
@@ -122,36 +121,34 @@ Ask for what you need, e.g.:
 ## Where things live
 
 ```
-.                        ← repo root = the vault; open this in both Obsidian and your AI agent
-├── sys42/spec/wiki/               ← the AI-maintained requirements (one folder per type)
-├── sys42/spec/raw/                ← you drop sources here (AI never edits these)
-│   └── examples/       ← optional worked examples to seed a workshop
-├── sys42/method/templates/  ← page structures new-page.py assembles new pages from
-├── sys42/method/            ← metamodel, anchors, index.md (bookkeeping)
-│   ├── wiki.yaml       ← project identity (system name, tagline, dashboard release) read by the dashboard
-│   ├── dashboard.yaml  ← dashboard settings (hide list)
-│   └── scripts/        ← new-project.sh (spawn / refresh another wiki) and friends
-├── sys42/method/docs/               ← this guide and other human documentation
+.                       ← your repository; point your AI agent at this folder
+├── sys42/              ← everything Systems42 adds; open this folder in Obsidian (the vault)
+│   ├── spec/           ← the specification: what this project knows
+│   │   ├── wiki/       ← the AI-maintained requirements (one folder per type)
+│   │   ├── raw/        ← you drop sources here (AI never edits these)
+│   │   └── index.md    ← catalog of every page, grouped by type
+│   ├── method/         ← the method: schema (AGENTS.md), metamodel, templates, anchors,
+│   │                     scripts, this guide; replaced as a whole on every sync
+│   ├── custom/         ← your own stereotypes, templates and conventions; never synced
+│   ├── sys42.yaml      ← project identity (system name, tagline, language, dashboard release)
+│   └── dashboard.sh    ← starts the live, browsable dashboard release (Docker)
 ├── .agents/skills/     ← the AI skills, one per loop: sys42-capture, sys42-inspect,
 │                         sys42-resolve, … (hidden in Obsidian)
 ├── .claude/skills/     ← links to the same skills, for Claude Code
-├── AGENTS.md           ← the AI's schema/rules (read first if curious)
+├── AGENTS.md           ← your repository's agent file; a marked block points to sys42/method/AGENTS.md
 ├── CLAUDE.md           ← one line: imports AGENTS.md for Claude Code
-├── README.md           ← repo overview, the project's own after creation
-├── CHANGELOG.md        ← what changed in this wiki's setup and conventions
-├── Makefile            ← make dev / down / clean (dashboard); the meta repo adds new / sync / harvest
-└── dashboard.sh        ← starts the live, browsable dashboard release (Docker)
+└── README.md           ← the project's own
 ```
 
 Most of these are de-emphasized in Obsidian (see "Keeping the vault clean" below), so
-day to day you mostly see `sys42/spec/wiki/` and `sys42/spec/raw/`.
+day to day you mostly see `spec/wiki/` and `spec/raw/`.
 
 You only ever *touch* `sys42/spec/raw/`. Everything in `sys42/spec/wiki/` is the AI's job.
 
 ## Keeping the vault clean
 
-The repo ships with an Obsidian setting (in `.obsidian/app.json`) that **excludes**
-the machinery — `sys42/method/`, `sys42/method/docs/`, `AGENTS.md`, `CLAUDE.md`, `README.md` — from
+The vault ships with an Obsidian setting (in `sys42/.obsidian/app.json`) that **excludes**
+the machinery — `method/` and `custom/` — from
 graph view, search, quick-switcher, and link autocomplete. So when you browse or
 graph, you see requirements content, not bookkeeping. The `.agents/` and `.claude/`
 skills folders are hidden automatically (dot-folders).
@@ -168,36 +165,36 @@ To adjust what's excluded: Settings → Files and links → Excluded files.
 Don't wipe a vault to reuse it — spawn a fresh one next to it:
 
 ```
-make new TARGET=../foo-shop NAME="Foo Shop" TAGLINE="Buy foo, fast."
+sys42/method/scripts/new-project.sh new ../foo-shop --name "Foo Shop" --tagline "Buy foo, fast."
 ```
 
 (or tell the agent: *"start a new project"*). Run this and the `sync` and
-`harvest` targets below in the Systems42 meta repository: its `meta.mk` defines
-them, and project wikis do not ship that file. The new folder gets every method
-file — `AGENTS.md`, templates, anchors, workflows, skills, dashboard, this guide
-— and an empty `sys42/spec/wiki/` and `sys42/spec/raw/`, with its own name and language in
-`wiki.yaml` (`LANGUAGE=de` for German; default `en`) and an initial git commit. It inherits no decision records: decisions are content, so
+`harvest` commands below in the Systems42 meta repository, the source of the
+method. The new folder gets every method file — the schema, templates,
+anchors, skills, the dashboard launcher, this guide — and an empty
+`sys42/spec/wiki/` and `sys42/spec/raw/`, with its own name and language in
+`sys42/sys42.yaml` (`--language de` for German; default `en`) and an initial
+git commit. It inherits no decision records: decisions are content, so
 `sys42/spec/wiki/decisions/` starts empty and the project's own decisions start at
 `DR-001`. The method files state their rules themselves; the reasons behind
 them stay with the vault you spawned from. Open it in Obsidian and in your
 agentic harness and run the bootstrap workflow there. The vault you spawned it from is
 untouched.
 
-When you later fix a template or workflow in the original, push the fix into
-the spawned project with `make sync TARGET=../foo-shop`. Sync refreshes method
-files only; it never touches the project's pages (decision records
-included), sources, or identity. Treat method files in a spawned project as read-only: fix at the
-source, then sync.
+When you later fix a template or skill in the original, push the fix into
+the spawned project with `sys42/method/scripts/new-project.sh sync ../foo-shop`.
+Sync refreshes method files only; it never touches the project's pages
+(decision records included), sources, identity or `sys42/custom/`. Treat
+method files in a spawned project as read-only: fix at the source, then sync.
 
 Sync requires PyYAML in the environment used by `python3`. Install it in that
 environment with `python3 -m pip install PyYAML`.
 
-A project spawned before decisions became wiki pages still keeps them in
-`_system/adr/`, which the current dashboard no longer reads, so sync refuses
-it. Run `make migrate-decisions TARGET=../foo-shop` once: the project's own
-ADRs become `sys42/spec/wiki/decisions/DR-NNN` with the same number (the inherited
-ADR-0001 to 0003 are dropped, links and the index follow). Set each record's
-`kind`, review and commit in the project, then sync.
+A project from before metamodel 0.8 still has `_system/`, `wiki/` and `raw/`
+at its top level, so sync refuses it. Run
+`sys42/method/scripts/migrate-layout.py ../foo-shop` twice: the first run
+moves the files into `sys42/`, the second rewrites paths and fields. Commit in
+the project after each run, then sync.
 
 **Bringing method changes back.** Sometimes the method has to grow inside a
 project, because only real content shows what a new type or template should
@@ -205,16 +202,16 @@ look like. Do that work in the project in its own commits, message prefixed
 `method:`, and bring it back with
 
 ```
-make harvest TARGET=../foo-shop
+sys42/method/scripts/new-project.sh harvest ../foo-shop
 ```
 
 run in the original. It writes `harvest-foo-shop-<date>.patch` there with
 every difference on the method paths, lists the project's new `sys42/spec/wiki/` folders
-(a new content type needs its folder here, or the next `make new` lacks it)
+(a new content type needs its folder here, or the next `new` lacks it)
 and the project's decision records with the next free `DR-` number here.
 Review the patch, `git apply --3way` it, add the folders, re-record any method
 decision as a decision record here with its project origin, open a PR, and after the merge
-`make sync` the project so both sides match again. Project pages never travel
+sync the project so both sides match again. Project pages never travel
 this way; lessons that are not files go into the original's `sys42/spec/raw/` inbox as a
 source.
 

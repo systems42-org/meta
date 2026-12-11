@@ -24,5 +24,5 @@ To make a stereotype the default for new pages of its type, set
 `default_stereotypes: {functional-requirement: <name>}` in `sys42/sys42.yaml`;
 unset, the type's own default applies (`agile`).
 
-`make sync` refreshes only this README and never overwrites, adds or deletes a
-stereotype here; `make harvest` never carries these files back to Systems42.
+A sync refreshes only this README and never overwrites, adds or deletes a
+stereotype here; a harvest never carries these files back to Systems42.

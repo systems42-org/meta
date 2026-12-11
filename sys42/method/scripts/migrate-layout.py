@@ -344,8 +344,9 @@ def main() -> None:
     elif run.dry:
         print("\nmigrate-layout: dry run of the rewrites; nothing changed")
     else:
-        print("\nmigrate-layout: done. Next: sync the method into sys42/method/, adjust a "
-              "Makefile that calls ./dashboard.sh, and pin a dashboard release that reads sys42/.")
+        print("\nmigrate-layout: done. Next: sync the method into sys42/method/, change "
+              "anything of your own that calls ./dashboard.sh to ./sys42/dashboard.sh, and "
+              "pin a dashboard release that reads sys42/.")
 
 
 if __name__ == "__main__":

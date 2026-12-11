@@ -43,10 +43,10 @@ framework pages in `sys42/method/metamodel/frameworks/` (`fw-req42`, `fw-arc42`,
 Each place below copies the layout or a picture of it. When the layout changes,
 update all of them in the same round:
 
-- **Dashboard help page:** `_system/apps/dashboard/static/systems42-sections.svg`
+- **Dashboard help page:** `dashboard/static/systems42-sections.svg`
   in systems42-dashboard, synced from here. A wiki shows it only after a dashboard
   release that contains it *and* a `dashboard_version:` pin in that wiki's
-  `sys42/sys42.yaml` naming that release (meta, shop-example, isaqb-atrium, …).
+  `sys42/sys42.yaml` naming that release (systems42, shop-example, …).
 - **Website home page:** built from `_data/sections.yml` (ids, titles, group names,
   subtitles) with the layout in CSS, `grid-template-areas` in `_sass/_home.scss`, so
   it follows the site's light and dark themes. The arrangement there is written by
