@@ -37,4 +37,4 @@ content derived from it. The files are in place: `LICENSE` states the split by
 folder, `LICENSE-MIT` and `LICENSE-CC-BY-SA-4.0` hold the licence texts, and
 `ABOUT-SYSTEMS42.md` carries the attribution that a new project gets, as
 arc42's "About arc42" does. Copyright holder: systems42 contributors (human
-decision, 2026-12-02). Closed by [meta#85](https://github.com/systems42-org/meta/issues/85).
+decision, 2026-12-02). Closed by [meta#85](https://github.com/systems42-org/systems42/issues/85).

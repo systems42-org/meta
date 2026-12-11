@@ -106,7 +106,7 @@ and skip the checks below.
   Report every fenced ` ```plantuml ` or ` ```mermaid ` block in the body of a
   page that is not a diagram page: a diagram lives only on a diagram page and
   reaches the page through that diagram's `shows:`
-  ([meta#102](https://github.com/systems42-org/meta/issues/102), decision 13).
+  ([meta#102](https://github.com/systems42-org/systems42/issues/102), decision 13).
   Propose the diagram page that replaces the block. Run the dashboard's
   diagram check
   ([systems42-dashboard#250](https://github.com/systems42-org/systems42-dashboard/issues/250))

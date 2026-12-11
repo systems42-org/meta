@@ -23,7 +23,7 @@ superseded-by: []
 
 > follows [[MADR]]
 >
-> Code paths on this page refer to the dashboard app in [systems42-dashboard](https://github.com/systems42-org/systems42-dashboard); meta no longer holds the dashboard code ([#38](https://github.com/systems42-org/meta/issues/38)).
+> Code paths on this page refer to the dashboard app in [systems42-dashboard](https://github.com/systems42-org/systems42-dashboard); meta no longer holds the dashboard code ([#38](https://github.com/systems42-org/systems42/issues/38)).
 
 ## Context and Problem Statement
 

@@ -37,7 +37,7 @@ has to decide when an entity page replaces a glossary stub.
 Use option 2. A plain term defines a concept and can link to other pages. An
 entity, value object or sum type can also carry attributes and named UML
 relationships. This supersedes [[DR-027-data-model-projected-from-two-carriers|DR-027]].
-The [agreement in issue #36](https://github.com/systems42-org/meta/issues/36#issuecomment-6958075173)
+The [agreement in issue #36](https://github.com/systems42-org/systems42/issues/36#issuecomment-6958075173)
 includes the revised implementation plan.
 
 ### Consequences

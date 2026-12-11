@@ -55,12 +55,12 @@ and its source record are the second. Both name the same decisions.
 ## Example
 
 In the Systems42 meta repository, the dashboard's requirements had two homes.
-[meta #38](https://github.com/systems42-org/meta/issues/38) stated the problem,
-the sub-issue [meta #49](https://github.com/systems42-org/meta/issues/49) took one
+[meta #38](https://github.com/systems42-org/systems42/issues/38) stated the problem,
+the sub-issue [meta #49](https://github.com/systems42-org/systems42/issues/49) took one
 point, and its comments recorded the comparison and each decision. A note in
 `sys42/spec/raw/` summarised the issue
-([meta SRC-036](https://github.com/systems42-org/meta/blob/main/sys42/spec/raw/sources/SRC-036-dashboard-requirements-one-home.md)),
+([Systems42 SRC-036](https://github.com/systems42-org/systems42/blob/main/sys42/spec/raw/sources/SRC-036-dashboard-requirements-one-home.md)),
 was grilled and captured, and the result went out as
-[meta #51](https://github.com/systems42-org/meta/pull/51). The same day, a second
+[meta #51](https://github.com/systems42-org/systems42/pull/51). The same day, a second
 person had worked on the same point without claiming it in the issue, which led to
 two competing pull requests.

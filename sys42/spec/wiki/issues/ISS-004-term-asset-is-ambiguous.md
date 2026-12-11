@@ -46,4 +46,4 @@ Decided by the human on 2026-12-01, close to option 3: the type for req42
 block 09 is called **resource** (`RES-NNN`, `wiki/resources/`), matching the
 section title R4 Resources & Team(s). Wiki content avoids the bare word
 "asset". `raw/assets/` keeps its name. Applied by
-[meta#100](https://github.com/systems42-org/meta/issues/100) and merged in [meta#187](https://github.com/systems42-org/meta/pull/187).
+[meta#100](https://github.com/systems42-org/systems42/issues/100) and merged in [meta#187](https://github.com/systems42-org/systems42/pull/187).

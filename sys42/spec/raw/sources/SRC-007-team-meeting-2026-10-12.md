@@ -19,7 +19,7 @@ German minutes of the team meeting (Starke, Gerstbach, Hruschka) of 2026-10-12: 
 
 ## Decisions while grilling
 
-Decisions of the human on 2026-12-04, in batch 6 of the rework of the functional requirements ([meta#158](https://github.com/systems42-org/meta/issues/158)).
+Decisions of the human on 2026-12-04, in batch 6 of the rework of the functional requirements ([meta#158](https://github.com/systems42-org/systems42/issues/158)).
 
 1. [[FR-009-decision-records|FR-009]] states the lasting capability. The one-time tasks of October 2026 (review of the former ADRs, hardening of the rule) leave its scope and criteria, and so do the dashboard's areas. The rule for what counts as a decision becomes a criterion, in the words of [[DR-034-decisions-as-madr-records-in-the-wiki|DR-034]].
 2. The dashboard shows more than the spec: also the architecture and the common notes and information. [[FR-010-requirements-dashboard|FR-010]] therefore says "the wiki" in its title and story.

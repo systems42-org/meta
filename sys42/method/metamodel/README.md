@@ -7,7 +7,7 @@ human explanation. Before this folder existed the same facts were restated in
 dashboard app, two req42 docs and the workflows — and drifted.
 
 The decisions behind this metamodel are the decision records of
-[Systems42 meta](https://github.com/systems42-org/meta/tree/main/sys42/spec/wiki/decisions).
+[Systems42](https://github.com/systems42-org/systems42/tree/main/sys42/spec/wiki/decisions).
 The pages here cite none of them: a project numbers its own decisions.
 
 Two levels, deliberately separated:

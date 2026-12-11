@@ -27,7 +27,7 @@ superseded-by: []
 
 The team meeting in Munich on 2026-11-30 decided to test a content type that
 holds diagrams in a text syntax, in place of the activity model
-([meta#102](https://github.com/systems42-org/meta/issues/102)). Activity
+([meta#102](https://github.com/systems42-org/systems42/issues/102)). Activity
 models were prose: a trigger, numbered steps, an outcome and exceptions. None
 of the five ACT pages had a diagram.
 
@@ -35,7 +35,7 @@ The wiki needs diagrams that agents can update when the pages they show
 change. A binary image cannot be updated by an agent, and a new diagram
 language would reinvent what PlantUML and Mermaid already do. The grilling
 session on 2026-12-02 settled the details
-([decisions on meta#102](https://github.com/systems42-org/meta/issues/102#issuecomment-7340379576)).
+([decisions on meta#102](https://github.com/systems42-org/systems42/issues/102#issuecomment-7340379576)).
 
 ## Considered Options
 

@@ -27,7 +27,7 @@ superseded-by: []
 
 [[DR-035-explicit-metamodel|DR-035]] made the [[DT-027-metamodel|metamodel]] explicit, but left the templates hand-written with "the prose the agent writes from". Today a type's fields are stated on its type page and again in its template, and the guidance for writing a page is spread over template comments and headings. A translator would have to work through that guidance to find the text a page shows.
 
-Goal and domain term have stereotypes, but nothing says which fields or sections belong to which one; template comments say it in prose. Functional requirements solve the same problem differently: since [[DR-038-functional-requirement-notations-and-levels|DR-038]] a notation extends the FR type with its own fields, levels and page body. [meta#77](https://github.com/systems42-org/meta/issues/77) asks how types, templates, stereotypes and notations should relate.
+Goal and domain term have stereotypes, but nothing says which fields or sections belong to which one; template comments say it in prose. Functional requirements solve the same problem differently: since [[DR-038-functional-requirement-notations-and-levels|DR-038]] a notation extends the FR type with its own fields, levels and page body. [meta#77](https://github.com/systems42-org/systems42/issues/77) asks how types, templates, stereotypes and notations should relate.
 
 ## Decision Drivers
 
@@ -81,7 +81,7 @@ The rules are stated once and the template stays small enough to translate by co
     - A template has no comments, except the assembly markers `<!-- super -->` and `<!-- levels: … -->` (points 13 and 14).
     - Placeholders are translated with the template, so an agent writing in another language is led by hints in that language.
 3. **Frontmatter keys stay English in every template.** They are keys, not content.
-4. **The templates move from `_templates/` to `_system/templates/<language>/`,** English first. That answers the original question of #77, why templates sit at the top level. A template's path follows from the naming rule (point 15) and the project's language, so metamodel pages name no template path. How a project selects its language is decided with [meta#65](https://github.com/systems42-org/meta/issues/65).
+4. **The templates move from `_templates/` to `_system/templates/<language>/`,** English first. That answers the original question of #77, why templates sit at the top level. A template's path follows from the naming rule (point 15) and the project's language, so metamodel pages name no template path. How a project selects its language is decided with [meta#65](https://github.com/systems42-org/systems42/issues/65).
 5. **A script assembles the empty page,** e.g. `new-page.py goal vision` or `new-page.py functional-requirement use-case --level kite`. It applies points 13 and 14, fills the variables and leaves only placeholders. Agents always use it; they never assemble a page by hand. The check, the tests and the worked example use the same script.
 
 ### Stereotypes (option 2b)
@@ -136,7 +136,7 @@ Inspect checks the pages themselves ([[FR-017-define-consistency-rules-as-checka
 
     A delivered FR keeps its delivery state. `delivery.py` compares a page with its delivery baseline as the migration would have rewritten it, so the migration's own changes are no drift, and any other change still is. This holds for every stereotype, including a `partial` use case.
 29. **The change is the metamodel's next version step** (0.5 as of today, see `metamodel-version.md`), and the dashboard makes a hard cut on it. The dashboard release that reads the new layout supports only the new version; for an older one, its warning names `migrate-stereotypes`. It does not read old and new side by side. This holds while Systems42 has no users outside the founders' projects; once it does, a change of this kind needs a transition period.
-30. **The change is delivered in three steps:** first meta (metamodel, templates, script, check and migration), then a dashboard release, then the migration in each project. The worked example in `docs/proposals/stereotypes/` is removed before the first step is merged, so it never reaches a project. A project that missed earlier migrations runs those first. A project that keeps its own rules in `AGENTS.md`, such as language rules, has them in `custom/conventions.md` before its step, since sync replaces `AGENTS.md`; [meta#142](https://github.com/systems42-org/meta/issues/142) added that file, and sync never touches it.
+30. **The change is delivered in three steps:** first meta (metamodel, templates, script, check and migration), then a dashboard release, then the migration in each project. The worked example in `docs/proposals/stereotypes/` is removed before the first step is merged, so it never reaches a project. A project that missed earlier migrations runs those first. A project that keeps its own rules in `AGENTS.md`, such as language rules, has them in `custom/conventions.md` before its step, since sync replaces `AGENTS.md`; [meta#142](https://github.com/systems42-org/systems42/issues/142) added that file, and sync never touches it.
 
 ### Consequences
 
@@ -170,10 +170,10 @@ The consistency check passes with points 20 to 27, and the script assembles ever
 
 ## More Information
 
-Discussed on [meta#77](https://github.com/systems42-org/meta/issues/77) and [meta#65](https://github.com/systems42-org/meta/issues/65), building on the discussion in Munich. A worked example with goal, domain term and use case, each also shown assembled, and real pages after the change are in `docs/proposals/stereotypes/`.
+Discussed on [meta#77](https://github.com/systems42-org/systems42/issues/77) and [meta#65](https://github.com/systems42-org/systems42/issues/65), building on the discussion in Munich. A worked example with goal, domain term and use case, each also shown assembled, and real pages after the change are in `docs/proposals/stereotypes/`.
 
 Amends [[DR-035-explicit-metamodel|DR-035]]: templates no longer carry the prose the agent writes from (its "Neutral" consequence), the construct `notation` becomes `stereotype`, and file names follow point 15. Amends [[DR-038-functional-requirement-notations-and-levels|DR-038]]: a notation is now an FR stereotype, and its template is a file of its own.
 
-Open for [meta#65](https://github.com/systems42-org/meta/issues/65): type pages carry `label_de`, a translated text on an otherwise English page. Metamodel 0.4 gave every page an optional `translations:` map for its title ([meta#143](https://github.com/systems42-org/meta/issues/143)); the metamodel pages could use the same instead of `label_de`.
+Open for [meta#65](https://github.com/systems42-org/systems42/issues/65): type pages carry `label_de`, a translated text on an otherwise English page. Metamodel 0.4 gave every page an optional `translations:` map for its title ([meta#143](https://github.com/systems42-org/systems42/issues/143)); the metamodel pages could use the same instead of `label_de`.
 
-Not part of this decision: other metamodel keys whose names mislead, e.g. `block` (req42 calls them sections), a rule's `source`, and bare `DR-NNN` citations in shipped metamodel pages. They are collected for a separate change in [meta#140](https://github.com/systems42-org/meta/issues/140).
+Not part of this decision: other metamodel keys whose names mislead, e.g. `block` (req42 calls them sections), a rule's `source`, and bare `DR-NNN` citations in shipped metamodel pages. They are collected for a separate change in [meta#140](https://github.com/systems42-org/systems42/issues/140).

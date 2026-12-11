@@ -49,11 +49,11 @@ rename is a `CHANGELOG.md` entry, not a decision record
 2. Keep **Clarify** — no change. The overlap with Inspect stays, and the
    definitions have to carry the distinction.
 
-**Tracking.** [meta#75](https://github.com/systems42-org/meta/issues/75)
+**Tracking.** [meta#75](https://github.com/systems42-org/systems42/issues/75)
 holds the migration plan.
 
 **Resolution.** Option 1, decided at the team meeting in Munich on
-2026-11-30 ([meta#75](https://github.com/systems42-org/meta/issues/75#issuecomment-7286026033)):
+2026-11-30 ([meta#75](https://github.com/systems42-org/systems42/issues/75#issuecomment-7286026033)):
 the loop is called **Resolve**. [[DT-020-resolve|DT-020]],
 [[ACT-003-resolve|ACT-003]] and [[FR-028-resolve-open-issues-with-the-ai|FR-028]]
 keep their IDs under new titles and file names, with the old names as

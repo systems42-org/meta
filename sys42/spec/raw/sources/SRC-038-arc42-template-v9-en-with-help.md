@@ -15,4 +15,4 @@ captured-pages: ["[[DR-040-arc42-sections-4-6-7-8-as-content-types]]"]
 
 # arc42 template 9.1, EN, with help
 
-The arc42 template with its help texts; captured for sections 4, 6, 7 and 8 only, the others already live in the commons ([meta issue #57](https://github.com/systems42-org/meta/issues/57)).
+The arc42 template with its help texts; captured for sections 4, 6, 7 and 8 only, the others already live in the commons ([meta issue #57](https://github.com/systems42-org/systems42/issues/57)).

@@ -25,7 +25,7 @@ superseded-by: []
 
 ## Context and Problem Statement
 
-A wiki's language is a per-project choice ([[CON-005-ubiquitous-language-is-english|CON-005]] records meta's). The product did not follow it: every new wiki shipped German, the req42 framework text in `docs/req42/`, German section names in its README and the anchor, and German labels in the metamodel. An English project could not switch it off, and every sync brought it back. The trigger was isaqb-atrium, which is to be English-only. At the same time, many DACH organisations work in German, and arc42 and req42 have official German translations. [meta#65](https://github.com/systems42-org/meta/issues/65) asks which language the product speaks and where German lives.
+A wiki's language is a per-project choice ([[CON-005-ubiquitous-language-is-english|CON-005]] records meta's). The product did not follow it: every new wiki shipped German, the req42 framework text in `docs/req42/`, German section names in its README and the anchor, and German labels in the metamodel. An English project could not switch it off, and every sync brought it back. The trigger was isaqb-atrium, which is to be English-only. At the same time, many DACH organisations work in German, and arc42 and req42 have official German translations. [meta#65](https://github.com/systems42-org/systems42/issues/65) asks which language the product speaks and where German lives.
 
 ## Considered Options
 
@@ -66,6 +66,6 @@ Chosen option: **D**, because it keeps the German the DACH audience needs and le
 
 ## More Information
 
-Direction agreed on [meta#65](https://github.com/systems42-org/meta/issues/65) (2026-12-01). The design draft is `raw/multilanguage-design.md`; it proposed language folders for the reading copies and a label catalog, both replaced here by removing the copies and by inline `translations:`. The trial branch `product/english-only` served as the checklist of every place German shipped.
+Direction agreed on [meta#65](https://github.com/systems42-org/systems42/issues/65) (2026-12-01). The design draft is `raw/multilanguage-design.md`; it proposed language folders for the reading copies and a label catalog, both replaced here by removing the copies and by inline `translations:`. The trial branch `product/english-only` served as the checklist of every place German shipped.
 
 Amends [[DR-007-req42-as-umbrella-anchor|DR-007]]: there is no longer a mirror under `docs/req42/`; the anchor links the upstream text. Amends [[DR-011-method-and-reference-layer|DR-011]]: `docs/` keeps distilled references such as `docs/methods/`, but none for req42.

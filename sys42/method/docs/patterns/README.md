@@ -48,4 +48,4 @@ Patterns we have seen once, not yet written up:
 
 - **Observation.** Someone notices a defect or an odd behaviour and writes it down,
   for example "the dashboard stopped in Firefox while a page was open"
-  ([meta SRC-011](https://github.com/systems42-org/meta/blob/main/sys42/spec/raw/sources/SRC-011-dashboard-firefox-shutdown.md)).
+  ([Systems42 SRC-011](https://github.com/systems42-org/systems42/blob/main/sys42/spec/raw/sources/SRC-011-dashboard-firefox-shutdown.md)).

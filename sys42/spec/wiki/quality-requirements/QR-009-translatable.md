@@ -25,7 +25,7 @@ testable: false
 - **Measure.** Only text a reader sees is translated. No structure, field or rule has to be rebuilt.
 
 > [!note] Stub
-> To be detailed from [meta#65](https://github.com/systems42-org/meta/issues/65).
+> To be detailed from [meta#65](https://github.com/systems42-org/systems42/issues/65).
 
 **Applies to.** The [[DT-027-metamodel|metamodel]] and its page templates.
 **Tensions.** More languages must not enlarge an agent's context ([[QR-010-small-agent-context|QR-010]]).

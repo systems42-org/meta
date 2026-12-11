@@ -69,4 +69,4 @@ what was filed ([[DT-004-inspect|Inspect]]); answering the questions and Issues
 > - No success metric yet.
 > - The grilling pass before pages are written, the closing round and the
 >   archiving of the source are in no source, so this page does not state them
->   ([meta#165](https://github.com/systems42-org/meta/issues/165)).
+>   ([meta#165](https://github.com/systems42-org/systems42/issues/165)).

@@ -32,7 +32,7 @@ requirements touch more than one quality: finding the requirements of a
 building block quickly is maintainable and usable at once. ISO 25010 forces
 one place in a strict hierarchy. The human asked for quality requirements
 along the Q42 approach of arc42, with more than one tag
-([meta#35](https://github.com/systems42-org/meta/issues/35)). The
+([meta#35](https://github.com/systems42-org/systems42/issues/35)). The
 systems42-dashboard wiki had already used Q42 `dimensions:` locally, and the
 next method sync would have turned it back.
 

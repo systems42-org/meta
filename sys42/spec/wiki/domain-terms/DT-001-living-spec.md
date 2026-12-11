@@ -48,5 +48,5 @@ is the structure that holds a living spec.
 > continuously in sync with the implementation", which excluded analyst-only
 > teams. Still `agreed: false` — the mechanism that keeps the spec current
 > (what triggers an update, who/what verifies drift) is not yet captured as a
-> requirement. Broadened on 2026-12-10 (human decision, [meta#166](https://github.com/systems42-org/meta/issues/166)): the spec
+> requirement. Broadened on 2026-12-10 (human decision, [meta#166](https://github.com/systems42-org/systems42/issues/166)): the spec
 > holds architecture knowledge and decisions as well as requirements.

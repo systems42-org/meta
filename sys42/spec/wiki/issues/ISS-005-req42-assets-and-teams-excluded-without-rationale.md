@@ -30,7 +30,7 @@ that Assets and Teams should be excluded (2026-10-07) and deferred the decision.
 - `_system/anchors/req42.md` mapping table: "09 Assets | *out of scope* — project
   resourcing", "10 Teams | *out of scope* — org/team setup"; prose: "project-management
   concerns we deliberately don't capture".
-- the former `docs/req42/README.md` (removed with [meta#65](https://github.com/systems42-org/meta/issues/65)): "does **not** model the project-management blocks
+- the former `docs/req42/README.md` (removed with [meta#65](https://github.com/systems42-org/systems42/issues/65)): "does **not** model the project-management blocks
   (09 Assets, 10 Teams, 11 Roadmaps)".
 - Introduced with the initial commit; [[DR-007-req42-as-umbrella-anchor|DR-007]] (req42 as umbrella anchor) maps the
   blocks but gives no rationale for the cut — contrary to [[DR-001-record-architecture-decisions|DR-001]] (structural
@@ -52,7 +52,7 @@ Decided by the human on 2026-12-01, a variant of option 1: blocks 09 and
 Team(s). R4 says what the project can afford and when: budget, time,
 infrastructure and teams side by side. A team is a resource page and links its
 members to stakeholders where they are stakeholders. Stakeholders get no team
-hierarchy ([meta#103](https://github.com/systems42-org/meta/issues/103) closed). Fields: `kind`, `amount`, `unit`,
+hierarchy ([meta#103](https://github.com/systems42-org/systems42/issues/103) closed). Fields: `kind`, `amount`, `unit`,
 `available`, `members`. A resource is something given that the project uses
 up. A constraint narrows the choice of solutions, so a fixed deadline is a
 resource. On 2026-12-02 the human confirmed this against req42's
@@ -60,6 +60,6 @@ resource. On 2026-12-02 the human confirmed this against req42's
 are not goals, but constraints"): the tip separates goals from everything
 else and does not place deadlines in section 07. The `resource` type page
 names the tip and this reading. Roadmap elements (R5) link the resources they draw on with
-`uses:` ([meta#104](https://github.com/systems42-org/meta/issues/104)). Block 11 Roadmaps follows in [meta#104](https://github.com/systems42-org/meta/issues/104). The human
-chose no decision record: the issue text in [meta#100](https://github.com/systems42-org/meta/issues/100) carries the
-choice. The change was merged in [meta#187](https://github.com/systems42-org/meta/pull/187).
+`uses:` ([meta#104](https://github.com/systems42-org/systems42/issues/104)). Block 11 Roadmaps follows in [meta#104](https://github.com/systems42-org/systems42/issues/104). The human
+chose no decision record: the issue text in [meta#100](https://github.com/systems42-org/systems42/issues/100) carries the
+choice. The change was merged in [meta#187](https://github.com/systems42-org/systems42/pull/187).

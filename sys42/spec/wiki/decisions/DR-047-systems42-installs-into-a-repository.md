@@ -56,8 +56,8 @@ An installer installs into any repository and upgrades an install to another rel
 - Bad: the installer must leave a repository's own files alone and detect conflicts, which `new` never had to do.
 - Bad: `git clone` of a Systems42 repository is no longer the install; an installer step is ([[DR-049-systems42-lives-in-one-visible-sys42-folder-with-method-spec|DR-049]] amends [[DR-037-agents-md-and-agents-skills-as-canonical-locations|DR-037]]).
 - Bad: spec changes enter code repositories, where `main` is often protected. The commit policy in `AGENTS.md` assumes drafts go to `main`.
-- `meta`, systems42-dashboard and isaqb-atrium move to the new layout, `meta` in the same change as its rename to `systems42` ([meta#193](https://github.com/systems42-org/meta/issues/193)).
+- `meta`, systems42-dashboard and isaqb-atrium move to the new layout, `meta` in the same change as its rename to `systems42` ([meta#193](https://github.com/systems42-org/systems42/issues/193)).
 
 ## More Information
 
-How a release is built and an upgrade knows its files is still [[DR-031-product-export-via-allow-list-script|DR-031]]. Distribution for go-live is a release download plus an install script ([meta#78](https://github.com/systems42-org/meta/issues/78), [meta#79](https://github.com/systems42-org/meta/issues/79)).
+How a release is built and an upgrade knows its files is still [[DR-031-product-export-via-allow-list-script|DR-031]]. Distribution for go-live is a release download plus an install script ([meta#78](https://github.com/systems42-org/systems42/issues/78), [meta#79](https://github.com/systems42-org/systems42/issues/79)).

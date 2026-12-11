@@ -14,9 +14,9 @@ local copy of the repository.
 [Download GitHub Desktop](https://desktop.github.com/)
 
 1. In GitHub Desktop, choose **File → Clone Repository…**, then select **URL**.
-2. Paste `https://github.com/systems42-org/meta` into the URL field, choose
+2. Paste `https://github.com/systems42-org/systems42` into the URL field, choose
    where to save the folder, and click **Clone**.
-   [Systems42 repository](https://github.com/systems42-org/meta)
+   [Systems42 repository](https://github.com/systems42-org/systems42)
 
 In the next section, select your wiki folder. It contains `AGENTS.md` and the
 `sys42/spec/raw/` and `sys42/spec/wiki/` folders.

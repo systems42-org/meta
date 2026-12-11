@@ -26,7 +26,7 @@ superseded-by: []
 
 The metamodel had only arc42 section 5 (A2, [[DR-036-arc42-building-blocks-and-drivers|DR-036]]);
 A1, A3, A4 and A5 were `planned`. The dashboard needs them
-([meta issue #57](https://github.com/systems42-org/meta/issues/57)). Sections
+([meta issue #57](https://github.com/systems42-org/systems42/issues/57)). Sections
 1–3 and 9–12 are already commons and must not be duplicated.
 
 Prior art: isaqb-atrium already modelled A3–A5 in its
@@ -58,7 +58,7 @@ Taken over from atrium DR-010:
   `technology:`, `connects: [{to, protocol?, note?}]`;
 - concept `category:` and `applies-to:` for blocks and nodes, with the
   inverse *governed by*;
-  > Amended 2026-12-02 ([meta#106](https://github.com/systems42-org/meta/issues/106)):
+  > Amended 2026-12-02 ([meta#106](https://github.com/systems42-org/systems42/issues/106)):
   > the inverse is called *concepts applied*, and a deployment node names no
   > `drivers:`; its rationale runs through `decisions:`.
 - `state: outdated | current | planned | target` (empty = target) and

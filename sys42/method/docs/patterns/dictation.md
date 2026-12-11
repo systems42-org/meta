@@ -41,7 +41,7 @@ precise decisions.
 ## Example
 
 The Systems42 loops were dictated: capture and inspect on 2026-10-06
-([meta SRC-005](https://github.com/systems42-org/meta/blob/main/sys42/spec/raw/sources/SRC-005-capture-loop-definition.md),
-[meta SRC-006](https://github.com/systems42-org/meta/blob/main/sys42/spec/raw/sources/SRC-006-inspect-loop-definition.md)). Both
+([Systems42 SRC-005](https://github.com/systems42-org/systems42/blob/main/sys42/spec/raw/sources/SRC-005-capture-loop-definition.md),
+[Systems42 SRC-006](https://github.com/systems42-org/systems42/blob/main/sys42/spec/raw/sources/SRC-006-inspect-loop-definition.md)). Both
 started as a few rough paragraphs and became domain terms, an activity model and
 Issues through grilling.

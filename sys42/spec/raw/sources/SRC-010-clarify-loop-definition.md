@@ -19,7 +19,7 @@ Dictated definition of Systems42's third loop, Clarify: humans pick an Issue fro
 
 ## Decisions while grilling
 
-Decided by the human on 2026-12-04, in the rework of FR-028 ([meta#161](https://github.com/systems42-org/meta/issues/161)):
+Decided by the human on 2026-12-04, in the rework of FR-028 ([meta#161](https://github.com/systems42-org/systems42/issues/161)):
 
 1. An Issue can concern requirements, architecture, business or other content. FR-028 says "the pages or notes it concerns", not "the spec".
 2. An Issue can be resolved in part. It then says what is settled and what is left, and its status is `in-progress`.

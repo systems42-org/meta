@@ -36,6 +36,6 @@ resolved: 2026-12-02
 diagrams are stored pages of the type `diagram`, written in PlantUML or
 Mermaid. The former activity models [[ACT-001-capture|ACT-001]] to ACT-005
 kept their IDs as diagram pages. No diagram shows what a projection already
-shows (decision 2 on https://github.com/systems42-org/meta/issues/102). If a
+shows (decision 2 on https://github.com/systems42-org/systems42/issues/102). If a
 projection of activity flows from use-case requirements comes later, the
 stored diagrams it duplicates go.

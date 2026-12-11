@@ -27,7 +27,7 @@ superseded-by: []
 Every operation appended an entry to `_system/log.md`, and
 [[DR-006-provenance-records-location|DR-006]] made it the only home of
 narrative. The team meeting in Munich on 2026-11-30 asked whether the wiki
-needs that log at all ([meta#95](https://github.com/systems42-org/meta/issues/95)).
+needs that log at all ([meta#95](https://github.com/systems42-org/systems42/issues/95)).
 
 Findings on 2026-12-01: 65 entries and 74 KB in two months, 85 of 292 commits
 touched the file, and in 8 of 69 merges both sides had changed it. No code
@@ -54,7 +54,7 @@ place a reader already looks:
   never holds the only copy of a decision.
 - **Grilling and closing-round answers:** the source record, under
   **Closing round** and **Decisions while grilling**
-  ([meta#94](https://github.com/systems42-org/meta/issues/94)).
+  ([meta#94](https://github.com/systems42-org/systems42/issues/94)).
 - **An Issue's decision:** its **Resolution**. **Implement results:** the
   FR's delivery fields and the PR.
 - **Retired IDs:** git history. Capture finds the highest ID ever used with

@@ -15,7 +15,7 @@ captured-pages: ["[[DT-001-living-spec]]", "[[DT-029-specification-wiki]]", "[[D
 
 # Meta repository directory definitions
 
-Peter Hruschka's definitions of every directory in `meta`, with why each exists and his annotations in German, from [meta#179](https://github.com/systems42-org/meta/pull/179) (5 December 2026). A first capture on that branch was never merged; this one takes over its term pages and IDs.
+Peter Hruschka's definitions of every directory in `meta`, with why each exists and his annotations in German, from [meta#179](https://github.com/systems42-org/systems42/pull/179) (5 December 2026). A first capture on that branch was never merged; this one takes over its term pages and IDs.
 
 ## Closing round
 - Hruschka's note that `sys42-new-project` should come first is settled by [[DR-047-systems42-installs-into-a-repository]]: the installer is the first step, before Bootstrap.
@@ -29,7 +29,7 @@ Peter Hruschka's definitions of every directory in `meta`, with why each exists 
   - `raw/examples/` is deleted. It has been empty since September.
   - The systems42 brand moves into the method. A project's own brand goes into `custom/brand/`, and `brand/` in `meta` goes once the dashboard reads the method's brand. Its newer `intro.html` goes there first.
   - `docs/superpowers/` stays in `meta` only, outside the method, and is never shipped.
-  - The product ships no `Makefile`. The dashboard starter goes to `sys42/dashboard.sh`, owned by the installer. A Windows starter follows with [meta#87](https://github.com/systems42-org/meta/issues/87). `meta` keeps a maintainer `Makefile`, which absorbs `meta.mk`.
+  - The product ships no `Makefile`. The dashboard starter goes to `sys42/dashboard.sh`, owned by the installer. A Windows starter follows with [meta#87](https://github.com/systems42-org/systems42/issues/87). `meta` keeps a maintainer `Makefile`, which absorbs `meta.mk`.
   - `ABOUT-SYSTEMS42.md`, `CHANGELOG.md` and the `migrate-*.py` scripts go to the method.
 - [[DR-049-systems42-lives-in-one-visible-sys42-folder-with-method-spec]] records the brand, the dashboard starter, the missing `Makefile` and the maintainer files.
 - Checked against the repository: the definitions of `_system/workflows/`, `_templates/`, notations, `docs/req42/`, `docs/superpowers/`, the metamodel rules (Inspect applies them, not the linter) and the Recover skill no longer hold or were wrong. The pages above state the current facts.

@@ -39,6 +39,6 @@ defined); future glossary terms for *consistency* and *traceability*.
 "which standard" to defining review-readiness as a whole: the standard, the
 criteria as checks, the scope, what it produces, and the effect on
 [[GOAL-002-reliable-specifications-faster|GOAL-002]]. Worked on in
-[meta#125](https://github.com/systems42-org/meta/issues/125).
+[meta#125](https://github.com/systems42-org/systems42/issues/125).
 
 **Resolution.**
