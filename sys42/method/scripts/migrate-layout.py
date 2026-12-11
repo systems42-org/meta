@@ -35,8 +35,9 @@ It runs in two phases, so that Git keeps every file's history: the first run
 only moves files; commit them. The second run, with the same options, rewrites
 paths and fields; commit that too. A further run changes nothing.
 
-The script stops before changing anything when the working tree is not clean
-or `_system/` holds something it does not know: move that first.
+The script stops before changing anything when the working tree is not clean,
+the project's metamodel is older than 0.7, or `_system/` holds something it
+does not know: move that first.
 """
 from __future__ import annotations
 
@@ -100,6 +101,10 @@ work on it, read `sys42/method/AGENTS.md`, the schema, and follow it. The
 {BLOCK_END}
 """
 
+# The last commit of the method in meta before the sys42/ layout: its
+# new-project.sh and migrations bring an older project to metamodel 0.7.
+LAST_ROOT_LAYOUT = "systems42-org/systems42 at commit 38a597f"
+
 TEXT_SUFFIXES = {".md", ".yaml", ".yml", ".py", ".sh", ".json", ".txt", ".html", ".toml"}
 
 
@@ -161,6 +166,12 @@ def preflight(root: Path) -> bool:
         return False
     if not (root / "_system" / "wiki.yaml").exists():
         sys.exit("migrate-layout: no _system/wiki.yaml and no sys42/sys42.yaml: not a Systems42 project")
+    version = root / "_system" / "metamodel" / "metamodel-version.md"
+    m = re.search(r'^version:\s*"?([0-9.]+)', version.read_text(encoding="utf-8"), re.M) if version.exists() else None
+    if not m or tuple(int(x) for x in m.group(1).split(".")) < (0, 7):
+        sys.exit(f"migrate-layout: the project's metamodel is {m.group(1) if m else 'unknown'}, the move needs 0.7. "
+                 "Bring it to 0.7 first with new-project.sh sync and its migrations from the last "
+                 f"method before the sys42/ layout ({LAST_ROOT_LAYOUT}), then run this script.")
     unknown = sorted(p.name for p in (root / "_system").iterdir()
                      if p.name not in KNOWN_SYSTEM and p.name != "__pycache__")
     if unknown:
@@ -278,18 +289,22 @@ def rewrite_github_links(run: Run, repos: list[str], method_source: bool) -> Non
             run.write(rel, new)
 
 
+def with_agents_block(text: str) -> str:
+    """The root AGENTS.md with the Systems42 block added or brought up to date.
+    Also used by new-project.sh; everything outside the block stays as it is."""
+    if BLOCK_BEGIN in text:
+        return re.sub(re.escape(BLOCK_BEGIN) + r".*?" + re.escape(BLOCK_END) + r"\n?", lambda _: BLOCK, text, flags=re.S)
+    if text.strip():
+        return text.rstrip("\n") + "\n\n" + BLOCK
+    return "# Agent instructions\n\n" + BLOCK
+
+
 def write_agents_block(run: Run) -> None:
     path = run.root / "AGENTS.md"
     text = path.read_text(encoding="utf-8") if path.exists() else ""
     if text.lstrip().startswith(SCHEMA_HEADINGS):
         sys.exit("migrate-layout: the root AGENTS.md is still the schema; it should have moved")
-    if BLOCK_BEGIN in text:
-        new = re.sub(re.escape(BLOCK_BEGIN) + r".*?" + re.escape(BLOCK_END) + r"\n?", BLOCK, text, flags=re.S)
-    elif text.strip():
-        new = text.rstrip("\n") + "\n\n" + BLOCK
-    else:
-        new = "# Agent instructions\n\n" + BLOCK
-    run.write("AGENTS.md", new)
+    run.write("AGENTS.md", with_agents_block(text))
 
 
 def main() -> None:
