@@ -205,8 +205,8 @@ Former ADRs keep their number (ADR-NNNN → DR-NNN, see DR-034); gaps are record
 - [ISS-001](../wiki/issues/ISS-001-open-source-license-not-chosen.md) — Which open-source license does Systems42 use? Resolved 2026-12-02: MIT for code, CC BY-SA 4.0 for method content (LICENSE, meta#85).
 - [ISS-002](../wiki/issues/ISS-002-goal-baselines-missing.md) — Objectives lack baselines, targets and horizons. Resolved 2026-12-02: three baselines measured from Git, the rest estimated, all with target and horizon.
 - [ISS-003](../wiki/issues/ISS-003-standard-definition-for-review-ready-spec.md) — Which standard defines "review-ready", "contradiction-free" and "traceable"? open, minor, question; ISO/IEC/IEEE 29148 added as option 5.
-- [ISS-004](../wiki/issues/ISS-004-term-asset-is-ambiguous.md) — The term "asset" is ambiguous. open, minor, ambiguity.
-- [ISS-005](../wiki/issues/ISS-005-req42-assets-and-teams-excluded-without-rationale.md) — Why are req42 sections 09 Assets and 10 Teams out of scope? open, major, gap.
+- [ISS-004](../wiki/issues/ISS-004-term-asset-is-ambiguous.md) — The term "asset" is ambiguous. resolved, minor, ambiguity.
+- [ISS-005](../wiki/issues/ISS-005-req42-assets-and-teams-excluded-without-rationale.md) — Why are req42 sections 09 Assets and 10 Teams out of scope? resolved, major, gap.
 - [ISS-006](../wiki/issues/ISS-006-separate-product-from-project-content.md) — How are product files separated from project content? resolved 2026-10-10 by [[DR-031-product-export-via-allow-list-script|DR-031]] (export script over an allow-list), major, risk.
 - [ISS-007](../wiki/issues/ISS-007-pass-thresholds-for-model-and-harness-independence.md) — How many models and harnesses must pass QR-001/QR-002? Resolved 2026-12-02: a reference set of 3 harnesses, 2 frontier models and 1 local LLM.
 - [ISS-008](../wiki/issues/ISS-008-clarify-loop-is-referenced-but-undefined.md) — The Clarify loop is referenced by Capture and Inspect but nowhere defined. resolved 2026-10-16 (option 3; GLO-020, ACT-003, FR-028), major, gap.
