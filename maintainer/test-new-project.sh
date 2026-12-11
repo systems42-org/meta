@@ -49,7 +49,6 @@ for p in AGENTS.md CLAUDE.md README.md CHANGELOG.md sys42/dashboard.sh .gitignor
   [ -e "$TARGET/$p" ]; check $? "ships $p"
 done
 [ ! -e "$TARGET/sys42/method/workflows" ]; check $? "new ships no sys42/method/workflows/ (meta#191)"
-cmp -s "$SRC_ROOT/AGENTS.md" "$TARGET/AGENTS.md"; check $? "AGENTS.md is byte-identical to the source"
 cmp -s "$SRC_ROOT/CLAUDE.md" "$TARGET/CLAUDE.md"; check $? "CLAUDE.md is byte-identical to the source"
 cmp -s "$SRC_ROOT/sys42/method/writing-style.md" "$TARGET/sys42/method/writing-style.md"; check $? "writing style is byte-identical to the source"
 cmp -s "$SRC_ROOT/README.md" "$TARGET/README.md"; check $? "new starts the project's README from the source's"
@@ -71,8 +70,8 @@ cmp -s "$TMP/launchers/v$PIN/dashboard.sh" "$TARGET/sys42/dashboard.sh"; check $
 cmp -s "$SRC_ROOT/.gitignore" "$TARGET/.gitignore"; check $? "new starts the project's .gitignore as a copy"
 [ ! -e "$TARGET/Makefile" ] && [ ! -e "$TARGET/meta.mk" ]; check $? "new ships no Makefile (DR-049)"
 cmp -s "$SRC_ROOT/sys42/method/AGENTS.md" "$TARGET/sys42/method/AGENTS.md"; check $? "the schema ships as sys42/method/AGENTS.md"
-grep -q 'sys42:begin' "$TARGET/AGENTS.md" && grep -q 'sys42/method/AGENTS.md' "$TARGET/AGENTS.md"
-check $? "new writes a root AGENTS.md with the Systems42 block"
+grep -q 'sys42:begin' "$TARGET/AGENTS.md" && grep -q 'sys42/method/AGENTS.md' "$TARGET/AGENTS.md" && ! grep -q "Maintaining the method" "$TARGET/AGENTS.md"
+check $? "new writes a root AGENTS.md with only the Systems42 block"
 [ ! -e "$TARGET/sys42/method/adr" ]; check $? "no sys42/method/adr/ (decisions are wiki content, DR-034)"
 [ -d "$TARGET/sys42/spec/wiki/decisions" ] && only_gitkeep "$TARGET/sys42/spec/wiki/decisions"; check $? "sys42/spec/wiki/decisions exists and is empty"
 [ -e "$TARGET/sys42/method/templates/en/template.decision-record.md" ]; check $? "ships the decision-record template"
