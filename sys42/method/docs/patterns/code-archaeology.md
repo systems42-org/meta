@@ -3,7 +3,7 @@
 Something exists and works, but no requirement says what it should do. The agent
 reads the code, describes what it does today, and that description is captured.
 
-The [Recover loop](../../.agents/skills/sys42-recover/SKILL.md) (`sys42-recover` skill) does
+The [Recover loop](../../../../.agents/skills/sys42-recover/SKILL.md) (`sys42-recover` skill) does
 this for a whole scope, top-down to a limited depth, and writes the report.
 
 ## When it fits

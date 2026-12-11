@@ -417,8 +417,8 @@ python3 "$ML" --method-source "$OLD" >"$TMP/ml-1.out" 2>&1 && oldq add -A && old
   && [ -f "$OLD/sys42/sys42.yaml" ] && [ ! -e "$OLD/_system" ] && [ ! -e "$OLD/wiki" ] \
   && [ -d "$OLD/sys42/spec/raw/captured" ] && [ ! -e "$OLD/sys42/spec/raw/ingested" ] && [ -f "$OLD/sys42/method/AGENTS.md" ]
 check $? "the first run moves everything into sys42/"
-[ -z "$(git -C "$OLD" show -M --name-status HEAD | grep -E '^(A|M)\s')" ]
-check $? "the first run only renames and deletes, so Git keeps every file's history"
+[ -z "$(git -C "$OLD" show -M --name-status HEAD | grep -E '^(A|M)\s' | grep -v '\.gitignore$')" ]
+check $? "the first run only renames and deletes (and ignores Obsidian state), so Git keeps every file's history"
 python3 "$ML" --method-source "$OLD" >"$TMP/ml-2.out" 2>&1 && oldq add -A && oldq commit -q -m rewrites \
   && ! grep -rq '^ingested-pages:' "$OLD/sys42/spec/raw/sources" && grep -rq '^captured-pages:' "$OLD/sys42/spec/raw/sources" \
   && ! grep -rq '^status: ingested' "$OLD/sys42/spec/raw/sources" && grep -q 'sys42:begin' "$OLD/AGENTS.md" \
@@ -438,6 +438,31 @@ check $? "a third run changes nothing"
 "$SCRIPT" sync "$OLD" --force >"$TMP/ml-sync.out" 2>&1 && oldq add -A && oldq commit -q -m synced \
   && python3 "$OLD/sys42/method/scripts/metamodel-lint.py" >"$TMP/ml-lint.out" 2>&1
 check $? "the moved project syncs and passes the metamodel lint"
+
+echo "== migrate-layout: a project's own brand folder, pinned links, Obsidian state"
+PRJ="$TMP/old-project"
+mkdir -p "$PRJ" && git -C "$SRC_ROOT" archive 38a597f | tar -x -C "$PRJ"
+rm -rf "$PRJ/docs/superpowers" "$PRJ/meta.mk"
+prjq() { git -C "$PRJ" -c user.name=test -c user.email=test@example.invalid "$@"; }
+git -C "$PRJ" init -q && git -C "$PRJ" remote add origin https://github.com/acme/foo-shop
+mv "$PRJ/brand" "$PRJ/branding"
+sed -i.bak 's|^brand:.*|brand: branding/  # own marks|' "$PRJ/_system/wiki.yaml" && rm "$PRJ/_system/wiki.yaml.bak"
+printf '%s\n' '[pinned](https://github.com/acme/foo-shop/blob/1ace642/_system/README.md)' \
+  '[live](https://github.com/acme/foo-shop/blob/main/_system/README.md)' > "$PRJ/docs/links.md"
+prjq add -A && prjq commit -q -m "old layout"
+echo '{"active": "x"}' > "$PRJ/.obsidian/workspace.json"
+python3 "$ML" "$PRJ" >"$TMP/prj-1.out" 2>&1 && prjq add -A \
+  && [ -z "$(git -C "$PRJ" diff --cached --name-only | grep workspace)" ] \
+  && grep -qx 'sys42/.obsidian/workspace.json' "$PRJ/.gitignore" && [ -f "$PRJ/sys42/.obsidian/workspace.json" ]
+check $? "the move keeps Obsidian's window state out of git at its new place"
+prjq commit -q -m moves && python3 "$ML" "$PRJ" >"$TMP/prj-2.out" 2>&1 && prjq add -A && prjq commit -q -m rewrites
+[ -f "$PRJ/sys42/custom/brand/mark-light.svg" ] && grep -q '^brand: custom/brand/  # own marks' "$PRJ/sys42/sys42.yaml"
+check $? "a brand folder of any name moves to sys42/custom/brand/, and sys42.yaml names it there"
+grep -qF 'blob/1ace642/_system/README.md' "$PRJ/sys42/method/docs/links.md" 2>/dev/null \
+  || grep -qF 'blob/1ace642/_system/README.md' "$PRJ/docs/links.md"
+check $? "a link pinned to a commit keeps its path"
+grep -rqF 'blob/main/sys42/method/README.md' "$PRJ/docs/links.md" "$PRJ/sys42/method/docs/" 2>/dev/null
+check $? "a link to a branch follows the move"
 
 echo "== sync stops when wiki.yaml names no language (meta#65)"
 "$SCRIPT" new "$TMP/nolang" --name "No Lang" --no-git >/dev/null 2>&1

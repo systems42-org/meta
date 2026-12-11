@@ -146,5 +146,5 @@ a new template or content type should look like. `harvest` is the way back.
   `sync` preserves them, while `harvest` carries only the product READMEs,
   never project-specific stereotype files.
 - **Never widen the allow-list ad hoc.** It lives at the top of
-  `new-project.sh` and is tested by `sys42/method/scripts/test-new-project.sh`.
+  `new-project.sh`.
   Shipping a new path amends the export decision; record it, don't just edit.

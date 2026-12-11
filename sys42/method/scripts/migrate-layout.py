@@ -203,6 +203,24 @@ def move_all(run: Run, method_source: bool) -> None:
 JUNK = {"__pycache__", ".DS_Store", ".pytest_cache"}
 
 
+OBSIDIAN_STATE = ("workspace.json", "workspace-mobile.json")
+
+
+def ignore_obsidian_state(run: Run) -> None:
+    """Obsidian's window state moved with .obsidian/; ignore it at the new
+    place, or the next `git add -A` commits it."""
+    rel = ".gitignore"
+    path = run.root / rel
+    text = path.read_text(encoding="utf-8") if path.exists() else ""
+    lines = [l for l in text.splitlines()
+             if l.strip().lstrip("/") not in {f".obsidian/{f}" for f in OBSIDIAN_STATE}]
+    lines += [f"sys42/.obsidian/{f}" for f in OBSIDIAN_STATE if f"sys42/.obsidian/{f}" not in lines]
+    new = "\n".join(lines) + "\n"
+    moved = (run.root / ("." if run.dry else "sys42") / ".obsidian").is_dir()
+    if moved and new != text:
+        run.write(rel, new)
+
+
 def remove_leftovers(root: Path) -> None:
     """Delete old folders that git mv left holding only ignored files."""
     import shutil
@@ -223,13 +241,20 @@ def path_map(method_source: bool) -> list[tuple[str, str]]:
     return sorted(pairs, key=lambda p: len(p[0]), reverse=True)
 
 
-def rewrite_config(run: Run) -> None:
+def rewrite_config(run: Run, method_source: bool) -> None:
     rel = "sys42/sys42.yaml"
     path = run.root / rel
     if not path.exists():
         return
     text = path.read_text(encoding="utf-8")
-    new = re.sub(r"^(brand:\s*)[\"']?brand/?[\"']?", r"\1custom/brand/", text, flags=re.M)
+    # Folders in sys42.yaml are relative to sys42/. The first run moved the
+    # brand folder the project named, whatever it was called, to custom/brand/.
+    if (run.root / "sys42" / "custom" / "brand").is_dir():
+        new = re.sub(r"^(brand:[ \t]*)[^\s#]+", r"\1custom/brand/", text, flags=re.M)
+    elif method_source:
+        new = re.sub(r"^(brand:[ \t]*)[\"']?brand/?[\"']?(?=\s|$)", r"\1method/brand/", text, flags=re.M)
+    else:
+        new = text
     new = new.replace("_system/templates/", "method/templates/")
     run.write(rel, new)
 
@@ -267,7 +292,8 @@ def rewrite_github_links(run: Run, repos: list[str], method_source: bool) -> Non
         return
     pairs = path_map(method_source)
     names = "|".join(re.escape(r) for r in repos)
-    link = re.compile(rf"(https://github\.com/(?:{names})/(?:blob|tree)/[^/\s)]+/)([^\s)\"'>#]+)")
+    # A link pinned to a commit keeps its path: in that commit the file was there.
+    link = re.compile(rf"(https://github\.com/(?:{names})/(?:blob|tree)/(?![0-9a-f]{{7,40}}/)[^/\s)]+/)([^\s)\"'>#]+)")
 
     def fix(m: re.Match) -> str:
         path = m.group(2)
@@ -327,13 +353,14 @@ def main() -> None:
         if agents.exists() and agents.read_text(encoding="utf-8").lstrip().startswith(SCHEMA_HEADINGS):
             run.move("AGENTS.md", "sys42/method/AGENTS.md")
         move_all(run, args.method_source)
+        ignore_obsidian_state(run)
         if not run.dry:
             remove_leftovers(root)
             print("\nmigrate-layout: files moved. Commit them, then run this script "
                   "again with the same options to rewrite paths and fields.")
         return
     # Phase 2: rewrites. Each one leaves a file it already rewrote unchanged.
-    rewrite_config(run)
+    rewrite_config(run, args.method_source)
     rewrite_index(run)
     rewrite_sources(run)
     rewrite_github_links(run, repos, args.method_source)
