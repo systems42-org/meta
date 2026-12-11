@@ -1,6 +1,6 @@
 # How Systems42 is delivered: releases with a manifest
 
-Note from 10 December 2026, written by Claude from a discussion with pgerstbach on 7 to 10 December. Split on 10 December from [delivery-install-into-repository.md](delivery-install-into-repository.md), which holds the context, the decision drivers and the install into a repository that this part builds on.
+Note from 10 December 2026, written by Claude from a discussion with pgerstbach on 7 to 10 December. Split on 10 December from [delivery-install-into-repository.md](ingested/delivery-install-into-repository.md), which holds the context, the decision drivers and the install into a repository that this part builds on.
 
 ## Proposal
 
