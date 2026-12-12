@@ -628,10 +628,11 @@ def lint_old_names() -> None:
             if not m:
                 m = re.search(r"(?<![\w.-])_templates/([\w-]+)\.md", line)
                 old = m.group(0) if m else None
-                new = mmodel.rewrite_old_names(old) if m else None
+                new = mmodel.rewrite_old_names(old).replace("_system/templates/", "sys42/method/templates/") if m else None
             if m:
                 fail(f"{path.relative_to(REPO)}: links {old}, now {new} "
-                     "(run new-project.sh migrate-stereotypes)")
+                     "(migrate it with new-project.sh migrate-stereotypes from commit 38a597f, "
+                     "see sys42/method/docs/GETTING-STARTED.md)")
                 break
 
 

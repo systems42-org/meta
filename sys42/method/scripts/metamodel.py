@@ -242,12 +242,12 @@ class Metamodel:
         return values
 
     def project_default_stereotype(self, type_name: str) -> str:
-        """The project's default from `default_stereotypes` in wiki.yaml."""
+        """The project's default from `default_stereotypes` in sys42.yaml."""
         project = self.config.get("default_stereotypes") or {}
         return str(project.get(type_name) or "") if isinstance(project, dict) else ""
 
     def default_stereotype(self, type_name: str) -> str:
-        """An explicit project default from wiki.yaml, else the type's."""
+        """An explicit project default from sys42.yaml, else the type's."""
         return self.project_default_stereotype(type_name) or \
             str((self.types.get(type_name) or {}).get("default-stereotype") or "")
 
