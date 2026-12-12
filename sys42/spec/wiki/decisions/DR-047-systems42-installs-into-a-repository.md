@@ -2,15 +2,15 @@
 id: DR-047
 type: decision-record
 title: Systems42 installs into a repository
-status: review
+status: accepted
 created: 2026-12-11
-updated: 2026-12-11
+updated: 2026-12-12
 sources: ["[[SRC-049-how-systems42-is-delivered-installed-into-a-repository]]"]
 related: ["[[DR-048-one-living-spec-per-system-in-a-home-repository]]", "[[DR-049-systems42-lives-in-one-visible-sys42-folder-with-method-spec]]", "[[DR-031-product-export-via-allow-list-script]]", "[[DT-002-starter-kit]]", "[[FR-050-install-systems42-into-a-repository]]"]
 tags: [decision-record]
 aliases: []
 kind: architecture
-decided:
+decided: 2026-12-11
 decision-makers: [Peter Gerstbach, Gernot Starke]
 consulted: [Peter Hruschka]
 informed: []

@@ -2,15 +2,15 @@
 id: DR-049
 type: decision-record
 title: Systems42 lives in one visible sys42 folder with method, spec and custom
-status: review
+status: accepted
 created: 2026-12-11
-updated: 2026-12-11
+updated: 2026-12-12
 sources: ["[[SRC-049-how-systems42-is-delivered-installed-into-a-repository]]", "[[SRC-043-meta-directory-definitions]]"]
 related: ["[[DT-029-specification-wiki]]", "[[DR-047-systems42-installs-into-a-repository]]", "[[DR-048-one-living-spec-per-system-in-a-home-repository]]", "[[FR-052-install-systems42-into-an-existing-repository-without-changi]]", "[[FR-046-apply-project-specific-conventions]]"]
 tags: [decision-record]
 aliases: []
 kind: architecture
-decided:
+decided: 2026-12-11
 decision-makers: [Peter Gerstbach, Gernot Starke]
 consulted: [Peter Hruschka]
 informed: []

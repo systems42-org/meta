@@ -2,15 +2,15 @@
 id: DR-048
 type: decision-record
 title: One living spec per system, in a home repository
-status: review
+status: accepted
 created: 2026-12-11
-updated: 2026-12-11
+updated: 2026-12-12
 sources: ["[[SRC-049-how-systems42-is-delivered-installed-into-a-repository]]"]
 related: ["[[DR-047-systems42-installs-into-a-repository]]", "[[DT-001-living-spec]]", "[[DT-037-home-repository]]", "[[FR-053-name-the-code-repositories-a-spec-covers]]", "[[FR-054-name-the-code-repository-of-a-delivery]]"]
 tags: [decision-record]
 aliases: []
 kind: architecture
-decided:
+decided: 2026-12-11
 decision-makers: [Peter Gerstbach, Gernot Starke]
 consulted: [Peter Hruschka]
 informed: []
