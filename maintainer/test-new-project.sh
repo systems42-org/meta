@@ -462,7 +462,10 @@ prjq commit -q -m moves && python3 "$ML" "$PRJ" >"$TMP/prj-2.out" 2>&1 && prjq a
 check $? "a brand folder outside sys42/ stays put, and the script says how to move it"
 python3 "$ML" "$PRJ" >"$TMP/prj-3.out" 2>&1 && grep -qF 'git mv branding' "$TMP/prj-3.out"
 check $? "a later run repeats what is left to do by hand"
-git -C "$PRJ" mv branding sys42/custom/branding && sed -i.bak 's|^brand: branding/|brand: custom/branding/|' "$PRJ/sys42/sys42.yaml" \
+grep -qF 'names dashboard release 0.25.0' "$TMP/prj-2.out" && grep -qF 'dashboard_version: "0.26.0"' "$TMP/prj-2.out"
+check $? "a dashboard release from before the sys42/ layout is named, with the one to set"
+git -C "$PRJ" mv branding sys42/custom/branding && sed -i.bak -e 's|^brand: branding/|brand: custom/branding/|' \
+  -e 's|^dashboard_version: "0.25.0"|dashboard_version: "0.26.0"|' "$PRJ/sys42/sys42.yaml" \
   && rm "$PRJ/sys42/sys42.yaml.bak" && prjq commit -q -am "brand moved" && python3 "$ML" "$PRJ" >"$TMP/prj-4.out" 2>&1 \
   && ! grep -q 'by hand' "$TMP/prj-4.out"
 check $? "once moved as told, nothing is left to do"
