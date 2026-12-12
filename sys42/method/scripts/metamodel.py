@@ -89,6 +89,8 @@ _OLD = {
 OLD_NAMES: dict[str, str] = {
     f"{old}-{name}": f"{new}.{name}" for old, (new, names) in _OLD.items() for name in names
 }
+# Renamed again since: metamodel 0.8 calls ingested-pages captured-pages (DR-049).
+OLD_NAMES["rel-ingested-pages"] = "relation.captured-pages"
 OLD_FOLDERS = {"notations": "stereotypes"}  # _system/metamodel/notations/ → stereotypes/
 
 
