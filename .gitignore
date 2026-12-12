@@ -1,5 +1,6 @@
 .DS_Store
 __pycache__/
-.obsidian/workspace.json
+sys42/.obsidian/workspace.json
+sys42/.obsidian/workspace-mobile.json
 .superpowers/
 harvest-*.patch
