@@ -141,8 +141,8 @@ def load_stereotypes() -> dict[tuple[str, str], dict]:
     for old in (METHOD / "notations", CUSTOM / "notations", MM / "notations"):
         for p in sorted(old.glob("*.md")) if old.is_dir() else []:
             if p.name != "README.md":
-                fail(f"{p.relative_to(REPO)}: notations are stereotypes now (DR-044); move it to "
-                     f"{p.parent.parent.relative_to(REPO)}/stereotypes/stereotype.functional-requirement.{p.stem.removeprefix('notation-')}.md")
+                fail(f"{p.relative_to(REPO)}: notations are stereotypes since metamodel 0.5 (DR-044); "
+                     "recreate it as a stereotype, see sys42/custom/stereotypes/README.md")
     for directory, custom in ((MM / "stereotypes", False), (CUSTOM / "stereotypes", True)):
         for p in sorted(directory.glob("*.md")) if directory.is_dir() else []:
             if p.name == "README.md":
@@ -631,7 +631,7 @@ def lint_old_names() -> None:
                 new = mmodel.rewrite_old_names(old).replace("_system/templates/", "sys42/method/templates/") if m else None
             if m:
                 fail(f"{path.relative_to(REPO)}: links {old}, now {new} "
-                     "(change the link)")
+                     "(a name from before metamodel 0.5, DR-044; point the link at the file in sys42/method/)")
                 break
 
 
@@ -876,8 +876,8 @@ def main() -> int:
         if problem:
             fail(f"sys42/sys42.yaml: language {problem}")
     if "default_notation" in cfg:
-        fail("sys42/sys42.yaml: default_notation is replaced by default_stereotypes (DR-044); "
-             "write default_stereotypes: {functional-requirement: <its value>} instead")
+        fail("sys42/sys42.yaml: default_notation is replaced by default_stereotypes since metamodel 0.5 "
+             "(DR-044); move its value to functional-requirement under default_stereotypes:")
     defaults = cfg.get("default_stereotypes") or {}
     if not isinstance(defaults, dict):
         fail("sys42/sys42.yaml: default_stereotypes must map a type to a stereotype")
