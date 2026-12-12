@@ -69,7 +69,8 @@ We will separate product from project content with a script,
    > Amended 2026-12-12 by [[DR-049-systems42-lives-in-one-visible-sys42-folder-with-method-spec|DR-049]]:
    > the method ships as one folder, `sys42/method/`, mirrored on sync; the
    > merged paths are `.agents/skills/`, `.claude/skills/` and
-   > `sys42/.obsidian/`. The project's configuration is `sys42/sys42.yaml`, its
+   > `sys42/.obsidian/`; single files are `CLAUDE.md` and the READMEs in
+   > `sys42/custom/stereotypes/` and `sys42/custom/templates/`. The project's configuration is `sys42/sys42.yaml`, its
    > spec `sys42/spec/`. The script is `sys42/method/scripts/new-project.sh`,
    > its test `maintainer/test-new-project.sh`, which never ships.
 2. **`new`** creates a fresh wiki from the allow-list, resets `wiki/`, `raw/`,

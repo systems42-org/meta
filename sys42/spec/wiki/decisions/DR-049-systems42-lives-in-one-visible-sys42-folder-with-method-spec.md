@@ -62,7 +62,7 @@ sys42/                 the Obsidian vault
 - The installer owns `sys42/method/`: schema (`AGENTS.md`), changelog, license notice, writing style, anchors, metamodel, templates, scripts including the migrations, docs, and the systems42 brand. It also owns the dashboard starter `sys42/dashboard.sh`, which sits outside `method/` so people find and type it. The project owns everything else in `sys42/`.
 - A project with a brand of its own puts it in `custom/brand/`. Without one, the dashboard shows the brand in `method/`.
 - `sys42.yaml` replaces `_system/wiki.yaml`. `dashboard.yaml` is dropped: the dashboard keeps hidden sections only for the session.
-- Earlier decisions name the old layout and stay as written: `_system/<x>` is now `sys42/method/<x>`, `_system/wiki.yaml` is `sys42/sys42.yaml`, and `wiki/`, `raw/` and `index.md` sit in `sys42/spec/`.
+- Earlier decisions name the old layout and stay as written: `_system/<x>` is now `sys42/method/<x>`, except `_system/wiki.yaml`, now `sys42/sys42.yaml`, and `_system/index.md`, now `sys42/spec/index.md`; the top-level `wiki/` and `raw/` sit in `sys42/spec/`.
 - Paths in `sys42.yaml`, such as `brand:` and `about:`, are relative to `sys42/`, and the dashboard reads nothing outside `sys42/`. A project's brand folder and About page live in `sys42/custom/`.
 - Systems42 ships no `Makefile`: one in the root collides with a code repository's own and needs Make, which Windows lacks.
 - Outside `sys42/`, Systems42 writes only its `sys42-` skills in `.agents/skills/` with their links in `.claude/skills/`, and a managed block in the project's `AGENTS.md` that points to `sys42/method/AGENTS.md`. It never replaces the project's `AGENTS.md`.
@@ -80,4 +80,4 @@ sys42/                 the Obsidian vault
 - Amends [[DR-037-agents-md-and-agents-skills-as-canonical-locations|DR-037]]: the schema moves from the root `AGENTS.md` to `sys42/method/AGENTS.md`, and the root `AGENTS.md` belongs to the project. Skills stay in `.agents/skills/` with links in `.claude/skills/`.
 - Amends [[DR-008-raw-inbox-ingested-archive|DR-008]]: captured sources move to `raw/captured/` instead of `raw/ingested/`.
 - Amends [[DR-028-systems42-built-with-itself|DR-028]]: product and project content stay in one repository, separated by `sys42/method/` and `sys42/spec/`.
-- Amends [[DR-031-product-export-via-allow-list-script|DR-031]]: the allow-list becomes one mirrored folder, `sys42/method/`, plus the merged skill and vault folders.
+- Amends [[DR-031-product-export-via-allow-list-script|DR-031]]: the allow-list becomes one mirrored folder, `sys42/method/`, the merged skill and vault folders, and three single files: `CLAUDE.md` and the READMEs in `sys42/custom/stereotypes/` and `sys42/custom/templates/`.
