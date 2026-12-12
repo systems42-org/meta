@@ -16,8 +16,8 @@ priority: Should
 lane: platform
 order:
 goal: []
-delivery:
-delivery-checked:
+delivery: implemented
+delivery-checked: 2026-12-12T17:46:59+01:00
 ---
 
 # Keep every skill loadable by its harness
