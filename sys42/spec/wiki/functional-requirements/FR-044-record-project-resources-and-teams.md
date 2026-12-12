@@ -38,4 +38,4 @@ As a [[STK-003-product-owners|product owner]], I want **to record the resources 
 
 - **Parent:** [[FR-045-requirements-documentation-req42|Requirements documentation (req42)]]. The [[SRC-044-resources-teams-in-systems42#Closing round|closing round]] records the priority and scope of this story.
 
-The [dashboard requirement](https://github.com/systems42-org/systems42-dashboard/blob/main/wiki/functional-requirements/FR-044-sections-come-from-the-repositorys-metamodel.md) covers browsing the resource pages.
+The [dashboard requirement](https://github.com/systems42-org/systems42-dashboard/blob/main/sys42/spec/wiki/functional-requirements/FR-044-sections-come-from-the-repositorys-metamodel.md) covers browsing the resource pages.

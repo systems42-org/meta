@@ -51,4 +51,4 @@ includes the revised implementation plan.
 
 ## Note (2026-11-19)
 
-This decision amended DR-023 (the term network as a force graph). DR-023 was retired when the dashboard's requirements moved to systems42-dashboard; the term network is now described there ([FR-040](https://github.com/systems42-org/systems42-dashboard/blob/main/wiki/functional-requirements/FR-040-two-views-of-the-same-terms.md), [DR-006](https://github.com/systems42-org/systems42-dashboard/blob/main/wiki/decisions/DR-006-interactive-diagrams-are-projected-on-the-server-and-laid-out-in-the-browser.md)).
+This decision amended DR-023 (the term network as a force graph). DR-023 was retired when the dashboard's requirements moved to systems42-dashboard; the term network is now described there ([FR-040](https://github.com/systems42-org/systems42-dashboard/blob/main/sys42/spec/wiki/functional-requirements/FR-040-two-views-of-the-same-terms.md), [DR-006](https://github.com/systems42-org/systems42-dashboard/blob/main/sys42/spec/wiki/decisions/DR-006-interactive-diagrams-are-projected-on-the-server-and-laid-out-in-the-browser.md)).

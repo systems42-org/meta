@@ -32,7 +32,7 @@ discuss its content without knowing the vault's file structure**.
 The dashboard is part of the shipped [[DT-002-starter-kit|Starter Kit]] and
 exists. Its requirements, quality requirements and decisions live in the
 [systems42-dashboard](https://github.com/systems42-org/systems42-dashboard) repository, which holds the
-dashboard's code too ([the functional requirements](https://github.com/systems42-org/systems42-dashboard/tree/main/wiki/functional-requirements)).
+dashboard's code too ([the functional requirements](https://github.com/systems42-org/systems42-dashboard/tree/main/sys42/spec/wiki/functional-requirements)).
 This feature is the product-level statement in the Systems42 wiki: the
 reason the dashboard is part of the method, and the driver of
 [[BB-001-dashboard]].
@@ -47,4 +47,4 @@ filters noise. · out: editing requirements in the dashboard.
 
 - **Parent:** none.
 - **Children:** none in this wiki. The dashboard's own requirements are in
-  [systems42-dashboard](https://github.com/systems42-org/systems42-dashboard/tree/main/wiki/functional-requirements).
+  [systems42-dashboard](https://github.com/systems42-org/systems42-dashboard/tree/main/sys42/spec/wiki/functional-requirements).

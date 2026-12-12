@@ -43,7 +43,7 @@ A single global index across all issues, building blocks and pages is expected t
 
 ## Hierarchy
 
-- **Parent:** none. Related: [[FR-003-configurable-requirements-hierarchy|FR-003]] (the hierarchy it mirrors), [systems42-dashboard FR-047](https://github.com/systems42-org/systems42-dashboard/blob/main/wiki/functional-requirements/FR-047-see-the-requirements-as-a-story-map.md) (the same tree as a diagram).
+- **Parent:** none. Related: [[FR-003-configurable-requirements-hierarchy|FR-003]] (the hierarchy it mirrors), [systems42-dashboard FR-047](https://github.com/systems42-org/systems42-dashboard/blob/main/sys42/spec/wiki/functional-requirements/FR-047-see-the-requirements-as-a-story-map.md) (the same tree as a diagram).
 
 > [!note] Open points
 > Generated indexes also remove the merge conflicts the hand-kept `sys42/spec/index.md` produces today (evidence in [[ISS-017-id-allocation-across-parallel-branches|ISS-017]]). Replacing `sys42/spec/index.md` changes `AGENTS.md` and the capture workflow — schema follow-up.

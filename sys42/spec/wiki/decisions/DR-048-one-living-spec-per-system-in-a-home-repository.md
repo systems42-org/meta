@@ -57,4 +57,4 @@ Of the tools compared in the source, only OpenSpec supports several repositories
 
 ## More Information
 
-Two systems that reference each other are a different case. systems42-dashboard is a system of its own with its own spec ([DR-005](https://github.com/systems42-org/systems42-dashboard/blob/main/wiki/decisions/DR-005-the-dashboard-lives-in-its-own-repository.md) there). References between two wikis are [meta#47](https://github.com/systems42-org/systems42/issues/47).
+Two systems that reference each other are a different case. systems42-dashboard is a system of its own with its own spec ([DR-005](https://github.com/systems42-org/systems42-dashboard/blob/main/sys42/spec/wiki/decisions/DR-005-the-dashboard-lives-in-its-own-repository.md) there). References between two wikis are [meta#47](https://github.com/systems42-org/systems42/issues/47).

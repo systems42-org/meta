@@ -24,7 +24,7 @@ location:
 Present a readable, browsable view of the Systems42 specification for people
 without Obsidian ([[FR-010-requirements-dashboard]]). The dashboard's own
 requirements, quality requirements and decisions are in the
-[systems42-dashboard](https://github.com/systems42-org/systems42-dashboard/tree/main/wiki) repository, not here.
+[systems42-dashboard](https://github.com/systems42-org/systems42-dashboard/tree/main/sys42/spec/wiki) repository, not here.
 
 The Dashboard sits directly within [[CTX-001-systems42-scope]], as a top-level
 block in the Building Block View. No enclosing Systems42 building-block page
