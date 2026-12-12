@@ -128,7 +128,6 @@ every capture (the `sys42-capture` skill, step 7).
 - [FR-052](wiki/functional-requirements/FR-052-install-systems42-into-an-existing-repository-without-changi.md) — Install Systems42 into an existing repository without changing its files (story, Must; parent FR-050).
 - [FR-053](wiki/functional-requirements/FR-053-name-the-code-repositories-a-spec-covers.md) — Name the code repositories a spec covers (story, Should; parent FR-050; DR-048).
 - [FR-054](wiki/functional-requirements/FR-054-name-the-code-repository-of-a-delivery.md) — Name the code repository of a delivery (story, Could; mechanism open; parent FR-029).
-- [FR-055](wiki/functional-requirements/FR-055-keep-every-skill-loadable-by-its-harness.md) — Keep every skill loadable by its harness (story, Should; `make test` checks names and descriptions against the Agent Skills spec; parent FR-040).
 
 ## Quality requirements
 
@@ -266,4 +265,3 @@ Former ADRs keep their number (ADR-NNNN → DR-NNN, see DR-034); gaps are record
 - [SRC-047](raw/sources/SRC-047-record-roadmap-entries.md) — Record roadmap entries. Origin: `raw/captured/record-roadmap-entries.md`.
 - [SRC-048](raw/sources/SRC-048-a-loop-s-procedure-belongs-in-its-skill.md) — A loop's procedure belongs in its skill (meta#191). Origin: `raw/captured/workflows-into-skills.md`.
 - [SRC-049](raw/sources/SRC-049-how-systems42-is-delivered-installed-into-a-repository.md) — How Systems42 is delivered: installed into a repository. Origin: `raw/captured/delivery-install-into-repository.md`.
-- [SRC-050](raw/sources/SRC-050-check-skill-names-and-descriptions-against-the-agent-skills.md) — Check skill names and descriptions against the Agent Skills spec (meta#202). Origin: `raw/captured/check-skill-names-and-descriptions.md`.
