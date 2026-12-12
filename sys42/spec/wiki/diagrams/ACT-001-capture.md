@@ -4,9 +4,9 @@ type: diagram
 title: Capture raw input into the spec
 status: draft
 created: 2026-10-06
-updated: 2026-12-08
-sources: ["[[raw/sources/SRC-005-capture-loop-definition]]", "[[SRC-013-implement-loop-definition]]"]
-related: ["[[DT-003-capture]]", "[[ACT-002-inspect]]", "[[DT-020-resolve]]", "[[ACT-003-resolve]]", "[[ISS-008-clarify-loop-is-referenced-but-undefined]]", "[[FR-029-implement-requirements]]", "[[FR-033-warn-on-changes-to-delivered-requirements]]", "[[ACT-005-recover]]", "[[FR-038-answer-recovery-gaps-in-a-closing-round]]", "[[FR-043-capture-a-source]]"]
+updated: 2026-12-12
+sources: ["[[raw/sources/SRC-005-capture-loop-definition]]", "[[SRC-013-implement-loop-definition]]", "[[SRC-052-chained-runs-and-sources-from-outside-the-inbox]]"]
+related: ["[[DT-003-capture]]", "[[ACT-002-inspect]]", "[[DT-020-resolve]]", "[[ACT-003-resolve]]", "[[ISS-008-clarify-loop-is-referenced-but-undefined]]", "[[FR-029-implement-requirements]]", "[[FR-033-warn-on-changes-to-delivered-requirements]]", "[[ACT-005-recover]]", "[[FR-038-answer-recovery-gaps-in-a-closing-round]]", "[[FR-043-capture-a-source]]", "[[FR-057-capture-a-source-that-is-not-yet-in-the-inbox]]"]
 tags: [diagram]
 diagram-type: activity
 syntax: plantuml
@@ -15,7 +15,7 @@ shows: ["[[DT-003-capture]]", "[[ACT-003-resolve]]", "[[FR-033-warn-on-changes-t
 
 # Capture raw input into the spec
 
-**Trigger.** A human provides raw input (text documents, graphics, slides, audio, …) and triggers the AI to fill the spec.
+**Trigger.** A human provides raw input (text documents, graphics, slides, audio, …) and triggers the AI to fill the spec. The input may also be a source that is not a file in the inbox, such as a GitHub issue ([[FR-057-capture-a-source-that-is-not-yet-in-the-inbox|FR-057]]).
 
 ```plantuml
 @startuml
@@ -23,6 +23,13 @@ shows: ["[[DT-003-capture]]", "[[ACT-003-resolve]]", "[[FR-033-warn-on-changes-t
 start
 :Provide raw input (text, graphics, slides, audio);
 |AI|
+if (Input is a file in the inbox?) then (no)
+  :Write it into the inbox as a raw file and show it;
+  |Human|
+  :Change the file if needed and approve it;
+  |AI|
+else (yes)
+endif
 if (Input already clean markdown?) then (no)
   :Transform the input into clean, uniform markdown;
 else (yes)

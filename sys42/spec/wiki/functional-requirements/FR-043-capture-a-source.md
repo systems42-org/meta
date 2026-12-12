@@ -4,8 +4,8 @@ type: functional-requirement
 title: Capture a source
 status: draft
 created: 2026-12-04
-updated: 2026-12-04
-sources: ["[[SRC-005-capture-loop-definition]]", "[[SRC-013-implement-loop-definition]]"]
+updated: 2026-12-12
+sources: ["[[SRC-005-capture-loop-definition]]", "[[SRC-013-implement-loop-definition]]", "[[SRC-052-chained-runs-and-sources-from-outside-the-inbox]]"]
 related: ["[[DT-003-capture]]", "[[ACT-001-capture]]"]
 tags: [functional-requirement]
 stereotype: agile
@@ -46,6 +46,8 @@ knowledge into the spec. A human provides a source and triggers the AI. The AI
 transforms the source into clean, uniform markdown, files each part into the
 sections of the spec it belongs to and cross-links it. Whatever fits no section
 becomes a question or an Issue for a human to answer.
+An opening round of questions comes before the pages are written, and a closing
+round before the commit.
 
 **Success metric(s).** Not yet set.
 
@@ -63,10 +65,10 @@ what was filed ([[DT-004-inspect|Inspect]]); answering the questions and Issues
 
 - **Parent:** none.
 - **Children:** [[FR-002-multi-format-source-capture|FR-002]],
-  [[FR-014-capture-a-meeting-transcript|FR-014]].
+  [[FR-014-capture-a-meeting-transcript|FR-014]],
+  [[FR-057-capture-a-source-that-is-not-yet-in-the-inbox|FR-057]].
 
 > [!note] Open points
 > - No success metric yet.
-> - The grilling pass before pages are written, the closing round and the
->   archiving of the source are in no source, so this page does not state them
+> - The archiving of the source is in no source, so this page does not state it
 >   ([meta#165](https://github.com/systems42-org/systems42/issues/165)).
