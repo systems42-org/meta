@@ -19,13 +19,15 @@ which reads only `.claude/skills/` — reaches it through a symlink there. A ski
 that exists in one folder but not the other passes an existence check and is
 still invisible to half the harnesses.
 
-Run from the repository root:
+Run from the repository root (needs PyYAML):
     python3 maintainer/tests/test_skill_contract.py
 """
 import os
 import re
 import sys
 from pathlib import Path
+
+import yaml
 
 REPO = Path(__file__).resolve().parents[2]
 SKILLS = REPO / ".agents" / "skills"
@@ -44,8 +46,9 @@ _LINK_RE = re.compile(r"\]\(([^)\s#]+\.md)(?:#[^)]*)?\)")
 # the gates that live in a reference file: skill -> file its SKILL.md must link
 GATES = {"sys42-capture": "opening-round.md", "sys42-inspect": "relations.md"}
 _NAME_RE = re.compile(r"^name:\s*(\S+)\s*$", re.MULTILINE)
-_DESCRIPTION_RE = re.compile(r"^description:\s*\S", re.MULTILINE)
-# the Agent Skills name rule OpenCode enforces: lowercase, single hyphens
+# the Agent Skills limits and name rule (lowercase, single hyphens) that
+# harnesses such as OpenCode enforce
+MAX_NAME, MAX_DESCRIPTION = 64, 1024
 _VALID_NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 
 
@@ -138,21 +141,41 @@ def test_every_skill_path_the_docs_quote_exists():
     assert not broken, "docs quote skill paths that do not exist: " + str(sorted(set(broken)))
 
 
-def test_every_installed_skill_declares_a_valid_name_and_a_description():
-    """Frontmatter `name:` is how a skill is addressed; one without it cannot be
-    activated by name no matter where it sits. OpenCode also refuses a
-    name that breaks the Agent Skills rule or differs from its directory, and
-    drops a skill without a description."""
+def _frontmatter(text: str) -> dict:
+    """The skill's frontmatter as a harness reads it; empty if there is none or
+    it is not a YAML mapping."""
+    m = re.match(r"---\n(.*?)\n---\n", text, re.DOTALL)
+    try:
+        data = yaml.safe_load(m.group(1)) if m else None
+    except yaml.YAMLError:
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def test_every_installed_skill_meets_the_agent_skills_spec():
+    """A harness that enforces the spec skips a skill that breaks it, and
+    others load it without a warning, so nobody notices (meta#202). Fields the
+    spec does not know, such as `argument-hint`, are allowed."""
+    problems = []
     for skill in _skills():
         rel = skill.relative_to(REPO)
-        text = skill.read_text(encoding="utf-8")
-        m = _NAME_RE.search(text)
-        assert m, f"{rel} has no `name:` in its frontmatter"
-        name = m.group(1)
-        assert _VALID_NAME_RE.match(name), f"{rel}: name {name!r} is not lowercase-hyphenated"
-        assert name == skill.parent.name, \
-            f"{rel}: name {name!r} differs from its directory {skill.parent.name!r}"
-        assert _DESCRIPTION_RE.search(text), f"{rel} has no `description:`"
+        meta = _frontmatter(skill.read_text(encoding="utf-8"))
+        if not meta:
+            problems.append(f"{rel} has no readable YAML frontmatter")
+            continue
+        name, description = meta.get("name"), meta.get("description")
+        if name != skill.parent.name:
+            problems.append(f"{rel}: name {name!r} differs from its directory {skill.parent.name!r}")
+        if not isinstance(name, str) or not _VALID_NAME_RE.match(name):
+            problems.append(f"{rel}: name {name!r} is not lowercase-hyphenated")
+        elif len(name) > MAX_NAME:
+            problems.append(f"{rel}: name has {len(name)} characters, the limit is {MAX_NAME}")
+        if not isinstance(description, str) or not description.strip():
+            problems.append(f"{rel} has no `description:`")
+        elif len(description.strip()) > MAX_DESCRIPTION:
+            problems.append(f"{rel}: description has {len(description.strip())} characters, "
+                            f"the limit is {MAX_DESCRIPTION}")
+    assert not problems, "skills that break the Agent Skills spec: " + str(problems)
 
 
 def test_claude_code_reaches_every_skill_through_a_link():
