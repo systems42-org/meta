@@ -4,7 +4,7 @@ type: decision-record
 title: "Semantic anchors as shared methodological standards"
 status: accepted
 created: 2026-05-23
-updated: 2026-12-12
+updated: 2026-10-17
 sources: []
 related: []
 tags: [decision-record]
@@ -33,7 +33,7 @@ putting them in the glossary pollutes domain vocabulary with method.
 Not recorded at the time.
 
 ## Decision Outcome
-We will keep these as **semantic anchors** in `sys42/method/anchors/`, one file each,
+We will keep these as **semantic anchors** in `_system/anchors/`, one file each,
 referenced by alias (`[[SMART]]`) rather than a numeric ID. They are method, not
 ingested knowledge. Templates and instances cite anchors instead of restating them.
 Each anchor carries a checklist; the agent applies it **advisorily** during ingest

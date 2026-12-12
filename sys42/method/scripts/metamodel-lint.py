@@ -141,8 +141,8 @@ def load_stereotypes() -> dict[tuple[str, str], dict]:
     for old in (METHOD / "notations", CUSTOM / "notations", MM / "notations"):
         for p in sorted(old.glob("*.md")) if old.is_dir() else []:
             if p.name != "README.md":
-                fail(f"{p.relative_to(REPO)}: notations are stereotypes now (DR-044); "
-                     "run new-project.sh migrate-stereotypes")
+                fail(f"{p.relative_to(REPO)}: notations are stereotypes now (DR-044); move it to "
+                     f"{p.parent.parent.relative_to(REPO)}/stereotypes/stereotype.functional-requirement.{p.stem.removeprefix('notation-')}.md")
     for directory, custom in ((MM / "stereotypes", False), (CUSTOM / "stereotypes", True)):
         for p in sorted(directory.glob("*.md")) if directory.is_dir() else []:
             if p.name == "README.md":
@@ -631,8 +631,7 @@ def lint_old_names() -> None:
                 new = mmodel.rewrite_old_names(old).replace("_system/templates/", "sys42/method/templates/") if m else None
             if m:
                 fail(f"{path.relative_to(REPO)}: links {old}, now {new} "
-                     "(migrate it with new-project.sh migrate-stereotypes from commit 38a597f, "
-                     "see sys42/method/docs/GETTING-STARTED.md)")
+                     "(change the link)")
                 break
 
 
@@ -878,7 +877,7 @@ def main() -> int:
             fail(f"sys42/sys42.yaml: language {problem}")
     if "default_notation" in cfg:
         fail("sys42/sys42.yaml: default_notation is replaced by default_stereotypes (DR-044); "
-             "run new-project.sh migrate-stereotypes")
+             "write default_stereotypes: {functional-requirement: <its value>} instead")
     defaults = cfg.get("default_stereotypes") or {}
     if not isinstance(defaults, dict):
         fail("sys42/sys42.yaml: default_stereotypes must map a type to a stereotype")
@@ -988,7 +987,7 @@ def main() -> int:
         data = frontmatter(page)
         fr_pages[page.stem] = data
         if "notation" in data:
-            fail(f"{where}: notation is now stereotype (DR-044); run new-project.sh migrate-stereotypes")
+            fail(f"{where}: notation is now stereotype (DR-044); write stereotype: instead of notation:")
             continue
         sname = str(data.get("stereotype") or "")
         st = stereotypes.get(("functional-requirement", sname))

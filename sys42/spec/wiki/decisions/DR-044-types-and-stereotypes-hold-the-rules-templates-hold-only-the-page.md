@@ -4,7 +4,7 @@ type: decision-record
 title: Types and stereotypes hold the rules, templates hold only the page
 status: accepted
 created: 2026-12-01
-updated: 2026-12-12
+updated: 2026-12-03
 sources: []
 related: ["[[DT-027-metamodel]]", "[[DT-013-requirement-stereotype]]", "[[QR-006-every-fact-in-one-place]]", "[[BB-002-metamodel]]", "[[BB-003-metamodel-check]]", "[[BB-004-product-export-and-sync]]", "[[FR-042-carry-method-changes-into-derived-projects]]", "[[FR-017-define-consistency-rules-as-checkable-guardrails]]"]
 tags: [decision-record]
@@ -81,7 +81,7 @@ The rules are stated once and the template stays small enough to translate by co
     - A template has no comments, except the assembly markers `<!-- super -->` and `<!-- levels: … -->` (points 13 and 14).
     - Placeholders are translated with the template, so an agent writing in another language is led by hints in that language.
 3. **Frontmatter keys stay English in every template.** They are keys, not content.
-4. **The templates move from `_templates/` to `_system/templates/<language>/`** (today `sys42/method/templates/<language>/`, [[DR-049-systems42-lives-in-one-visible-sys42-folder-with-method-spec|DR-049]]), English first. That answers the original question of #77, why templates sit at the top level. A template's path follows from the naming rule (point 15) and the project's language, so metamodel pages name no template path. How a project selects its language is decided with [meta#65](https://github.com/systems42-org/systems42/issues/65).
+4. **The templates move from `_templates/` to `_system/templates/<language>/`,** English first. That answers the original question of #77, why templates sit at the top level. A template's path follows from the naming rule (point 15) and the project's language, so metamodel pages name no template path. How a project selects its language is decided with [meta#65](https://github.com/systems42-org/systems42/issues/65).
 5. **A script assembles the empty page,** e.g. `new-page.py goal vision` or `new-page.py functional-requirement use-case --level kite`. It applies points 13 and 14, fills the variables and leaves only placeholders. Agents always use it; they never assemble a page by hand. The check, the tests and the worked example use the same script.
 
 ### Stereotypes (option 2b)
@@ -91,7 +91,7 @@ The rules are stated once and the template stays small enough to translate by co
 8. **Today's notations become the stereotypes of the functional requirement.** The `notation` construct is renamed `stereotype`. Levels stay a property of a stereotype; only the FR stereotypes have them. Rules follow the rename: `applies_to: {notation: …}` becomes `applies_to: {stereotype: …}`.
 9. **A page chooses its stereotype in the `stereotype:` field.** On FR pages this replaces `notation:`.
 10. **The type's `stereotype` field says whether a stereotype is required,** with `required:` like any other field, and the type page names the default in `default-stereotype:`. Every goal is a vision or an objective, and every FR has a stereotype. A domain term without a stereotype is a plain term.
-11. **A project chooses its own default per type** in `sys42/sys42.yaml` under `default_stereotypes:`, e.g. `functional-requirement: agile`. It replaces `default_notation`.
+11. **A project chooses its own default per type** in `wiki.yaml` under `default_stereotypes:`, e.g. `functional-requirement: agile`. It replaces `default_notation`.
 12. **A type can be open.** An open type (`stereotypes-open: true`, today only FR) lets a project add its own stereotypes. They have the same form as the product's: `custom/stereotypes/stereotype.<type>.<name>.md` and `custom/templates/<language>/template.<type>.<name>.md`, mirroring `_system/`. Sync never touches them. On an open type, `stereotype:` accepts the product's values and the project's.
 13. **A page is assembled from both templates.** Its frontmatter is the type template's keys, without the shared fields whose `stereotypes:` do not name this stereotype, then the stereotype template's keys. The `stereotype:` key belongs to the type and gets the stereotype's name. The stereotype template's body replaces the type template's body; where it contains `<!-- super -->`, the type's body is inserted, like `super()` in a Java constructor. Without a stereotype template, the type template applies alone.
 14. **Levels cut a stereotype template into blocks.** Text before the first `<!-- levels: … -->` marker appears on every page. A block runs from its marker to the next marker or the end; a part that belongs on every level after a narrower block gets a marker that names all levels. `<!-- super -->` stands before the first levels marker, so the type's body appears on every level.

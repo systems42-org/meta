@@ -4,7 +4,7 @@ type: decision-record
 title: "Slim provenance records in raw/sources/"
 status: accepted
 created: 2026-05-24
-updated: 2026-12-12
+updated: 2026-12-01
 sources: []
 related: ["[[DR-041-no-operations-log]]"]
 tags: [decision-record]
@@ -54,7 +54,7 @@ Provenance records remain **one node per source**, but are kept **slim**
   > log any more. Commit messages and the source record carry the narrative.
 - **Provenance/traceability** (source, hash, affected pages) belongs in the
   SRC record.
-- `sys42/spec/index.md` gets a **`## Sources`** section as the registry of all
+- `_system/index.md` gets a **`## Sources`** section as the registry of all
   ingested sources (matching every other content type).
 
 ### Consequences

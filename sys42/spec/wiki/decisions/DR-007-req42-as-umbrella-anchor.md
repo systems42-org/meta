@@ -4,7 +4,7 @@ type: decision-record
 title: "req42 as umbrella anchor and methodological reference"
 status: accepted
 created: 2026-05-24
-updated: 2026-12-12
+updated: 2026-10-17
 sources: []
 related: []
 tags: [decision-record]
@@ -36,7 +36,7 @@ sections. Until now this methodological origin was recorded nowhere.
 Not recorded at the time.
 
 ## Decision Outcome
-req42 is added as an **umbrella anchor** `sys42/method/anchors/req42.md` (citable as
+req42 is added as an **umbrella anchor** `_system/anchors/req42.md` (citable as
 `[[req42]]`), kept slim, and given a **mapping table** from req42 section to
 content type/anchor. A more detailed, human-readable reference lives as a
 **mirror** under `docs/req42/`. req42 is *method, not domain* — it is **not**
