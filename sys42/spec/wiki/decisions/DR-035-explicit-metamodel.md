@@ -1,10 +1,10 @@
 ---
 id: DR-035
 type: decision-record
-title: "The metamodel is explicit, one page per construct in _system/metamodel/"
+title: "The metamodel is explicit, one page per construct in sys42/method/metamodel/"
 status: accepted
 created: 2026-10-19
-updated: 2026-12-03
+updated: 2026-12-12
 sources: []
 related: ["[[DR-002-content-type-taxonomy]]", "[[DR-018-projections-from-typed-edges]]", "[[DR-031-product-export-via-allow-list-script]]", "[[DR-034-decisions-as-madr-records-in-the-wiki]]"]
 tags: [decision-record]
@@ -18,7 +18,7 @@ amends: ["[[DR-031-product-export-via-allow-list-script]]"]
 superseded-by: []
 ---
 
-# The metamodel is explicit, one page per construct in _system/metamodel/
+# The metamodel is explicit, one page per construct in sys42/method/metamodel/
 
 > follows [[MADR]]
 >
@@ -43,15 +43,15 @@ Decided in the spawned project isaqb-atrium (its ADR-0008) and harvested here.
 
 1. Keep the metamodel implicit, spread over its consumers.
 2. One machine-readable file (`metamodel.yaml`).
-3. One markdown page per construct instance in `_system/metamodel/`, frontmatter
-   as the contract, wikilinks between pages (the pattern of `_system/anchors/`).
+3. One markdown page per construct instance in `sys42/method/metamodel/`, frontmatter
+   as the contract, wikilinks between pages (the pattern of `sys42/method/anchors/`).
 
 ## Decision Outcome
 
 Chosen option: **3**, because it is both machine-readable (frontmatter) and
 readable and linkable in Obsidian, and a new type or relation is one new page.
 
-1. **`_system/metamodel/` is the single statement of the schema.** `CLAUDE.md`
+1. **`sys42/method/metamodel/` is the single statement of the schema.** `CLAUDE.md`
    keeps its one-line-per-type table for the agent's context.
 2. **Two levels.** `meta-metamodel.md` defines seven framework-agnostic
    constructs — `type`, `relation`, `framework`, `projection`, `anchor`,
@@ -62,11 +62,11 @@ readable and linkable in Obsidian, and a new type or relation is one new page.
    `proj-`, `rule-`).
 3. **Relations are data**: direction, semantics, stored or projected inverse and
    reciprocity are declared per relation.
-4. **The lint is the enforcement.** `_system/scripts/metamodel-lint.py` diffs the
+4. **The lint is the enforcement.** `sys42/method/scripts/metamodel-lint.py` diffs the
    pages against `_templates/` (field sets must match exactly; every template
-   needs a type page), the wiki folders, `_system/anchors/` and the dashboard
+   needs a type page), the wiki folders, `sys42/method/anchors/` and the dashboard
    catalog; `tests/test_metamodel_lint.py` runs it with the dashboard tests.
-5. **Shipped as a product path**: `new-project.sh` mirrors `_system/metamodel/`
+5. **Shipped as a product path**: `new-project.sh` mirrors `sys42/method/metamodel/`
    (amends [[DR-031-product-export-via-allow-list-script|DR-031]]).
 6. **Left open on purpose:** the altitude of use cases relative to epics;
    `altitude.md` records it as open, and no rule compares altitude across types.
@@ -85,5 +85,5 @@ readable and linkable in Obsidian, and a new type or relation is one new page.
 
 ### Confirmation
 
-`python3 _system/scripts/metamodel-lint.py` exits 0; the dashboard test suite
+`python3 sys42/method/scripts/metamodel-lint.py` exits 0; the dashboard test suite
 includes it.

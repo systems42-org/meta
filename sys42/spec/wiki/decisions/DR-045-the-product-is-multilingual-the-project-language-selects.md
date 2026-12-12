@@ -4,7 +4,7 @@ type: decision-record
 title: The product is multilingual; the project language selects
 status: accepted
 created: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-12
 sources: []
 related: ["[[CON-005-ubiquitous-language-is-english]]", "[[BB-004-product-export-and-sync]]", "[[FR-042-carry-method-changes-into-derived-projects]]", "[[DR-044-types-and-stereotypes-hold-the-rules-templates-hold-only-the-page]]"]
 tags: [decision-record]
@@ -38,19 +38,19 @@ A wiki's language is a per-project choice ([[CON-005-ubiquitous-language-is-engl
 
 Chosen option: **D**, because it keeps the German the DACH audience needs and lets an English project see none of it, without a copy step per language.
 
-- **One setting.** `language:` in `_system/wiki.yaml`, a two-letter ISO 639-1 code. `new` writes it (`en` unless `--language` says otherwise). `sync` stops while it is missing, since a project may record its language only in `AGENTS.md`, which sync replaces. The metamodel check rejects a missing or unknown code.
+- **One setting.** `language:` in `sys42/sys42.yaml`, a two-letter ISO 639-1 code. `new` writes it (`en` unless `--language` says otherwise). `sync` stops while it is missing, since a project may record its language only in `AGENTS.md`, which sync replaces. The metamodel check rejects a missing or unknown code.
 - **Instructions defer to it.** `AGENTS.md`, the capture and bootstrap workflows and the skills say "the project language", never "English". Agents ask when it is missing.
-- **Page text per language.** Templates live in `_system/templates/<language>/`, with English as the fallback per file ([[DR-044-types-and-stereotypes-hold-the-rules-templates-hold-only-the-page|DR-044]]).
+- **Page text per language.** Templates live in `sys42/method/templates/<language>/`, with English as the fallback per file ([[DR-044-types-and-stereotypes-hold-the-rules-templates-hold-only-the-page|DR-044]]).
 - **Labels per language.** A metamodel page or framework section carries its title in other languages as `translations: {de: …}` (metamodel 0.6). The dashboard shows the title in the project language, else English.
 - **No reading copies.** The product ships no framework text of its own. The [[req42]] anchor is the version agents read; the full text, in every language its authors publish, is upstream and linked from the framework page. `docs/req42/` is removed.
 - **Machinery stays English:** `AGENTS.md`, workflows, skills, anchors, the metamodel's own text.
 
 ### Consequences
 
-- Good: an English project reads no German. Once the dashboard picks labels by `language:` ([systems42-dashboard#273](https://github.com/systems42-org/systems42-dashboard/issues/273)), it shows no German metamodel labels either, and a German project sees German ones; until then the dashboard shows the German ones in every project. A page's own `translations:` stay visible: they are the project's content, such as the German titles isaqb-atrium keeps for its domain terms. German templates come once `_system/templates/de/` ships; until then a German project starts from the English templates and writes in German.
-- Good: a new language is a translated copy of `_system/templates/en/` plus a `translations:` entry per type and section.
+- Good: an English project reads no German. Once the dashboard picks labels by `language:` ([systems42-dashboard#273](https://github.com/systems42-org/systems42-dashboard/issues/273)), it shows no German metamodel labels either, and a German project sees German ones; until then the dashboard shows the German ones in every project. A page's own `translations:` stay visible: they are the project's content, such as the German titles isaqb-atrium keeps for its domain terms. German templates come once `sys42/method/templates/de/` ships; until then a German project starts from the English templates and writes in German.
+- Good: a new language is a translated copy of `sys42/method/templates/en/` plus a `translations:` entry per type and section.
 - Good: one fewer copy to keep in step with req42; the anchor and the upstream text cannot drift apart from a third version.
-- Bad: inline `translations:` grow every metamodel page by one entry per language, against [[QR-010-small-agent-context|QR-010]]. Acceptable for a few short labels; with many languages, a catalog per language (`_system/i18n/<lang>.yaml`) would replace them.
+- Bad: inline `translations:` grow every metamodel page by one entry per language, against [[QR-010-small-agent-context|QR-010]]. Acceptable for a few short labels; with many languages, a catalog per language (`sys42/method/i18n/<lang>.yaml`) would replace them.
 - Bad: projects created before this change must add `language:` before their next sync. Their copy of `docs/req42/` stays as a file of their own, since sync never deletes in `docs/`; sync names it so they can delete it.
 - Neutral: the dashboard must read `language:` to choose the labels it shows, a change in its own repository.
 

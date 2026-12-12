@@ -15,7 +15,7 @@ decision-makers: [Peter Gerstbach, Gernot Starke]
 consulted: [Peter Hruschka]
 informed: []
 drivers: ["[[QR-002-harness-independence]]", "[[FR-052-install-systems42-into-an-existing-repository-without-changi]]"]
-amends: ["[[DR-037-agents-md-and-agents-skills-as-canonical-locations]]", "[[DR-028-systems42-built-with-itself]]", "[[DR-008-raw-inbox-ingested-archive]]"]
+amends: ["[[DR-037-agents-md-and-agents-skills-as-canonical-locations]]", "[[DR-028-systems42-built-with-itself]]", "[[DR-008-raw-inbox-ingested-archive]]", "[[DR-031-product-export-via-allow-list-script]]"]
 superseded-by: []
 ---
 
@@ -79,3 +79,4 @@ sys42/                 the Obsidian vault
 - Amends [[DR-037-agents-md-and-agents-skills-as-canonical-locations|DR-037]]: the schema moves from the root `AGENTS.md` to `sys42/method/AGENTS.md`, and the root `AGENTS.md` belongs to the project. Skills stay in `.agents/skills/` with links in `.claude/skills/`.
 - Amends [[DR-008-raw-inbox-ingested-archive|DR-008]]: captured sources move to `raw/captured/` instead of `raw/ingested/`.
 - Amends [[DR-028-systems42-built-with-itself|DR-028]]: product and project content stay in one repository, separated by `sys42/method/` and `sys42/spec/`.
+- Amends [[DR-031-product-export-via-allow-list-script|DR-031]]: the allow-list becomes one mirrored folder, `sys42/method/`, plus the merged skill and vault folders.

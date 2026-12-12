@@ -4,7 +4,7 @@ type: decision-record
 title: "Product and project content are separated by an export script over an explicit allow-list"
 status: accepted
 created: 2026-10-10
-updated: 2026-12-01
+updated: 2026-12-12
 sources: []
 related: ["[[DR-028-systems42-built-with-itself]]", "[[ISS-006-separate-product-from-project-content]]", "[[CON-003-systems42-is-built-with-systems42]]", "[[DR-041-no-operations-log]]"]
 tags: [decision-record]
@@ -65,6 +65,13 @@ We will separate product from project content with a script,
    > dashboard code moved to [systems42-dashboard](https://github.com/systems42-org/systems42-dashboard). A project
    > runs the published dashboard image at the `dashboard_version`
    > pinned in `_system/wiki.yaml`.
+
+   > Amended 2026-12-12 by [[DR-049-systems42-lives-in-one-visible-sys42-folder-with-method-spec|DR-049]]:
+   > the method ships as one folder, `sys42/method/`, mirrored on sync; the
+   > merged paths are `.agents/skills/`, `.claude/skills/` and
+   > `sys42/.obsidian/`. The project's configuration is `sys42/sys42.yaml`, its
+   > spec `sys42/spec/`. The script is `sys42/method/scripts/new-project.sh`,
+   > its test `maintainer/test-new-project.sh`, which never ships.
 2. **`new`** creates a fresh wiki from the allow-list, resets `wiki/`, `raw/`,
    `_system/wiki.yaml`, `_system/index.md` and `_system/log.md`, and makes an
    initial commit. All ADRs are inherited as schema history, because

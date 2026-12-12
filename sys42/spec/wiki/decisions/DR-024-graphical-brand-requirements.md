@@ -1,10 +1,10 @@
 ---
 id: DR-024
 type: decision-record
-title: "Graphical / brand requirements as Constraints + Quality scenarios; assets in raw/; project identity via wiki.yaml"
+title: "Graphical / brand requirements as Constraints + Quality scenarios; assets in raw/; project identity via sys42.yaml"
 status: accepted
 created: 2026-06-24
-updated: 2026-11-19
+updated: 2026-12-12
 sources: []
 related: []
 tags: [decision-record]
@@ -18,7 +18,7 @@ amends: []
 superseded-by: []
 ---
 
-# Graphical / brand requirements as Constraints + Quality scenarios; assets in `raw/`; project identity via `wiki.yaml`
+# Graphical / brand requirements as Constraints + Quality scenarios; assets in `raw/`; project identity via `sys42.yaml`
 
 > follows [[MADR]] · migrated from `_system/adr/0024-graphical-brand-requirements.md` (ADR-0024) on 2026-10-17
 >
@@ -101,7 +101,7 @@ content type, place it with the right owner").
 4. **Assets stay in `raw/`, the wiki references them by path.** Binary files
    go through the source lifecycle
    ([[DR-008-raw-inbox-ingested-archive|DR-008]]): inbox → after ingest
-   `raw/ingested/`, with a slim provenance record in `raw/sources/`
+   `raw/captured/`, with a slim provenance record in `raw/sources/`
    ([[DR-006-provenance-records-location|DR-006]]). The constraint names
    **exactly one** canonical file → a single source of truth; variants are
    archived. `wiki/` holds the *rule as text*, never the image.
@@ -116,7 +116,7 @@ content type, place it with the right owner").
 The one place this repo currently carries a visual identity is the
 dashboard's hero header (`templates/index.html`),
 which renders `system_name` and `tagline` — two plain-text fields read from
-`_system/wiki.yaml` (`templates/base.html` uses the
+`sys42/sys42.yaml` (`templates/base.html` uses the
 same `system_name` for the page `<title>` and footer). There is no per-project
 logo, colour scheme, or header artwork: identity is carried entirely as text,
 filled in once during the bootstrap workflow, and the dashboard shows neutral
@@ -145,7 +145,7 @@ rule below — it does not change this mechanism.
   Disagreements go through an Issue — consistent with the "flag and propose"
   principle (CLAUDE.md). The wiki never takes a side itself.
 - **The dashboard's own identity mechanism is deliberately minimal** — two
-  text fields in `wiki.yaml`, no binary brand assets to manage — and is
+  text fields in `sys42.yaml`, no binary brand assets to manage — and is
   orthogonal to this ADR's routing rule for a project's *content* about its
   own brand requirements.
 - **Reversal** would mean introducing a dedicated "design/brand" content type

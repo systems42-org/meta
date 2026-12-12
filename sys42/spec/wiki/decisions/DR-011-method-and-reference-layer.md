@@ -4,7 +4,7 @@ type: decision-record
 title: "Method & reference layer (raw/methods → anchors + docs)"
 status: accepted
 created: 2026-05-25
-updated: 2026-10-17
+updated: 2026-12-12
 sources: []
 related: []
 tags: [decision-record]
@@ -40,7 +40,7 @@ Method knowledge mirrors the domain layering:
 - **`raw/methods/`** — method *source material* (the originals; the
   copyrighted ones in particular stay private here and are **not** republished
   verbatim).
-- **`_system/anchors/`** — the *applied* standards/techniques, distilled from
+- **`sys42/method/anchors/`** — the *applied* standards/techniques, distilled from
   that material, citable (`[[…]]`), and carrying a checklist (advisory
   enforcement). New anchor: **[[story-mapping]]**.
 - **`docs/`** — *readable, distilled* references **with attribution** (e.g.
