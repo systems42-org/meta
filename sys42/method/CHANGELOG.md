@@ -59,13 +59,15 @@ Unreleased changes sit at the top until the next Starter Kit release.
   schema. To move a project, run `sys42/method/scripts/migrate-layout.py
   <project>` twice from a method checkout and commit after each run: the
   first run only moves files, so Git keeps their history; the second
-  rewrites paths, index links and source fields. Then sync.
+  rewrites paths, index links and source fields. It also lists what is left
+  to do by hand, such as naming dashboard 0.26.0 or newer in
+  `dashboard_version:`, the first release that reads `sys42/`. Then sync.
 - **Metamodel 0.8: a captured source is `captured`.** Source records say
   `status: captured` and `captured-pages:` instead of `ingested` and
   `ingested-pages:`, and the archived originals sit in
   `sys42/spec/raw/captured/` instead of `raw/ingested/`. `migrate-layout.py`
-  rewrites existing records. The dashboard reads 0.8 from the release that
-  supports the new layout on.
+  rewrites existing records. The dashboard reads 0.8 from release 0.26.0 on;
+  this wiki uses 0.26.0.
 - **Pages state the capability, not their history.** The
   functional-requirement templates and stereotypes no longer have a History
   section, and `_system/writing-style.md` says that who said what and when
