@@ -216,8 +216,9 @@ def test_notations_left_in_an_old_folder_are_flagged():
         (root / "sys42" / "method" / "notations" / "shall.md").write_text("---\n---\n", encoding="utf-8")
     r = _lint_copy(setup)
     assert r.returncode != 0, r.stdout
-    assert "sys42/method/notations/shall.md: notations are stereotypes now (DR-044)" in r.stdout, r.stdout
-    assert "README.md" not in r.stdout, r.stdout
+    assert ("sys42/method/notations/shall.md: notations are stereotypes since metamodel 0.5 (DR-044); "
+            "recreate it as a stereotype, see sys42/custom/stereotypes/README.md") in r.stdout, r.stdout
+    assert "notations/README.md" not in r.stdout, r.stdout
 
 
 def test_domain_terms_enforce_the_structure_contract():

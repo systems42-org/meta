@@ -16,6 +16,7 @@ def test_old_metamodel_names_are_rewritten_and_other_links_left_alone():
     cases = {
         "[[type-goal]] and types/type-goal.md": "[[type.goal]] and types/type.goal.md",
         "[[rel-goal|goal]]": "[[relation.goal|goal]]",
+        "[[rel-ingested-pages]]": "[[relation.captured-pages]]",
         "notations/notation-agile.md": "stereotypes/stereotype.functional-requirement.agile.md",
         "_templates/goal.md": "_system/templates/en/template.goal.md",
         "[guide](docs/shall.md) and [[my-type-goal]]": "[guide](docs/shall.md) and [[my-type-goal]]",

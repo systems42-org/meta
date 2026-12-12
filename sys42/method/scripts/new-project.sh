@@ -137,12 +137,12 @@ fetch_launcher() {  # fetch_launcher <version> <out>
   chmod +x "$out"
 }
 
-pinned_version() {  # pinned_version <wiki.yaml>
+pinned_version() {  # pinned_version <sys42.yaml>
   sed -n 's/^dashboard_version:[[:space:]]*"\{0,1\}\([^"#[:space:]]*\).*/\1/p' "$1" | head -n 1
 }
 
-language_problem() {  # language_problem <code> | language_problem --file <wiki.yaml>
-  # Prints why the code (or wiki.yaml's language:) is no ISO 639-1 code; empty if it is one.
+language_problem() {  # language_problem <code> | language_problem --file <sys42.yaml>
+  # Prints why the code (or sys42.yaml's language:) is no ISO 639-1 code; empty if it is one.
   # Apply the same language check as metamodel-lint.py.
   python3 - "$HERE" "$@" <<'PY'
 import sys

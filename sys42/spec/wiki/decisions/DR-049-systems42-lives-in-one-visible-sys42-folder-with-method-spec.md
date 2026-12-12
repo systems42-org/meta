@@ -15,7 +15,7 @@ decision-makers: [Peter Gerstbach, Gernot Starke]
 consulted: [Peter Hruschka]
 informed: []
 drivers: ["[[QR-002-harness-independence]]", "[[FR-052-install-systems42-into-an-existing-repository-without-changi]]"]
-amends: ["[[DR-037-agents-md-and-agents-skills-as-canonical-locations]]", "[[DR-028-systems42-built-with-itself]]", "[[DR-008-raw-inbox-ingested-archive]]"]
+amends: ["[[DR-037-agents-md-and-agents-skills-as-canonical-locations]]", "[[DR-028-systems42-built-with-itself]]", "[[DR-008-raw-inbox-ingested-archive]]", "[[DR-031-product-export-via-allow-list-script]]"]
 superseded-by: []
 ---
 
@@ -62,6 +62,7 @@ sys42/                 the Obsidian vault
 - The installer owns `sys42/method/`: schema (`AGENTS.md`), changelog, license notice, writing style, anchors, metamodel, templates, scripts including the migrations, docs, and the systems42 brand. It also owns the dashboard starter `sys42/dashboard.sh`, which sits outside `method/` so people find and type it. The project owns everything else in `sys42/`.
 - A project with a brand of its own puts it in `custom/brand/`. Without one, the dashboard shows the brand in `method/`.
 - `sys42.yaml` replaces `_system/wiki.yaml`. `dashboard.yaml` is dropped: the dashboard keeps hidden sections only for the session.
+- Earlier decisions name the old layout and stay as written: `_system/<x>` is now `sys42/method/<x>`, except `_system/wiki.yaml`, now `sys42/sys42.yaml`, and `_system/index.md`, now `sys42/spec/index.md`; the top-level `wiki/` and `raw/` sit in `sys42/spec/`. `_system/workflows/`, `_system/log.md` and `_system/dashboard.yaml` are gone (skills, the Git history and the dashboard session replace them), and `_system/adr/` became `sys42/spec/wiki/decisions/` ([[DR-034-decisions-as-madr-records-in-the-wiki|DR-034]]). The full list of where each old path went is in `sys42/method/scripts/migrate-layout.py` (`MOVES`, `METHOD_SOURCE_MOVES`, `DROPPED`).
 - Paths in `sys42.yaml`, such as `brand:` and `about:`, are relative to `sys42/`, and the dashboard reads nothing outside `sys42/`. A project's brand folder and About page live in `sys42/custom/`.
 - Systems42 ships no `Makefile`: one in the root collides with a code repository's own and needs Make, which Windows lacks.
 - Outside `sys42/`, Systems42 writes only its `sys42-` skills in `.agents/skills/` with their links in `.claude/skills/`, and a managed block in the project's `AGENTS.md` that points to `sys42/method/AGENTS.md`. It never replaces the project's `AGENTS.md`.
@@ -79,3 +80,4 @@ sys42/                 the Obsidian vault
 - Amends [[DR-037-agents-md-and-agents-skills-as-canonical-locations|DR-037]]: the schema moves from the root `AGENTS.md` to `sys42/method/AGENTS.md`, and the root `AGENTS.md` belongs to the project. Skills stay in `.agents/skills/` with links in `.claude/skills/`.
 - Amends [[DR-008-raw-inbox-ingested-archive|DR-008]]: captured sources move to `raw/captured/` instead of `raw/ingested/`.
 - Amends [[DR-028-systems42-built-with-itself|DR-028]]: product and project content stay in one repository, separated by `sys42/method/` and `sys42/spec/`.
+- Amends [[DR-031-product-export-via-allow-list-script|DR-031]]: the allow-list becomes one mirrored folder, `sys42/method/`, the merged skill and vault folders, and three single files: `CLAUDE.md` and the READMEs in `sys42/custom/stereotypes/` and `sys42/custom/templates/`.
