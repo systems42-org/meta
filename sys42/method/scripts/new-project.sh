@@ -75,6 +75,13 @@ PRODUCT_DIRS_MIRROR=(sys42/method)
 # in .agents/skills; .claude/skills holds one symlink per skill for Claude
 # Code (DR-037).
 PRODUCT_DIRS_MERGE=(.agents/skills .claude/skills sys42/.obsidian)
+# Skills the product shipped under names it no longer uses: sync removes them
+# from .agents/skills and .claude/skills, since today's sys42-* skills replace
+# them and an agent would otherwise find two skills for the same loop.
+RETIRED_SKILLS=(1-new-project 2-capture 3-inspect 4-resolve 5-implement 6-recover
+                7-operate 7-requirements-wiki capture grill-me grill-requirements
+                grill-with-docs grilling implement inspect new-project operate
+                recover requirements-wiki resolve)
 # Decision records are wiki content (DR-034): a new project inherits none and
 # starts at DR-001; the product states its rules in place.
 DR_DIR=sys42/spec/wiki/decisions
@@ -333,6 +340,9 @@ changed_paths() {  # changed_paths <target>
       [ -e "$SRC_ROOT/$p/$f" ] || [ -L "$SRC_ROOT/$p/$f" ] || printf '%s\n' "$p/$f"
     done
   done
+  retired_skills "$target" | while IFS= read -r f; do       # retired skills go
+    if [ -d "$target/$f" ] && [ ! -L "$target/$f" ]; then list_files "$target/$f" | sed "s#^#$f/#"; else printf '%s\n' "$f"; fi
+  done
   for s in "$SRC_ROOT"/.claude/skills/*; do                # real skill folders become links
     [ -L "$s" ] || continue
     name="$(basename "$s")"
@@ -340,6 +350,15 @@ changed_paths() {  # changed_paths <target>
     if [ -d "$f" ] && [ ! -L "$f" ]; then
       list_files "$f" | sed "s#^#.claude/skills/$name/#"
     fi
+  done
+}
+
+retired_skills() {  # retired_skills <target>: the retired skill folders and links there
+  local target="$1" d name
+  for d in .agents/skills .claude/skills; do
+    for name in "${RETIRED_SKILLS[@]}"; do
+      if [ -e "$target/$d/$name" ] || [ -L "$target/$d/$name" ]; then printf '%s\n' "$d/$name"; fi
+    done
   done
 }
 
@@ -587,6 +606,11 @@ or run again with --force to overwrite them."
 
   echo "Syncing product files from $SRC_ROOT into $target"
   copy_product "$target" mirror
+  local gone
+  retired_skills "$target" | while IFS= read -r gone; do
+    rm -rf "${target:?}/$gone"
+    echo "  removed $gone: the product no longer ships it (its sys42-* skill replaces it)"
+  done
   ensure_type_folders "$target"
   ensure_starter_files "$target"
   ensure_agents_block "$target"

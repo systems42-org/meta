@@ -25,6 +25,20 @@ Unreleased changes sit at the top until the next Starter Kit release.
   the log, and the loops are skills. `migrate-layout.py` deletes them.
 
 ### Added
+- **`migrate-layout.py` lists files that still name old paths.** Among the
+  steps left to do by hand it names the tracked files outside the method and
+  the raw sources that still mention `_system/`, `raw/ingested/` or
+  `./dashboard.sh`, with line numbers: a project README, a Makefile, a page.
+  Changelogs and links pinned to a commit stay out; they tell history. It
+  also points the `dashboard_version:` comment in `sys42/sys42.yaml` at
+  `./sys42/dashboard.sh`.
+- **Sync removes skills the product no longer ships.** Folders and links in
+  `.agents/skills/` and `.claude/skills/` under a retired name (`capture`,
+  `implement`, `requirements-wiki` and the other names before `sys42-*`) go;
+  the project's own skills stay.
+- **GETTING-STARTED names the uv start and the way from before 0.7.** Without
+  Docker, `./sys42/dashboard.sh uv` starts the dashboard. A project older than
+  metamodel 0.7 first syncs from commit `38a597f`, then moves.
 - **A new functional requirement inherits from its parent.**
   `new-page.py --parent FR-NNN` (repeatable) writes `parent:` and takes the
   parents' stereotype and the level directly below the deepest parent, unless
