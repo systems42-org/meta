@@ -435,9 +435,15 @@ done
 python3 "$ML" --method-source "$OLD" >"$TMP/ml-3.out" 2>&1 && grep -q 'nothing to do' "$TMP/ml-3.out" \
   && [ -z "$(git -C "$OLD" status --porcelain)" ]
 check $? "a third run changes nothing"
+mkdir -p "$OLD/.agents/skills/capture" "$OLD/.agents/skills/my-own" && echo x > "$OLD/.agents/skills/capture/SKILL.md" \
+  && echo x > "$OLD/.agents/skills/my-own/SKILL.md" && ln -s ../../.agents/skills/capture "$OLD/.claude/skills/capture" \
+  && oldq add -A && oldq commit -q -m "a retired skill and an own one"
 "$SCRIPT" sync "$OLD" --force >"$TMP/ml-sync.out" 2>&1 && oldq add -A && oldq commit -q -m synced \
   && python3 "$OLD/sys42/method/scripts/metamodel-lint.py" >"$TMP/ml-lint.out" 2>&1
 check $? "the moved project syncs and passes the metamodel lint"
+[ ! -e "$OLD/.agents/skills/capture" ] && [ ! -L "$OLD/.claude/skills/capture" ] && [ -f "$OLD/.agents/skills/my-own/SKILL.md" ] \
+  && grep -qF 'removed .agents/skills/capture' "$TMP/ml-sync.out"
+check $? "sync removes a skill the product no longer ships and keeps the project's own"
 
 echo "== migrate-layout: a project's own brand folder, pinned links, Obsidian state"
 PRJ="$TMP/old-project"
@@ -467,8 +473,11 @@ check $? "a dashboard release from before the sys42/ layout is named, with the o
 git -C "$PRJ" mv branding sys42/custom/branding && sed -i.bak -e 's|^brand: branding/|brand: custom/branding/|' \
   -e 's|^dashboard_version: "0.25.0"|dashboard_version: "0.26.0"|' "$PRJ/sys42/sys42.yaml" \
   && rm "$PRJ/sys42/sys42.yaml.bak" && prjq commit -q -am "brand moved" && python3 "$ML" "$PRJ" >"$TMP/prj-4.out" 2>&1 \
-  && ! grep -q 'by hand' "$TMP/prj-4.out"
-check $? "once moved as told, nothing is left to do"
+  && ! grep -qF 'git mv branding' "$TMP/prj-4.out" && ! grep -qF 'names dashboard release' "$TMP/prj-4.out"
+check $? "once moved as told, the brand and the release are no longer listed"
+grep -qF 'still name paths of the old layout' "$TMP/prj-2.out" && grep -qF 'sys42/spec/wiki/' "$TMP/prj-2.out" \
+  && ! grep -qE 'still name paths.*(sys42/method/|sys42/spec/raw/|CHANGELOG\.md|docs/links\.md)' "$TMP/prj-2.out"
+check $? "files that still name old paths are listed, without the method, raw sources, changelogs and pinned links"
 grep -qF 'blob/1ace642/_system/README.md' "$PRJ/sys42/method/docs/links.md" 2>/dev/null \
   || grep -qF 'blob/1ace642/_system/README.md' "$PRJ/docs/links.md"
 check $? "a link pinned to a commit keeps its path"
